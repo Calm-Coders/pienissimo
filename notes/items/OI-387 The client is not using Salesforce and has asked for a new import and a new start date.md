@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -95,3 +95,44 @@ And as a red flag in the same post:
   until when.
 - ⚠ **An estimate**: the status post leaves both the close date and the days to
   finish undefined, which means the project currently has no forecast at all.
+
+## 🟡🔑 2026-11-30 - the import has a shape; the start date still does not
+
+The 30 November call answered one half of this item and left the other half
+exactly where it was.
+
+**🟢 The import.** Fabrizio Paganelli's request of 25 November turns out to be a
+**repeat of the order migration**, run so that tickets for already-held events are
+created as a side effect - not a fresh data load. ROMI put it to the client in
+writing at **17:03:12Z** and asked for the windows in which it may run. Tracked
+from here as [OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md).
+⚠ The request's own wording, channel and recipient are **still** in no reachable
+source - what exists now is ROMI's reading of it, agreed on a call with the client
+present and unchallenged.
+
+**🔴 The start date.** Angelo Pastorelli asked for it on the call - _"definiamo una
+nuova data adesso di start delle attivita... definiamolo insieme, Elena"_ - and
+**the call ended without one**. ROMI's own sequence now puts it after the
+migration, and the migration waits on dates the client has not supplied. So the
+start date is **blocked behind a client action**, which is a different and worse
+position than being merely undecided.
+
+**🟢 Adoption is unblocked in principle.** Daniela Morgese: _"dobbiamo cominciare a
+usare lo strumento"_, and the two residual scenarios were declared non-blocking.
+🔴 **But nothing in this sweep shows anyone actually using it** - and the one
+production fact that did surface is a defect
+([OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)).
+
+**⚠ Why adoption stalled is still unexplained.** No source on 30 November states a
+reason. The call proceeded as though the 16 November go-live had simply not started
+yet, and nobody asked.
+
+**🟢 One inference is now better supported.** The client discussed sending the
+January Academy's tickets _"di nuovo con Zoho"_
+([OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md)),
+which means they expect Zoho to be usable in January - **two months past the 31
+October contract expiry**. ⚠ Still an inference: no source states an extension.
+
+🔴 **Still owed:** the start date; the import's scope in writing - replace or
+supplement the 13 November load, how existing records reconcile; the migration
+windows; and any explanation of the non-adoption.

@@ -6,11 +6,11 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
-uncertain: Rebecca M's surname is still not established - her mail directory entry reads only "rebecca m"; Matteo Distaso's and Daniela Morgese's are now attested from the live client thread. The contractual training figure of 20 hours is Elena Spini's spoken answer and was not read from the contract
+uncertain: Rebecca Marmo's surname is now attested - she appears by full name in the 30/11 transcript participant list and spoke on the call. Matteo Distaso's and Daniela Morgese's were already attested. What remains uncertain is the final shape of the 3/12 morning: Elena Spini proposed modulo 1 on Friday and modulo 2 the following week, Daniela Morgese proposed two calls on Thursday, and both said "facciamo cosi" to the latter - no invitation for the new slots was found in this sweep. The contractual training figure of 20 hours is still only Elena Spini's spoken answer
 source: notes/meetings/2026-11-19 INTERNA Check temi PEC.md
 also_source: Gmail thread 1a213f12a0542f0a, [ROMI-PIENISSIMO] - Proposta call di formazione Marketing, 2026-11-24 19:27 to 2026-11-25 19:21 CET
 ---
@@ -319,3 +319,52 @@ client-side test campaign the 1/12 check depends on**; and **a build
 representative for 1 December**, which runs in production and which Aurel Mrruku
 has said twice he will miss
 ([OI-385](OI-385%20A%20scope%20perimeter%20call%20and%20a%20new%20migration%20are%20planned%20for%2030%20November.md)).
+
+## 🔑 2026-11-30 - the calendar moved again, the client reshaped it, and a name is finally settled
+
+🟢 **Rebecca Marmo's surname is established.** She appears by full name in the
+30/11 transcript participant list and spoke on the call - the first time she has
+attended one in the whole record. The standing "Rebecca M" gap is **closed**, and
+[her person note](../people/Rebecca%20Marmo%20-%20Pienissimo%20marketing.md) is
+corrected accordingly.
+
+🔴 **The 1 December flow check is cancelled.** It was moved at the client's
+request, and the reason is one ROMI should note: **Fabrizio Paganelli refused to
+let Rebecca Marmo carry the ticket flow alone.**
+
+> _Fabrizio Paganelli:_ **"lasciare solo Rebecca abbandonata cosi su quei biglietti
+> mi sembra un po' un'esagerazione. Quindi magari sarebbe opportuno schedularla in
+> una data dove c'e il commerciale, dove c'e il marketing, dove c'e
+> l'amministrazione, dove ci siamo tutti, senno corriamo il rischio davvero che
+> facciamo un gran casino."**
+
+Elena Spini agreed outright - _"su questo devo dire che hai ragione"_ - and stated
+her own ordering constraint: _"vorrei evitare di fare la formazione prima di questo
+giro del flusso"_.
+
+**The calendar as it stands at the end of the call:**
+
+| When | What | Who |
+| --- | --- | --- |
+| ~~Tue 1/12~~ | ~~flow review including reminder timings, in production~~ | 🔴 **cancelled, moved to Thursday** |
+| **Wed 2/12 12:00-13:00** | 🆕 `PIENISSIMO - Interna Pre-Flusso MKT`, **ROMI-internal** | Elena Spini, Aurel Mrruku, Fabrizio Mastracci (Gmail `1a22c33b0df0b94b`, invitation 11:25:14Z) |
+| **Thu 3/12, morning, back to back** | **two calls**: the ticket-flow review first, then marketing training. 9:30 or 10:00 to 13:00, _"full immersion"_ because Elena Spini has Fabrizio Mastracci only until midday | Flow: **Matteo Distaso** (confirmed available all day) + **Rebecca Marmo**. Marketing: the whole marketing office, _"si collegheranno da diversi account"_. Daniela Morgese will **not** attend |
+| **Fri 4/12 10:30** | the already-booked marketing call - newsletters, then forms and landing pages | marketing |
+
+🔴 **Elena Spini undertook to send the updated invitations** - _"dalle 10 all'1
+mando gli aggiornamenti"_ - and **no invitation for the new slots was found in this
+sweep**. The only Pienissimo invitation in the window is the ROMI-internal 2/12
+one.
+
+🟢 **The production test data question is answered.** Elena Spini needed real
+products to run the flow test and said the ones she asked for by mail were never
+created; Fabrizio Paganelli authorised ROMI to build its own: _"Createla voi.
+Un'edizione test, un bundle test."_ → [OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md).
+
+⚠ **Cristian** was floated as possibly needed on the flow call and never resolved.
+⚠ A line _"C'e Johnny di giovedi"_ is unexplained and probably a mis-transcription.
+
+🔴 **Still owed:** the invitations; Fabrizio Mastracci's scaletta for the two
+modules - an **eleventh** window; ROMI's training record; whether the 19/11 test
+pack was ever sent; and an owner for the client-side test campaign, which the
+moved calendar has not assigned either.

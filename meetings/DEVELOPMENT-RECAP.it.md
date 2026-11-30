@@ -10794,3 +10794,122 @@ il thread contiene un solo messaggio ed e ancora non letto, secondo giorno.
 sia le giornate a finire come _"da definire dopo la call del 30/11"_. Il cliente non
 ha inviato nulla nella finestra, settimo giorno, e la PEC del 17 novembre resta
 assente dalla casella con il termine ex art. 1454 c.c. ancora ignoto.
+
+---
+
+## Aggiornamento 30/11/2026 - la call sul perimetro si e tenuta, i due scenari residui sono specificati, e il cliente ha detto che si puo iniziare a usare la piattaforma
+
+Scansione notturna, watermark **2026-11-27T22:00Z**, **tre giorni** (dal venerdi
+sera al lunedi). **Due riunioni lavorate da trascrizione integrale** - la call col
+cliente `[ROMI-PIENISSIMO] - Next step` (30/11 ore 10:00 CET, **01:29:18**, 103 KB)
+e il follow-up interno ROMI (ore 11:31 CET, **00:27:57**, 24 KB), entrambe
+conservate in `meetings/`. ROMI ha comunicato l'esito al cliente per iscritto la
+stessa sera.
+
+**✅ DECISO - i due scenari residui non bloccano l'adozione.** Interpellata
+direttamente da Angelo Pastorelli se lo scadenziario e le note di credito
+impediscano l'uso della piattaforma, Daniela Morgese ha risposto _"assolutamente
+si ... io andrei avanti anche perche noi cominciamo, dobbiamo riprendere la
+migrazione, dobbiamo cominciare a usare lo strumento"_, e la mail di recap lo
+ripete: _"i due scenari non bloccano l'utilizzo della piattaforma nel frattempo"_.
+**Questo ribalta il presupposto portato avanti dal 20 novembre**: sono lavoro
+residuo, non un blocco. La sequenza e ora **go live dopo la migrazione → questi due
+come primo rilascio → poi Fase 2** (_"ancora da capire cosa"_).
+
+**✅ DECISO - il flusso inverso dello scadenziario** (#388). Ragiona solo sulle
+rate: quando lo stato di pagamento di una fattura passa da pagato a **qualsiasi**
+stato precedente, blank compreso, l'asset torna da **Disponibile** a **Ordinato**.
+**L'opportunita non si muove**: resta Chiusa Vinta, chiudendosi alla prima rata
+pagata. Al suo posto **un task e una notifica al commerciale che ha gestito
+l'opportunita**, piu un indicatore _"in sospeso"_ visibile in testata dell'ordine
+che rientra quando arriva il pagamento corretto. Realizzazione: un **trigger sulla
+fattura/scadenza**, non sulla rata; **asset → riga d'ordine → ordine**;
+l'indicatore e un nuovo **valore sul campo `stato mexal` esistente**.
+
+**🔴 FUORI PERIMETRO, per decisione del cliente** - due disegni sollevati da ROMI
+sono stati respinti. I biglietti gia nominati e inviati non vengono controllati,
+perche Daniela Morgese ha giudicato la casistica inesistente (_"non succede
+proprio"_: sotto data si paga per bonifico o carta, e i blocchi RiBa hanno 10-15
+giorni di margine, quindi la riconciliazione intercetta prima), con Angelo
+Pastorelli d'accordo per ragioni di costo. E **il check-in non verifica lo stato
+dell'asset**: il flusso resta monodirezionale; renderlo bidirezionale richiederebbe
+che l'app di check-in interroghi Salesforce, _"oggi e fuori perimetro"_.
+
+**✅ DECISO - la nota di credito** (#389). L'emissione resta **manuale sia su Mexal
+sia su Salesforce**, senza integrazione sull'emissione. Su Salesforce la nota di
+credito si crea dall'ordine di riferimento e si selezionano le **RIGHE d'ordine** da
+stornare, cosi da gestire storno parziale e totale; i biglietti delle righe stornate
+passano ad **Annullato** e il magazzino biglietti si riallinea, dietro un **pop-up
+di conferma**; le email gia inviate non si possono richiamare; **l'ordine va in
+Annullato solo con storno totale**. Il requisito e il magazzino e nient'altro -
+Daniela Morgese: _"quando c'e una nota credito questa cosa crea un aggiornamento nel
+sistema magazzino biglietti"_; Angelo Pastorelli: _"basta che gli aggiorni il
+magazzino, basta"_.
+
+**✅ DECISO - prima la nuova vendita, poi la nota di credito.** Il flusso preferito
+da ROMI, generare l'opportunita dal record nota di credito, e stato **respinto** per
+una ragione commerciale: la nota e spesso _postuma_, e mettere in mano al cliente una
+nota di credito prima di chiudere l'upgrade indebolisce la vendita. L'upgrade parte
+quindi da una **nuova opportunita aperta dai commerciali**, con un flag e la ricerca
+dell'ordine di partenza, e il nuovo ordine resta collegato al vecchio per le
+statistiche sugli upgrade.
+
+**🔴 Una trappola di integrazione, dichiarata dal cliente.** Le note di credito
+arrivano nell'archivio fatture e nello scadenziario con un **flag pagato**, quindi
+Salesforce continua a ricevere aggiornamenti di fattura pagata sulle righe stornate.
+**Nessun biglietto deve mai risultare Disponibile su una riga d'ordine con nota di
+credito.**
+
+**🟡 CONDIZIONATO - il rilascio ha una stima e una data, ma solo dalla call
+interna.** **15 giornate di lavoro** per entrambi gli scenari, comprese migrazione,
+test col cliente e deploy, **"entro il 10 di gennaio"** (Aurel Mrruku; il 10 e una
+domenica, quindi il giorno lavorativo e l'11). Inizio lavori 1-2 dicembre. Il prima
+di Natale e stato chiesto e negato: _"ho altri quattro progetti in cui sto
+lavorando"_. 🔴 **Non e registrato se Angelo Pastorelli abbia accettato il numero.**
+
+**✅ DECISO - la migrazione e una ripetizione del caricamento degli ordini** (#392).
+I biglietti degli eventi gia svolti vengono **creati** di conseguenza, non migrati -
+Aurel Mrruku ha insistito perche la distinzione arrivasse nella mail al cliente.
+🔴 **Partecipanti e check-in non possono essere portati**, perche gli identificativi
+differiscono fra i sistemi e i dati di contatto non sono affidabili; e stato
+comunicato al cliente per iscritto e **rettifica un presupposto su cui Fabrizio
+Paganelli stava lavorando** (#361). Il cliente deve fornire le finestre in cui
+eseguirla, e 🟢 **ROMI puo creare un'edizione e un bundle di test in produzione**
+(_"Createla voi"_).
+
+**🔴 NON risolto.** Nessuna **nuova data di avvio** - Angelo Pastorelli l'ha chiesta
+e la call e finita senza (#387). Nessuna decisione se i **biglietti dell'Academy di
+gennaio** partano da Salesforce o da Zoho, con la finestra dei 60 giorni gia chiusa e
+l'invio da Zoho che implica il check-in su Zoho (#391). Se il passaggio ad
+**Annullato** sia automatico. Nome e forma del **campo di tracciamento**, descritto in
+tre modi diversi. **Chi emette le note di credito**: mai deciso in call, e colmato
+internamente per inferenza. E la distinzione `fatturato` / `incassato`, chiesta due
+volte e mai chiarita.
+
+**🔴 Un difetto di produzione, trovato lo stesso pomeriggio** (#390). Elena Spini,
+ore 16:46 CET: gli asset creati dalla migrazione che puntano a edizioni passate
+risultano _"erroneamente in DISPONIBILE"_ - lo stato a cui reagisce il flusso
+biglietti. Senza risposta, senza conteggio, e **la prossima migrazione ne creera
+altri**.
+
+**🔴 Il conflitto di risorse e ora esplicito.** Stimando il lavoro concordato, Aurel
+Mrruku ha assegnato ad Anita Aga _"la maggior parte del lavoro"_ - la mattina prima
+che lei inizi su un altro progetto - dicendo nello stesso respiro che e gia impegnata
+altrove (#384). Percorso di escalation, parole sue: _"parlate con gli altri PM, con
+Alessandro e con Davide Losco"_.
+
+**🟡 Il calendario della formazione e cambiato di nuovo** (#378). Il check di flusso
+dell'1 dicembre e annullato: Fabrizio Paganelli si e rifiutato di lasciare Rebecca
+Marmo da sola sul flusso biglietti e ha chiesto uno slot con commerciale, marketing e
+amministrazione presenti. Nuovo assetto: **2/12 ore 12:00 interna ROMI pre-flusso;
+3/12 mattina due call di seguito; 4/12 ore 10:30 form e landing page**. 🔴 Gli inviti
+aggiornati sono stati promessi e non ne e stato trovato nessuno. 🟢 **Rebecca Marmo ha
+partecipato alla sua prima call di tutto il registro, e il suo cognome e finalmente
+attestato.**
+
+**⚠ Il registro dei requisiti non e stato toccato e resta v1.6.** Entrambi gli
+scenari sono ormai concordati col cliente e confermati per iscritto, e **nessuno dei
+due ha un id di requisito o criteri di accettazione**. Nemmeno la slide
+`CRONOPROGRAMMA` del deck di Fase 2 e stata corretta, quindi continua a omettere
+entrambe le voci e a quotarle `R1` 14/12/2026 e `R6` 12/04/2027 - date ora incoerenti
+con la stima del 10 gennaio (#386).

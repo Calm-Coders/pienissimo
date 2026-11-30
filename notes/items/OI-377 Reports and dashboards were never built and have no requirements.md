@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku, Elena Spini, Marco Montesi
 org: both
 raised: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375]
 blocks: []
 severity: gating
@@ -244,3 +244,27 @@ three days:**
 ⚠ The residual-Fase-1 slide of 26/11 still lists this as item `01` with the wrong
 date, and the 27/11 status does not correct it
 ([OI-386](OI-386%20The%20residual%20Fase%201%20list%20omits%20the%20scadenziario%20and%20the%20credit%20notes.md)).
+
+## 2026-11-30 - named as outstanding by direction, on the day the client agreed to start using the platform
+
+⚠ Angelo Pastorelli, summing up on the 30 November call what is left: _"al di la
+di queste due casistiche, tutto il resto e implementato, **manca solo la parte
+formativa, il marketing... e le dashboard**"_.
+
+**Dashboards have been production metadata since 25/11**
+([OI-381](OI-381%20The%20report%20and%20dashboard%20remediation%20is%20unmerged%20and%20due%20in%20production%20on%20a%20holiday.md)),
+so the likeliest reading is **training on them** rather than building them.
+⚠ **Not stated**, and he did not elaborate. Recorded because it is the first time
+direction has named them as outstanding *after* the release.
+
+🟢 **The acceptance test may finally get a taker.** The client agreed on this call
+that adoption can begin - _"dobbiamo cominciare a usare lo strumento"_ - which
+removes the reason OI-381's acceptance test had nobody to run it.
+🔴 **But nothing schedules one**, no visibility decision exists, and the training
+calendar for 3-4 December covers the **marketing** flows, not reporting.
+
+🔴 **Month end passed.** The **tranche report** was due before the end of November
+and **nothing in this sweep schedules, delivers or mentions it**. Its author moves
+to another project on 1 December
+([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)).
+🔴 Register still **v1.6**; the contract clause is unquoted a **tenth** day.

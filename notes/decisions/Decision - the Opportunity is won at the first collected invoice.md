@@ -6,7 +6,7 @@ owner: Elisa Migliano
 with: Sabatino Rinaldi, Elena Spini, Aurel Mrruku
 org: Pienissimo
 raised: 2026-11-13
-updated: 2026-11-16
+updated: 2026-11-30
 depends_on: [OI-69]
 blocks: []
 requirement: DM-06
@@ -102,3 +102,34 @@ _"Perfetto, funziona."_
 
 [OI-365](../items/OI-365%20The%20Opportunity%20cannot%20return%20from%20Vinta%20once%20a%20payment%20is%20reversed.md)
 — the one-way door, the missing admin runbook, and the deferred invoice-date rule.
+
+## 🟢 2026-11-30 - re-affirmed by the client, and the reverse gear is now specified
+
+The 30 November call put this ruling under pressure and it held. Aurel Mrruku
+mis-stated it on the call as closing when **all** payments are in -
+_"quando fa tutti i pagamenti"_ - and was corrected immediately by both sides:
+
+> _Elena Spini:_ _"Aurel, e quello che avevamo cambiato all'ultimo durante il
+> deploy"_
+>
+> _Daniela Morgese:_ **"e un'opportunita che e stata chiusa col primo pagamento
+> perche e un contratto annuale. E quella modifica che vi abbiamo chiesto un paio
+> di settimane fa."**
+
+🔑 **The `Revisit` row above is now discharged in part.** This decision was written
+with _"Revisit: Fase 2, together with the scadenzario reverse gear"_ - and the
+reverse gear was specified on 30 November, **without** reopening this ruling. The
+client decided the Opportunity does **not** roll back when a payment reverses; the
+order carries the problem instead, through a task, a notification and a header
+indicator. → [the new decision](Decision%20-%20the%20opportunity%20does%20not%20roll%20back%20when%20a%20payment%20reverses.md)
+and [OI-388](../items/OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md).
+
+⚠ **One of the two gaps this note records has closed.** It was written noting that
+_"the two people who own the Mexal and commercial sides were not both in the
+room"_. On 30 November they were: **Fabrizio Paganelli** and **Daniela Morgese**
+both spoke to this rule and both affirmed it. ⚠ Elisa Migliano, the original
+asker, was present but spoke little - most lines under her name in the transcript
+are Fabrizio Paganelli's, who used her connection.
+
+⚠ The `requirement: DM-06` wiring is unchanged, and **the reverse gear has no
+requirement id at all** - the register stays **v1.6**.

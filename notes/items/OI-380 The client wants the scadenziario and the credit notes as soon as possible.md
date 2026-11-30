@@ -1,12 +1,12 @@
 ---
 id: OI-380
 type: open-item
-status: open
+status: in-progress
 owner: Elena Spini
 with: Angelo Pastorelli, Gianpaolo Motta, Daniela Morgese, Aurel Mrruku
 org: both
 raised: 2026-11-20
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375, OI-379]
 blocks: [fase-1-closure]
 severity: gating
@@ -264,3 +264,54 @@ eighth day: **no estimate, no owner, no Fase 1 / Fase 2 ruling, no start date**,
 and no word from Angelo Pastorelli or Gianpaolo Motta, whose feedback Elena Spini
 said on 20/11 she was waiting for before she could move. ⚠ And the client has
 still said nothing: **no `@pienissimo.com` mail in the window**, a seventh day.
+
+## 🟢🔑 2026-11-30 - the ask has an answer, and it is not "as soon as possible"
+
+**Ten days after the client demanded these two items _"il prima possibile"_, the
+30 November call settled them.** They are specified, confirmed to the client in
+writing, estimated, dated - and **explicitly not blocking**. That last point
+reverses the premise this item has carried since 20 November.
+
+> _Angelo Pastorelli:_ _"per questi due casi non e bloccante, giusto?"_
+>
+> _Daniela Morgese:_ **"assolutamente si, Angelo, cioe io andrei avanti anche
+> perche noi cominciamo, dobbiamo riprendere la migrazione, dobbiamo cominciare a
+> usare lo strumento"**
+
+ROMI repeated it to the client in writing the same evening: _"i due scenari non
+bloccano l'utilizzo della piattaforma nel frattempo"_.
+
+**Where each half now lives:**
+
+- [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md) -
+  the scadenziario reverse flow, specified and unbuilt.
+- [OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md) - the
+  credit note object and the ticket-warehouse realignment, specified and unbuilt.
+
+**The timing answer, from the internal call that followed:** **15 working days**
+for both, implementation plus migration, client testing and deploy, **"entro il 10
+di gennaio"** (Aurel Mrruku). 🔴 **Elena Spini asked for before Christmas and was
+refused** - _"Io speravo prima di Natale, sinceramente"_ → _"Ti sto dicendo che ho
+altri quattro progetti in cui sto lavorando"_. Her own summary to the DM three
+hours later, after a call with Angelo Pastorelli: _"questa storia di scadenziario e
+note di credito andranno live dopo (quindi **potra anche essere Gennaio**)"_.
+
+**The sequence is now stated:** _"next step saranno andare live post migrazione e
+poi come primo rilascio ci sara il tema scadenziario e note di credito >> poi fase
+2 (ancora da capire cosa)"_.
+
+🔑 **What this does to the dispute.** The client's 20 November demand is answered
+without ROMI conceding that these were owed inside Fase 1 - they are the **first
+release after** adoption, and adoption waits on the migration, not on them. What
+remains of this item is therefore the **classification question**, which nobody has
+ruled on: Fase 1 residual or Fase 2.
+
+🔴 **Still owed:** the Fase 1 / Fase 2 ruling; a requirement id for either scenario
+(register stays **v1.6**); a build owner who is available
+([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md));
+and the client's reply to the recap mail, which invited corrections.
+
+⚠ **Who "Daniele" was** in Angelo Pastorelli's _"eravamo rimasti cosi con Daniele"_
+of 25/11 is now almost certainly **Daniela Morgese** - the 30/11 transcript shows
+Angelo Pastorelli greeting her as _"Ciao Daniele"_ and addressing her as _"Dania"_.
+**Recorded as a strong inference, not as a fact.**

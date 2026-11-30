@@ -1,0 +1,83 @@
+---
+id: OI-391
+type: open-item
+status: open
+owner: Elena Spini
+with: Fabrizio Paganelli, Rebecca Marmo, Aurel Mrruku, Angelo Pastorelli
+org: both
+raised: 2026-11-30
+updated: 2026-11-30
+depends_on: [OI-387, OI-392]
+blocks: [go-live]
+severity: high
+uncertain: the Academy dates are given twice and differently in the same call - Daniela Morgese says 18, 19 and 20 January, Fabrizio Paganelli says the 19th, and Elena Spini and Rebecca Marmo settle on 19 to 21. Nothing states who decides, or by when
+source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
+---
+
+# OI-391 - The January Academy tickets have no dispatch decision
+
+**The client's next real event is the Academy in January, and nobody has decided
+whether its tickets go out from Salesforce or from Zoho. The decision cannot be
+deferred much further: tickets normally go out 60 days ahead, that window has
+already closed, and sending from Zoho means checking in on Zoho — carrying the
+whole problem into the new year.**
+
+## What was said
+
+Fabrizio Paganelli raised it in the closing minutes of the
+[30/11 call](../meetings/2026-11-30%20Next%20step%20-%20scadenziario%20e%20note%20di%20credito.md):
+
+> **"noi abbiamo anche un altro tema: il 19 di gennaio abbiamo l'Academy e i
+> biglietti li inviamo di nuovo con Zoho o li inviamo con Salesforce, perche di
+> solito noi li mandiamo 60 giorni prima. Ovviamente se li mandiamo adesso non
+> siamo a 60 giorni prima, ma non e un problema."** · _"volevamo capire con Rebecca
+> dove ci conviene inviarli"_
+
+Rebecca Marmo named the consequence:
+
+> **"se le inviamo con Zoho, dopo facciamo il checkin con Zoho."**
+
+Elena Spini parked it, explicitly behind the start date:
+
+> **"facciamo noi una pensata prima su nuovo go live, nuova data e tutto."**
+
+and stated the preference without committing to it: _"Se riusciamo a mandare
+direttamente i biglietti da Salesforce sarebbe fantastico, cosi almeno non abbiamo
+piu il problema."_
+
+## Why this is an item
+
+1. 🔑 **It is the first operational consequence of there being no start date.** The
+   choice is a function of the new go-live, which the 30 November call did not fix
+   ([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
+2. 🔴 **It is self-reinforcing.** Dispatch from Zoho means check-in on Zoho, so one
+   deferral keeps the client on the old system through its own next event — the
+   exact pattern [OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)
+   records, where the client has gone on working in Zoho rather than adopt the
+   platform.
+3. ⚠ **It is the same problem as Pienissimo Live**, which Fabrizio Paganelli said
+   outright — _"per lo stesso problema dell'altra, quello che avevamo parlato per
+   Live"_ — and Pienissimo Live is the event whose attendance data cannot be
+   migrated ([OI-361](OI-361%20Pienissimo%20Live%20attendance%20cannot%20be%20recorded%20in%20Salesforce.md)).
+4. 🔑 **It bears on the release date.** Elena Spini used the Academy against Aurel
+   Mrruku's 10 January estimate in the internal call: _"questa Academy, cioe glieli
+   dobbiamo, quindi avremo lo stesso problema se non riusciamo prima"_, and again
+   _"abbiamo comunque il problema di gestire questi cavolo di biglietti
+   dell'Academy"_. **An event on 19-21 January and a release "entro il 10 di
+   gennaio" leave about a week.**
+5. 🔴 The Academy is also a migration constraint — Daniela Morgese flagged it as a
+   window where _"sicuramente si potrebbe rimuovere l'ordine"_
+   ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+
+## 🔴 What is owed
+
+- **The decision: Salesforce or Zoho**, with an owner and a date. Neither exists.
+- **The Academy's actual dates** — 18-20 or 19-21 January, stated both ways in the
+  same call.
+- **Whether the 60-day dispatch rule is being waived**, which Fabrizio Paganelli
+  asserted is _"non e un problema"_ but nobody confirmed.
+- **If Salesforce: what must be live by then**, set against the 10 January estimate
+  and the unfixed start date.
+- **If Zoho: who records the check-ins**, and whether that data can ever reach
+  Salesforce — [OI-361](OI-361%20Pienissimo%20Live%20attendance%20cannot%20be%20recorded%20in%20Salesforce.md)
+  says identifiers differ between the systems, so probably not.

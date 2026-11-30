@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Angelo Pastorelli, Gianpaolo Motta
 org: ROMI
 raised: 2026-11-20
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-376, OI-377]
 blocks: [fase-1-closure]
 severity: high
@@ -290,3 +290,23 @@ using the platform at all
 so there is nobody to test it. ⚠ **And the developer who built it starts on
 another project on 1 December**
 ([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)).
+
+## 2026-11-30 - the follow-ups outlive the month they were due in
+
+🔴 **The tranche report missed month end.** It was the one scheduling commitment
+attached to this item, due before the end of November, and **nothing in this
+sweep** - no commit, no message, no document - schedules or delivers it. **The
+month is over.** Its author starts on another project tomorrow
+([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)).
+
+🟢 **The acceptance test is no longer blocked in principle.** On the 30 November
+call the client agreed adoption can begin
+([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)),
+so there is somebody to run it again. 🔴 **Nothing schedules it**, and the 3-4
+December sessions are marketing, not reporting.
+
+⚠ Angelo Pastorelli named _"le dashboard"_ among what is still missing on the same
+call - see [OI-377](OI-377%20Reports%20and%20dashboards%20were%20never%20built%20and%20have%20no%20requirements.md).
+
+🔴 **Gianpaolo Motta's position on the production release has still never been
+recorded**, at any point, and the visibility decision is still unmade.

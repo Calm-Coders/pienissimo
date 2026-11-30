@@ -10397,3 +10397,116 @@ unread, a second day.
 the days to finish as _"da definire dopo la call del 30/11"_. The client sent
 nothing in the window, a seventh day, and the PEC of 17 November remains absent from
 the mailbox with its art. 1454 c.c. term still unknown.
+
+---
+
+## Update 2026-11-30 - the perimeter call happened, both residual scenarios are specified, and the client said adoption can start
+
+Nightly sweep, watermark **2026-11-27T22:00Z**, **three days** (Friday evening to
+Monday). **Two meetings drilled from full transcripts** - the client call
+`[ROMI-PIENISSIMO] - Next step` (30/11 10:00 CET, **01:29:18**, 103 KB) and the
+ROMI-internal follow-up (11:31 CET, **00:27:57**, 24 KB), both preserved in
+`meetings/`. ROMI put the outcome to the client in writing the same evening.
+
+**✅ DECIDED - the two residual scenarios do not block adoption.** Asked directly
+by Angelo Pastorelli whether the scadenziario and the credit notes gate using the
+platform, Daniela Morgese answered _"assolutamente si ... io andrei avanti anche
+perche noi cominciamo, dobbiamo riprendere la migrazione, dobbiamo cominciare a
+usare lo strumento"_, and the recap mail repeats it: _"i due scenari non bloccano
+l'utilizzo della piattaforma nel frattempo"_. **This reverses the premise §carried
+since 20 November** - they are residual work, not a gate. The sequence is now
+**go live after the migration → these two as the first release → then Fase 2**
+(_"ancora da capire cosa"_).
+
+**✅ DECIDED - the scadenziario reverse flow** (#388). Scoped to the rate: when an
+invoice payment state moves from paid to **any** earlier state, blank included,
+the asset returns from **Disponibile** to **Ordinato**. **The opportunity does not
+move** - it stays Chiusa Vinta, closing on the first paid instalment. In its place
+a **task and a notification to the commercial who handled the opportunity**, plus
+an _"in sospeso"_ indicator visible in the order header that clears when the
+correct payment arrives. Build: a **trigger on the invoice/scadenza**, not the
+instalment; **asset → order line → order**; the indicator a new **value on the
+existing `stato mexal` field**.
+
+**🔴 OUT OF SCOPE, by the client** - two designs ROMI raised were refused.
+Tickets already named and sent are not controlled, because Daniela Morgese ruled
+the case a non-event (_"non succede proprio"_: under-date payments are transfers
+or cards, and RiBa blocks carry 10-15 days of margin, so reconciliation catches it
+first), with Angelo Pastorelli agreeing on cost. And **check-in does not verify
+asset state** - the flow stays monodirectional; making it bidirectional would
+require the check-in app to call Salesforce, _"oggi e fuori perimetro"_.
+
+**✅ DECIDED - the credit note** (#389). Issuance stays **manual on both Mexal and
+Salesforce**, with no integration on issuance. On Salesforce the credit note is
+created from the reference order and **order LINES** are selected to reverse, so
+partial and total reversals are both handled; the tickets on reversed lines go to
+**Annullato** and the ticket warehouse realigns, behind a **confirmation pop-up**;
+emails already sent cannot be recalled; the **order goes Annullato only on a total
+reversal**. The requirement is the warehouse and nothing else - Daniela Morgese:
+_"quando c'e una nota credito questa cosa crea un aggiornamento nel sistema
+magazzino biglietti"_; Angelo Pastorelli: _"basta che gli aggiorni il magazzino,
+basta"_.
+
+**✅ DECIDED - the new sale comes before the credit note.** ROMI's preferred flow,
+generating the opportunity from the credit-note record, was **rejected** for a
+commercial reason: the note is often _postuma_, and handing the customer a credit
+note before closing the upgrade weakens the sale. The upgrade therefore starts
+from a **new opportunity opened by sales**, carrying a flag and a lookup of the
+originating order, with the new order linked to the old one for upgrade
+statistics.
+
+**🔴 An integration trap, stated by the client.** Credit notes arrive in the
+invoice archive and in the scadenziario carrying a **paid flag**, so Salesforce
+keeps receiving paid-invoice updates on credit-noted lines. **No ticket may ever
+be Disponibile on a credit-noted order line.**
+
+**🟡 CONDITIONAL - the release has an estimate and a date, from the internal call
+only.** **15 working days** for both scenarios, including migration, client
+testing and deploy, **"entro il 10 di gennaio"** (Aurel Mrruku; the 10th is a
+Sunday, so the working day is the 11th). Work to start 1-2 December. Before
+Christmas was asked for and refused: _"ho altri quattro progetti in cui sto
+lavorando"_. 🔴 **Whether Angelo Pastorelli accepted the number is not recorded.**
+
+**✅ DECIDED - the migration is a repeat of the order load** (#392). Tickets for
+already-held events are **created** as a side effect, not migrated - Aurel Mrruku
+insisted the distinction reach the client mail. 🔴 **Participants and check-ins
+cannot come across**, because identifiers differ between the systems and the
+contact data is unreliable; this was told to the client in writing and **corrects
+an assumption Fabrizio Paganelli had been working on** (#361). The client owes the
+windows in which it may run, and 🟢 **ROMI may create a test edition and a test
+bundle in production** (_"Createla voi"_).
+
+**🔴 NOT settled.** No **new start date** - Angelo Pastorelli asked for one and
+the call ended without it (#387). No decision on whether the **January Academy's
+tickets** go out from Salesforce or Zoho, with the 60-day dispatch window already
+closed and Zoho dispatch implying Zoho check-in (#391). Whether the **Annullato
+transition is automatic**. The **tracking field's name and shape**, described
+three different ways. **Who issues credit notes** - never decided on the call, and
+filled in internally by inference. And `fatturato` versus `incassato`, asked twice
+and never answered.
+
+**🔴 A production defect, found the same afternoon** (#390). Elena Spini, 16:46
+CET: migrated assets pointing at past editions sit _"erroneamente in
+DISPONIBILE"_ - the state the ticket flow reacts to. Unanswered, uncounted, and
+**the next migration will create more**.
+
+**🔴 The resourcing collision is now explicit.** Costing the agreed work, Aurel
+Mrruku assigned Anita Aga _"la maggior parte del lavoro"_ - on the morning before
+she starts on another project - while saying in the same breath that she is
+already committed elsewhere (#384). His escalation path, his words: _"parlate con
+gli altri PM, con Alessandro e con Davide Losco"_.
+
+**🟡 The training calendar moved again** (#378). The 1 December flow check is
+cancelled: Fabrizio Paganelli refused to let Rebecca Marmo carry the ticket flow
+alone and asked for a slot with sales, marketing and administration present. New
+shape: **2/12 12:00 ROMI-internal pre-flow; 3/12 morning two calls back to back;
+4/12 10:30 forms and landing pages**. 🔴 The updated invitations were promised and
+none was found. 🟢 **Rebecca Marmo attended her first call in the whole record,
+and her surname is attested at last.**
+
+**⚠ The requirement register is untouched and stays v1.6.** Both scenarios are now
+agreed with the client and confirmed in writing, and **neither has a requirement
+id or acceptance criteria**. The `CRONOPROGRAMMA` slide of the Fase 2 deck was
+**not** corrected either, so it still omits both items and still prices them `R1`
+14/12/2026 and `R6` 12/04/2027 - dates now inconsistent with the 10 January
+estimate (#386).

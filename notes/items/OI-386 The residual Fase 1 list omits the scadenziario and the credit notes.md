@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Angelo Pastorelli, Fabrizio Paganelli, Sabatino Rinaldi
 org: both
 raised: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-380, OI-385, OI-375]
 blocks: [fase-1-closure]
 severity: gating
@@ -168,3 +168,32 @@ from the slide: OI-344's sixteen changes, the new migration (now a client reques
 [OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)),
 the order-PDF DocuSign config, the backdated event end dates, the inactive
 WooCommerce products, the referenti leads and the 13/11 workbook.
+
+## 🟡 2026-11-30 - the contradiction is settled in substance, and the deck still carries it
+
+The 30 November call resolved **which perimeter ROMI holds** - the question this
+item asked. The two items the `CRONOPROGRAMMA` slide omits were validated as
+in-scope work, designed, estimated at **15 days to 10 January**, and declared
+**non-blocking** by the client → [OI-380](OI-380%20The%20client%20wants%20the%20scadenziario%20and%20the%20credit%20notes%20as%20soon%20as%20possible.md).
+
+🔴 **But the slide was not corrected.** Nothing in this sweep touched
+`Pienissimo_Offerta_Fase_2_V_4.1.pptx`; its last modification remains **26/11
+11:43:11Z**. So the only written perimeter artifact still omits both items and
+still prices them `R1` 14/12/2026 and `R6` 12/04/2027, while the **client-facing
+recap mail of 30/11 17:03:12Z** - which the client has now actually received -
+describes them as residual work with timings _"in definizione"_.
+
+⚠ **The two documents now disagree in a sharper way than before**, because both are
+client-facing: the deck prices them as Fase 2 releases, the mail treats them as
+work in hand. **Nothing records which ROMI intends to stand behind**, and the
+`R1`/`R6` dates are now inconsistent with the 10 January estimate as well.
+
+⚠ Angelo Pastorelli's own summary on the call of what remains was _"manca solo la
+parte formativa, il marketing... e le dashboard"_ - which **omits both scenarios
+again**, moments after agreeing them. Most likely he meant the residual *Fase 1*
+list rather than all outstanding work; **not stated**.
+
+🔴 **Still owed:** whether the deck is corrected or withdrawn; whether it has been
+or will be sent to the client in its present state; who agreed that the note di
+credito belong in April, which the deck asserts _"in accordo con voi"_ and no
+source corroborates - and which the 30 November call implicitly contradicts.

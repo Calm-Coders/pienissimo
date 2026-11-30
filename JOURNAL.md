@@ -10,6 +10,59 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-11-30 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (5 queries incl. one full Gemini-notes read), Slack (5
+  conversations + 5 searches + the canvas), Drive (3 searches + 2 full transcript
+  reads), Fathom, git and GitHub from watermark **2026-11-27T22:00Z**, **three
+  days**. **Drilled two meetings from full transcripts** per `drill-meeting`: the
+  client call `[ROMI-PIENISSIMO] - Next step` (30/11 10:00 CET, 01:29:18, 103 KB,
+  read once in four ordered chunks) and the ROMI-internal follow-up (11:31 CET,
+  00:27:57). Both transcripts **preserved verbatim** in `meetings/`. Opened
+  **OI-388** to **OI-392**; updated **OI-353**, **OI-361**, **OI-376**, **OI-377**,
+  **OI-378**, **OI-380**, **OI-381**, **OI-384**, **OI-385**, **OI-386**,
+  **OI-387**, the first-collected-invoice decision and the Rebecca Marmo and
+  Daniela Morgese person notes; wrote one new decision note, two meeting notes, two
+  bilingual per-meeting recaps, MAP, INDEX, both trackers, both DEVELOPMENT-RECAPs,
+  and [the trace](notes/traces/Source%20trace%202026-11-30%20nightly.md).
+- **State:** 🟢🔑 **The call happened and the client said adoption can start.**
+  Asked directly by Angelo Pastorelli whether the scadenziario and the credit notes
+  block using the platform, **Daniela Morgese**: _"assolutamente si... dobbiamo
+  cominciare a usare lo strumento"_ — repeated to the client in writing at
+  17:03:12Z. So **OI-380 and OI-386 stop being a gate**: they are the first release
+  *after* adoption. 🟢 **Both scenarios are fully specified** (OI-388, OI-389) and
+  **two ROMI-proposed designs were ruled out by the client** — tickets already sent
+  are not controlled, and check-in will not verify asset state. 🔑 **First estimate
+  since the PEC: 15 working days, _"entro il 10 di gennaio"_**; before Christmas
+  was asked for and refused. 🔑 **The "new import" is a repeat of the ORDER
+  migration** — ticket *creation*, participants and check-ins **cannot** come
+  across — and **it waits on windows the client promised and has not sent**
+  (OI-392), which now makes it the one thing between the client and the platform.
+  🔴 **Still no new start date**, asked for on the call and not fixed. 🔴 **A
+  production defect**: migrated past-edition assets sit _"erroneamente in
+  DISPONIBILE"_ (OI-390), unanswered, uncounted, and the next load will create more.
+  🔴 **The January Academy (19-21, dates stated two ways) has no dispatch decision**
+  (OI-391). 🔴 **Resourcing collision explicit**: Anita Aga assigned the bulk of the
+  build the morning before she starts elsewhere.
+- **Next:** before anything is built, **reconcile the three points where the
+  internal call contradicts the recap mail sent to the client** — one credit note
+  per order, the flag without "upgrade", and who issues credit notes. Then chase the
+  **migration windows** and the **start date**, and decide the **Academy dispatch**.
+  OI-390 needs a reply and a count **before** the next migration runs.
+- **Watch:** 🔴 **the register is still v1.6 and both agreed scenarios have no
+  requirement id** — two client-confirmed scenarios with no acceptance criteria is
+  now the largest gap in the record, and `AGENTS.md` forbids restructuring the
+  register from a note, so a human must rule on it. ⚠ **The transcript speaker
+  labels are wrong in a specific, repeatable way**: `Elisa Migliano` carries
+  **Fabrizio Paganelli** (he had no account — _"e di fianco a me, Fabri"_) and
+  `Sabatino Rinaldi` carries **Daniela Morgese** from ~00:15; do not re-attribute
+  from the labels. ⚠ The Fase 2 deck was **not** corrected, so two client-facing
+  documents disagree about the perimeter. ⚠ **Fathom has returned 0 for 49 runs** —
+  every meeting since mid-October is recorded by Google Meet, so Drive is the
+  meeting source now.
+
+---
+
 ## 2026-11-27 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (4 queries), Slack (4 conversations + 1 thread + 7

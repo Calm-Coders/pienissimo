@@ -3,7 +3,7 @@ id: person-daniela-morgese
 type: person
 status: active
 org: Pienissimo
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # Daniela Morgese - Pienissimo direction
@@ -114,3 +114,47 @@ cosi con **Daniele** e **le** ho inviato un vocale ieri"_ — a masculine name w
 a feminine indirect object, about the 24 November contact with the client's
 direction. It most likely means her, but the record does not say so →
 [OI-380](../items/OI-380%20The%20client%20wants%20the%20scadenziario%20and%20the%20credit%20notes%20as%20soon%20as%20possible.md).
+
+## 🔑 2026-11-30 - she ran the perimeter call herself, and decided in the room
+
+**The pattern this note describes - approvals reaching her second-hand through
+Sabatino Rinaldi - broke on 30 November.** She joined the
+[client call](../meetings/2026-11-30%20Next%20step%20-%20scadenziario%20e%20note%20di%20credito.md)
+about fifteen minutes in, took it over, and made the substantive rulings herself,
+first-hand and on the record:
+
+- 🔑 **The Opportunity does not roll back** when a payment reverses, argued from
+  first principles over several minutes - _"l'opportunity e un ciclo commerciale,
+  non e un ciclo d'azione economico"_ →
+  [the decision](../decisions/Decision%20-%20the%20opportunity%20does%20not%20roll%20back%20when%20a%20payment%20reverses.md).
+- 🔑 **The already-sent-ticket edge case is out of scope** - _"non e che una
+  casistica succede raramente, non succede proprio"_.
+- 🔑 **The requirement is the ticket warehouse**, not the tracking -
+  [OI-389](../items/OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md).
+- 🔑 **The new sale comes before the credit note**, for a commercial reason she
+  stated plainly - _"piu diamo opportunita ai clienti di tornare indietro piu io
+  devo far fatica per andare avanti"_.
+- 🔑 **Adoption may begin** without the two residual scenarios - _"assolutamente
+  si... dobbiamo cominciare a usare lo strumento"_, the single most consequential
+  sentence of the call → [OI-380](../items/OI-380%20The%20client%20wants%20the%20scadenziario%20and%20the%20credit%20notes%20as%20soon%20as%20possible.md).
+- She also drew a scope boundary unprompted: the ordinato-versus-evaso production
+  view is not Salesforce's job - _"non lo chiedero a SF perche SF questa parte non
+  ce l'ha"_.
+- She undertook to supply the **migration windows** →
+  [OI-392](../items/OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md).
+
+⚠ **She also checked her own side's silence** - _"Siamo tutti d'accordo su sta
+roba, ragazzi?... vedo silenzi"_ - and left at ~01:18 for a sales meeting, before
+the dates were set, saying _"voi decidete tutte le date, ovviamente poi ci
+relazioniamo"_. So the 3-4 December calendar and the open Academy question were
+settled or parked **after** she left.
+
+⚠ **Attribution caveat:** in the 30/11 transcript her lines are labelled
+`Sabatino Rinaldi` from ~00:15, evidently because they shared a room and a
+connection. The identification rests on being addressed as _"Daniela"_ and
+_"Daniele"_ throughout, on _"parlo con i miei"_, and on Andrea Galotto thanking
+_"Daniela, gentilissima come sempre"_ as she leaves.
+
+⚠ This also makes Angelo Pastorelli's _"eravamo rimasti cosi con Daniele"_ of
+25/11 almost certainly a reference to **her** - he greets her as _"Ciao Daniele"_
+and calls her _"Dania"_ on this call. **A strong inference, not a stated fact.**

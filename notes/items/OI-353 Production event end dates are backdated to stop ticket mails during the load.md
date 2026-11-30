@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli, Elisa Migliano
 org: both
 raised: 2026-11-10
-updated: 2026-11-16
+updated: 2026-11-30
 depends_on: [OI-230]
 blocks: [go-live]
 severity: high
@@ -120,3 +120,27 @@ vogliamo, ma l'ho tracciato qua."_
 days out, and the only mechanism is a single mail to everyone at once the moment
 somebody sets a date. The _"non so, il 30 di novembre"_ of 12 November remains the
 only date anyone has said aloud, and it falls after Pienissimo Live.
+
+## 🔴 2026-11-30 - the guard is needed again, so the restore is deferred a second time
+
+The 30 November call committed ROMI to **repeating the order migration**
+([OI-392](../items/OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+and Aurel Mrruku restated this guard as a prerequisite in the internal call:
+
+> **"tutti gli eventi passati dobbiamo cambiare anche la data dell'evento
+> praticamente per non far partire i flussi"**
+
+🔴 **So the backdating has to be in place for the next load**, and the restore -
+already held off since 16 November with no date - is deferred again, now for a
+second and independent reason.
+
+🔴 **It has also become load-bearing in a way it was not designed to be.** The
+same afternoon Elena Spini found that migrated assets for past editions sit in
+**Disponibile** in production
+([OI-390](../items/OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)).
+Those assets are in the state the ticket flow reacts to, and **the only thing
+stopping dispatch is this backdating**. Restoring the real event dates before
+OI-390 is understood would remove the guard from under a known defect.
+
+🔴 **Still owed:** the restore date and an owner - now explicitly blocked behind
+the next migration and OI-390.

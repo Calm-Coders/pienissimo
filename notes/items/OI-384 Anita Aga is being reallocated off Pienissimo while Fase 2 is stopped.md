@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Davide Losco
 org: ROMI
 raised: 2026-11-24
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-376]
 blocks: [fase-2]
 severity: high
@@ -152,3 +152,46 @@ the day Aurel Mrruku has twice said he is absent
 ([OI-385](OI-385%20A%20scope%20perimeter%20call%20and%20a%20new%20migration%20are%20planned%20for%2030%20November.md),
 [OI-378](OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)).
 **From 1 December this project has neither of them.**
+
+## 🔴🔑 2026-11-30 - the technical lead assigned her the new build, the morning before she leaves
+
+**The collision this item has been circling is now on the record, stated by the
+person who created both halves of it.** In the internal call at 11:31 CET, costing
+the newly agreed scadenziario and credit-note work, Aurel Mrruku said:
+
+> **"lascio a Anna, se vi va bene, a fare la maggior parte del lavoro, ma io ho
+> anche altri progetti. Elena, lo sai o no?"**
+>
+> **"Ma pero anche Ana e su un altro progetto e non c'e altro, perche si e
+> licenziato una persona anche da parte mia, m'ha messo un po' in difficolta."**
+
+🔑 **"Ana" is Anita Aga**, and the work he is assigning her the bulk of is
+[OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md) and
+[OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md) - 15 days,
+starting _"domani, dopodomani"_, finishing _"entro il 10 di gennaio"_. **She starts
+on the other project on 1 December**, per his own _"poi dal 1 inizia lei"_ of 27/11.
+
+🔴 **Both statements are his, three days apart, and nothing reconciles them.** He
+acknowledges in the same breath that she is already committed elsewhere. No source
+chooses between the two plans.
+
+**He names the escalation path himself**, and does not expect it to go well:
+
+> **"se volete che mi dedico solo a questo, basta che parlate con gli altri PM, con
+> Alessandro e con Davide Losco"** · _"non penso che Davide sara contento"_ · _"c'ha
+> tutte le risorse a tappo"_
+
+⚠ His own load, as he lists it: four other projects. ⚠ A departing colleague on
+another project is named in the transcript and is **deliberately not recorded** -
+other-project staffing, personal to them.
+
+🔴 **Everything this item was already owed is still owed:** no source says the move
+was agreed with Anita Aga, approved above Aurel Mrruku, or made formal, and the
+share of her time is still unstated. 🔴 **And the premise is now dead twice over** -
+the move was offered on the basis _"se non parte pienissimo fase 2 e libera"_, and
+Pienissimo now has a dated 15-day release, a migration to run and a go-live to
+reach.
+
+🟢 One thing did ease: **Aurel Mrruku attended the 30 November call** after all,
+on a day he was on leave, so the "nobody represents the build" risk did not
+materialise for 30/11. 🔴 It is unaddressed for everything after it.

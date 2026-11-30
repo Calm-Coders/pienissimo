@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini, Anita Aga
 org: ROMI
 raised: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375]
 blocks: [fase-2]
 severity: gating
@@ -249,3 +249,23 @@ is not using the platform and has asked for a fresh import and a new start date
 ([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
 ⚠ **Still no source authorises the migration**, and no source records the freeze
 being lifted.
+
+## 🔴 2026-11-30 - the freeze is now unrecognisable as a description of the project
+
+Nothing has revoked the 19 November _"il resto fermi tutti"_. What happened on 30
+November is that ROMI held a client call, validated a perimeter, designed two
+features, **estimated them at 15 working days, dated them "entro il 10 di gennaio"
+and set work to start on 1-2 December** - and told the client so in writing.
+
+> _Aurel Mrruku, internal call:_ **"Siamo l'1 di dicembre, domani, dopodomani
+> iniziamo noi."**
+
+🔑 **A freeze that the people subject to it are planning fifteen days of work
+through, in writing, to the client, has stopped being a freeze.** This item should
+now be either formally lifted or restated to say what it actually still covers -
+plausibly only Fase 2, whose content is itself undefined (_"poi fase 2, ancora da
+capire cosa"_).
+
+🔴 **Nobody has done that.** The freeze has no revocation, no amendment and no
+end date in any source, which leaves the project's governing instruction and its
+published plan in open contradiction for a second week.

@@ -1,12 +1,12 @@
 ---
 id: OI-385
 type: open-item
-status: open
+status: resolved
 owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku, Sabatino Rinaldi, Fabrizio Paganelli
 org: both
 raised: 2026-11-25
-updated: 2026-11-27
+updated: 2026-11-30
 depends_on: [OI-375, OI-376, OI-380]
 blocks: [fase-1-closure]
 severity: high
@@ -197,3 +197,43 @@ stimata"_ and _"Stima giornate a finire"_ both as _"da definire dopo la call del
 30/11"_. 🔴 **And the client has still not acknowledged the calendar** - no
 `@pienissimo.com` mail in the window, a second day on the invitation and a seventh
 with no client mail at all.
+
+## 🟢🔑 2026-11-30 - the call happened, and it did two of the four things
+
+**Resolved: the event this item tracks took place.** `[ROMI-PIENISSIMO] - Next
+step`, **30/11 10:00 CET, 01:29:18**, transcript preserved at
+[meetings/2026-11-30-next-step-transcript.it.md](../../meetings/2026-11-30-next-step-transcript.it.md),
+drilled into [the meeting note](../meetings/2026-11-30%20Next%20step%20-%20scadenziario%20e%20note%20di%20credito.md).
+
+**Attendance answers the question this item kept asking.** 🟢 **Aurel Mrruku did
+attend** - on a day he was on leave for an Albanian public holiday, which Elena
+Spini said out loud: _"era in ferie oggi perche e festa in Albania, ma e qui con
+noi"_. So the build was represented after all, and no substitute was needed.
+Angelo Pastorelli chaired the opening; Andrea Galotto attended; Fabrizio Mastracci
+was released at the start as off-topic. Client side: Daniela Morgese (from ~00:15),
+Fabrizio Paganelli, Elisa Migliano, Rebecca Marmo, Sabatino Rinaldi.
+
+**Of the four outputs this item expected, the call produced two:**
+
+| Expected | Outcome |
+| --- | --- |
+| The complete list of what the client expects | 🟡 **Partly.** The perimeter exercise was run over **the two scenarios only**, not the whole residual list. Angelo Pastorelli's own framing: _"prendere il perimetro ed evitare che poi nascano delle richieste dopo"_ |
+| A ruling on the scadenziario and the credit notes | 🟢 **Yes, in full** - validated, designed, and confirmed to the client in writing at 17:03:12Z → [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md), [OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md) |
+| A migration plan | 🟡 **A shape, not a plan.** It is a repeat of the order migration; **the client owes the dates** → [OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md) |
+| A new start date | 🔴 **No.** Angelo Pastorelli asked for it - _"definiamo una nuova data adesso di start delle attivita"_ - and the call ended without one → [OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md) |
+
+🔑 **The single most important thing it produced was not on the agenda:** the
+client stated that neither scenario blocks adoption. Daniela Morgese, asked
+directly by Angelo Pastorelli: **"assolutamente si... io andrei avanti anche perche
+noi cominciamo, dobbiamo riprendere la migrazione, dobbiamo cominciare a usare lo
+strumento"**.
+
+⚠ **The `uncertain:` on which Fabrizio was meant is now moot** - both were in play:
+Fabrizio Mastracci was invited and released, Fabrizio Paganelli was the client's
+main voice on both scenarios.
+
+**Successors:** [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md),
+[OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md),
+[OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md),
+[OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md),
+and the unfixed start date in [OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md).

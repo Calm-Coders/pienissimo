@@ -1,0 +1,126 @@
+---
+id: OI-392
+type: open-item
+status: open
+owner: Elena Spini
+with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
+org: both
+raised: 2026-11-30
+updated: 2026-11-30
+depends_on: [OI-353, OI-387, OI-390]
+blocks: [go-live, fase-1-closure]
+severity: gating
+uncertain: the client promised migration slots on the call and the recap mail asks for them, but none had been supplied when this sweep ran. Whether the re-migration replaces or supplements the 13 November load, and how existing Salesforce records reconcile against it, is still not stated anywhere - the gap OI-387 opened
+source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
+also_source: Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack D0B5QHS2T7H 2026-11-30 12:58:18 CET
+---
+
+# OI-392 - The order re-migration needs client windows and a production test edition
+
+**Fabrizio Paganelli's request of 25 November finally has a shape: it is a repeat
+of the ORDER migration, run so that tickets for already-held events get created
+as a side effect. ROMI told the client so in writing on 30 November and asked for
+the dates on which it may run. Elena Spini's own summary of where the project now
+stands is "adesso dobbiamo solo gestire il tema migrazione" — and it is waiting on
+the client.**
+
+## What it is
+
+From Elena Spini's recap mail to the client, **30/11 17:03:12Z**:
+
+> _"**Migrazione**: ricreeremo i biglietti degli eventi passati con la stessa
+> modalita usata per gli altri eventi, ripetendo la migrazione degli ordini. Per
+> pianificarla vi chiediamo di indicarci le date in cui possiamo farla senza
+> interferire con le vostre attivita."_
+
+🔑 **It is ticket creation, not ticket migration**, and Aurel Mrruku insisted that
+distinction reach the client: _"Ma non mettere la parola migrazione dei biglietti,
+**creazione dei biglietti**"_. Tickets generate automatically when the orders
+load, which is how the earlier events were handled.
+
+## What the client was told cannot come across
+
+> _"Precisiamo che non potremo migrare i dati su partecipanti e/o check-in perche
+> hanno identificativi diversi fra i sistemi."_
+
+⚠ **Fabrizio Paganelli had assumed the opposite** — _"io l'avevo dato per assodato,
+se fosse possibile farlo direttamente con la migrazione"_ — so this is a
+correction delivered in writing the same day, and it is the one point in the recap
+most likely to be contested. See
+[OI-361](OI-361%20Pienissimo%20Live%20attendance%20cannot%20be%20recorded%20in%20Salesforce.md).
+
+Technical reason, from the internal call: no ticket identifier and no participants
+exist in the source, only the order id and the account id — and _"sui contatti ne
+abbiamo una valanga di contatti che non sono corretti"_.
+
+## The client's calendar, as given on the call
+
+Daniela Morgese undertook to supply the windows — _"vi do degli slot che sono
+momenti in cui non dovrebbero succedere casistiche di questo tipo"_ — and sketched
+them:
+
+| When | What |
+| --- | --- |
+| **now → 15 December** | _"abbiamo un attimo di respiro"_ — no events |
+| **15 December** | a _diretta_; a promo is likely from Giuliano Lanzetti — _"non so se Giuliano si inventa qualcosa in termini di promo, ma si inventa sicuro"_ |
+| **16 Dec → mid January** | no events |
+| **18-20 or 19-21 January** | the **Academy** — _"sicuramente si potrebbe rimuovere l'ordine"_. ⚠ Dates stated both ways → [OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md) |
+
+🔴 **No slot had actually been supplied when this sweep ran.** Elena Spini, in the
+DM at 12:58:18 CET: _"adesso dobbiamo solo gestire il tema migrazione (ovviamente
+quando ci daranno l'ok)"_.
+
+## 🟢 ROMI may create a test edition and bundle in production
+
+Elena Spini needed real products to run the marketing flow test in production, and
+got explicit permission:
+
+> _Fabrizio Paganelli:_ **"Createla voi. Createla voi. Un'edizione test, un bundle
+> test. Fate tutto quello che vi serve, pero tutti i prodotti [esistono]."**
+>
+> _Aurel Mrruku:_ _"se volete fare un test in produzione, vi conviene creare
+> un'edizione fasula che cade in questi giorni"_
+
+⚠ Elena Spini noted the test products she had asked for by mail were never created
+— _"l'avevo messo anche nella mail, pero ho visto che non sono stati creati"_.
+Fabrizio Paganelli maintains everything was loaded for the previous go-live and
+_"forse mancava creare un bundle"_. **Not reconciled.**
+
+## Prerequisites nobody has scheduled
+
+1. 🔴 **Event dates must be backdated again** for past events, or the flows fire
+   during the load — Aurel Mrruku: _"tutti gli eventi passati dobbiamo cambiare
+   anche la data dell'evento praticamente per non far partire i flussi"_. This is
+   [OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md),
+   whose restore is **still unscheduled** — now for a second reason.
+2. 🔴 **The Disponibile defect will be reproduced at scale** unless it is fixed
+   first — [OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md).
+3. **The fake-campaign technique is to be reused** — delete the Pienissimo Live
+   campaign if it is in the way and recreate a fake one, as was done before.
+4. ⚠ **The data has moved since 16 November** — Fabrizio Paganelli: _"dal 16 che
+   dovevamo andare in live fino a oggi preventivi... aumentato, cambiato un po'
+   tutto"_. Whatever was reconciled for the 13 November load no longer matches.
+
+## Why this is gating
+
+🔑 **Adoption now runs through it.** The sequence Elena Spini reported after the
+call is **go live after the migration → then the scadenziario and credit notes as
+the first release → then Fase 2** (_"ancora da capire cosa"_). The two scenarios
+were declared non-blocking
+([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md),
+[OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md)), which
+leaves **the migration as the one thing between the client and using the
+platform** — and it is the client who has to name the date.
+
+## 🔴 What is owed
+
+- **The migration windows**, from Pienissimo. Promised on the call, requested in
+  writing, not yet given.
+- **A scope statement** — which objects and files, replace or supplement the 13
+  November load, how existing Salesforce records reconcile. 🔴 **Open since 25
+  November** ([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
+- **A new start date**, which by ROMI's own sequence comes after this.
+- **The test edition and bundle**, created in production by ROMI, and confirmation
+  that the product registry is complete.
+- **Whether the client accepts that participants and check-ins cannot be migrated.**
+- **An owner for the load itself**, given [OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md).

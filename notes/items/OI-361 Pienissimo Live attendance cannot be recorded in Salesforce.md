@@ -6,7 +6,7 @@ owner: Elisa Migliano
 with: Aurel Mrruku, Elena Spini, Andrea Parmeggiani
 org: both
 raised: 2026-11-12
-updated: 2026-11-16
+updated: 2026-11-30
 depends_on: [OI-312, OI-323]
 blocks: []
 severity: high
@@ -137,3 +137,39 @@ succederanno dei casini"_ — and makes it the agreed approach rather than a fal
 - The ~450 attendances and the abandoned Campaign Member route are unchanged;
   Andrea Parmeggiani's production QR scanner is not mentioned in this window, so
   **which event it will be ready for is still unanswered**.
+
+## 🔑 2026-11-30 - told to the client in writing, and the client had assumed the opposite
+
+**ROMI stated the limitation to Pienissimo in writing for the first time**, in
+Elena Spini's recap mail of **30/11 17:03:12Z**:
+
+> _"Precisiamo che non potremo migrare i dati su partecipanti e/o check-in perche
+> hanno identificativi diversi fra i sistemi."_
+
+🔴 **It is a correction, not a confirmation.** On the call Elena Spini asked
+whether the new migration could bring the actual entries across, and Fabrizio
+Paganelli answered that he had taken it for granted:
+
+> **"Ma si, infatti io l'avevo dato per assodato, se fosse possibile farlo
+> direttamente con la migrazione."**
+
+⚠ **So the client was proceeding on an assumption ROMI contradicted the same
+evening.** Of everything in the recap mail this is the point most likely to be
+disputed, and it arrives while the client is still not using the platform
+([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
+
+**The technical reason, from the internal call:** the source has no ticket
+identifier and no participants - only the order id and the account id - and
+_"sui contatti ne abbiamo una valanga di contatti che non sono corretti"_
+(Aurel Mrruku). What the order migration **does** produce is the tickets
+themselves, created automatically; what it cannot produce is who attended.
+
+🔑 **The same problem is now about to repeat on a second event.** The January
+Academy faces the identical choice, and Fabrizio Paganelli named the parallel
+himself - _"per lo stesso problema dell'altra, quello che avevamo parlato per
+Live"_. Rebecca Marmo stated the consequence: dispatch from Zoho means check-in on
+Zoho. → [OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md)
+
+🔴 **Still owed:** the client's acknowledgement of the limitation; and the
+id-extraction date and format, and the written specification Elisa Migliano asked
+for, both unmoved.
