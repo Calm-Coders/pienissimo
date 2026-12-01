@@ -10,6 +10,48 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-01 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (5 queries), Slack (5 conversations + 6 searches + the
+  canvas), Drive (2 searches), Fathom, git and GitHub from watermark
+  **2026-11-30T22:00Z**, **one day**. **No meeting existed to drill.** The window
+  is the thinnest since the PEC: **0 commits, 0 PRs, 0 Pienissimo files touched in
+  Drive, 0 messages in `#tproj-pienissimo`, no inbound client mail** — and the
+  30 November call had dated the agreed work at **15 days starting "1-2 dicembre"**,
+  so this was day one of it. ⚠ Recorded as the absence of a record, not as proof
+  that no work was done.
+- **State:** **one finding** — Elena Spini cancelled the recurring ROMI-internal
+  `[PIENISSIMO] - Follow-up Interno` slot of 1/12 17:00 CET at **10:13:03Z**,
+  _"Ci allineiamo al meeting di domani mattina"_ (Gmail `1a23117f9d142931`), most
+  probably the 2/12 12:00 pre-flow session — **inferred from the identical guest
+  list, not stated**. **4 notes updated**: OI-378 (that, plus the **3/12 and 4/12
+  invitations still unsent a second day**), OI-387 (day one left no trace, **still
+  no start date**), OI-390 (**unanswered a second day**), OI-392 (**no windows, no
+  reply to the recap mail, test edition not created**). MAP, INDEX (666 → 667),
+  both trackers, both DEVELOPMENT-RECAPs, this trace. `vault:check` run before
+  committing. **No new ids — next free is still 393. Register untouched, v1.6.**
+- **Next:** the three sessions of **2/12 (internal pre-flow, 12:00), 3/12
+  (ticket-flow review then training) and 4/12 (training)** all land inside the next
+  window — check whether the invitations were ever sent and whether the sessions
+  happened. Watch for the **migration windows** and the **new start date**, the two
+  things adoption runs through, and for **any reply at all** from Pienissimo: the
+  30/11 recap mail invited corrections and has had none for eleven days of client
+  silence.
+- **Watch:** 🔴 **the register is still v1.6 for a second consecutive run** — OI-388
+  and OI-389 are client-agreed and in writing with no requirement id and no
+  acceptance criteria; `AGENTS.md` forbids restructuring the register from a note,
+  so it stays a human task and should not be quietly dropped. ⚠ **OI-390 remains an
+  unquantified production-data finding** because this sweep does not query the org;
+  a count needs `org-status-check` or an authorised query **before** the
+  re-migration runs. ⚠ Fathom has now returned nothing **fifty** consecutive runs
+  and every meeting is Google Meet — treat Drive, not Fathom, as the meeting
+  source. ⚠ Cross-project evidence about Aurel Mrruku's December load (Magento
+  thread, six overdue `VFL1-*` Jira items) was recorded **in the trace only** and
+  deliberately not folded into OI-384 or OI-349, because Pienissimo is named in
+  neither source.
+
+---
+
 ## 2026-11-30 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (5 queries incl. one full Gemini-notes read), Slack (5

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 depends_on: [OI-353, OI-387, OI-390]
 blocks: [go-live, fase-1-closure]
 severity: gating
@@ -124,3 +124,21 @@ platform** — and it is the client who has to name the date.
   that the product registry is complete.
 - **Whether the client accepts that participants and check-ins cannot be migrated.**
 - **An owner for the load itself**, given [OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md).
+
+## 🔴 2026-12-01 - no windows, and no reply to the mail that asked for them
+
+**The migration windows have not arrived.** Elena Spini's recap mail of 30/11
+17:03:12Z asked the client for them in writing; **no `@pienissimo.com` mail reached
+this mailbox in the window** and the thread still holds **one message** — so the
+request is unanswered an **eleventh** day of client silence, and a first day for
+this specific ask.
+
+🔴 **Nothing was built or prepared against it either**: no commit, no pull request,
+no Drive document, and no mention in `#tproj-pienissimo`. The **test edition and
+bundle** Fabrizio Paganelli authorised ROMI to create in production
+(_"Createla voi. Un'edizione test, un bundle test."_) has **no record of being
+created**, and the production defect the load will reproduce
+([OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md))
+is **still unanswered**. ⚠ Since adoption runs through this migration, every day
+without a window is a day added to the start date that does not exist
+([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).

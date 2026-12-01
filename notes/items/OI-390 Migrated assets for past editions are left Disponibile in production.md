@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini
 org: ROMI
 raised: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 depends_on: [OI-353, OI-388]
 blocks: [go-live]
 severity: high
@@ -74,3 +74,16 @@ deliberately not copied into the records** — its existence is what matters her
   that migration will create more.
 - ⚠ **Whether the backdated event dates must stay in place until this is settled**,
   which would further defer OI-353's restore.
+
+## 🔴 2026-12-01 - unanswered, a second day
+
+**Aurel Mrruku has still not replied.** Elena Spini's finding of 30/11 16:46 CET
+sits in the one-to-one DM with no answer: `D0B5QHS2T7H` carried **0 new messages**
+in this window, and no Slack search, mail or document in the window mentions the
+Disponibile assets. 🔴 **Nobody has counted the population**, no cause is stated,
+and the re-migration that will create more
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md))
+is waiting only on client windows — so the fix window is defined by someone else's
+calendar. ⚠ The assets remain held harmless only by the backdated event dates
+([OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)),
+whose restore is still unscheduled.

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-11-30
+updated: 2026-12-01
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -136,3 +136,21 @@ October contract expiry**. ⚠ Still an inference: no source states an extension
 🔴 **Still owed:** the start date; the import's scope in writing - replace or
 supplement the 13 November load, how existing records reconcile; the migration
 windows; and any explanation of the non-adoption.
+
+## 🔴 2026-12-01 - day one of the fifteen produced nothing, and the start date is still absent
+
+**The 30 November call dated the agreed work at 15 days, _"entro il 10 di
+gennaio"_, with work starting _"1-2 dicembre"_. 1 December is the first of those
+days, and it left no trace at all.** Swept from watermark 2026-11-30T22:00Z:
+**0 commits** on any branch, **0 pull requests**, **0 Pienissimo files touched in
+Drive**, **0 messages** in `#tproj-pienissimo`, and **no inbound client mail** — an
+**eleventh** day. ⚠ Absence of evidence in these sources is not proof that no work
+was done; it is the absence of any record of it, on a project whose own estimate
+starts counting today.
+
+🔴 **The new start date still does not exist**, a fourth day since the call that was
+convened to produce it, and the client has **not replied to the recap mail** that
+asked for corrections and for the migration windows
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+Elena Spini's own next step — _"dopo il 30/11, fissare con il cliente perimetro e
+nuova data di avvio"_ — is unactioned in every source read.

@@ -10510,3 +10510,50 @@ id or acceptance criteria**. The `CRONOPROGRAMMA` slide of the Fase 2 deck was
 **not** corrected either, so it still omits both items and still prices them `R1`
 14/12/2026 and `R6` 12/04/2027 - dates now inconsistent with the 10 January
 estimate (#386).
+
+## Update 2026-12-01 - the first of the fifteen estimated days produced no record of itself
+
+Nightly `requirements-check`, watermark **2026-11-30T22:00Z**, **one day**. The
+thinnest window since the PEC of 17 November.
+
+**The 30 November call dated the agreed work at 15 working days, _"entro il 10 di
+gennaio"_, starting _"1-2 dicembre"_. 1 December is the first of them, and it left
+no trace in any source this account can reach**: **0 commits** on any branch, **0
+pull requests**, **0 Pienissimo files touched in Drive**, **0 messages** in
+`#tproj-pienissimo`, and **no inbound client mail — an eleventh day**. ⚠ That is
+the absence of a record, not proof that no work was done; nothing here reports on
+anyone's actual activity.
+
+**The one finding.** Elena Spini cancelled the recurring ROMI-internal
+`[PIENISSIMO] - Follow-up Interno` slot of **1/12 17:00-18:00 CET** at
+**10:13:03Z**, with the note _"Ci allineiamo al meeting di domani mattina"_ (Gmail
+`1a23117f9d142931`). Its guests — Elena Spini, Aurel Mrruku, Fabrizio Mastracci —
+are the same three as the `PIENISSIMO - Interna Pre-Flusso MKT` session of **2/12
+12:00-13:00**, so that is most probably the meeting meant. ⚠ **Inferred from the
+guest list, not stated**: 12:00 is not morning, and no earlier 2 December
+Pienissimo meeting exists in any source read. → **#378**
+
+**What did not move.**
+
+| | |
+| --- | --- |
+| The **3/12 and 4/12 training invitations** Elena Spini undertook to send on the 30/11 call | 🔴 **Still unsent, a second day** — the sessions are two and three days away, and the 3/12 ticket-flow review that must precede the training is in the same position (**#378**) |
+| A **reply to the 30/11 recap mail**, which asked the client for corrections and for the migration windows | 🔴 **None.** The thread still holds one message (**#392**) |
+| A **new start date** | 🔴 **Still absent**, a fourth day since the call convened to produce it (**#387**) |
+| **#390**, the production assets left `Disponibile` by the migration | 🔴 **Unanswered a second day** — no cause, no count, and the re-migration that reproduces them waits only on a client window |
+| The **test edition and bundle** ROMI was authorised to create in production | 🔴 **No record of being created** (**#392**) |
+| The **Fase 2 deck** | 🔴 **Untouched since 26/11 11:43:11Z** — **#386**'s contradiction with the agreed perimeter stands a fifth day |
+
+**Standing absences, restated as absences.** Fathom returned nothing for a
+**fiftieth** consecutive run — every meeting on this project is recorded by Google
+Meet now. The Slack canvas `Link utili Pienissimo` is unchanged since
+**20.08.2026 — 103 days**. No human has ever replied to a nightly report in the
+ROMI dev group.
+
+**Record state.** **No new item ids were allocated; the next free is still 393.**
+Four notes updated (**#378**, **#387**, **#390**, **#392**). The requirement
+register is **untouched and still v1.6** — both scenarios agreed with the client on
+30 November still have no requirement id and no acceptance criteria, which remains
+the largest single gap in this record. The org was not opened, so `STATUS.md` and
+its Notion mirror stay stale; nothing in this window was a metadata change, so the
+org-vs-record gap did not widen.

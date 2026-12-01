@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-01
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
@@ -368,3 +368,36 @@ Un'edizione test, un bundle test."_ → [OI-392](OI-392%20The%20order%20re-migra
 modules - an **eleventh** window; ROMI's training record; whether the 19/11 test
 pack was ever sent; and an owner for the client-side test campaign, which the
 moved calendar has not assigned either.
+
+## 2026-12-01 - the internal slot was folded into tomorrow, and the invitations are still not sent
+
+🔑 **The recurring ROMI-internal Pienissimo slot of 1 December was cancelled**, and
+it is the only Pienissimo movement of any kind in this window. Elena Spini
+cancelled `[PIENISSIMO] - Follow-up Interno` (Tue 1/12 **17:00-18:00 CET**, the
+recurring internal slot she opened on 13 July) at **10:13:03Z**, with the note:
+
+> _"**Ci allineiamo al meeting di domani mattina**"_
+
+Guests were **Elena Spini, Aurel Mrruku and Fabrizio Mastracci** — the same three
+as the `PIENISSIMO - Interna Pre-Flusso MKT` session of **2/12 12:00-13:00**, so
+_"il meeting di domani mattina"_ is **most probably that session**. ⚠ **That is an
+inference, not a statement**: 12:00 is not morning, and no 2 December Pienissimo
+meeting earlier in the day exists in any source this account can reach. Source:
+Gmail `1a23117f9d142931`, 2026-12-01T10:13:03Z.
+
+🔴 **The updated invitations for 3/12 and 4/12 are still not sent — a second day.**
+Elena Spini undertook on the 30/11 call to send them _"dalle 10 all'1"_. Nothing in
+Gmail, Slack, Drive or the calendar notifications of 1 December carries them, so
+**both training sessions are now two and three days away with no invitation on the
+record**, and the 3/12 ticket-flow review that must precede them is in the same
+position.
+
+🔴 **Nothing else about training moved on 1 December.** No client reply to the
+30/11 recap mail — which explicitly invited corrections — and `#tproj-pienissimo`
+carried **0 messages**. ⚠ The cancelled 1/12 flow check was already recorded as
+moved to 3/12; this window adds no confirmation that the move reached the client.
+
+🔴 **Still owed, unchanged:** the invitations; Fabrizio Mastracci's scaletta for the
+two modules — a **twelfth** window; ROMI's training record against the 20
+contractual hours; whether the 19/11 test pack was ever sent; an owner for the
+client-side test campaign; and the resolution of **Cristian** on the flow call.

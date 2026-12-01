@@ -10913,3 +10913,53 @@ due ha un id di requisito o criteri di accettazione**. Nemmeno la slide
 `CRONOPROGRAMMA` del deck di Fase 2 e stata corretta, quindi continua a omettere
 entrambe le voci e a quotarle `R1` 14/12/2026 e `R6` 12/04/2027 - date ora incoerenti
 con la stima del 10 gennaio (#386).
+
+## Aggiornamento 01/12/2026 - il primo dei quindici giorni stimati non ha prodotto traccia di se
+
+`requirements-check` notturno, watermark **2026-11-30T22:00Z**, **un giorno**. La
+finestra piu scarna dalla PEC del 17 novembre.
+
+**La call del 30 novembre ha datato il lavoro concordato in 15 giornate lavorative,
+_"entro il 10 di gennaio"_, con inizio _"1-2 dicembre"_. L'1 dicembre e il primo di
+quei giorni e non ha lasciato traccia in nessuna fonte raggiungibile da questo
+account**: **0 commit** su qualsiasi branch, **0 pull request**, **0 file
+Pienissimo modificati in Drive**, **0 messaggi** in `#tproj-pienissimo` e
+**nessuna mail in entrata dal cliente - undicesimo giorno**. ⚠ Questa e l'assenza
+di una registrazione, non la prova che non sia stato fatto nulla: nulla di quanto
+segue riferisce dell'attivita effettiva di qualcuno.
+
+**L'unico elemento nuovo.** Elena Spini ha annullato lo slot ricorrente interno
+ROMI `[PIENISSIMO] - Follow-up Interno` dell'**1/12 17:00-18:00 CET** alle
+**10:13:03Z**, con la nota _"Ci allineiamo al meeting di domani mattina"_ (Gmail
+`1a23117f9d142931`). Gli invitati - Elena Spini, Aurel Mrruku, Fabrizio Mastracci -
+sono gli stessi tre della sessione `PIENISSIMO - Interna Pre-Flusso MKT` del **2/12
+12:00-13:00**, che e quindi con ogni probabilita il meeting indicato. ⚠ **Dedotto
+dalla lista invitati, non dichiarato**: le 12:00 non sono la mattina e nessun altro
+meeting Pienissimo del 2 dicembre in orario precedente risulta nelle fonti lette.
+→ **#378**
+
+**Cosa non si e mosso.**
+
+| | |
+| --- | --- |
+| Gli **inviti di formazione del 3/12 e del 4/12** che Elena Spini si era impegnata a mandare nella call del 30/11 | 🔴 **Ancora non inviati, secondo giorno** - le sessioni sono a due e tre giorni di distanza, e la revisione del flusso biglietti del 3/12 che deve precederle e nella stessa condizione (**#378**) |
+| Una **risposta alla mail di recap del 30/11**, che chiedeva al cliente correzioni e le finestre per la migrazione | 🔴 **Nessuna.** Il thread contiene ancora un solo messaggio (**#392**) |
+| Una **nuova data di avvio** | 🔴 **Ancora assente**, quarto giorno dalla call convocata per produrla (**#387**) |
+| **#390**, gli asset in produzione lasciati `Disponibile` dalla migrazione | 🔴 **Senza risposta, secondo giorno** - nessuna causa, nessun conteggio, e la nuova migrazione che li riproduce attende solo una finestra del cliente |
+| L'**edizione e il bundle di test** che ROMI era autorizzata a creare in produzione | 🔴 **Non risultano creati** (**#392**) |
+| La **presentazione di Fase 2** | 🔴 **Non toccata dal 26/11 11:43:11Z** - la contraddizione di **#386** con il perimetro concordato resta al quinto giorno |
+
+**Assenze ricorrenti, riportate come assenze.** Fathom non ha restituito nulla per
+la **cinquantesima** volta consecutiva: su questo progetto ogni meeting e ormai
+registrato da Google Meet. Il canvas Slack `Link utili Pienissimo` e invariato dal
+**20.08.2026 - 103 giorni**. Nessun essere umano ha mai risposto a un report
+notturno nel gruppo dev ROMI.
+
+**Stato del registro.** **Nessun nuovo id di item allocato; il primo libero resta
+393.** Quattro note aggiornate (**#378**, **#387**, **#390**, **#392**). Il
+registro dei requisiti e **intatto e sempre v1.6**: i due scenari concordati col
+cliente il 30 novembre continuano a non avere un id requisito ne criteri di
+accettazione, e questa resta la lacuna piu grande di questo archivio. L'org non e
+stata aperta, quindi `STATUS.md` e il suo mirror Notion restano obsoleti; nulla in
+questa finestra era una modifica di metadata, quindi il divario org-archivio non si
+e ampliato.
