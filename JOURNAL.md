@@ -10,6 +10,64 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-02 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (5 queries), Slack (7 conversations + 5 searches + a thread
+  + the canvas), Drive (4 queries incl. the meeting folder), Fathom, git and GitHub
+  from watermark **2026-12-01T22:00Z**, **one day**, and **drilled one meeting** —
+  `PIENISSIMO - Interna Pre-Flusso MKT`, 2/12 12:15-13:00 CET, 00:56:36, ROMI-only
+  (Elena Spini, Aurel Mrruku, Fabrizio Mastracci). Transcript 55 KB / ~14k tokens,
+  **read once in three ordered chunks**, preserved verbatim. 🔑 **Two Slack
+  conversations were swept for the first time** — the Fabrizio Mastracci DM
+  (`D0C2EN890P7`) and the Anita Aga DM (`D0BKK1D5GF9`), both found via
+  `slack_search`, and both carried findings. **The richest window since 30
+  November.**
+- **State:** 🟢 **Mid-January is confirmed by the client side** — Angelo Pastorelli,
+  after speaking with Daniela Morgese, gave the ok for _"metà gennaio,
+  idealmente"_; ⚠ second-hand through Elena Spini, and it **loosens** the 30/11
+  _"entro il 10 di gennaio"_ (OI-388, OI-389). 🔑 **The migration has a window at
+  last** — Fabrizio Paganelli asked for a 3/12 meeting, and ROMI's proposal (**dati
+  pronti 8/12, fermo 9-10, attivi dall'11**) was written to the DM at 16:13 and
+  agreed at 16:17; Elena Spini goes alone (OI-392). ⚠ 8/12 is a public holiday on
+  both sides and is the day the data is due; Aurel Mrruku is **on leave 15-18/12**.
+  🟢 **OI-390 answered after three days**: the remedy was always a script setting
+  past-edition assets to `Utilizzato`, due *after the event*, never run because
+  _"hanno deciso di bloccare tutto"_ — ⚠ recalled from memory by both, no script, no
+  count, and it must run *before* the 8-11/12 load, which neither of them said.
+  🔑 **The test edition cost 40 minutes and left production half-changed**: the
+  edition mapping refuses a product already on an active edition in the same dates
+  (**OI-393**, new) and a live product is unmapped awaiting restore (**OI-394**,
+  new, assigned to Anita Aga for 3/12 in two Slack messages, no verification step).
+  🔑 Elena Spini drew the adoption conclusion herself — _"come potevo fare sta roba
+  da sola?"_ (OI-387). 🔴 **The 3/12 and 4/12 invitations are still unsent, a third
+  day**, while 3/12 10:30-11:30 is a **live end-to-end flow in production** that
+  nobody has ever watched run, with Elena Spini leaving before the training and
+  Aurel Mrruku unavailable throughout, and the campaign record type undecided
+  (**OI-395**, new). 🔴 Shared production layouts (**OI-396**, new). **4 new ids,
+  next free 397. 7 notes + the lifecycle risk updated, 1 meeting note, 1 transcript,
+  MAP, INDEX (667 → 673), both trackers (7 rows + 4 new each), both
+  DEVELOPMENT-RECAPs, trace. Register untouched, v1.6.**
+- **Next:** **3 December is the day everything lands.** Check (a) whether the
+  **10:30-11:30 production demo** actually ran and what broke, (b) whether **Anita
+  Aga restored the edition mapping** — and note the trap: the overlap rule will
+  refuse the re-add until the test edition is retired or re-dated **first**, which
+  nobody said, (c) whether the **migration meeting** accepted 8-11/12, (d) whether
+  the **training invitations** were ever sent and whether the sessions happened, and
+  (e) whether **OI-395** got an answer before the session. Also watch for the test
+  order, opportunity and asset created in production on 3/12 — nobody discussed
+  cleaning them up.
+- **Watch:** 🔴 **the register is v1.6 for a third consecutive run**, and it is now
+  worse: OI-388 and OI-389 carry a **client-confirmed delivery date** with no
+  requirement id and no acceptance criteria. 🔴 **This window held three production
+  facts the sweep could have verified and did not** — the unmapped mapping, the
+  shared layout's two missing mandatory flags, and the Disponibile population —
+  because `requirements-check` is read-only on the org. ⚠ **OI-396 is adjacent
+  evidence for the 13 November unannounced-Prod-changes question and does not answer
+  it**; do not collapse the two. ⚠ The mid-January commitment still has **no test
+  allowance**, and the Apex coverage gate is unchanged.
+
+---
+
 ## 2026-12-01 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (5 queries), Slack (5 conversations + 6 searches + the

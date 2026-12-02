@@ -10963,3 +10963,103 @@ accettazione, e questa resta la lacuna piu grande di questo archivio. L'org non 
 stata aperta, quindi `STATUS.md` e il suo mirror Notion restano obsoleti; nulla in
 questa finestra era una modifica di metadata, quindi il divario org-archivio non si
 e ampliato.
+
+## Aggiornamento 02/12/2026 - la prova generale e fallita in modo utile, e il lato cliente ha confermato meta gennaio
+
+`requirements-check` notturno, watermark **2026-12-01T22:00Z**, **un giorno**. Una
+riunione analizzata: **`PIENISSIMO - Interna Pre-Flusso MKT`**, 2/12 12:15-13:00
+CET, 00:56:36, interna ROMI (Elena Spini, Aurel Mrruku, Fabrizio Mastracci), dalla
+trascrizione Google Meet. ⚠ Non ha prodotto **appunti di Gemini** — unica fra le
+quattro call ROMI registrate quel giorno — e Fathom non ha restituito nulla per il
+cinquantunesimo run consecutivo.
+
+**🟢 Gennaio ha un'accettazione dal lato cliente.** Riportata da Elena Spini negli
+ultimi sei minuti: _"mi ha scritto **Angelo**, ha parlato con **Daniela** Aurel.
+Abbiamo l'ok per fare quello che abbiamo detto, quindi scadenziario … per **meta
+gennaio**, idealmente"_ · _"e **confermato anche da Daniela**"_. E la prima
+accettazione di una data da parte del cliente dopo la PEC, e chiude la domanda se
+Angelo Pastorelli avesse mai accettato la stima. 🟡 **La allenta anche**: la call
+interna del 30 novembre diceva _"entro il **10** di gennaio"_. Vince l'evidenza
+piu recente, quindi **la data corrente e meta gennaio** — ma la stima di 15 giorni
+e il deck Fase 2 sono costruiti sul 10, e nulla dice chi l'abbia spostata.
+⚠ Interamente di seconda mano: ne il messaggio ne la conversazione con Daniela
+Morgese sono in alcuna fonte raggiungibile da questo account.
+
+**🔑 La migrazione ha una finestra, ed e il cliente a chiedere il meeting.**
+Fabrizio Paganelli ha chiesto un incontro sulla migrazione per il 3 dicembre. La
+proposta ROMI, concordata fra Elena Spini e Aurel Mrruku nella DM: **dati pronti 8
+dicembre, fermo cliente 9-10, attivi dall'11**, delta preferito e ricarico
+completo come fallback. Elena Spini va da sola. La sequenza e fissata — _"Facciamo
+i test di marketing. Dopo i test di marketing definiamo queste date"_. ⚠ **L'8
+dicembre e festivo per entrambe le parti** ed e il giorno in cui i dati del cliente
+sono dovuti. 🔴 Aurel Mrruku e **in ferie dal 15 al 18 dicembre** (corretto su
+questa call rispetto a "la settimana prima di Natale"), lasciando il 12-14 dicembre
+come unico margine, e questa e **la terza esecuzione della migrazione** — _"E la
+terza volta che spendo 2-3 giorni sulla migrazione"_.
+
+**🔑 Un vincolo di produzione che nessuno aveva documentato.** Un prodotto non puo
+essere mappato su due edizioni con intervalli di date sovrapposti, perche l'ordine
+risolve la propria edizione dal prodotto e dalla data. Ha rifiutato l'edizione di
+test tre volte ed e costato circa 40 minuti della call, con il lead tecnico
+presente. Il workaround ha richiesto **modifiche ai dati di produzione**: un
+prodotto attivo smappato dall'edizione live e l'edizione di test ri-datata a
+partire dal 25/26 novembre. 🔴 **Il ripristino e pendente** — assegnato ad Anita
+Aga per il 3 dicembre con due messaggi Slack, senza alcun passo di verifica
+richiesto, e la regola di sovrapposizione rifiutera il ri-inserimento finche
+l'edizione di test non sara ritirata o ri-datata, cosa che nessuno ha detto. Un
+campagna di tipo _edizione_ va sempre creata e collegata a una campagna padre
+_evento_.
+
+**🔑 La prima evidenza del perche il cliente non ha mai adottato la piattaforma.**
+Elena Spini, nel mezzo del fallimento: _"**Perche non lo potevo fare da sola? Cioe,
+come potevo fare sta roba da sola?**"_ — e la call si apre sul fatto che il cliente
+ha chiesto a ROMI di costruire la campagna, l'edizione e la mappatura al posto suo.
+⚠ E un'evidenza, non una spiegazione: nessuno ha chiesto al cliente, sesto giorno.
+
+**🟢 Il difetto Disponibile ha una risposta.** Il rimedio era sempre stato uno
+script che porta gli asset delle edizioni passate a **`Utilizzato`**, da eseguire
+**dopo l'evento**; non e mai partito perche il go-live e stato bloccato — _"non
+siamo andati live … hanno deciso di bloccare tutto"_. I due partecipanti lo hanno
+ricordato in modo identico e indipendente. ⚠ A memoria, con la riserva dello stesso
+Aurel Mrruku di dover verificare nelle riunioni. 🔴 Non esiste ancora alcuno
+script, alcun conteggio e alcuna data, e 🔴 va eseguito **prima** del carico
+dell'8-11 dicembre, non dopo — punto che nessuno dei due ha fatto, venti minuti
+dopo aver discusso le date della migrazione nella stessa conversazione.
+
+**🔴 Il 3 dicembre e un giro completo, mai osservato, in produzione.** 10:30-11:30
+CET con il cliente: Elena Spini guida account → opportunita vendita standard →
+DocuSign → ordine → Mexal → pulsanti fattura e scadenziario → asset, poi Fabrizio
+Mastracci prende la parte marketing e la formazione. Elena Spini esce prima della
+formazione; Aurel Mrruku non e disponibile in tutta la fascia. Fabrizio Mastracci
+ha chiesto record di test di riserva e non ha potuto averli, perche la catena e
+obbligatoria da capo a fondo — e ha detto la frase che vale la pena registrare:
+_"**noi stiamo di fatto andando a far vedere un giro completo che sappiamo che
+funziona, ma non l'abbiamo mai visto**"_. 🟢 L'invio mail in produzione e filtrato
+da una allow-list di indirizzi nominati, quindi una demo fallita non puo
+raggiungere i clienti del cliente. 🔴 **Gli inviti di formazione del 3/12 e 4/12
+non sono ancora stati inviati, terzo giorno**, e il record type della campagna che
+serve a Fabrizio Mastracci e stato chiesto alle 17:17, rinviato alle 17:35 e mai
+risposto.
+
+**🔴 I layout di produzione sono condivisi fra le due app** e vengono modificati
+senza preavviso; `data evento` e `data invio biglietto` non sono obbligatori sul
+layout marketing, e `data invio biglietto` e il campo da cui parte tutto l'invio.
+Sono stati proposti quattro rimedi e nessuno e stato scelto. ⚠ Questo **non**
+risponde alla domanda del 13 novembre su chi abbia creato campi e cambiato un
+layout in produzione senza dirlo a nessuno.
+
+**🟡 Lo sviluppo e autorizzato e non e iniziato.** Aurel Mrruku ha chiesto due volte
+sulla call se potesse partire ed e stato rinviato due volte, poi ha detto che puo
+iniziare con Anita Aga sul lavoro di meta gennaio. 🟡 Anita Aga ha lavorato su
+entrambi i progetti il 2 dicembre. 🔴 Il passaggio di pianificazione interno che
+lui ha chiesto per primo — date, tester, reminder, e nessun test direttamente in
+produzione — non e calendarizzato.
+
+🔴 Per il resto: **0 commit, 0 pull request, 0 messaggi in `#tproj-pienissimo`,
+nessuna mail in ingresso dal cliente — dodicesimo giorno** — e nessuna risposta
+alla mail di recap del 30 novembre. Il registro dei requisiti resta **v1.6** per il
+terzo run consecutivo: entrambi gli scenari concordati con il cliente portano ora
+una data di consegna confermata dal cliente e non hanno ancora alcun id di
+requisito ne criteri di accettazione, il che resta la singola lacuna piu grande di
+questo record. L'org non e stata aperta, quindi `STATUS.md` e il suo mirror Notion
+restano obsoleti.

@@ -6,13 +6,13 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-12-01
+updated: 2026-12-02
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
 uncertain: Rebecca Marmo's surname is now attested - she appears by full name in the 30/11 transcript participant list and spoke on the call. Matteo Distaso's and Daniela Morgese's were already attested. What remains uncertain is the final shape of the 3/12 morning: Elena Spini proposed modulo 1 on Friday and modulo 2 the following week, Daniela Morgese proposed two calls on Thursday, and both said "facciamo cosi" to the latter - no invitation for the new slots was found in this sweep. The contractual training figure of 20 hours is still only Elena Spini's spoken answer
 source: notes/meetings/2026-11-19 INTERNA Check temi PEC.md
-also_source: Gmail thread 1a213f12a0542f0a, [ROMI-PIENISSIMO] - Proposta call di formazione Marketing, 2026-11-24 19:27 to 2026-11-25 19:21 CET
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0C2EN890P7 2026-12-02 17:17-17:36 CET; Gmail thread 1a213f12a0542f0a, [ROMI-PIENISSIMO] - Proposta call di formazione Marketing, 2026-11-24 19:27 to 2026-11-25 19:21 CET
 ---
 
 # OI-378 - Marketing training is undelivered and the client did not attend the final test
@@ -401,3 +401,87 @@ moved to 3/12; this window adds no confirmation that the move reached the client
 two modules — a **twelfth** window; ROMI's training record against the 20
 contractual hours; whether the 19/11 test pack was ever sent; an owner for the
 client-side test campaign; and the resolution of **Cristian** on the flow call.
+
+
+## 🟡 2026-12-02 - the rehearsal happened, the invitations still have not
+
+**The internal pre-flow session took place** — `PIENISSIMO - Interna Pre-Flusso
+MKT`, **2/12 12:15-13:00 CET**, 56m36s, Elena Spini, Aurel Mrruku and Fabrizio
+Mastracci ([the meeting note](../meetings/2026-12-02%20INTERNA%20Pre-Flusso%20MKT.md)).
+🟢 **It confirms the inference recorded on 1 December**: this is the meeting Elena
+Spini's cancellation note (_"Ci allineiamo al meeting di domani mattina"_) pointed
+at. ⚠ 12:15 is still not "mattina", and the slot was itself **moved from 12:00**,
+with the updated invitation sent at 10:43:44Z (Gmail `1a2365a68817004b`).
+
+### 🔑 What 3 December actually is, now that it is planned
+
+| | |
+| --- | --- |
+| **10:30-11:30 CET** | the client session: a **live end-to-end marketing flow run in Pienissimo Production** |
+| then | Fabrizio Mastracci's training module |
+| also 3/12 | a **migration meeting requested by Fabrizio Paganelli** ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)) |
+
+Elena Spini drives the sales leg — test account → standard-sale opportunity →
+quote and DocuSign signature → order → Mexal → _aggiorna fatture_ and
+_scadenziario_ from the new home-page buttons → order status and asset — and
+estimates _"un quarto d'ora 20 minuti"_. Fabrizio Mastracci then takes the
+marketing leg. Her framing: _"non dobbiamo commentare questo giro, è semplicemente
+renderci pronti"_.
+
+🔴 **Elena Spini is not attending the training that follows** — _"Ti ricordi che io
+non ci sono poi per la formazione?"_ — and 🔴 **Aurel Mrruku is unavailable
+10:30-11:30**, on a Salesforce support call and then a Vision call: _"al massimo lo
+salto"_. Elena Spini: _"spero di non doverti chiamare Aurel"_. Fabrizio Mastracci
+on being left alone: _"mi lasci nella gabbia dei leoni"_ · _"già me li aspetto"_.
+🟢 He will **record the whole session**: _"io registrerò tutto tutto quanto"_.
+
+### 🔴 The invitations are still unsent - a third day
+
+Elena Spini undertook on the 30 November call to send the 3/12 and 4/12 invitations
+_"dalle 10 all'1"_. 🔴 **Nothing in Gmail, Slack or Drive carries them.** The only
+Pienissimo calendar mail in the window is the *re-timing of the internal
+pre-flow* — and on the same day Elena Spini sent **three** other invitations and one
+cancellation for the Zucchet project. **The sessions are now hours and a day away
+with no invitation on the record**, and the ticket-flow review Fabrizio Paganelli
+asked for by name is in the same position.
+
+### 🟡 The training material was decided
+
+Fabrizio Mastracci proposed reusing the guide a ROMI colleague produced for another
+client; Elena Spini agreed — _"Assolutamente sì"_ — with brand marks removed:
+
+> _Fabrizio Mastracci:_ _"magari togliamo, copriamo i loghi eccetera, però io
+> pensavo pure di lasciarli dei documenti, diamo togliere solo il brand"_
+>
+> _Elena Spini:_ _"ho tipo screenshot della piattaforma dove c'è scritto [altro
+> cliente] … se ci sono cose che non sono loro un attimo da rivedere"_
+
+⚠ The other client is named in the transcript and **deliberately not recorded
+here**. A generic ROMI Marketing Cloud guide in Drive was also named as usable.
+🔴 **This is not the scaletta.** Fabrizio Mastracci's own outline for the two
+modules is still owed — a **thirteenth** window — and a recycled deck with the
+logos covered is not a Pienissimo training plan.
+
+### 🔴 Two new blockers for the sessions themselves
+
+1. **The record type for the marketing send was never settled** — Fabrizio
+   Mastracci asked at 17:17 CET, Aurel Mrruku deferred to Elena Spini at 17:35, and
+   no answer reached any source read →
+   [OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md).
+2. **Creating an edition is harder than the training assumes.** The edition mapping
+   refuses a product already on an active edition in the same dates, and it cost
+   the internal call 40 minutes with the technical lead present →
+   [OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md).
+   Aurel Mrruku warned Fabrizio Mastracci about it in writing the same evening.
+
+🟢 **One safeguard is confirmed in production:** email dispatch is gated by an
+allow-list — _"c'è il filtro su che possono passare solo determinati indirizzi
+email, tra cui il mio, quello di Elena e i quattro loro"_ — so a mis-fired demo
+cannot mail the client's customers. The wait intervals run **in minutes for the
+demo and become days in production**; Fabrizio Mastracci asked for 4-5 minutes
+rather than 2.
+
+🔴 **Still owed, unchanged:** the invitations; the scaletta (**thirteenth** window);
+ROMI's training record against the 20 contractual hours; whether the 19/11 test
+pack was ever sent; an owner for the client-side test campaign; and the resolution
+of **Cristian** on the flow call.

@@ -6,12 +6,13 @@ owner: Aurel Mrruku
 with: Anita Aga, Davide Losco
 org: ROMI
 raised: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-02
 depends_on: [OI-376]
 blocks: [fase-2]
 severity: high
 uncertain: no source says the reallocation was agreed with Anita Aga, approved by anyone above Aurel Mrruku, or made formal - it is an offer made in a one-to-one chat and accepted in principle by the receiving project; the start date and the share of her time are unstated
 source: Slack D0CEWML860G 2026-11-24 14:40-15:34 CET
+also_source: Slack D0BKK1D5GF9 2026-12-02 10:01-15:29 CET; meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
 ---
 
 # OI-384 - Anita Aga is being reallocated off Pienissimo while Fase 2 is stopped
@@ -195,3 +196,44 @@ reach.
 🟢 One thing did ease: **Aurel Mrruku attended the 30 November call** after all,
 on a day he was on leave, so the "nobody represents the build" risk did not
 materialise for 30/11. 🔴 It is unaddressed for everything after it.
+
+
+## 🟡 2026-12-02 - she is doing both, and nothing has been decided
+
+**The contradiction did not resolve. It just started running in parallel.** On 2
+December Anita Aga worked on Pienissimo and on the other project on the same day,
+in the same DM thread with Aurel Mrruku (`D0BKK1D5GF9`):
+
+| Time (CET) | What |
+| --- | --- |
+| **10:01** | Aurel Mrruku posts a Meet link — the two of them work together |
+| **10:46** | Anita Aga: _"Paska qene nderrim ai orderi prandaj tregon vleren 0"_ — an order shows value 0 because it was an exchange. ⚠ **No source names the project**; order-value analysis of this kind has been Pienissimo work, but it is not stated |
+| **11:08** | Aurel Mrruku: _"be nje kontroll te orderave te tjer"_ — check the other orders. Anita Aga: _"okay"_ |
+| **12:49-12:50** | Aurel Mrruku sends her a product code and _"per tu shtuar Pienissimo Live 2027 **neser**"_ — **unambiguously Pienissimo**, and a production change → [OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md) |
+| **15:29** | Aurel Mrruku sends her a **VFL1** Jira link — the other project |
+
+🔑 **And on the call the same day he named her for the January build:**
+
+> **"E posso iniziare con Anita a fare quello che … ci serve da portare per metà
+> gennaio."**
+
+### 🔴 What this means for the item
+
+1. 🟡 **The "she starts on the other project on 1 December" statement has not
+   displaced the Pienissimo work.** Both are live. The 2 December evidence is the
+   first *behavioural* resolution of the contradiction, and it resolves it the
+   expensive way: **she is on two projects at once**, with the share of her time
+   still unstated.
+2. 🔴 **Still nothing formal.** No source says the reallocation was agreed with her,
+   approved above Aurel Mrruku, or made formal; no source says the Pienissimo
+   January work was agreed with the receiving project either. The escalation path he
+   named himself — _"parlate con gli altri PM, con Alessandro e con Davide Losco"_ —
+   is unused: the Davide Losco DM carried **0 messages** in this window.
+3. 🔴 **The first Pienissimo task she has been given since the move is a production
+   data change with no verification step** and it is due the day of the client demo
+   ([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)).
+4. ⚠ **The build now has a dated, client-confirmed commitment** — mid-January,
+   confirmed by Angelo Pastorelli and Daniela Morgese
+   ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)) —
+   resting on a developer who is formally on another project, and a technical lead
+   who is **away 15-18 December**.

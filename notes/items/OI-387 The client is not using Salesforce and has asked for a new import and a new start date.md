@@ -6,12 +6,13 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-01
+updated: 2026-12-02
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
 uncertain: Fabrizio Paganelli's request of 25 November is attested only inside Elena Spini's status post of 27/11 - no mail, message, document or recording carrying it was found in any source this account can reach, so its exact wording, channel and recipient are unknown. Nothing states what the new import covers, which data it moves, whether it replaces or adds to the 13 November migration, or whether it is Fase 1 or Fase 2. That the client still has working Zoho access past the 31 October contract expiry is an inference from "hanno continuato a lavorare su Zoho", not a stated fact
 source: Slack C0B5T3RB4FM 2026-11-27 17:00:00 CET
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0B5QHS2T7H 2026-12-02 16:12-16:49 CET
 ---
 
 # OI-387 - The client is not using Salesforce and has asked for a new import and a new start date
@@ -154,3 +155,82 @@ asked for corrections and for the migration windows
 ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
 Elena Spini's own next step — _"dopo il 30/11, fissare con il cliente perimetro e
 nuova data di avvio"_ — is unactioned in every source read.
+
+
+## 🔑 2026-12-02 - the first evidence of *why*, and it is not reluctance
+
+**The question this item has carried since 27 November — why the client never
+adopted the platform — got its first piece of evidence, and it did not come from
+the client. It came from ROMI's own project manager failing to do the task
+herself.**
+
+On [the 2 December internal call](../meetings/2026-12-02%20INTERNA%20Pre-Flusso%20MKT.md),
+Elena Spini spent roughly 40 minutes of a 56-minute call trying to create one test
+edition in production, with the technical lead on the line, and the platform
+refused her three times
+([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md)).
+Mid-failure:
+
+> **"Perché non lo potevo fare da sola? Cioè, come potevo fare sta roba da
+> sola?"**
+
+🔑 And the call opened on the same point — the client has asked ROMI to do the
+configuration **for** them:
+
+> _Elena Spini:_ _"**ci hanno chiesto di fare eh noi la campagna, l'edizione, la
+> mappatura**, bla bla bla bla"_
+
+⚠ **This is evidence, not an explanation.** It establishes that a core
+configuration task is hard enough to defeat an experienced internal user, and that
+the client has stopped attempting it. It does **not** establish that difficulty is
+why they went on working in Zoho — nobody has asked them, and the earlier
+candidates (training never delivered, the two residual scenarios, the stalled
+migration) are untouched by this. 🔴 **Nobody has asked the client why, a sixth
+day.**
+
+## 🟢 Mid-January is confirmed by the client side
+
+The first client-side acceptance of a date since the PEC, reported by Elena Spini
+in the last six minutes of the call:
+
+> _"mi ha scritto **Angelo**, ha parlato con **Daniela** Aurel. Abbiamo l'ok per
+> fare quello che abbiamo detto, quindi scadenziario, bla bla bla, per **metà
+> gennaio**, idealmente."_ · _"Sì, è **confermato anche da Daniela**, gli va bene
+> averlo per metà di gennaio."_
+
+⚠ Second-hand, and it **loosens** the 30 November _"entro il 10 di gennaio"_ →
+[OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md),
+[OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md).
+
+## 🟡 The start date now has a route, and it is still not a date
+
+ROMI's sequence is unchanged — migration, then go-live — but the migration finally
+has a proposed window (**data ready 8 December, freeze 9-10, live from the 11th**)
+and the client has asked for a meeting about it on 3 December
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+
+🔴 **The new start date itself still does not exist**, a **fifth** day after the
+call convened to produce it. Elena Spini's own next step — _"dopo il 30/11, fissare
+con il cliente perimetro e nuova data di avvio"_ — is still unactioned: the
+perimeter was not discussed on 2 December and the proposal that exists is about the
+migration, not about when the client starts working in Salesforce.
+
+## 🔴 The second day of the fifteen also left almost no trace
+
+Swept from watermark 2026-12-01T22:00Z: **0 commits** on any branch, **0 pull
+requests**, **0 messages** in `#tproj-pienissimo`, **no inbound client mail** — a
+**twelfth** day — and no reply to the 30/11 recap mail. ⚠ What the day *did*
+produce is this call, one production test edition and a migration proposal. None of
+it is development work on the fifteen days, and 🔴 **development has still not
+started**: Aurel Mrruku asked twice on the call whether he could begin
+(_"Io devo posso iniziare con gli sviluppi?"_) and was deferred both times.
+
+⚠ **Unrecorded client traffic.** Elena Spini, DM 16:38:20: _"e mi ha appena
+chiamato **Elisa** con un altro dei loro casi"_; Aurel Mrruku: _"digli di no"_.
+**The content of that case is in no source** — it arrived by telephone. A client
+that is not using the platform is still raising cases through channels that leave
+no record.
+
+🔴 **Still owed:** the start date; the import's scope in writing; **an answer from
+the client on why they never adopted it**; and the perimeter conversation Elena
+Spini set herself.

@@ -6,13 +6,13 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-02
 depends_on: [OI-353, OI-387, OI-390]
 blocks: [go-live, fase-1-closure]
 severity: gating
-uncertain: the client promised migration slots on the call and the recap mail asks for them, but none had been supplied when this sweep ran. Whether the re-migration replaces or supplements the 13 November load, and how existing Salesforce records reconcile against it, is still not stated anywhere - the gap OI-387 opened
+uncertain: the client has still supplied no slots. ROMI now has its own proposed window (8-11 December), agreed internally on 2 December and due to be put to Fabrizio Paganelli on 3 December - it is a ROMI proposal, not an agreed date, and the client has not seen it in writing. Whether the re-migration replaces or supplements the 13 November load, and how existing Salesforce records reconcile against it, is still not stated anywhere - the gap OI-387 opened
 source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
-also_source: Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack D0B5QHS2T7H 2026-11-30 12:58:18 CET
+also_source: Slack D0B5QHS2T7H 2026-12-02 16:12:59-16:17:10 CET; meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack D0B5QHS2T7H 2026-11-30 12:58:18 CET
 ---
 
 # OI-392 - The order re-migration needs client windows and a production test edition
@@ -142,3 +142,100 @@ created**, and the production defect the load will reproduce
 is **still unanswered**. ⚠ Since adoption runs through this migration, every day
 without a window is a day added to the start date that does not exist
 ([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
+
+
+## 🔑 2026-12-02 - ROMI has a window at last, and the client asked for the meeting
+
+**The client moved first.** Elena Spini, ROMI DM `D0B5QHS2T7H` **16:12:59 CET**:
+
+> _"**Fabrizio mi ha chiesto meeting domani per il tema migrazione**, vuoi
+> partecipare / dirgli qualcosa in particolare? perchè se no me la vedo io"_
+
+🔑 So the 3 December agenda now carries a **migration meeting requested by Fabrizio
+Paganelli** — the first client-initiated movement on this item since the 25
+November request itself.
+
+### The proposal, written and agreed internally
+
+Elena Spini, **16:13:35 CET**:
+
+| | |
+| --- | --- |
+| **Dati pronti** | **8 December** |
+| **Fermo** (client freeze) | **9-10 December** |
+| **Attivi** | **from 11 December** |
+
+> _Elena Spini 16:13:59:_ _"**se fosse in grado di fare il delta meglio**
+> altrimenti come l'ultima volta"_
+>
+> _Aurel Mrruku 16:14:44:_ _"se non vuoi spendere altre ore su pienissimo fai te"_ ·
+> _16:14:50:_ _"altrimenti posso partecipare"_
+>
+> _Elena Spini 16:16:17:_ _"se ti torna la proposta vado anche solo io"_
+>
+> _Aurel Mrruku 16:17:10:_ **"si mi torna"**
+
+→ **Elena Spini goes to the client meeting alone, with Aurel Mrruku's agreement.**
+
+### What [the 2 December internal call](../meetings/2026-12-02%20INTERNA%20Pre-Flusso%20MKT.md) added
+
+- 🔑 **The sequence is fixed:** _"Facciamo i test di marketing. **Dopo i test di
+  marketing definiamo queste date.**"_ The 3 December marketing demo comes first,
+  the migration dates after it.
+- **Duration:** _"Due massimo massimo tre giorni. Se non abbiamo problemi sui dati
+  che ci passano"_; with a delta, _"posso finire anche in un giorno"_.
+- **The data deadline is the binding constraint:** _"Secondo te in quanto tempo mi
+  danno i dati? Perché **se io non ho i dati pronti l'otto non posso partire il
+  9**. Sentiti con lui se riescono a darmi i dati entro 8"_.
+- ⚠ **Delta is doubted.** Elena Spini: _"la cosa del Delta anche tu mi avevi detto
+  sì e poi se ha modificato qualcosa dell'account… non penso, però vediamo"_. Aurel
+  Mrruku: _"sugli ordini più che sugli account, perché account lo prendono di
+  notte, gli ordini un po' più…"_. The fallback is a full reload, _"come l'ultima
+  volta"_.
+- 🔴 **It is the third run.** Aurel Mrruku: _"**È la terza volta che spendo 2-3
+  giorni sulla migrazione.**"_
+- 🔴 **Preparation is owed by ROMI too:** _"Va benissimo, però **mi devo preparare i
+  dati**, Elena."_
+
+### 🔴 The calendar around it is tight and partly closed
+
+| Date | Constraint |
+| --- | --- |
+| **Mon 7 Dec** | both Aurel Mrruku and Elena Spini working |
+| 🔴 **Tue 8 Dec** | **public holiday on both sides** (Immacolata) — established on the call — and it is the day the client data is due |
+| **9-11 Dec** | the proposed window |
+| **12-14 Dec** | Aurel Mrruku's buffer — _"io c'ho 12, 13 e 14. Se qualcosa va male il 14"_ |
+| 🔴 **15-18 Dec** | **Aurel Mrruku on leave** (corrected on this call from "the week before Christmas"; the 18th uncertain, company party) |
+
+⚠ Elena Spini's first instinct was **9-10-11** so the client would be live sooner;
+Aurel Mrruku countered with **10-11** to keep a weekend in front of him. The
+proposal sent to the DM is the **8 / 9-10 / 11** version.
+
+## 🟢 The test edition exists now - and it cost 40 minutes
+
+The test edition Fabrizio Paganelli authorised (_"Createla voi"_) was **built on 2
+December**, in production, on the call. 🔴 It took most of the hour, because the
+edition mapping refuses a product already on an active edition in the same dates
+([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md)),
+and it required unmapping a live product that **still has to be put back**
+([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)).
+⚠ **A test bundle was not created** and was not discussed.
+
+⚠ **Nobody asked whether the same overlap rule will block the re-migration**, which
+loads orders that resolve their edition by product and date.
+
+## 🔴 Still owed, after this window
+
+- **The client's acceptance of 8-11 December.** It is a ROMI proposal, agreed
+  between two ROMI people in a DM. The client has not seen it.
+- **A commitment that the data arrives by 8 December** — a public holiday.
+- **The scope statement**, still open since 25 November
+  ([OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)).
+- 🔴 **[OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)
+  fixed before the load, not after.** Its remedy is now known — a script setting
+  past-edition assets to `Utilizzato` — and it is explicitly a *post-event*
+  cleanup, so a load on 9 December creates more of them with the cleanup still
+  unwritten.
+- 🔴 **[OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)
+  backdating re-applied** before the load. Unscheduled.
+- **A new start date**, which by ROMI's own sequence follows this.

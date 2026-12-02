@@ -6,8 +6,9 @@ severity: high
 owner: ROMI
 org: ROMI
 raised: 2026-08-03
-updated: 2026-08-25
+updated: 2026-12-02
 source: meetings/open-items.md org verification 2026-08-03
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
 ---
 
 # Risk - the ticket lifecycle has never run end to end
@@ -60,3 +61,55 @@ unbuilt: all six `Tranche__c` records are `Aperta`, and
 
 The risk stays **high**. With development due to end **10 September**, no
 end-to-end run has been possible on any day of this project so far.
+
+
+## 🔴 2026-12-02 - said out loud, by the person who has to present it
+
+Four months on, with e2e tests run in production on 3-4 November behind them, the
+consultant delivering the 3 December client session put it in one sentence on
+[the internal pre-flow call](../meetings/2026-12-02%20INTERNA%20Pre-Flusso%20MKT.md):
+
+> _**Fabrizio Mastracci:**_ **"noi stiamo di fatto andando a far vedere un giro
+> completo che sappiamo che funziona, ma non l'abbiamo mai visto."**
+
+⚠ **Read it narrowly.** It is not a claim that nothing has been tested — the
+3-4 November production e2e sessions exist and are recorded. It is a claim about
+the **marketing leg joined to the sales leg in one unbroken run**: order → asset →
+event invitation → the staged emails. Nobody in the room had watched that happen.
+
+🔴 **And it is being demonstrated live, in production, to the client**, in a 60-minute
+slot, by two people of whom one leaves before the second half and with the
+technical lead unavailable throughout
+([OI-378](../items/OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)).
+
+🟡 **Fabrizio Mastracci asked for a fallback and could not have one.** He wanted
+pre-built test records so that a stall mid-demo would not end the session empty:
+
+> _"se puoi creare veramente qualche record di test perché almeno alle brutte … gli
+> faccio arriva comunque la mail, almeno ci portiamo qualcosa a casa"_
+
+**Aurel Mrruku refused, on mechanism rather than principle** — the chain is
+mandatory and cannot be short-circuited in production:
+
+> **"per creare gli event io per forza devo avere l'asset. Per avere l'asset devo
+> per forza avere l'ordine. Per avere l'ordine devo per forza avere il censimento
+> dell'ordine … Per avere il censimento dell'ordine deve per forza avere
+> l'account."**
+>
+> _Fabrizio Mastracci:_ _"quindi ormai è troppo tardi, dici?"_ — _"Va bene dai. Ho
+> capito. È una rottura di palle."_
+
+🔑 **That rigidity is itself the finding.** The flow has no test seam: there is no
+way to stand up a demonstrable ticket without walking the entire production chain,
+which is also why the lifecycle has never been observed end to end and why a
+rehearsal costs a full production round every time.
+
+🟢 **One mitigation is real:** email dispatch in production is gated by an
+allow-list of named addresses, so a failure cannot reach the client's customers.
+
+🔴 **The 40 minutes before this exchange are the same risk in miniature** — the
+rehearsal that was supposed to prove the flow instead discovered an edition-mapping
+constraint nobody had documented
+([OI-393](../items/OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md))
+and left a live product unmapped in production
+([OI-394](../items/OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)).

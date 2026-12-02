@@ -10557,3 +10557,96 @@ register is **untouched and still v1.6** — both scenarios agreed with the clie
 the largest single gap in this record. The org was not opened, so `STATUS.md` and
 its Notion mirror stay stale; nothing in this window was a metadata change, so the
 org-vs-record gap did not widen.
+
+## Update 2026-12-02 - the rehearsal failed usefully, and the client side confirmed mid-January
+
+Nightly `requirements-check`, watermark **2026-12-01T22:00Z**, **one day**. One
+meeting drilled: **`PIENISSIMO - Interna Pre-Flusso MKT`**, 2/12 12:15-13:00 CET,
+00:56:36, ROMI-internal (Elena Spini, Aurel Mrruku, Fabrizio Mastracci), from the
+Google Meet transcript. ⚠ It produced **no Gemini notes** — uniquely among the
+four ROMI calls recorded that day — and Fathom returned nothing for a fifty-first
+consecutive run.
+
+**🟢 January has a client-side acceptance.** Reported by Elena Spini in the last
+six minutes: _"mi ha scritto **Angelo**, ha parlato con **Daniela** Aurel. Abbiamo
+l'ok per fare quello che abbiamo detto, quindi scadenziario … per **metà
+gennaio**, idealmente"_ · _"è **confermato anche da Daniela**"_. This is the first
+client-side acceptance of a date since the PEC, and it closes the question of
+whether Angelo Pastorelli ever accepted the estimate. 🟡 **It also loosens it**:
+the 30 November internal call said _"entro il **10** di gennaio"_. Later evidence
+wins, so **mid-January is the current date** — but the 15-day estimate and the
+Fase 2 deck were both built against the 10th, and nothing says who moved it.
+⚠ Entirely second-hand: neither the message nor the Morgese conversation is in any
+source this account can reach.
+
+**🔑 The migration has a window, and the client asked for the meeting.** Fabrizio
+Paganelli requested a 3 December meeting on the migration. ROMI's proposal, agreed
+between Elena Spini and Aurel Mrruku in the DM: **data ready 8 December, client
+freeze 9-10, live from the 11th**, delta preferred and a full reload as fallback.
+Elena Spini goes alone. The sequence is fixed — _"Facciamo i test di marketing.
+Dopo i test di marketing definiamo queste date"_. ⚠ **8 December is a public
+holiday on both sides** and it is the day the client data is due. 🔴 Aurel Mrruku
+is **on leave 15-18 December** (corrected on this call from "the week before
+Christmas"), leaving 12-14 December as the only buffer, and this is **the third
+migration run** — _"È la terza volta che spendo 2-3 giorni sulla migrazione"_.
+
+**🔑 A production constraint nobody had documented.** A product cannot be mapped to
+two editions whose date ranges overlap, because the order resolves its edition
+from the product and the date. It refused the test edition three times and cost
+roughly 40 minutes of the call, with the technical lead present. The workaround
+required **changes to production data**: one active product unmapped from the live
+edition and the test edition re-dated to start 25/26 November. 🔴 **The restore is
+outstanding** — assigned to Anita Aga for 3 December in two Slack messages, with
+no verification step asked for, and the overlap rule will refuse the re-add until
+the test edition is retired or re-dated first, which nobody said. An _edizione_
+campaign must always be created and linked to a parent _evento_ campaign.
+
+**🔑 The first evidence of why the client never adopted the platform.** Elena
+Spini, mid-failure: _"**Perché non lo potevo fare da sola? Cioè, come potevo fare
+sta roba da sola?**"_ — and the call opened on the client having asked ROMI to
+build the campaign, the edition and the mapping on their behalf. ⚠ Evidence, not
+an explanation: nobody has asked the client, a sixth day.
+
+**🟢 The Disponibile defect is answered.** The remedy was always a script setting
+past-edition assets to **`Utilizzato`**, to be run **after the event**; it never
+ran because go-live was blocked — _"non siamo andati live … hanno deciso di
+bloccare tutto"_. Both participants recalled it identically and independently.
+⚠ From memory, with Aurel Mrruku's own caveat that he must check the meeting
+records. 🔴 There is still no script, no count and no date, and 🔴 it has to run
+**before** the 8-11 December load, not after — a point neither participant made,
+twenty minutes after discussing the migration dates in the same conversation.
+
+**🔴 3 December is a live, unobserved end-to-end flow in production.** 10:30-11:30
+CET with the client: Elena Spini drives account → standard-sale opportunity →
+DocuSign → order → Mexal → invoice and scadenziario buttons → asset, then Fabrizio
+Mastracci takes the marketing leg and the training. Elena Spini leaves before the
+training; Aurel Mrruku is unavailable throughout. Fabrizio Mastracci asked for
+pre-built fallback records and could not have them, because the chain is mandatory
+end to end — and said the thing worth recording: _"**noi stiamo di fatto andando a
+far vedere un giro completo che sappiamo che funziona, ma non l'abbiamo mai
+visto**"_. 🟢 Email dispatch in production is gated by an allow-list of named
+addresses, so a failed demo cannot reach the client's customers. 🔴 **The 3/12 and
+4/12 training invitations are still unsent, a third day**, and the campaign record
+type Fabrizio Mastracci needs was asked at 17:17, deferred at 17:35 and never
+answered.
+
+**🔴 Production layouts are shared between the two apps** and are edited
+unannounced; `data evento` and `data invio biglietto` are not mandatory on the
+marketing layout, and `data invio biglietto` is the field the whole dispatch hangs
+off. Four remedies were offered and none chosen. ⚠ This does **not** answer the 13
+November question of who created fields and changed a layout in production without
+telling anyone.
+
+**🟡 Development is cleared and has not started.** Aurel Mrruku asked twice on the
+call whether he could begin and was deferred twice, then said he can start with
+Anita Aga on the mid-January work. 🟡 Anita Aga worked both projects on 2 December.
+🔴 The internal planning pass he asked for first — dates, testers, reminders, and
+no testing directly in production — is not scheduled.
+
+🔴 Otherwise: **0 commits, 0 pull requests, 0 messages in `#tproj-pienissimo`, no
+inbound client mail — a twelfth day** — and no reply to the 30 November recap mail.
+The requirement register stays **v1.6** for a third consecutive run: both
+client-agreed scenarios now carry a client-confirmed delivery date and still have
+no requirement id and no acceptance criteria, which remains the largest single gap
+in this record. The org was not opened, so `STATUS.md` and its Notion mirror stay
+stale.

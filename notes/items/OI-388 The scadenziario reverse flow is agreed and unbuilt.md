@@ -6,13 +6,13 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Fabrizio Paganelli, Daniela Morgese
 org: both
 raised: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-02
 depends_on: [OI-380, OI-387]
 blocks: [fase-1-closure]
 severity: high
 uncertain: the 10 January completion date and the 15-day estimate are Aurel Mrruku's own figures given in a two-person internal call and are not confirmed by Angelo Pastorelli, who was to be told a number the same afternoon; what that number was is not recorded. The distinction between fatturato and incassato was asked of the client twice and never answered. No requirement id exists for any of this
 source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
-also_source: Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md
 ---
 
 # OI-388 - The scadenziario reverse flow is agreed and unbuilt
@@ -109,3 +109,66 @@ Salesforce, and the recap mail says so: _"oggi e fuori perimetro"_.
 - **Confirmation that the client accepts the recap mail.** It invites corrections
   — _"se qualcosa non vi torna, rispondete a questa mail"_ — and no reply existed
   when this sweep ran.
+
+
+## 🟢 2026-12-02 - the client side accepted a date, and it is "meta gennaio"
+
+**The question this item carried as uncertain — whether Angelo Pastorelli accepted
+the estimate at all — is answered, second-hand, in the last six minutes of
+[the 2 December internal call](../meetings/2026-12-02%20INTERNA%20Pre-Flusso%20MKT.md).**
+
+> _Elena Spini:_ _"mi ha scritto **Angelo**, ha parlato con **Daniela** Aurel.
+> **Abbiamo l'ok per fare quello che abbiamo detto**, quindi scadenziario, bla bla
+> bla bla, per **metà gennaio**, idealmente."_
+>
+> _Aurel Mrruku:_ _"è fattibile per metà gennaio."_
+>
+> _Elena Spini:_ _"Sì, è **confermato anche da Daniela**, gli va bene averlo per
+> metà di gennaio."_
+
+### What it changes
+
+1. 🟢 **Two client-side names are now attached to the schedule** — Angelo Pastorelli
+   and Daniela Morgese — where before there was only ROMI's own 15-day figure.
+2. 🟡 **The date loosened.** The 30 November internal call said _"entro il **10** di
+   gennaio"_; what came back is _"**metà** gennaio, idealmente"_. Both readings now
+   exist in the record, four days apart, and ⚠ **nothing says whether ROMI offered
+   the looser date or the client granted it.** Later evidence wins, so **mid-January
+   is the current date** — but the 10 January figure is what the estimate was built
+   on and what the Fase 2 deck is inconsistent with.
+3. 🔴 **"Quello che abbiamo detto" is not defined in writing anywhere the client has
+   seen.** The acceptance refers back to Elena Spini's recap mail of 30/11, which
+   the client has still not answered, and to a design that exists only in notes.
+
+⚠ **The whole finding is Elena Spini's account of a message and a telephone
+conversation.** Angelo Pastorelli's message is in no source this account can reach;
+no mail or Slack message in the window carries either confirmation. The word
+_"idealmente"_ is hers.
+
+## 🟡 Development is cleared to start, and has not started
+
+> _Aurel Mrruku:_ **"E posso iniziare con Anita a fare quello che … ci serve da
+> portare per metà gennaio."**
+
+He asked twice earlier in the same call (_"Io devo posso iniziare con gli
+sviluppi?"_) and was deferred both times. ⚠ Elena Spini's assent is in overlapping
+speech and cannot be read cleanly off the transcript. See
+[OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md).
+
+🔴 **What he asked for first does not exist yet** — an internal planning pass to
+fix dates, then dates agreed with the client:
+
+> _"dobbiamo mettere delle date anche con loro perché **se io sviluppo e finisco il
+> 24 e loro non ci sono fino al 7 di gennaio**"_ · _"entro questa data c'ho questa
+> cosa, lo testiamo insieme a loro e poi parto in produzione perché **non voglio
+> fare i test direttamente in produzione**"_ · _"Così io ti posso dire entro 10
+> giorni hai la prima parte, dopo a inizio gennaio c'è la seconda parte"_
+
+Elena Spini's plan: fold the proposal into the 3 December migration conversation
+with Fabrizio Paganelli and then _"lo scriviamo per mail"_. 🔴 **Neither the
+internal planning call nor the mail is scheduled**, and 🔴 **Aurel Mrruku is away
+15-18 December**, inside the two-part plan he described.
+
+🔴 **Still no requirement id, no acceptance criteria and no entry in either prose
+document** — now with a client-confirmed delivery date attached. The register stays
+**v1.6**.
