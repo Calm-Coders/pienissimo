@@ -10650,3 +10650,117 @@ client-agreed scenarios now carry a client-confirmed delivery date and still hav
 no requirement id and no acceptance criteria, which remains the largest single gap
 in this record. The org was not opened, so `STATUS.md` and its Notion mirror stay
 stale.
+
+## Update 2026-12-04 - the migration plan was rejected, and go-live is 14 December in writing
+
+Nightly `requirements-check`, watermark **2026-12-02T22:00Z**, **two days**.
+
+⚠ **First, a gap in this record.** A nightly run executed on 3 December and its
+output never reached the repository: it committed locally as `b6158f5`, the push to
+`DevMain` was refused, and the container was reclaimed. No 03/12 trace note exists
+and `DevMain` stood at `72641fa` when this run opened. **This run's window covers 3
+December in full**, so its findings have been re-swept from the sources and folded
+in here, and its two item-id allocations — `OI-397` and `OI-398` — have been
+honoured rather than reused, because both facts are still live and both numbers had
+already been quoted to the development group.
+
+**ROMI's migration proposal lasted seventeen hours.** Elena Spini, 3 December
+09:46:35 CET: _"bocciato, il nostro piano di migrazione"_. ⚠ Who rejected it, and in
+what forum, is not stated anywhere — Fabrizio Paganelli's 3 December migration
+meeting is the obvious occasion, but no invitation, recording or notes document for
+it exists in any reachable source. The reason given dissolves the public-holiday
+clash that had dogged the 8-11 December plan: _"hanno bisogno del 9 per chiudere"_ —
+the client needs 9 December for its own month-end close.
+
+**The replacement reached the client in writing the next morning.** Elena Spini's
+mail `[ROMI-PIENISSIMO] - Pianificazione migrazione e next step`, 4 December
+09:02:41Z, to five Pienissimo recipients with Angelo Pastorelli, Aurel Mrruku and
+Fabrizio Mastracci in copy: the client sends its exports on **Thursday 10 December**,
+ideally by 11:00 and at the latest by 12:00, in batches with accounts and anagrafiche
+first and orders last; ROMI completes the import and fixes problems on **Friday 11
+December** and says that afternoon whether the tutors can work in Salesforce from
+Monday; **Monday 14 December** is _"obiettivo go-live, tutti operativi su
+Salesforce"_; if something fails, the 14th is used to close and go-live moves to
+**Tuesday 15 December**; invoicing is frozen on the 10th and 11th, and on the 14th
+under the fallback; and the data is a **full** export, _"come fatto in
+precedenza"_ — so not a delta. This is the first migration plan the client has ever
+been given in writing, and it supplies the new start date that OI-387 has recorded
+as missing for five consecutive sweeps.
+
+**The fallback is void, and both participants said so before the mail went out.**
+In the same 3 December exchange: Aurel Mrruku, _"il 15 non ci sono"_ and _"fino il
+18"_; Elena Spini, _"dioooo è vero"_, then _"alle brutte sistemiamo il 14/12, che ci
+sei"_. So the contingency for the 14th failing is the 14th, and 15 December went to
+the client regardless with no mitigation recorded. The only slack anyone offered was
+withdrawn in the same breath — _"posso lavorare anche nel weekend se la vedo male ma
+non dirlo per adesso"_, answered _"nono mai sia !!"_ — and is recorded as a staffing
+fact rather than a plan. Four working days remain, two of them not ROMI's: 7
+December lost to the ROMI ponte, 8 December Immacolata, 9 December the client's close.
+A Life365 internal review was also moved onto Monday 14 December 17:00-18:00.
+
+**The asset-state defect became a written commitment.** The same mail discloses it to
+the client and assigns it: _"con la migrazione di ordini e fatture, i biglietti
+pagati risulteranno 'Disponibile'. Dopo la migrazione faremo un aggiornamento
+massivo per portarli a 'Utilizzato', anche per avere una reportistica corretta"_,
+with ROMI named as owner in the next steps and the point placed first on a client
+meeting agenda for 9 December. ⚠ **This corrects the 2 December entry in this
+record**, which held that the cleanup had to run *before* the load: the migration is
+itself what creates the `Disponibile` assets, so _"dopo"_ is the correct order and
+the earlier concern was a mistaken inference. What survives is that the script still
+does not exist, there is still no count, and no day has been named for it between
+the 11th and Aurel Mrruku's leave on the 15th.
+
+**A new scenario arrived, worth about fifty tickets.** Customers who paid for an
+edition and then did not attend: _"la gestione è da definire, tra le ipotesi c'è il
+biglietto omaggio"_. ROMI promised a dedicated meeting and sent the invitation the
+same day — `[ROMI-PIENISSIMO] - Temi aperti biglietti`, Wednesday 9 December
+11:00-12:00 CET. The placement is awkward: a decision about fifty paying customers
+falls one day before the data freeze and three days before go-live, and the only
+ticket-creation mechanism in this system is an order load. The count has no stated
+derivation, and the credit-note object that might have served the remedy is unbuilt
+until mid-January.
+
+**Mid-January is now client-facing text** rather than a second-hand report —
+_"Iniziamo a lavorare su quanto concordato … Idealmente avrete questa parte da metà
+gennaio come condiviso"_ — though _"idealmente"_ survives into the client's copy and
+the internal _"entro il 10 di gennaio"_ has never been formally superseded.
+
+**The campaign record type was settled by the client and built the same day.** Aurel
+Mrruku declined to decide it on 3 December — _"non tocca noi a decidere. Si deve
+chiedere al cliente cosa vuole"_ — and it worked: the client confirmed record type
+`Marketing` that day, and on 4 December Anita Aga opened PR #133 adding
+`Campaign/recordTypes/Marketing.recordType-meta.xml`, the first commit by a person
+on this project since 27 November. It is unreviewed, unmerged and not deployed, and
+the client's confirmation reached the record only through Elena Spini.
+
+**Three findings concern production access and public pages.** The client's marketing
+team was discovered to have no Salesforce user at all, three days before adoption,
+and the gap was closed by granting admin — over Aurel Mrruku's written objection
+that _"admin ha i superpoteri ed è rischioso"_ and without answering either of the
+two questions he asked, the scope and the email address. Separately, a complete
+public lead-capture stack — a brand, two forms, two landing pages and a favicon — was
+published to the Pienissimo production org on 3 and 4 December, with nothing in any
+source requesting it and the marketing-consent defect of 5 November still open. And
+both of that stack's flows are active and failing: `Signup Form Training Flow` and
+`Form Richiesta Informazioni Pienissimo Flow` each fail at `Create_Lead` with
+`DUPLICATES_DETECTED`, so neither public form can create a Lead whose address
+already exists. Both failing interviews were started by the Tech Romi user, so they
+are most probably ROMI's own tests; the flows are live, so the defect is not
+theoretical.
+
+**The session that was supposed to de-risk all of this left no trace.** The 3
+December production demo and the 3 and 4 December training sessions produced no
+invitation — a fifth day — no Meet records mail, no Gemini notes, no Drive artefact,
+no training material, no message in the project channel and nothing in Fabrizio
+Mastracci's own DM, while the same recording pipeline worked for four other projects
+on the same two days and he had said he would record the session. This is absence of
+evidence rather than proof of cancellation, and two indirect traces suggest client
+contact did occur on the 3rd. But the first end-to-end run of the ticket lifecycle
+that anyone would ever have watched is unaccounted for, four working days before the
+client is expected to start using the platform.
+
+The requirement register stays at **v1.6** for a fourth consecutive run, and the gap
+has widened: a client-committed go-live now sits in front of six items with no
+requirement id and no acceptance criteria. The org was not opened, so `STATUS.md` and
+its Notion mirror stay stale, and five production facts in this window went
+unverified.

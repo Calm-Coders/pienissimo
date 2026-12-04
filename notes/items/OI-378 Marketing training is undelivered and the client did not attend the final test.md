@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
@@ -485,3 +485,57 @@ rather than 2.
 ROMI's training record against the 20 contractual hours; whether the 19/11 test
 pack was ever sent; an owner for the client-side test campaign; and the resolution
 of **Cristian** on the flow call.
+
+## 🔴 2026-12-03/04 - the two sessions left no trace of any kind
+
+**Both planned sessions have now passed and there is no evidence that either
+happened.** Swept for the window 2 December 22:00Z to 4 December 22:00Z:
+
+| Looked for | Result |
+| --- | --- |
+| **The invitations** | 🔴 **Never sent.** A **fifth** consecutive day. No `[PIENISSIMO]` or `[ROMI-PIENISSIMO]` training invitation exists in this mailbox |
+| **A Google Meet records mail** | 🔴 None for either session |
+| **Gemini notes** | 🔴 None |
+| **A Drive transcript, recording or folder** | 🔴 **Zero Pienissimo files modified in Drive in the entire window** |
+| **Training material** | 🔴 None created. The 2 December decision to recycle another client's guide produced no file |
+| **`#tproj-pienissimo`** | 🔴 0 messages — silent since 27 November, **seven days** |
+| **Fabrizio Mastracci's DM** | 🔴 0 messages in the window |
+| **Fathom** | 🔴 0 meetings, a **53rd** consecutive run |
+
+⚠ **The recording pipeline was demonstrably working on both days**, for other
+projects: Vision notes 3/12 11:16:30Z, a Zucchet transcript 3/12 15:42:18Z, a
+Vision recording and notes 4/12 10:51-11:34Z, interview notes 4/12 10:27Z. So the
+absence is specific to these sessions, not a tooling outage. ⚠ Fabrizio Mastracci
+said on 2 December that he would record the whole session.
+
+🔴 **This is absence of evidence, not proof that the sessions were cancelled** — and
+two indirect traces suggest contact of some kind did occur on 3 December:
+
+1. 🟢 **The client confirmed the Campaign record type** _"ieri"_ — Elena Spini, 4/12
+   09:18:21 ([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)).
+   Somebody spoke to them about campaigns on the 3rd.
+2. 🟢 **A public marketing form and landing page were published to production** at
+   16:30-16:47Z on 3 December
+   ([OI-398](OI-398%20A%20public%20marketing%20form%20and%20landing%20page%20were%20published%20in%20production.md)),
+   and a signup landing page followed on the 4th.
+
+⚠ **Neither establishes that the training was delivered**, and the second is
+unrequested work rather than training.
+
+### 🔴 What this leaves
+
+- **Whether the 10:30-11:30 production demo ran, and what happened**, is unknown.
+  It was the **first end-to-end run of the ticket lifecycle anyone would ever have
+  watched** ([the lifecycle risk](../risks/Risk%20-%20the%20ticket%20lifecycle%20has%20never%20run%20end%20to%20end.md)),
+  and if it ran, it ran unobserved and unrecorded.
+- **The test order, opportunity and asset** the demo would create in production
+  have no cleanup owner, and nothing records whether they exist.
+- 🔴 **The signup path for the training is broken.** `Signup Form Training Flow` is
+  active in production and fails on Lead creation
+  ([OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md)).
+- 🔴 **The client's marketing people had no user until the 4th**
+  ([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)),
+  which makes a delivered hands-on training on the 3rd hard to credit.
+- **Fabrizio Mastracci's scaletta** — a **fourteenth** window without it.
+- 🔴 **Adoption is 14 December** ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+  and the training that was supposed to precede it is unevidenced.

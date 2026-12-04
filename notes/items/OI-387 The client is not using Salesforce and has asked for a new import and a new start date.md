@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -234,3 +234,47 @@ no record.
 🔴 **Still owed:** the start date; the import's scope in writing; **an answer from
 the client on why they never adopted it**; and the perimeter conversation Elena
 Spini set herself.
+
+## 🟢🔑 2026-12-04 - the start date exists: Monday 14 December
+
+**After five days in which "the new start date does not exist" was the standing
+finding of every sweep, it exists, it is in writing, and the client has it.**
+
+From Elena Spini's mail to Pienissimo, **4 December 09:02:41Z**
+(`[ROMI-PIENISSIMO] - Pianificazione migrazione e next step`):
+
+> _"**Lunedì 14/12: obiettivo go-live, tutti operativi su Salesforce.**"_
+
+with a stated fallback of **Tuesday 15/12** and, the day before,
+_"nel pomeriggio vi diciamo se i tutor possono lavorare su Salesforce da lunedì"_.
+
+🟢 **The ask this note has carried since 25 November is therefore answered in both
+halves**: the new import has a date (10-11 December) and the new start date is 14
+December. The sequence Elena Spini described after the 30 November call — migrate,
+then adopt, then the scadenziario release — is now calendared end to end.
+
+🔴 **What has not changed is the reason this note exists.** Nothing in this window
+records anyone asking the client **why** they never used the platform. That is now
+a **seventh** day. The evidence has only accumulated:
+
+- **The client confirmed a campaign record type on 3 December** rather than ROMI
+  specifying it — Elena Spini, 4/12 09:18:21: _"ieri hanno confermato il rt per le
+  campaign 'Marketing' **perchè le usano per farci le cose loro**"_
+  ([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)).
+- 🔴 **Their marketing team has no Salesforce user at all**, discovered on 3
+  December, three days before adoption
+  ([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)).
+  ⚠ **An organisation whose marketing staff have never had a login cannot have
+  declined to adopt the platform; they could not reach it.** This is the most
+  concrete explanation the record has yet produced, and it is still an inference —
+  nobody has asked them.
+- 🔴 **The training that was to precede adoption left no trace on 3 or 4 December**
+  ([OI-378](OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)).
+
+⚠ **So adoption is scheduled for 14 December with the training unevidenced, the
+marketing users created only on the 4th, and the first end-to-end lifecycle run
+still unobserved** ([the lifecycle risk](../risks/Risk%20-%20the%20ticket%20lifecycle%20has%20never%20run%20end%20to%20end.md)).
+
+🔴 **Still owed:** the scope statement for the re-migration, open since 25
+November; the client's written acceptance of 14 December; and the question nobody
+has put to them.

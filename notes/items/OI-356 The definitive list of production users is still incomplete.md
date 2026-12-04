@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-11-10
-updated: 2026-11-12
+updated: 2026-12-04
 depends_on: [OI-341]
 blocks: [go-live]
 severity: gating
@@ -76,3 +76,21 @@ fare tra settimana prossima**"_ — i.e. after the 16 November start →
   ([OI-300](OI-300%20Tutor%20training%20and%20tutor%20test%20access%20are%20unplanned.md)) — ⚠ still
   unevidenced for anyone but Fabrizio Paganelli, and those are **UAT** users; no
   production user exists for any tutor.
+
+## 🔴 2026-12-03 - the missing list cost a day and ended in an admin grant
+
+**The consequence arrived in the clearest possible form.** Asked to prepare a
+marketing user, Fabrizio Mastracci could not determine who already had access —
+**3 December 16:14:12 CET**:
+
+> _"Quale è il loro user o quello che avete creato per Matteo Sabatino etc? **Io non
+> posso saperlo**"_
+
+🔴 **It then emerged that the client's marketing team had no user at all**, and the
+question was resolved the next day by granting **admin**
+([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)).
+
+⚠ **This note is the upstream cause.** Without a written production user list by
+role, each access question is answered from memory or by over-granting. 🔴 **Four
+days before go-live** ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+the list still does not exist.

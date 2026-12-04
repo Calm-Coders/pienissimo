@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini
 org: ROMI
 raised: 2026-11-30
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-353, OI-388]
 blocks: [go-live]
 severity: high
@@ -150,3 +150,55 @@ Disponibile assets were never mentioned on it — but in the same one-to-one DM,
 
 **Status stays `open`** — a recollected plan with no script, no count and no date
 is not a resolution.
+
+## 🟢 2026-12-04 - the remedy is now a written commitment to the client
+
+**It left the realm of two people's recollection and became a deliverable.** From
+Elena Spini's migration mail to Pienissimo, **4 December 09:02:41Z**, under
+_BIGLIETTI_:
+
+> _"**Eventi passati:** con la migrazione di ordini e fatture, i biglietti pagati
+> risulteranno **"Disponibile"**. **Dopo la migrazione faremo un aggiornamento
+> massivo per portarli a "Utilizzato"**, anche per avere una reportistica
+> corretta."_
+
+and in the same mail's _PROSSIMI PASSI_, assigned: **ROMI** — _"aggiornamento dei
+biglietti passati dopo la migrazione"_.
+
+🟢 **Three things improve at once.** The defect is now disclosed to the client in
+writing rather than discovered by them; the remedy has an owner; and a reason is
+given that nobody had stated before — _"per avere una reportistica corretta"_.
+
+🟢 **It is also on the agenda of a client meeting**: the first ODG item of
+`[ROMI-PIENISSIMO] - Temi aperti biglietti`, **Wednesday 9 December 11:00-12:00
+CET** (invitation 4/12 15:21:55Z), alongside
+[OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md).
+
+### ⚠ Correction - the sequencing recorded on 2 December was wrong
+
+The 2 December entry above states that the script _"still has to run before the
+re-migration, not after"_. **The 4 December mail makes clear that it cannot.** The
+migration of orders and invoices is itself what creates the paid tickets in the
+`Disponibile` state — _"con la migrazione di ordini e fatture, i biglietti pagati
+risulteranno 'Disponibile'"_. A cleanup run before the load would have nothing to
+correct, and the load would recreate the condition.
+
+🟢 **So "dopo la migrazione" is the correct order**, and the concern recorded on 2
+December was a mistaken inference, not a gap in ROMI's plan. **Later evidence wins:
+2 December is superseded by 4 December on this point.** What remains true from the
+earlier entry is that the cleanup is **unwritten**, and it now has a date it must
+be ready for.
+
+### 🔴 What is still owed
+
+- **The script.** Still no commit, no branch, no file — in a window that produced
+  one human commit on an unrelated object.
+- **A count.** _"circa 50"_ exists for
+  [OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md)
+  but no figure has ever been given for this population.
+- **A slot.** The migration finishes **11 December** and go-live is **14 December**
+  ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+  so the mass update has to land in a weekend, and 🔴 **Aurel Mrruku is on leave from
+  the 15th**. Nothing in the mail or the DMs names the day it runs.
+- **Its interaction with [OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)** —
+  unchanged, and still the thing that lets the backdating be reverted.

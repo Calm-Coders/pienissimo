@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini, Fabrizio Paganelli, Rebecca Marmo
 org: both
 raised: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-04
 depends_on: [OI-356]
 blocks: [go-live]
 severity: gating
@@ -86,3 +86,20 @@ recovered ([OI-356](OI-356%20The%20definitive%20list%20of%20production%20users%2
   and was unsure it had ever been done: _"penso che Fabrizio nostro gli ha gia
   spiegato come popolare questi campi, o non ha ancora fatto"_ → Elena Spini:
   _"l'ha visto all'inizio, ma lo dovremmo rifare."_
+
+## 🔴 2026-12-04 - the missing profile was filled with admin
+
+**The gap this note describes was closed the wrong way.** With no marketing profile
+to assign, the client's marketing user was given **admin** — Elena Spini, 4
+December 16:12:26 CET: _"gli abbiamo dato l'admin perchè deve fare anche le cose di
+WhatsApp"_ — over Aurel Mrruku's written objection that _"admin ha i superpoteri ed
+è rischioso"_
+([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)).
+
+🔴 **So this is no longer a documentation gap, it is a live over-grant in
+production**, and building the profile is now the remediation for an access
+decision already taken rather than preparation for one.
+
+⚠ One commit in this window touches permissions — `Full_Permission.permissionset`
+in [PR #133](https://github.com/Calm-Coders/pienissimo/pull/133), +4 lines, for the
+Campaign `Marketing` record type. **No marketing profile was created.**

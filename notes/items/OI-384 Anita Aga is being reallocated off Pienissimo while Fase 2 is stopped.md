@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Davide Losco
 org: ROMI
 raised: 2026-11-24
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-376]
 blocks: [fase-2]
 severity: high
@@ -237,3 +237,26 @@ in the same DM thread with Aurel Mrruku (`D0BKK1D5GF9`):
    ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)) —
    resting on a developer who is formally on another project, and a technical lead
    who is **away 15-18 December**.
+
+## 🟡 2026-12-04 - she is still on both, and Pienissimo got the smaller half
+
+**The contradiction continues to resolve the expensive way.** In this window Anita
+Aga produced **the only human commit on this project since 27 November** —
+`ece9a3e`, [PR #133](https://github.com/Calm-Coders/pienissimo/pull/133), the
+Campaign `Marketing` record type, 4/12 17:04Z
+([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)).
+
+🟡 **And on the same day she was working the other project** — her DM traffic of 4
+December is about another project's branch and a VF1 approval, and she reported
+missing a group tag sent to her on 3 December. 🔴 **Her outstanding Pienissimo task,
+the production edition-mapping restore
+([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)),
+is two days overdue and unconfirmed.**
+
+🔴 **Nothing formal has changed.** No reallocation notice, no capacity statement, no
+reply in the escalation thread Aurel Mrruku named himself. ⚠ And the exposure has
+grown: a **14 December go-live**
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md))
+and a **mid-January scadenziario build** she was named for
+([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md))
+now sit either side of Aurel Mrruku's 15-18 December leave.

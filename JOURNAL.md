@@ -10,6 +10,79 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-04 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (4 queries), Slack (6 conversations + 2 threads + 2 searches
+  + the canvas), Drive (2 queries), Fathom, git and GitHub from watermark
+  **2026-12-02T22:00Z**, **two days**. **No meeting was drilled — none arrived.**
+  ⚠ **Discovered that the 3 December nightly run's work was lost**: its Slack report
+  (`C0BQD34LLF4`, 03/12 22:03:28Z) says it committed `b6158f5` locally and the push
+  to `DevMain` was blocked, and the container was then reclaimed — no 03/12 trace
+  note exists and `DevMain` stood at `72641fa`. **This window covers 3 December in
+  full**, so that run's findings were re-swept from the sources and folded in here,
+  and 🔑 **its `OI-397`/`OI-398` id allocations were honoured, not reused**, because
+  both facts are still live and both numbers had already been quoted to four people.
+- **State:** 🔑 **The project has a go-live date again — Monday 14 December — and it
+  is in writing to the client.** ROMI's 8-11/12 proposal was **rejected seventeen
+  hours after it was agreed** (Elena Spini, DM 3/12 09:46:35, _"bocciato, il nostro
+  piano di migrazione"_); ⚠ **who rejected it and where is not stated**, and no
+  invitation, recording or notes exist for Fabrizio Paganelli's 3/12 migration
+  meeting. 🟢 The reason dissolves the 8/12 holiday clash — _"hanno bisogno del 9 per
+  chiudere"_. The replacement was mailed to the client **4/12 09:02:41Z**: exports
+  **10/12** by 11:00 (12:00 max, accounts first and orders last), import and fixes
+  **11/12** with an afternoon verdict on the tutors, **14/12 go-live**, piano B
+  **15/12**, invoicing frozen 10-11/12, and a **full** export, not a delta (OI-392,
+  and it closes OI-387's five-day gap). 🔴 **The fallback is void and both said so
+  first** — _"il 15 non ci sono"_ / _"fino il 18"_ → _"dioooo è vero"_ → _"alle
+  brutte sistemiamo il 14/12, che ci sei"_ — and 15/12 went out anyway; the only
+  slack offered was withdrawn (_"… ma non dirlo per adesso"_ → _"nono mai sia !!"_).
+  🟢 **OI-390 is now a written client commitment** (_"dopo la migrazione faremo un
+  aggiornamento massivo per portarli a 'Utilizzato'"_, owned by ROMI, first on the
+  9/12 agenda) — ⚠ **and this corrects the 2 December entry**: the migration is what
+  *creates* the `Disponibile` assets, so _"dopo"_ is right and "must run before the
+  load" was a mistaken inference. 🔑 **New: ~50 tickets paid for a skipped edition**,
+  _"tra le ipotesi c'è il biglietto omaggio"_, with a client meeting **booked and
+  invited for 9/12 11:00-12:00** (OI-400). 🟢 **Mid-January is client-facing text**
+  (OI-388/389). 🟢 **OI-395 was answered by the client and built**: Aurel Mrruku
+  refused to decide it (_"non tocca noi a decidere"_), the client confirmed RT
+  **`Marketing`** on 3/12, and **PR #133 / `ece9a3e`** added it on 4/12 — **the first
+  human commit since 27/11**, 🔴 unreviewed and undeployed. 🔴 **The client's
+  marketing team had no Salesforce user at all and was given admin** over Aurel
+  Mrruku's written _"admin ha i superpoteri ed è rischioso"_, both his questions
+  unanswered (**OI-397**, new; OI-356, OI-363). 🔴 **A public marketing stack was
+  published to production** — brand, 2 forms, 2 landing pages, favicon, 3-4/12,
+  unrequested; 🟢 the org is now established as `Pienissimo srl` from the flow errors
+  (**OI-398**, new; OI-340). 🔴 **Both its lead flows are active and fail on
+  `DUPLICATES_DETECTED`**, the training signup path among them (**OI-399**, new).
+  🔴 **The 3/12 demo and both training sessions left no trace of any kind** — no
+  invitation (5th day), no recording, no notes, no Drive artefact, 0 channel messages
+  — while the pipeline worked for four other projects on the same days (OI-378, the
+  lifecycle risk). 🔴 **OI-394 still unconfirmed, two days late.** **5 new ids
+  (397-401), next free 402. 13 item notes + the lifecycle risk updated, no status
+  changes, no new meeting note. MAP, INDEX (673 → 679), both trackers (13 rows
+  bumped + 5 new each), both DEVELOPMENT-RECAPs, trace. Register untouched, v1.6.**
+- **Next:** **The 9th, 10th and 11th are the whole game.** Check (a) whether the
+  client **replied to the 4/12 migration mail** and accepted 10-11-14/12 — it invited
+  corrections and was unanswered when this ran, (b) what the **9/12 ticket meeting**
+  decided about the ~50 biglietti and OI-390, (c) whether the **export actually
+  arrived on the 10th** by 11:00-12:00, (d) whether **OI-394 was restored** — and the
+  trap still stands: the overlap rule refuses the re-add until the test edition is
+  retired or re-dated first, (e) whether **PR #133 was reviewed, merged and
+  deployed**, and (f) whether anyone **fixed the two failing public flows** or
+  answered OI-401. Also watch for a **mitigation of the 15/12 fallback**, which falls
+  inside Aurel Mrruku's leave, and for any trace at all of what happened on 3/12.
+- **Watch:** 🔴 **the register is v1.6 for a fourth consecutive run**, and a
+  client-committed go-live now sits in front of **six** unregistered items — OI-388,
+  OI-389, OI-395, OI-398, OI-400, OI-401. ⚠ **Do not re-raise OI-390's sequencing**:
+  "after the migration" is correct and is now the client-facing commitment.
+  ⚠ **Do not reallocate 397 or 398** — they were announced to the dev group by the
+  lost 03/12 run and are used here for those same facts. ⚠ A push failure in a
+  sandbox loses an entire night's work silently; if `git push` is refused, say so in
+  the Slack report as the headline, which is what the 03/12 run did and is how this
+  was recovered. ⚠ Pre-existing: `JOURNAL.md` holds **191** entries against the
+  protocol's twenty — the archive to `notes/sessions/` has never been run, and was
+  not run here either.
+
 ## 2026-12-02 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (5 queries), Slack (7 conversations + 5 searches + a thread

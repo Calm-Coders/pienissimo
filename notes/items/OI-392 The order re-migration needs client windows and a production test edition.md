@@ -6,8 +6,8 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-12-02
-depends_on: [OI-353, OI-387, OI-390]
+updated: 2026-12-04
+depends_on: [OI-353, OI-387, OI-390, OI-394]
 blocks: [go-live, fase-1-closure]
 severity: gating
 uncertain: the client has still supplied no slots. ROMI now has its own proposed window (8-11 December), agreed internally on 2 December and due to be put to Fabrizio Paganelli on 3 December - it is a ROMI proposal, not an agreed date, and the client has not seen it in writing. Whether the re-migration replaces or supplements the 13 November load, and how existing Salesforce records reconcile against it, is still not stated anywhere - the gap OI-387 opened
@@ -239,3 +239,98 @@ loads orders that resolve their edition by product and date.
 - 🔴 **[OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)
   backdating re-applied** before the load. Unscheduled.
 - **A new start date**, which by ROMI's own sequence follows this.
+
+## 🔑 2026-12-03/04 - the plan was rejected, replaced, and put to the client in writing
+
+**The 8-11 December proposal lasted seventeen hours.** Elena Spini, ROMI DM
+`D0B5QHS2T7H`, **3 December 09:46:35 CET**:
+
+> **_"bocciato, il nostro piano di migrazione"_**
+
+⚠ **The message does not say who rejected it or in what forum.** Fabrizio
+Paganelli's 3 December migration meeting is the obvious occasion, and the
+replacement dates are the client's constraints, but **no invitation, recording,
+notes document or mail for that meeting exists in any source this account can
+reach** — the only artefact of it is this DM.
+
+🟢 **The reason is given, and it dissolves the public-holiday problem**, 09:47:07:
+_"hanno bisogno del 9 per chiudere"_. The client needs 9 December for its own
+month-end close, so the data cannot be ready on the 8th — which was both a public
+holiday and the old deadline.
+
+### The replacement, as agreed in the DM
+
+Written the same minute, **09:46:51**:
+
+> _"**Entro il 10/12 ore 11-12 export da Fabrizio** · Entro l'11/12 termine la
+> migrazione · **Obiettivo 14/12 LIVE**, se dovesse andare qualcosa storto 15/12"_
+
+then pulled earlier at **09:51:39**: _"**Entro il 10/12 ore 10-11 export da
+Fabrizio --- anticipiamo**"_.
+
+### 🔑 What the client was actually sent
+
+Elena Spini's mail `[ROMI-PIENISSIMO] - Pianificazione migrazione e next step`,
+**4 December 09:02:41Z**, to Daniela Morgese, Sabatino Rinaldi, Fabrizio Paganelli,
+Matteo Distaso and the amministrazione mailbox, cc Angelo Pastorelli, Aurel Mrruku
+and Fabrizio Mastracci — _"se qualcosa non vi torna, rispondete a questa mail"_:
+
+| Date | Commitment |
+| --- | --- |
+| **Thu 10/12** | the client sends the exports, _"idealmente entro le 11:00 e al massimo entro le 12:00 (salvo imprevisti)"_, in batches — _"prima account e anagrafiche, per ultimi gli ordini"_ |
+| **Fri 11/12** | ROMI completes the import and fixes problems; **in the afternoon ROMI says whether the tutors can work in Salesforce from Monday** |
+| **Mon 14/12** | **_"obiettivo go-live, tutti operativi su Salesforce"_** |
+| **Piano B** | if something fails, the 14th is used to close and go-live moves to **Tue 15/12** |
+| **Invoicing** | **frozen 10 and 11/12**, and the 14th as well under piano B |
+| **Data** | the **full** export again, _"come fatto in precedenza"_ — so **not** a delta |
+
+🟢 **This is the first migration plan the client has ever been given in writing**,
+and it supersedes the 8 / 9-10 / 11 proposal recorded above entirely. 🟢 It also
+settles the delta question against the delta: a full reload.
+
+### 🔴 The fallback is void, and both of them said so before the mail went out
+
+| Time (3/12 CET) | |
+| --- | --- |
+| 09:47:19 | _Aurel Mrruku:_ _"e se io non riesco ?"_ |
+| 09:47:30 | _Elena Spini:_ _"se dovesse andare qualcosa storto 15/12"_ |
+| **09:47:41** | _Aurel Mrruku:_ **_"il 15 non ci sono"_** |
+| **09:47:51** | _Aurel Mrruku:_ **_"fino il 18"_** |
+| 09:48:07 | _Elena Spini:_ _"dioooo è vero"_ |
+| 09:52:28 | _Elena Spini:_ _"alle brutte sistemiamo il 14/12"_ · 09:52:31 _"che ci sei"_ |
+
+🔴 **So the contingency for the 14th failing is the 14th**, and **15/12 went to the
+client anyway in the 4 December mail** with no mitigation recorded anywhere.
+Aurel Mrruku's leave of **15-18 December** was confirmed on this very exchange.
+
+⚠ **The only slack anyone offered was withdrawn.** Aurel Mrruku, 09:52:54:
+_"posso lavorare anche nel weekend se la vedo male **ma non dirlo per adesso**"_;
+Elena Spini, 09:53:05: _"nono mai sia !!"_. **Recorded as a staffing fact, not as a
+plan.**
+
+### 🔴 Four working days, and two of them are not ROMI's
+
+5-6 December weekend · **7 December** ROMI company-wide weekly planning cancelled
+(Gianpaolo Motta, 3/12 12:04:55Z) · **8 December** Immacolata, a public holiday on
+both sides · **9 December** the client's close, plus the new ticket meeting
+([OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md))
+· **10 December** export · **11 December** migration due.
+
+⚠ **A cross-project collision on go-live day:** a `[ROMI-LIFE365] - Update Interno`
+was moved to **Monday 14 December 17:00-18:00** (invitation 4/12 15:57:44Z) — the
+same day as _"obiettivo go-live, tutti operativi su Salesforce"_.
+
+### 🔴 Still owed after this window
+
+- **The client's acceptance.** The mail invited corrections and **no reply had
+  arrived when this sweep ran** — though it was sent the same day, so this is not
+  yet silence.
+- **A mitigation for 15/12**, or a different fallback date.
+- **The scope statement**, open since 25 November.
+- 🔴 **[OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)
+  backdating re-applied** before the 11 December load. Still unscheduled, and now
+  four working days out.
+- 🔴 **[OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)
+  restored and the test edition retired or re-dated**, before a load whose orders
+  resolve their edition by product and date.
+- **A test bundle**, still never created or discussed.

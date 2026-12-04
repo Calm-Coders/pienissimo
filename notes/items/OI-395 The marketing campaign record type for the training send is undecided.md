@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-378, OI-393]
 blocks: [OI-378]
 severity: high
@@ -86,3 +86,75 @@ said he would record the whole session.
 🔴 **The training is the second named ground of the PEC.** A session that stalls on
 an unanswered configuration question is the specific failure the record already
 carries twice.
+
+## 🟢 2026-12-03/04 - answered by the client, and built
+
+**The question was never answered by ROMI. It was escalated to the client, who
+settled it, and then it was built.**
+
+### Aurel Mrruku refused to decide it
+
+Marketing group DM, **3 December**, fifty-five minutes before the 10:30 session:
+
+> _Elena Spini 08:57:10:_ _"con Fabri pensavamo se lato MKT dovessero aver bisogno
+> di campagne diverse da Evento ed Edizione, **ha senso creare un RT Campagne MKT**?
+> ovviamente oggi Fabrizio ne capirà di più su cosa ci vorranno fare"_
+>
+> _Elena Spini 08:57:33:_ _"però penso che forse sia meglio **separarle dalle
+> logiche dei biglietti** ecc"_
+>
+> _Aurel Mrruku 09:35:52:_ **_"ho fatto anche io un ragionamento con Fabrizio ma non
+> tocca noi a decidere. Si deve chiedere al cliente cosa vuole"_**
+>
+> _Elena Spini 09:42:42:_ _"sisi infatti mi torna, **serve capire prima con loro**"_
+
+🟢 **That was the right call and it worked within the day** — which is worth
+recording against
+[OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md),
+where ROMI deciding on the client's behalf is the recurring failure mode.
+
+### 🟢 The client's answer
+
+Elena Spini, **4 December 09:18:21 CET**:
+
+> _"**ieri hanno confermato il rt per le campaign "Marketing"** perchè le usano per
+> farci le cose loro boh"_
+
+So the record type is **`Marketing`**, confirmed by Pienissimo on **3 December**.
+⚠ **Second-hand and undated within the day**: the confirmation reached the record
+only through Elena Spini, and no mail, message or minute of the client saying it
+exists in any source read. ⚠ It is also **not** the `RT Campagne MKT` Elena Spini
+floated, nor the _edizione_-plus-parent-_evento_ rule Aurel Mrruku gave on 2
+December — it is a third, separate record type.
+
+### 🟢 And it was built the same day
+
+[PR #133](https://github.com/Calm-Coders/pienissimo/pull/133), opened **4 December
+17:04:56Z** by Anita Aga from `DevAnitaMarketingUser` into `DevMain`, one commit
+`ece9a3e` at 17:04:15Z, _"Marketing record type in Campaign"_:
+
+| File | Change |
+| --- | --- |
+| `force-app/main/default/objects/Campaign/recordTypes/Marketing.recordType-meta.xml` | **added**, +6 |
+| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml` | modified, +4 |
+
+🟢 **The first commit by a person on this project since 27 November.** Mergeable,
+state `clean`.
+
+🔴 **It is unreviewed.** No review, no comment, and it is still open. ⚠ And nothing
+records it being deployed to production, where the campaigns are actually being
+created — so the record type the client confirmed may exist in source and not in
+the org they use.
+
+### 🔴 What is still owed
+
+- **A review and a merge** of PR #133, then a deployment decision.
+- **What the record type is for.** _"le usano per farci le cose loro"_ is not a
+  specification: no page layout, no required fields, no relationship rule, and no
+  statement of whether the _edizione_-to-parent-_evento_ rule applies to it.
+- **A requirement id.** A new Campaign record type agreed with the client has no
+  entry in the register.
+- ⚠ **Whether the 3 December session it was asked for actually happened** —
+  [OI-378](OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)
+  found no trace of it. The client confirming a record type _"ieri"_ is the best
+  evidence that contact of some kind took place.

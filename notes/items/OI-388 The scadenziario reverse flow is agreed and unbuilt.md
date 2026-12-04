@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Fabrizio Paganelli, Daniela Morgese
 org: both
 raised: 2026-11-30
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-380, OI-387]
 blocks: [fase-1-closure]
 severity: high
@@ -172,3 +172,32 @@ internal planning call nor the mail is scheduled**, and 🔴 **Aurel Mrruku is a
 🔴 **Still no requirement id, no acceptance criteria and no entry in either prose
 document** — now with a client-confirmed delivery date attached. The register stays
 **v1.6**.
+
+## 🟢 2026-12-04 - mid-January is now in writing to the client
+
+**The commitment moved from second-hand report to client-facing text.** Elena
+Spini's mail of **4 December 09:02:41Z**, under _SCADENZIARIO E NOTE DI CREDITO_:
+
+> _"Iniziamo a lavorare su quanto concordato (vedi recap del 30/11); per eventuali
+> dubbi ci sentiamo. **Idealmente avrete questa parte da metà gennaio come
+> condiviso.**"_
+
+🟢 **Two things change.** The date no longer rests on Elena Spini relaying Angelo
+Pastorelli relaying Daniela Morgese — it is in a mail the client can hold ROMI to.
+And _"iniziamo a lavorare"_ is the first statement that the build has started.
+
+⚠ **"Idealmente" survives into the client-facing text**, so what the client has is
+still a soft date. And it continues to loosen the 30 November internal position of
+_"entro il 10 di gennaio"_, which nothing has formally superseded — the Fase 2 deck
+and the fifteen-day estimate are still built on the 10th
+([OI-386](OI-386%20The%20residual%20Fase%201%20list%20omits%20the%20scadenziario%20and%20the%20credit%20notes.md)).
+
+🔴 **Still no requirement id, no acceptance criteria and no entry in either prose
+document** — now for a **fourth** consecutive sweep, against a date the client has
+in writing. 🔴 **And no code**: this window produced one human commit, on the
+Campaign record type, not on this.
+
+⚠ **The fifteen days land in a calendar that has lost most of December**: the
+migration takes 10-11 December, go-live is the 14th, and Aurel Mrruku is on leave
+15-18 December
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).

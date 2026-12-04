@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku, Elena Spini
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-04
 depends_on: [OI-393]
 blocks: []
 severity: high
@@ -87,3 +87,39 @@ morning, and he sent her a VFL1 Jira link at 15:29 the same afternoon.
 - ⚠ **Whether the test order, opportunity and asset created on 3 December are
   cleaned up too.** The call planned to create them in production and never
   discussed removing them.
+
+## 🔴 2026-12-03/04 - still unconfirmed, two days after it was due
+
+**_"neser"_ was 3 December. Nothing confirms the restore happened.**
+
+Anita Aga's DM carried **four messages** in this window — 4 December 09:21:59,
+09:22:30, 11:03:09 and 11:19:19 CET — and **none of them is about Pienissimo**. Two
+concern another project's branch; one is _"Mgjes besoj se nuk jam te grupi qe me ke
+bere tag dje se nuk me ka ardh mesazhi"_ — she had **not received a group tag sent
+to her on 3 December**, which is a plausible delivery failure on an instruction
+given in chat, though it does not say the tag was this one.
+
+🔴 **No acknowledgement of the restore exists in any source read**: not in her DM,
+not in `#tproj-pienissimo` (0 messages), not in the marketing group DM, not in mail.
+⚠ **This is absence of a confirmation, not proof it did not run** — the sweep does
+not open the org.
+
+🟢 **Her only recorded Pienissimo output in the window is unrelated**: commit
+`ece9a3e` and [PR #133](https://github.com/Calm-Coders/pienissimo/pull/133), the
+Campaign `Marketing` record type, 4/12 17:04Z
+([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)).
+
+### 🔴 Why the deadline has hardened
+
+The migration window moved and shortened
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)):
+the client's full export arrives **10 December**, the load runs **11 December**, and
+go-live is **14 December**. That load resolves each order's edition from **product +
+date** — the exact rule that refused the mapping three times on 2 December
+([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md)).
+
+🔴 **So an unmapped live product is now a defect inside a dated production load**,
+and the trap recorded on 2 December still stands and is still unacknowledged by
+anyone: **the re-add will be refused while the test edition's dates still cover the
+product**, so the test edition has to be retired or re-dated first. ⚠ **Nobody has
+said that to Anita Aga**, and no verification step was ever asked of her.

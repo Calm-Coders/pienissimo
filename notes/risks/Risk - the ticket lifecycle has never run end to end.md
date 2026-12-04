@@ -6,7 +6,7 @@ severity: high
 owner: ROMI
 org: ROMI
 raised: 2026-08-03
-updated: 2026-12-02
+updated: 2026-12-04
 source: meetings/open-items.md org verification 2026-08-03
 also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
 ---
@@ -113,3 +113,31 @@ constraint nobody had documented
 ([OI-393](../items/OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md))
 and left a live product unmapped in production
 ([OI-394](../items/OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)).
+
+## 🔴 2026-12-04 - the rehearsal is unaccounted for, and go-live is 14 December
+
+**The 3 December 10:30-11:30 CET session was to be the first time anyone watched the
+full lifecycle run. There is no record that it happened.** No invitation, no Meet
+records mail, no Gemini notes, no Drive artefact, no message in the project channel
+and nothing in Fabrizio Mastracci's own DM
+([OI-378](../items/OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)).
+⚠ **Absence of evidence, not a cancellation** — and he had said he would record it.
+
+🔴 **The risk is therefore unchanged while its deadline has moved forward.** Adoption
+is now **Monday 14 December**, with the order re-migration on **10-11 December**
+([OI-392](../items/OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+So the chain account → order census → order → asset → event — which Aurel Mrruku
+confirmed has **no test seam**, because every step is mandatory — goes into
+production use **still unobserved**.
+
+🔴 **Two new production defects now sit on the same path:**
+
+- a live product **unmapped from its edition** and unrestored
+  ([OI-394](../items/OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)),
+  against a load that resolves editions by product and date;
+- both **public lead-capture flows failing** on Lead creation
+  ([OI-399](../items/OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md)).
+
+🟢 Email dispatch remains allow-listed in production, so a failure still cannot
+reach the client's customers by mail. ⚠ **That protection does not extend to the new
+public landing pages**, which are reachable without a Salesforce login.

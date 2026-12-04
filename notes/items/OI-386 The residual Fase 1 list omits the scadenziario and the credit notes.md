@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Angelo Pastorelli, Fabrizio Paganelli, Sabatino Rinaldi
 org: both
 raised: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-04
 depends_on: [OI-380, OI-385, OI-375]
 blocks: [fase-1-closure]
 severity: gating
@@ -197,3 +197,23 @@ list rather than all outstanding work; **not stated**.
 or will be sent to the client in its present state; who agreed that the note di
 credito belong in April, which the deck asserts _"in accordo con voi"_ and no
 source corroborates - and which the 30 November call implicitly contradicts.
+
+## 🔴 2026-12-04 - untouched an eighth day, and now wrong about go-live too
+
+`Pienissimo_Offerta_Fase_2_V_4.1.pptx` was **last modified 26 November 11:42:08Z**.
+A Drive sweep for every Pienissimo-titled file found **nothing modified since 2
+December**, so the deck is unchanged an **eighth** day.
+
+🔴 **It is now inconsistent in a second way.** Besides omitting the scadenziario and
+the credit notes, it predates:
+
+- **mid-January**, now stated to the client in writing
+  ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md),
+  [OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md)), which
+  loosened the internal _"entro il 10 di gennaio"_ the estimate was built on;
+- **the 14 December go-live** and the 10-11 December migration
+  ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+  neither of which existed when the deck was last saved.
+
+⚠ **So the one document the client has about Fase 2 now disagrees with the project's
+two firmest dates**, and nothing records a decision to correct it or to withdraw it.

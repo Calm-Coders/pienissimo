@@ -11063,3 +11063,125 @@ una data di consegna confermata dal cliente e non hanno ancora alcun id di
 requisito ne criteri di accettazione, il che resta la singola lacuna piu grande di
 questo record. L'org non e stata aperta, quindi `STATUS.md` e il suo mirror Notion
 restano obsoleti.
+
+## Aggiornamento 04/12/2026 - il piano di migrazione e stato bocciato, e il go-live e il 14 dicembre per iscritto
+
+`requirements-check` notturno, watermark **2026-12-02T22:00Z**, **due giorni**.
+
+⚠ **Prima di tutto, una lacuna in questo registro.** Un'esecuzione notturna si e
+svolta il 3 dicembre e il suo risultato non e mai arrivato nel repository: ha fatto
+commit in locale come `b6158f5`, il push su `DevMain` e stato rifiutato e il
+container e stato dismesso. Non esiste alcuna nota di traccia del 03/12 e `DevMain`
+era fermo a `72641fa` all'apertura di questa esecuzione. **La finestra di questa
+esecuzione copre interamente il 3 dicembre**, quindi i suoi rilievi sono stati
+ricercati di nuovo alle fonti e consolidati qui, e le sue due assegnazioni di id —
+`OI-397` e `OI-398` — sono state **mantenute** anziche riutilizzate, perche entrambi
+i fatti sono ancora attuali ed entrambi i numeri erano gia stati comunicati al
+gruppo di sviluppo.
+
+**La proposta di migrazione di ROMI e durata diciassette ore.** Elena Spini, 3
+dicembre 09:46:35 CET: _"bocciato, il nostro piano di migrazione"_. ⚠ Chi l'abbia
+bocciata, e in quale sede, non e detto da nessuna parte — il meeting di migrazione
+del 3 dicembre chiesto da Fabrizio Paganelli e l'occasione piu probabile, ma non
+esiste alcun invito, alcuna registrazione e alcun documento di appunti in nessuna
+fonte raggiungibile. La motivazione fornita scioglie il nodo del giorno festivo che
+affliggeva il piano 8-11 dicembre: _"hanno bisogno del 9 per chiudere"_ — al cliente
+serve il 9 dicembre per la propria chiusura di mese.
+
+**Il piano sostitutivo e arrivato al cliente per iscritto la mattina dopo.** Mail di
+Elena Spini `[ROMI-PIENISSIMO] - Pianificazione migrazione e next step`, 4 dicembre
+09:02:41Z, a cinque destinatari Pienissimo con Angelo Pastorelli, Aurel Mrruku e
+Fabrizio Mastracci in copia: il cliente invia gli export **giovedi 10 dicembre**,
+idealmente entro le 11:00 e al massimo entro le 12:00, a scaglioni con account e
+anagrafiche per primi e ordini per ultimi; ROMI completa l'import e risolve i
+problemi **venerdi 11 dicembre** e comunica quel pomeriggio se i tutor possono
+lavorare su Salesforce da lunedi; **lunedi 14 dicembre** e _"obiettivo go-live, tutti
+operativi su Salesforce"_; in caso di problemi il 14 si usa per chiudere e il go-live
+slitta a **martedi 15 dicembre**; la fatturazione e ferma il 10 e l'11, e anche il 14
+nel caso del piano B; e i dati sono un export **completo**, _"come fatto in
+precedenza"_ — quindi non un delta. E il primo piano di migrazione mai consegnato al
+cliente per iscritto, e fornisce la nuova data di avvio che OI-387 registrava come
+mancante da cinque esecuzioni consecutive.
+
+**Il piano B e nullo, e lo hanno detto entrambi prima che la mail partisse.** Nello
+stesso scambio del 3 dicembre: Aurel Mrruku, _"il 15 non ci sono"_ e _"fino il 18"_;
+Elena Spini, _"dioooo e vero"_, poi _"alle brutte sistemiamo il 14/12, che ci sei"_.
+Quindi la contingenza per il fallimento del 14 e il 14 stesso, e il 15 dicembre e
+andato al cliente comunque, senza alcuna mitigazione registrata. L'unico margine
+offerto e stato ritirato nello stesso istante — _"posso lavorare anche nel weekend se
+la vedo male ma non dirlo per adesso"_, cui si risponde _"nono mai sia !!"_ — ed e
+registrato come dato di organico, non come piano. Restano quattro giorni lavorativi,
+due dei quali non sono di ROMI: il 7 dicembre perso per il ponte ROMI, l'8 dicembre
+Immacolata, il 9 dicembre la chiusura del cliente. Una revisione interna Life365 e
+stata inoltre spostata su lunedi 14 dicembre 17:00-18:00.
+
+**Il difetto sullo stato degli asset e diventato un impegno scritto.** La stessa mail
+lo comunica al cliente e lo assegna: _"con la migrazione di ordini e fatture, i
+biglietti pagati risulteranno 'Disponibile'. Dopo la migrazione faremo un
+aggiornamento massivo per portarli a 'Utilizzato', anche per avere una reportistica
+corretta"_, con ROMI indicata come owner nei prossimi passi e il punto messo per
+primo nell'ODG di un meeting con il cliente il 9 dicembre. ⚠ **Questo corregge la
+voce del 2 dicembre di questo registro**, secondo cui la bonifica doveva girare
+*prima* del carico: e la migrazione stessa a creare gli asset `Disponibile`, quindi
+_"dopo"_ e l'ordine corretto e la preoccupazione precedente era un'inferenza errata.
+Resta vero che lo script non esiste, che non c'e alcun conteggio e che nessun giorno
+e stato indicato per eseguirlo tra l'11 e l'assenza di Aurel Mrruku dal 15.
+
+**E arrivato uno scenario nuovo, per circa cinquanta biglietti.** Clienti che hanno
+pagato un'edizione e poi non l'hanno fruita: _"la gestione e da definire, tra le
+ipotesi c'e il biglietto omaggio"_. ROMI ha promesso un meeting dedicato e ha
+mandato l'invito lo stesso giorno — `[ROMI-PIENISSIMO] - Temi aperti biglietti`,
+mercoledi 9 dicembre 11:00-12:00 CET. La collocazione e scomoda: una decisione su
+cinquanta clienti paganti cade un giorno prima del fermo dati e tre giorni prima del
+go-live, e l'unico meccanismo di creazione biglietti in questo sistema e un carico
+ordini. Il numero non ha una derivazione dichiarata, e l'oggetto nota di credito che
+avrebbe potuto servire al rimedio e non costruito fino a metà gennaio.
+
+**Metà gennaio e ora testo rivolto al cliente** e non piu un riferito di seconda
+mano — _"Iniziamo a lavorare su quanto concordato … Idealmente avrete questa parte da
+metà gennaio come condiviso"_ — anche se _"idealmente"_ sopravvive nella copia del
+cliente e l'_"entro il 10 di gennaio"_ interno non e mai stato formalmente superato.
+
+**Il record type campagna e stato deciso dal cliente e realizzato lo stesso giorno.**
+Aurel Mrruku ha rifiutato di deciderlo il 3 dicembre — _"non tocca noi a decidere.
+Si deve chiedere al cliente cosa vuole"_ — e ha funzionato: il cliente ha confermato
+quel giorno il record type `Marketing`, e il 4 dicembre Anita Aga ha aperto la PR
+#133 che aggiunge `Campaign/recordTypes/Marketing.recordType-meta.xml`, il primo
+commit di una persona su questo progetto dal 27 novembre. Non e revisionata, non e
+integrata e non e deployata, e la conferma del cliente e arrivata nel registro solo
+tramite Elena Spini.
+
+**Tre rilievi riguardano gli accessi in produzione e le pagine pubbliche.** Si e
+scoperto che il team marketing del cliente non aveva alcuna utenza Salesforce, tre
+giorni prima dell'adozione, e la lacuna e stata colmata concedendo admin — contro
+l'obiezione scritta di Aurel Mrruku che _"admin ha i superpoteri ed e rischioso"_ e
+senza rispondere a nessuna delle due domande che aveva posto, il perimetro e
+l'indirizzo mail. Separatamente, uno stack completo di raccolta lead pubblica — un
+brand, due form, due landing page e una favicon — e stato pubblicato nell'org di
+produzione Pienissimo il 3 e 4 dicembre, senza che alcuna fonte lo avesse richiesto e
+con il difetto sul consenso marketing del 5 novembre ancora aperto. E i flussi di
+quello stack sono attivi e in errore: `Signup Form Training Flow` e `Form Richiesta
+Informazioni Pienissimo Flow` falliscono entrambi su `Create_Lead` con
+`DUPLICATES_DETECTED`, quindi nessuno dei due form pubblici puo creare un Lead il cui
+indirizzo sia gia presente. Entrambe le interviste in errore sono state avviate
+dall'utente Tech Romi, quindi con ogni probabilita sono test interni ROMI; i flussi
+sono attivi, quindi il difetto non e teorico.
+
+**La sessione che doveva ridurre tutti questi rischi non ha lasciato traccia.** La
+demo in produzione del 3 dicembre e le sessioni di formazione del 3 e 4 dicembre non
+hanno prodotto alcun invito — un quinto giorno — nessuna mail di meeting records,
+nessun appunto Gemini, nessun artefatto su Drive, nessun materiale formativo, nessun
+messaggio nel canale di progetto e nulla nel DM di Fabrizio Mastracci, mentre la
+stessa pipeline di registrazione ha funzionato per altri quattro progetti negli
+stessi due giorni e lui aveva detto che avrebbe registrato la sessione. Questa e
+assenza di prove, non prova di annullamento, e due tracce indirette suggeriscono che
+un contatto con il cliente il 3 ci sia stato. Ma la prima esecuzione end-to-end del
+ciclo di vita del biglietto che qualcuno avrebbe mai osservato resta non
+documentata, quattro giorni lavorativi prima che il cliente debba iniziare a usare
+la piattaforma.
+
+Il registro dei requisiti resta alla **v1.6** per la quarta esecuzione consecutiva, e
+la lacuna si e allargata: un go-live impegnato col cliente sta ora davanti a sei
+punti senza id di requisito e senza criteri di accettazione. L'org non e stata
+aperta, quindi `STATUS.md` e il suo mirror Notion restano obsoleti, e cinque fatti di
+produzione di questa finestra non sono stati verificati.

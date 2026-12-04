@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Elena Spini
 org: both
 raised: 2026-11-05
-updated: 2026-11-16
+updated: 2026-12-04
 depends_on: []
 blocks: []
 source: Slack C0C38JJ9D1T, 2026-11-05 17:26 CET thread
@@ -138,3 +138,20 @@ wider problem in
 🔴 **The owner of the question is leaving** — see
 [OI-357](OI-357%20The%20client%20commercial%20lead%20and%20the%20web%20counterpart%20are%20both%20leaving.md).
 Whether `profilazione` is the marketing consent is unanswered for a fourth window.
+
+## 🔴 2026-12-03/04 - two new public lead forms were published while this is open
+
+**The defect has been reproduced rather than fixed.** On 3 and 4 December a brand,
+two forms and two landing pages were published to the **Pienissimo production** org
+([OI-398](OI-398%20A%20public%20marketing%20form%20and%20landing%20page%20were%20published%20in%20production.md)):
+_Form Richiesta Informazioni Pienissimo_, _Landing Richiesta Informazioni
+Pienissimo_ and _Signup Form Pienissimo_.
+
+🔴 **Both of their flows create Leads** — the element is `Create_Lead` in each
+([OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md))
+— and **nothing in any source read says the marketing consent field was added to
+them**. ⚠ This is inference from the flow element names, not an inspection of the
+forms: the consent field may be present and merely unmentioned.
+
+🔴 **Open since 5 November**, and now attached to live public pages rather than to a
+plan.
