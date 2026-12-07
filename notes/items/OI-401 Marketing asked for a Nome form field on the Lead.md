@@ -6,12 +6,13 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku, Anita Aga
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-398]
 blocks: []
 severity: medium
 uncertain: no API name, no object-level detail beyond "sul lead", and no reason given for why marketing needs it. Nobody acknowledged the request in any source read, and it is not in the 4/12 commit or pull request
 source: Slack C0C38JJ9D1T 2026-12-04 12:43:53 CET
+also_source: Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z; Slack C0C38JJ9D1T 2026-12-07 14:40:07 CET
 ---
 
 # OI-401 - Marketing asked for a Nome form field on the Lead
@@ -52,4 +53,59 @@ Lead field in it.
 - **An acknowledgement and an owner.** The request is sitting unanswered in a DM.
 - **The API name and who populates it**, before it is created, so it does not become
   a second untracked field in production.
+- **A requirement id**, or an explicit decision that it is a minor admin change.
+
+## 🟢 2026-12-07 - it has a name, a purpose and an owner, and it is a client commitment
+
+**The request was not answered in the DM. It was escalated into the client-facing
+recap instead, where it acquired everything it was missing except a build.**
+
+### 🟢 The final name is Nome Form Origine
+
+Fabrizio Mastracci's recap mail to Pienissimo, **7/12 17:18:05Z**, second of three
+_"Punti da completare lato ROMI"_:
+
+> _"Creazione sul Lead del campo di testo **"Nome Form Origine"**. Il campo verrà
+> messo a disposizione del team di Pienissimo per **tracciare da quale form proviene
+> ogni record**: nei form che creerete in futuro andrà aggiunto come **campo
+> nascosto**, con il **valore preimpostato** che riterrete più utile per
+> identificare il form."_
+
+Elena Spini states the same in the marketing group DM, **7/12 14:40:07 CET**:
+_"campo text: "Nome Form Origine""_.
+
+| | 04/12 request | 07/12 client commitment |
+| --- | --- | --- |
+| Label | `Nome form` | **`Nome Form Origine`** |
+| Object | Lead | Lead |
+| Type | text, optional | text |
+| Purpose | **not given** | **form attribution** — which form each record came from |
+| Populated by | **not given** | **a hidden field on each form, with a preset value** |
+| Who sets the value | **not given** | **the client**, per form |
+| Status | unanswered | **a written ROMI commitment to the client** |
+
+🔑 **The inference the 4 December entry flagged was correct.** The field is for
+multi-form lead attribution, exactly as the connection to the two public forms
+([OI-398](OI-398%20A%20public%20marketing%20form%20and%20landing%20page%20were%20published%20in%20production.md))
+suggested — and now the mail says so, so it is no longer an inference.
+
+⚠ **The label changed between the two statements and nobody flagged it.** This note
+keeps its filename and id; the field to build is **`Nome Form Origine`**.
+
+### 🔴 What is still owed
+
+- 🔴 **It is still not built.** The only merge in this window, PR #133 / `0376c61`
+  (7/12 11:09:07Z), adds the Campaign record type and touches one permission set.
+  **There is no Lead field in it** — and the commitment to create it went to the
+  client six hours later.
+- **An API name and a field length**, still unstated. The client has been told to
+  add it as a hidden field with their own preset value, so **the API name is now a
+  client-facing integration contract**, not an internal detail.
+- **Whether the two existing public forms get it retrofitted.** Both are live and
+  neither sets it, so every Lead they create until then has an empty origin — and
+  both currently fail anyway
+  ([OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md)).
+- **An owner with a date.** Elena Spini's next-step list names _"Aurel – record
+  type per l'app marketing e campo "Nome form" sul lead"_ — so the owner is Aurel
+  Mrruku, with **no date**, in the week of the migration and before his leave.
 - **A requirement id**, or an explicit decision that it is a minor admin change.

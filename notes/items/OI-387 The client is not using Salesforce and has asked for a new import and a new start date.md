@@ -6,13 +6,13 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
 uncertain: Fabrizio Paganelli's request of 25 November is attested only inside Elena Spini's status post of 27/11 - no mail, message, document or recording carrying it was found in any source this account can reach, so its exact wording, channel and recipient are unknown. Nothing states what the new import covers, which data it moves, whether it replaces or adds to the 13 November migration, or whether it is Fase 1 or Fase 2. That the client still has working Zoho access past the 31 October contract expiry is an inference from "hanno continuato a lavorare su Zoho", not a stated fact
 source: Slack C0B5T3RB4FM 2026-11-27 17:00:00 CET
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0B5QHS2T7H 2026-12-02 16:12-16:49 CET
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0B5QHS2T7H 2026-12-02 16:12-16:49 CET; Slack C0B5T3RB4FM 2026-12-07 12:00 CET
 ---
 
 # OI-387 - The client is not using Salesforce and has asked for a new import and a new start date
@@ -278,3 +278,40 @@ still unobserved** ([the lifecycle risk](../risks/Risk%20-%20the%20ticket%20life
 🔴 **Still owed:** the scope statement for the re-migration, open since 25
 November; the client's written acceptance of 14 December; and the question nobody
 has put to them.
+
+## 🟡 2026-12-07 - the start date holds, the silence does not break, and nobody has asked why
+
+🟢 **The start date survived the week.** Elena Spini's weekly status, **7/12 12:00
+CET**, repeats it unchanged and unqualified: _"Obiettivo go-live lunedì 14/12, piano
+B martedì 15"_, _"go-live per gli utenti lunedì 14/12/2026 … da confermare l'11/12
+dopo l'import"_, and names the tutor verdict for the afternoon of the 11th. So the
+request this item records — a new import and a new start date — is **answered on
+both counts and still standing four working days out.**
+
+🔴 **The silence is the unanswered half.** Seventeen days with no inbound client
+mail of any kind. The 4 December migration mail explicitly invited corrections and
+has one message in its thread; the 7 December training recap is likewise unanswered.
+🔴 **So the client has not accepted 10-11-14 December in writing** — the dates were
+set in a meeting with Fabrizio Paganelli and Elisa Migliano on 3 December
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md))
+and confirmed by ROMI to the client, which is not the same as the client confirming
+them to ROMI.
+
+🔴 **Why the client never adopted the platform is still unasked — a tenth day.** The
+strongest answer on the record remains an access one: their marketing people had no
+user at all until 4 December
+([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)),
+and the definitive production user list has never been written
+([OI-356](OI-356%20The%20definitive%20list%20of%20production%20users%20is%20still%20incomplete.md)).
+⚠ **Nobody has put the question to Pienissimo**, and the 14 December plan assumes an
+adoption failure whose cause is undiagnosed.
+
+🟢 **Two things did move in the client's direction this week** and are worth
+recording against this item's pattern of ROMI deciding on the client's behalf: the
+campaign record type was referred to the client and answered by them
+([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)),
+and the marketing training was actually delivered and documented
+([OI-378](OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)).
+
+🟡 ROMI's remaining estimate rose to **20 days** on the same day
+([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)).

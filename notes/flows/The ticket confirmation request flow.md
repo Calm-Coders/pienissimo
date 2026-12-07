@@ -5,10 +5,11 @@ status: active
 owner: Fabrizio Mastracci
 org: ROMI
 raised: 2026-11-09
-updated: 2026-11-12
+updated: 2026-12-07
 depends_on: []
 blocks: []
 source: Slack C0C38JJ9D1T, 2026-11-09 16:41 CET
+also_source: Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z
 ---
 
 # The ticket confirmation request flow
@@ -177,3 +178,32 @@ Both must come off when the flows are reactivated.
 has been gating since 13 October on a query that cannot succeed. **It was not
 mentioned in this session either** — a second consecutive hour of work on this flow
 without it coming up.
+
+## 🟢 2026-12-07 - demonstrated to the client, and the sender changed
+
+**The design above was written from its author's description on 9 November. On
+3 December it was shown running in production to the client's own team**, per
+Fabrizio Mastracci's recap mail of **7/12 17:18:05Z**:
+
+> _"Sono stati mostrati **gli intervalli dei reminder configurabili sulla campagna
+> (fino a 15, il primo campo vuoto fa uscire il contatto)**, il pulsante
+> **"Rinuncia"** che interrompe i reminder e **le condizioni di uscita dal
+> flusso**."_
+
+🟢 **Three of the five documented exit conditions were confirmed by observation
+rather than by description** — the 15-mail ceiling, the empty-next-interval drop,
+and `Rinuncia`. ⚠ The other two (the ticket completed through the landing page, and
+the event date having passed) were not separately named.
+
+### 🔴 The sending identity changed
+
+> _"Come concordato in sessione, nei flussi **"Invio Richiesta conferma biglietto"**
+> e **"Invio Biglietto assegnato"** il mittente è stato cambiato da **Giuliano
+> Lanzetti** a **"Pienissimo Eventi" (info@mail.pienissimo.com)**."_
+
+🟢 Correct in substance — Giuliano Lanzetti is the client's commercial lead who
+resigned, so customer mail was going out over a departed employee's name. 🔴 **And
+there is no source copy**: `force-app/` holds no Flow metadata at all, so this
+change exists only in the org, with no diff, reviewer or rollback →
+[OI-402](../items/OI-402%20The%20ticket%20flow%20email%20sender%20was%20changed%20in%20production%20with%20no%20source%20copy.md).
+⚠ Which org it was made in is not stated.

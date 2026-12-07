@@ -6,13 +6,13 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-378, OI-393]
 blocks: [OI-378]
 severity: high
 uncertain: Fabrizio Mastracci asks two different questions in the same exchange - which Campaign record type to use for a marketing send, and whether an existing report type can be used to build the training campaign - and Aurel Mrruku answers the first and defers the second. Which of the two is actually unresolved is therefore not certain, and neither is whether Elena Spini answered off-platform. "report tipe" in the source is read as "report type"
 source: Slack D0C2EN890P7 2026-12-02 17:17:21-17:36:18 CET
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z; Slack C0C38JJ9D1T 2026-12-07 14:40:07 CET
 ---
 
 # OI-395 - The marketing campaign record type for the training send is undecided
@@ -158,3 +158,66 @@ the org they use.
   [OI-378](OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)
   found no trace of it. The client confirming a record type _"ieri"_ is the best
   evidence that contact of some kind took place.
+
+## 🟢 2026-12-07 - merged, and confirmed to the client in ROMI's own words
+
+### 🟢 PR #133 is merged
+
+Merged **7 December 11:09:07Z** by `aureliii` into `DevMain`, merge commit
+**`0376c61`**. 🔴 **With no review and no comment** — `reviews: 0`,
+`review_comments: 0`, `comments: 0` — three days open, then merged by the technical
+lead who is not the author. Two files, +10/-0:
+
+| File | Change |
+| --- | --- |
+| `force-app/main/default/objects/Campaign/recordTypes/Marketing.recordType-meta.xml` | added |
+| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml` | modified |
+
+🔴 **Still nothing records a deployment.** The record type exists in `DevMain`; the
+campaigns are being created in production, where the client's marketing team now
+has a user. **Source and org may differ and nothing has checked.**
+
+### 🟢 The decision is now first-hand, in a client-facing document
+
+The 4 December account was second-hand through Elena Spini. Fabrizio Mastracci's
+recap mail to Pienissimo, **7/12 17:18:05Z**, states it as an agreed outcome of the
+session itself:
+
+> _"Formazione Marketing, Modulo 1: … **Concordata la creazione di una tipologia di
+> campagna "Marketing", separata da Evento ed Edizione, per gli invii non legati ai
+> biglietti.**"_
+
+and lists it first under _"Punti da completare lato ROMI"_:
+
+> _"Creazione del record type "Marketing" sulle campagne, **come concordato il
+> 03/12**."_
+
+🟢 **So the record type has a purpose at last**, which _"le usano per farci le cose
+loro"_ did not give: **sends not tied to tickets**, deliberately separated from the
+`Evento` and `Edizione` campaign logic. ⚠ It is still not a specification — no
+layout, no fields, no statement about parent-campaign rules — but the *reason* is
+now written down and agreed with the client.
+
+### 🔴 Two constraints arrived after the merge
+
+Elena Spini, marketing group DM, **7/12 14:40:07 CET**, recapping the post-training
+requests:
+
+> _"record type per le campaign "Marketing" (**senza campi obbligatori** e
+> **visibili solo da app Marketing**)"_
+
+🔴 **Neither constraint was known when the metadata was written on 4 December, and
+nobody has checked the merged file against them.** "No required fields" is a layout
+and field-level question; "visible only from the Marketing app" is an app and
+profile/permission-set question that the `Full_Permission` change in this very PR
+may contradict. ⚠ **This session did not open the metadata or the org**, so whether
+PR #133 satisfies either constraint is unverified.
+
+### 🔴 What is still owed
+
+- **A verification that the merged record type meets both constraints**, and a fix
+  if not.
+- **A deployment to production**, with a date.
+- **A requirement id.** A new Campaign record type agreed with the client in a
+  recorded session, now merged, still has no entry in the register — **v1.6, a
+  fifth consecutive run.**

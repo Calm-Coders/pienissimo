@@ -2,13 +2,13 @@
 id: risk-ticket-lifecycle-unproven
 type: risk
 status: open
-severity: high
+severity: medium
 owner: ROMI
 org: ROMI
 raised: 2026-08-03
-updated: 2026-12-04
+updated: 2026-12-07
 source: meetings/open-items.md org verification 2026-08-03
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z
 ---
 
 # Risk - the ticket lifecycle has never run end to end
@@ -141,3 +141,59 @@ production use **still unobserved**.
 🟢 Email dispatch remains allow-listed in production, so a failure still cannot
 reach the client's customers by mail. ⚠ **That protection does not extend to the new
 public landing pages**, which are reachable without a Salesforce login.
+
+## 🟢 2026-12-07 - it ran, in production, and ROMI says it passed
+
+**The finding this risk is named for is superseded. The lifecycle has now run end
+to end.** Fabrizio Mastracci's recap mail to Pienissimo, **7 December 17:18:05Z**,
+reporting the session of 3 December:
+
+> _"Sessione "Flusso Finale MKT": **test end-to-end in produzione del flusso
+> biglietti** (opportunità, preventivo firmato con DocuSign, ordine, pagamento
+> della fattura, asset da "Ordinato" a "Disponibile", invio email di registrazione
+> all'evento), **con esito positivo**."_
+
+🔑 **That is the exact chain this risk has tracked since 3 August** — and it is the
+specific thing Fabrizio Mastracci said on 2 December had never been watched: the
+marketing leg joined to the sales leg in one unbroken run. It was watched, by the
+client, in production, and it worked.
+
+🟢 Elena Spini's weekly status, **7/12 12:00 CET**, corroborates it independently
+and from the other side of the room: _"il 3/12 abbiamo rivisto il flusso biglietti
+in PROD con il team del cliente: test dall'opportunità al biglietto, reminder
+configurabili (fino a 15) e template."_
+
+🟢 **The reminder contract held up under demonstration.** The cadence rules this
+record already carried from 9 November —
+[the ticket confirmation request flow](../flows/The%20ticket%20confirmation%20request%20flow.md):
+up to **15** mails, an empty next Wait Interval drops the contact, **Rinuncia**
+stops the chase — were shown working rather than described. **First time the
+documented design has been confirmed by observation rather than by its author.**
+
+## 🟡 Severity drops to medium. Why it is not closed
+
+- 🔴 **No artefact this account can open proves it.** The recording link in the
+  mail (`1Z-6f81AO_8cm3yqgDQI7--oDx-GNIaec`) returns **_"Requested entity was not
+  found"_** from Drive; the two *training* recordings are shared, the
+  **end-to-end one is not**. There is no transcript and no Gemini notes for any of
+  the three sessions. **The evidence is ROMI's own written account to the client —
+  strong, but single-sourced and unverifiable from here.**
+- ⚠ **It was one run, with one ticket.** Nothing states the volume, the edition,
+  the product or the account, and nothing was verified in the org — this session
+  is read-only on it.
+- 🔴 **The run left records in production that nobody owns**, three days before a
+  full data load →
+  [OI-403](../items/OI-403%20The%203%20December%20production%20test%20records%20have%20no%20cleanup%20owner%20before%20the%20load.md).
+- 🔴 **The two defects on the same path are unchanged.** A live product is still
+  unmapped from its edition
+  ([OI-394](../items/OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md),
+  now five days overdue) and both public lead flows still fail
+  ([OI-399](../items/OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md)).
+- ⚠ **The scan at the door is still untested.** The chain demonstrated ends at the
+  registration mail; check-in, QR validation and the no-show analytics the project
+  is justified by were not part of it and remain unobserved.
+- 🟢 Email dispatch is still allow-listed in production, and that gate comes off at
+  adoption on **14 December**.
+
+**What would close this risk:** an accessible recording or an org verification of
+the 3 December run, plus one observed check-in.

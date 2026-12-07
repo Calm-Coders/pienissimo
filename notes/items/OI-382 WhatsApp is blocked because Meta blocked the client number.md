@@ -6,12 +6,13 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Fabrizio Paganelli
 org: Pienissimo
 raised: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-07
 depends_on: []
 blocks: [fase-1-closure]
 severity: high
 uncertain: which number, when it was blocked, and on what grounds - the source is one line in a status post and names no number, no date and no Meta case reference
 source: Slack C0B5T3RB4FM 2026-11-20 19:00 CET
+also_source: Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z; Slack C0B5T3RB4FM 2026-12-07 12:00 CET
 ---
 
 # OI-382 - WhatsApp is blocked because Meta blocked the client number
@@ -92,3 +93,48 @@ it, and the deck may not have been sent.
 🔴 **The underlying facts are still unknown**: the number, the block date, Meta's
 stated reason, who at Pienissimo is handling it, and whether WhatsApp is
 contractually Fase 1 at all.
+
+## 🟡 2026-12-07 - restated as a verification, not a block, and it has an owner
+
+**Later evidence revises this item in two ways: the obstacle is described
+differently, and for the first time somebody owns clearing it.**
+
+Fabrizio Mastracci's recap mail to Pienissimo, **7/12 17:18:05Z**, third of the
+_"Punti da completare lato ROMI"_:
+
+> _"Configurazione di WhatsApp: dopo un confronto con il team marketing di
+> Pienissimo, **l'attivazione resta subordinata alla verifica del numero da parte di
+> Meta sul Business Manager**; **Matteo Distaso si è preso in carico il recupero di
+> un nuovo numero**."_
+
+Elena Spini's weekly status, **7/12 12:00 CET**, says the same:
+_"WhatsApp resta fermo: **il numero non è ancora verificato da Meta** e **Matteo D.
+deve recuperarne un altro**."_
+
+### What changed in the record
+
+| | 20/11 | 07/12 |
+| --- | --- | --- |
+| Obstacle | _"il numero è **bloccato** da Meta"_ | _"il numero **non è ancora verificato** da Meta sul Business Manager"_ |
+| Remedy | none stated | **a new number** |
+| Owner | nobody | **Matteo Distaso** (Pienissimo) |
+| Where | unstated | **Meta Business Manager** |
+
+🔑 **"Not yet verified" and "blocked" are not the same claim**, and nothing
+reconciles them — the second may be a restatement, a correction, or a different
+number. ⚠ **Both are one line in a status report; neither names the number, a date
+or a Meta case reference.** Later evidence wins, so this note now reads as a
+pending Business Manager verification with a new number being sourced, and the
+November wording is kept above as what was said then.
+
+🟢 **It is a real step forward**: a named person on the client side, a concrete
+action, and a stated venue. 🔴 **With no date**, and the discussion that produced
+it — _"un confronto con il team marketing di Pienissimo"_ — left no other record.
+
+⚠ **It also undercuts the reason given for the marketing admin grant.** Admin
+rights were justified as needed _"per fare anche le cose di WhatsApp"_
+([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)) —
+and WhatsApp cannot be configured until Meta verifies a number nobody has yet.
+
+🔴 Still a **Fase 1 closure** item, still client-side, and now carried past a
+**14 December go-live** with no completion date.

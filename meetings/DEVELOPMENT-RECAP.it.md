@@ -11185,3 +11185,116 @@ la lacuna si e allargata: un go-live impegnato col cliente sta ora davanti a sei
 punti senza id di requisito e senza criteri di accettazione. L'org non e stata
 aperta, quindi `STATUS.md` e il suo mirror Notion restano obsoleti, e cinque fatti di
 produzione di questa finestra non sono stati verificati.
+
+## Aggiornamento 07/12/2026 - il ciclo di vita del biglietto ha girato end-to-end in produzione, con esito positivo
+
+**`requirements-check` notturno, watermark 2026-12-04T22:00Z, tre giorni.**
+
+**Il titolo ribalta quello precedente.** Il 4 dicembre questo documento concludeva
+che la demo in produzione del 3 dicembre e le due sessioni di formazione marketing
+non avessero lasciato alcuna traccia. L'avevano lasciata. Una sola mail del
+**7 dicembre 17:18:05Z** - `Pienissimo: Recap check Flusso Marketing e Formazione
+MKT 03-04/12` di Fabrizio Mastracci, a sei destinatari Pienissimo, cc Elena Spini e
+Aurel Mrruku - le documenta tutte e tre, e le sessioni si sono tenute nelle date
+proposte. **Il rilievo del 4 dicembre era un artefatto della pipeline di
+reporting, non un fallimento di progetto.**
+
+### La catena del biglietto ha girato end-to-end, in produzione
+
+> _"Sessione "Flusso Finale MKT": **test end-to-end in produzione** del flusso
+> biglietti (opportunita, preventivo firmato con DocuSign, ordine, pagamento della
+> fattura, asset da "Ordinato" a "Disponibile", invio email di registrazione
+> all'evento), **con esito positivo**."_
+
+E' esattamente la catena che il record tiene come non provata dal **3 agosto**, e
+precisamente la cosa che Fabrizio Mastracci il 2 dicembre diceva nessuno avesse mai
+visto: la gamba marketing unita alla gamba sales in un unico giro continuo. L'ha
+vista il cliente, in produzione, e ha funzionato. Lo status settimanale di Elena
+Spini lo conferma dall'altro lato della stanza, e il contratto dei reminder
+documentato il 9 novembre - fino a 15 mail, il campo vuoto successivo fa uscire il
+contatto, `Rinuncia` interrompe la sequenza - e' stato confermato per osservazione e
+non piu' dal suo autore.
+
+**Il rischio sul ciclo di vita scende da alta a media. Non e' chiuso**, perche' la
+sola registrazione che lo proverebbe restituisce _"Requested entity was not found"_
+per questo account mentre entrambe le registrazioni *di formazione* sono condivise,
+non esiste transcript ne' appunti Gemini per nessuna delle tre sessioni, si tratta
+di un singolo giro, l'org non e' stata aperta e il check-in resta non osservato.
+
+**E il giro ha lasciato residui.** Ogni fase nominata e' un record scritto nell'org
+di produzione del cliente: un'opportunita, un preventivo firmato, un ordine, una
+fattura pagata, un asset, un invito evento. Nessuno li inventaria e nessuno ha in
+carico la bonifica, tre giorni prima che l'export **completo** del cliente venga
+caricato nella stessa org il 10-11 dicembre. E' il **#403**, nuovo, ed e' la
+conseguenza dell'assenza di un test seam nel flusso: una prova riuscita e un insieme
+di record falsi in produzione sono lo stesso evento.
+
+### La formazione marketing e' stata erogata
+
+Due moduli - **3/12** segmenti sulla base anagrafica unificata, email promozionali e
+transazionali, invio tramite campagna e flow, lettura delle performance; **4/12**
+form collegati al Lead, landing page, conferma automatica tramite flow,
+consultazione dei lead e report - seguiti da una sessione di Q&A sulla costruzione
+autonoma di flussi personalizzati, con `ROMI_Guida-Marketing-Cloud-Next_2026-12.pdf`
+in allegato. **Il primo materiale formativo che questo record possa citare.** Il
+**#378 e' risolto**; la partecipazione resta non indicata da nessuna fonte, l'assenza
+del cliente al test del 19 novembre e' invariata, e il registro delle ore di
+formazione ROMI contro le 20 contrattuali continua a non esistere.
+
+### Il piano di migrazione ha i nomi che mancavano, e il piano B ha una copertura
+
+Lo status settimanale di Elena Spini - primo messaggio in `#tproj-pienissimo` in
+dieci giorni - chiude tre lacune insieme. **Il meeting migrazione del 3 dicembre si
+e' tenuto ed e' nominato**: _"piano deciso il 3/12 con Fabrizio P. ed Elisa"_, quindi
+il _"bocciato"_ era il piano ROMI 8-11/12 sostituito in una sessione di lavoro con
+Fabrizio Paganelli ed Elisa Migliano - la domanda che cinque run consecutivi hanno
+portato. **L'export completo e' un limite di capacita del cliente**, non una
+preferenza: _"il delta non riescono a farlo"_, il che rende il blocco della
+fatturazione del 10-11/12 una conseguenza e non una scelta. E **il piano B del 15
+dicembre ha finalmente una mitigazione** - _"se slitta si va al 15 e Aurel non c'e'
+per qualche giorno, ci sarei io"_ - che e' pero' copertura di presenza e non di
+competenza: l'import e' il task assegnato ad Aurel Mrruku nella sua stessa lista di
+next step, e nessun secondo sviluppatore e' nominato.
+
+**Il cliente non ha ancora risposto.** Ne' il piano di migrazione del 4 dicembre,
+che invitava esplicitamente a correzioni, ne' il riepilogo del 7 dicembre hanno
+risposta, e non arriva mail dal cliente da **diciassette giorni**. Ogni data del
+piano resta un'affermazione di ROMI, comprese quelle fissate con le persone del
+cliente.
+
+### Build e configurazione
+
+- **PR #133 mergiata** il 7/12 11:09:07Z come `0376c61` - **con zero review e zero
+  commenti**. Il record type `Marketing` su Campaign ha ora uno scopo dichiarato al
+  cliente (_"separata da Evento ed Edizione, per gli invii non legati ai
+  biglietti"_), e **due vincoli sono arrivati dopo il merge** - senza campi
+  obbligatori, visibili solo da app Marketing - non verificati contro il metadato,
+  che modifica anche `Full_Permission`. Nessuna traccia di deploy, nessun id
+  requisito.
+- **Il mittente dei flussi biglietti e' stato cambiato in produzione**, dal
+  responsabile commerciale dimissionario del cliente a _Pienissimo Eventi_, in due
+  flussi attivi. Giusto nel merito; **`force-app/` non contiene alcun metadato
+  Flow**, quindi non esiste diff, revisore ne' rollback, e nulla registra in quale
+  org (**#402**, nuovo).
+- **`Nome Form Origine`** e' ora un impegno scritto verso il cliente, con uno scopo
+  (attribuzione per form) e un meccanismo (un campo nascosto per form, con valore
+  preimpostato dal cliente) - **ancora non realizzato**, in carico ad Aurel Mrruku
+  senza data, nella settimana della migrazione e prima delle sue ferie.
+- **WhatsApp** e' riformulato come verifica del numero su **Meta Business Manager**
+  in attesa, con **Matteo Distaso** incaricato di reperire un nuovo numero - il che
+  mina la motivazione con cui e' stato concesso l'admin al marketing.
+- **L'invio Academy** _"puo partire da Salesforce se ci confermano quanto fatto
+  finora"_ - la prima volta che qualcuno dice Salesforce, contro una condizione che
+  nessuno ha definito.
+- **La stima a finire e' salita da 15 a 20 giornate**, prima revisione in aumento
+  dalla PEC, con la data di meta gennaio verso il cliente invariata.
+- **Il #394 e' senza conferma da cinque giorni**, con solo il 9 dicembre residuo
+  prima di un carico che risolve le edizioni per prodotto e data, e una correzione a
+  due passi di cui ne e' stato istruito uno.
+
+Il registro dei requisiti resta a **v1.6** per il quinto run consecutivo, ora con
+otto punti davanti a un go-live impegnato col cliente che non hanno id di requisito
+ne' criteri di accettazione. L'org non e' stata aperta, quindi `STATUS.md` e il suo
+mirror Notion restano obsoleti, e i fatti di produzione di questa finestra - i
+record di test, il cambio di mittente, il record type mergiato, la mappatura
+edizione e i due flussi lead in errore - non sono stati verificati.

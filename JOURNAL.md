@@ -10,6 +10,78 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-07 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (5 queries incl. `in:sent` and an attachment check), Slack
+  (6 conversations + 2 searches + the canvas), Drive (2 queries + 1 link
+  verification), Fathom, git and GitHub from watermark **2026-12-04T22:00Z**,
+  **three days**. **No meeting was drilled — three are now evidenced and none has a
+  transcript, notes or any text artefact.**
+- **State:** 🔑 **The 4 December conclusion is reversed.** The 3 and 4
+  December sessions did happen; one recap mail (`1a251837bca62ecf`, Fabrizio
+  Mastracci, **07/12 17:18:05Z**, six Pienissimo recipients, cc Elena Spini and
+  Aurel Mrruku) documents all three, and the two training recordings were shared to
+  Drive at the same moment. **The 04/12 "no trace at all" was a reporting-pipeline
+  artefact, not a project failure** — recorded as a reversal with both dates.
+  🟢 **The ticket chain ran end to end in production, _"con esito
+  positivo"_** — the chain this record has carried as unproven since 3 August, and
+  exactly what Fabrizio Mastracci said on 02/12 nobody had watched. The lifecycle
+  risk drops **high → medium**; it is **not** closed because the one recording that
+  would prove it **404s for this account** (`1Z-6f81AO…`) while both *training*
+  recordings are shared, no transcript exists for any session, it was one run, and
+  the org was not opened. 🟢 **Marketing training delivered** in two modules
+  plus a Q&A, with `ROMI_Guida-Marketing-Cloud-Next_2026-12.pdf` attached — the first
+  training artefact on record — so **OI-378 is resolved**. 🔴 But the run
+  wrote an opportunity, a signed quote, an order, a paid invoice, an asset and an
+  event invitation into the client’s live org with **no inventory and no cleanup
+  owner**, three days before the client’s **full** export loads into the same org
+  (**OI-403**, new) — a direct consequence of the flow having no test seam.
+  🔴 **The ticket flow sender was changed in production** (two live flows,
+  Giuliano Lanzetti → _Pienissimo Eventi_), right in substance, and **`force-app/`
+  holds no Flow metadata at all** — verified at `0376c61` — so no diff, reviewer or
+  rollback, and which org is unstated (**OI-402**, new). 🔑 **The 3/12
+  migration meeting is named** — _"piano deciso il 3/12 con Fabrizio P. ed Elisa"_ —
+  answering five runs of asking; the full export is a **client capability limit**
+  (_"il delta non riescono a farlo"_); and **the 15/12 fallback has a cover** —
+  ⚠ presence cover, not capability cover, since the import is Aurel Mrruku’s
+  named task. 🟢 **PR #133 merged** 07/12 11:09:07Z as `0376c61` with **zero
+  reviews**, 🔴 and two constraints on the record type (no required fields,
+  visible only from the Marketing app) arrived **after** the merge. 🟢
+  `Nome Form Origine` is a written client commitment with a purpose and a mechanism,
+  🔴 unbuilt, owner Aurel Mrruku, no date. 🟡 WhatsApp restated as a
+  pending **Meta Business Manager** verification with **Matteo Distaso** sourcing a
+  number — which undercuts the stated reason for the marketing admin grant.
+  🟡 The Academy send _"può partire da Salesforce se ci confermano quanto
+  fatto finora"_, condition undefined. 🟡 Remaining estimate **15 → 20
+  days**. 🔴 **No inbound client mail a seventeenth day** — neither the 4/12
+  plan nor the 7/12 recap answered — so every go-live date is still ROMI’s
+  assertion. 🔴 OI-394 unconfirmed a **fifth** day with only 9 December left.
+  **2 new ids (OI-402, OI-403), next free 404; 11 item notes + the lifecycle risk +
+  one flow note updated; MAP, INDEX (679 → 681 notes), both trackers, both recaps,
+  trace, journal.** `vault:check` run before committing.
+- **Next:** the 9/12 11:00 client meeting (~50 skipped-edition tickets, OI-400, and
+  OI-390) is the last working slot before the 10/12 export — **and 9 December is
+  also the only day left for OI-394 and for an OI-403 cleanup decision.** Chase the
+  03/12 recording from Fabrizio Mastracci; it is the only artefact that would close
+  the lifecycle risk. Verify the merged `Marketing` record type against the two
+  late constraints and get it deployed. Build `Nome Form Origine` with a stated API
+  name — the client has been told to wire it as a hidden field, so the name is now
+  a contract.
+- **Watch:** ⚠ **This run contradicts the 04/12 run on the central question, and
+  the 04/12 reading was sound on its evidence** — absence of evidence was reported
+  as absence, and the evidence arrived four days late. Do not treat "no trace in the
+  window" as a cancellation; the pipeline here lags by days. ⚠ **`force-app/` has
+  no `flows/` directory**, so every flow fact in this vault is org-only and
+  unverifiable from source. ⚠ **The register is still v1.6, a fifth run**, with
+  **eight** unregistered items in front of a client-committed go-live — OI-388,
+  OI-389, OI-395, OI-398, OI-400, OI-401, OI-402, OI-403. ⚠ `MAP.md` still has
+  two `## Where the project stands` headings; the new entry went under the first.
+  ⚠ The skill cites `org-status-check` **step 6a-bis** for the Flows page and no
+  such step exists in that file. ⚠ No Apex test class was written or proposed
+  (standing instruction); OI-64, OI-66 and the deploy risk are unchanged.
+
+---
+
 ## 2026-12-04 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (4 queries), Slack (6 conversations + 2 threads + 2 searches

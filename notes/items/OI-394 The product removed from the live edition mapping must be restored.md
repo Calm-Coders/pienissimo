@@ -6,13 +6,13 @@ owner: Anita Aga
 with: Aurel Mrruku, Elena Spini
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-393]
 blocks: []
 severity: high
 uncertain: the instruction is a two-message Slack DM in Albanian, with no stated verification step and no confirmation that Anita Aga understood it as a production change. Which edition the product must go back onto is not certain either - Aurel Mrruku said "lo devo aggiungere sul 2027" on the call and "Pienissimo Live 2027" in the DM, but also said on the call "mettere il prodotto nel pianissimo live" and "rifare in quella che abbiamo cancellato", and the mapping that was deleted was the one on the current live edition, not the 2027 one
 source: Slack D0BKK1D5GF9 2026-12-02 12:49:35-12:50:05 CET
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0BKK1D5GF9 2026-12-07 09:16:17-18:54:58 CET
 ---
 
 # OI-394 - The product removed from the live edition mapping must be restored
@@ -123,3 +123,33 @@ and the trap recorded on 2 December still stands and is still unacknowledged by
 anyone: **the re-add will be refused while the test edition's dates still cover the
 product**, so the test edition has to be retired or re-dated first. ⚠ **Nobody has
 said that to Anita Aga**, and no verification step was ever asked of her.
+
+## 🔴 2026-12-07 - a fifth day unconfirmed, three days before the load
+
+**Anita Aga's DM carried eleven messages on 7 December and none of them is about
+Pienissimo.** The exchange (09:16:17-18:54:58 CET) is entirely VFL1 and Vision
+work: whether an account integration is active (_"te dyja jane inactive"_), Jira
+task VF1-62 and an Opportunity field on another project. Aurel Mrruku closed with
+_"ok e diskutojm te merkuren"_ — **about that project, not this one.**
+
+🔴 **So the instruction of 2 December is five days old, unacknowledged and
+unverified**, and the window has effectively closed on it:
+
+- the client's **full export arrives 10/12**, the **load runs 10-11/12**, and it
+  **resolves editions by product and date**
+  ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md));
+- 8 December is a public holiday and 9 December is taken by the client's own close
+  and the 11:00 ticket meeting, so **the only working time left is 9 December**;
+- the overlap rule will refuse the re-add while the production test edition is
+  still live in those dates
+  ([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md)) —
+  so this is a **two-step** fix and only one step was ever instructed.
+
+⚠ **This remains absence of a confirmation, not proof the restore did not happen.**
+Nothing in the repository, the channel, the marketing DM or ROMI's own weekly status
+mentions it — and Elena Spini's 7/12 next-step list does not carry it either, so it
+is not being tracked anywhere outside this note.
+
+🔴 It is also now one of **three** unresolved production-data facts standing in
+front of the same load: this, the test edition, and the 3 December test records
+([OI-403](OI-403%20The%203%20December%20production%20test%20records%20have%20no%20cleanup%20owner%20before%20the%20load.md)).

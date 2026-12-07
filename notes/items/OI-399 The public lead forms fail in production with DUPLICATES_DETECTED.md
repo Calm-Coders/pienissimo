@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-398]
 blocks: [OI-378]
 severity: high
@@ -82,3 +82,27 @@ currently register anyone whose address is already in the org.
   ([OI-340](OI-340%20The%20website%20lead%20forms%20have%20no%20field%20for%20the%20marketing%20consent.md)).
 - ⚠ **Org verification.** This note is built from two notification mails only; the
   flows, the rule and the pages have **not** been inspected.
+
+## 🔴 2026-12-07 - no fix, and the forms were taught as working
+
+**Three days on, nothing records a fix.** No commit touches a flow (the repository
+holds no Flow metadata at all —
+[OI-402](OI-402%20The%20ticket%20flow%20email%20sender%20was%20changed%20in%20production%20with%20no%20source%20copy.md)),
+no further error notification arrived, and neither ROMI's weekly status nor the
+client-facing recap mentions the failure.
+
+⚠ **No new error notice is not evidence of a fix.** It is equally consistent with
+nobody having submitted either form since 4 December, which is the more likely
+reading given there is no public traffic to them.
+
+🔴 **The client was trained on this mechanism as if it worked.** Fabrizio
+Mastracci's recap of Modulo 2, **4 December**: _"creazione di **form collegati al
+Lead**, **landing page**, **email di conferma automatica tramite flow**,
+consultazione dei lead e report"_ — the client's marketing team was taught to build
+exactly the pattern that is currently failing at `Create_Lead`, and told to add a
+hidden origin field to future forms
+([OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md)).
+**So the defect now propagates by instruction.**
+
+🔴 Both flows remain `Attivo` in production as far as any reachable source says, and
+nothing has been verified in the org — this session is read-only on it.

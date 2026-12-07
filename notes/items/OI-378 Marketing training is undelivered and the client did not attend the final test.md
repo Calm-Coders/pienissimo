@@ -1,18 +1,18 @@
 ---
 id: OI-378
 type: open-item
-status: open
+status: resolved
 owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
 uncertain: Rebecca Marmo's surname is now attested - she appears by full name in the 30/11 transcript participant list and spoke on the call. Matteo Distaso's and Daniela Morgese's were already attested. What remains uncertain is the final shape of the 3/12 morning: Elena Spini proposed modulo 1 on Friday and modulo 2 the following week, Daniela Morgese proposed two calls on Thursday, and both said "facciamo cosi" to the latter - no invitation for the new slots was found in this sweep. The contractual training figure of 20 hours is still only Elena Spini's spoken answer
 source: notes/meetings/2026-11-19 INTERNA Check temi PEC.md
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0C2EN890P7 2026-12-02 17:17-17:36 CET; Gmail thread 1a213f12a0542f0a, [ROMI-PIENISSIMO] - Proposta call di formazione Marketing, 2026-11-24 19:27 to 2026-11-25 19:21 CET
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0C2EN890P7 2026-12-02 17:17-17:36 CET; Gmail thread 1a213f12a0542f0a, [ROMI-PIENISSIMO] - Proposta call di formazione Marketing, 2026-11-24 19:27 to 2026-11-25 19:21 CET; Gmail thread 1a251837bca62ecf 2026-12-07 17:18:05Z; Slack C0B5T3RB4FM 2026-12-07 12:00 CET
 ---
 
 # OI-378 - Marketing training is undelivered and the client did not attend the final test
@@ -539,3 +539,72 @@ unrequested work rather than training.
 - **Fabrizio Mastracci's scaletta** — a **fourteenth** window without it.
 - 🔴 **Adoption is 14 December** ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
   and the training that was supposed to precede it is unevidenced.
+
+## 🟢 2026-12-07 - the training was delivered, recorded and documented. Resolved
+
+**Four days after the fact, and three days after this record concluded the sessions
+had left no trace of any kind, the delivery arrived in one mail.** Fabrizio
+Mastracci's recap to Pienissimo — `Pienissimo: Recap check Flusso Marketing e
+Formazione MKT 03-04/12`, **7 December 17:18:05Z**, to six Pienissimo recipients
+(Daniela Morgese, Sabatino Rinaldi, Fabrizio Paganelli, Matteo Distaso, Rebecca
+Marmo and the amministrazione mailbox), cc Elena Spini and Aurel Mrruku.
+
+🔑 **So the 04/12 finding was an artefact of the pipeline, not of the project.** The
+sessions happened on schedule; what was missing for four days was any record of
+them reaching a source this account can read. **Absence of evidence was the right
+reading and it was the wrong conclusion to carry forward.**
+
+### What was delivered
+
+| Date | Session | Content as reported |
+| --- | --- | --- |
+| **03/12** | _Flusso Finale MKT_ | **End-to-end production test of the ticket flow, _"con esito positivo"_** — opportunity → DocuSign-signed quote → order → invoice payment → asset `Ordinato` → `Disponibile` → event registration mail. Reminder intervals on the campaign (up to 15, the first empty field drops the contact), the **Rinuncia** button, and the flow exit conditions were all shown |
+| **03/12** | **Formazione Marketing, Modulo 1** | Segments on the unified contact base, promotional and transactional emails, sending by campaign and by flow, reading performance |
+| **04/12** | — | **The Marketing user for the Pienissimo team was created** and the access link sent, _"richiesta al termine del Modulo 1"_ (→ [OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)) |
+| **04/12** | **Formazione Marketing, Modulo 2** | Forms linked to the Lead, landing pages, automatic confirmation mail by flow, consulting leads and reports |
+| **04/12** | **Q&A** | Platform capabilities, for building custom flows autonomously |
+
+🟢 **And training material exists at last.** The mail carries
+`ROMI_Guida-Marketing-Cloud-Next_2026-12.pdf` — _"la guida operativa su Marketing
+Cloud"_ — the first training artefact this record has ever been able to point to.
+⚠ **Not opened in this session**; its existence, name and delivery date are the
+findings.
+
+### Why this closes the item
+
+The item said the marketing training was undelivered. **It was delivered, in two
+modules, on the dates ROMI last proposed, to the client's own marketing people, and
+documented to the client in writing with a guide attached.** Status moves to
+**resolved**.
+
+🟢 Elena Spini's weekly status in `#tproj-pienissimo`, **7/12 12:00 CET**, says the
+same independently: _"Formazione fatta in due moduli, il 3/12 segmenti e newsletter
+e il 4/12 form e landing page"_, and lists the two trainings under _notizie
+positive_.
+
+### 🔴 What resolving it does not settle
+
+- 🔴 **The 03/12 recording is not accessible to this account.** The mail links
+  `drive.google.com/file/d/1Z-6f81AO_8cm3yqgDQI7--oDx-GNIaec` for the end-to-end
+  session; Drive returns **_"Requested entity was not found"_**. The two training
+  recordings **are** shared (both 7/12 17:18:05Z) — Modulo 1 _03/12 11:11 CET_,
+  Modulo 2 + Q&A _04/12 10:31 CET_. **So the one recording that would evidence the
+  lifecycle run is the one that cannot be opened.**
+- ⚠ **No transcript and no Gemini notes exist for any of the three sessions** —
+  only video, and only the recap mail as text. Nothing was drilled, because there
+  is nothing drillable.
+- ⚠ **Attendance is not stated.** Elena Spini says _"con il team del cliente"_ and
+  the recap names nobody. Who was in the room on either day is still unrecorded,
+  so the historical half of this item — **that nobody from Pienissimo came to the
+  19 November final marketing test** — is unchanged and unaddressed.
+- 🔴 **The 3 December run created production records that nobody owns** →
+  [OI-403](OI-403%20The%203%20December%20production%20test%20records%20have%20no%20cleanup%20owner%20before%20the%20load.md).
+- 🔴 **The training signup path is still broken.** `Signup Form Training Flow`
+  remains active and failing on Lead creation
+  ([OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md));
+  nothing in the recap mentions it, which suggests the training was not booked
+  through it.
+- ⚠ **Fabrizio Mastracci's scaletta** was never circulated — a **fifteenth**
+  window, now moot.
+- ⚠ **ROMI's training record against the 20 contractual hours** is still not kept.
+  Two modules plus a Q&A have now been delivered and nothing counts them.

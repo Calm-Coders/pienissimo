@@ -6,13 +6,13 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-353, OI-387, OI-390, OI-394]
 blocks: [go-live, fase-1-closure]
 severity: gating
 uncertain: the client has still supplied no slots. ROMI now has its own proposed window (8-11 December), agreed internally on 2 December and due to be put to Fabrizio Paganelli on 3 December - it is a ROMI proposal, not an agreed date, and the client has not seen it in writing. Whether the re-migration replaces or supplements the 13 November load, and how existing Salesforce records reconcile against it, is still not stated anywhere - the gap OI-387 opened
 source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
-also_source: Slack D0B5QHS2T7H 2026-12-02 16:12:59-16:17:10 CET; meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack D0B5QHS2T7H 2026-11-30 12:58:18 CET
+also_source: Slack D0B5QHS2T7H 2026-12-02 16:12:59-16:17:10 CET; meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack D0B5QHS2T7H 2026-11-30 12:58:18 CET; Slack C0B5T3RB4FM 2026-12-07 12:00 CET; Gmail thread 1a2404accb193dd6 2026-12-04 09:02:41Z
 ---
 
 # OI-392 - The order re-migration needs client windows and a production test edition
@@ -334,3 +334,70 @@ same day as _"obiettivo go-live, tutti operativi su Salesforce"_.
   restored and the test edition retired or re-dated**, before a load whose orders
   resolve their edition by product and date.
 - **A test bundle**, still never created or discussed.
+
+## 🟢 2026-12-07 - who decided it, why the export is full, and who covers the fallback
+
+**Three of the gaps the 4 December entry left open are answered, all by one source:
+Elena Spini's weekly status in `#tproj-pienissimo`, 7 December 12:00 CET — the
+first message in that channel in ten days.**
+
+### 🟢 The 3 December migration meeting did happen, and it is named
+
+> _"Nuova migrazione: **piano deciso il 3/12 con Fabrizio P. ed Elisa** e
+> confermato via mail il 4/12."_
+
+🔑 **So the _"bocciato"_ of 3 December 09:46:35 was not a rejection by an unknown
+party — it was ROMI's 8-11/12 plan being replaced in a working session with
+Fabrizio Paganelli and Elisa Migliano.** The standing question of five runs — *who
+rejected it and where* — is answered: **the client's own two people, in the meeting
+Fabrizio Paganelli had asked for.**
+
+⚠ **Still no invitation, recording, notes or transcript for that meeting**, so what
+else was said in it remains unknown. The word _"deciso"_ also reads as a joint
+decision rather than a rejection, which is a softer account than _"bocciato"_; both
+are Elena Spini's, four days apart. **Recorded as the same event described twice.**
+
+### 🟢 Why the export is full and not a delta
+
+> _"**Il delta non riescono a farlo**, quindi rimandano l'export completo e restano
+> fermi con la fatturazione il 10 e l'11."_
+
+🔑 **A client capability limit, not a preference.** The 4 December mail stated the
+full export as a decision; this states the reason. It also means the invoicing
+freeze on 10-11/12 is a *consequence* of that limit, not an independent choice —
+and therefore not negotiable by changing the plan.
+
+### 🟢 A mitigation for the 15/12 fallback exists, at last
+
+> _"Migrazione senza margine: tutto dipende dall'export del 10/12, che il cliente
+> ci promette salvo imprevisti e senza certezza sull'orario. **Se slitta si va al 15
+> e Aurel non c'è per qualche giorno, ci sarei io.**"_
+
+🟢 **ROMI has recorded the clash in writing and named a cover.** The 4 December
+finding was that the void fallback went to the client with no mitigation; there is
+now one, in ROMI's own weekly status, three days later.
+
+🔴 **But weigh what the cover is.** Elena Spini is the project manager; the 10-11/12
+import and the fault-fixing are Aurel Mrruku's named tasks in her own next-step
+list (_"10 e 11/12 – Aurel – import e risoluzione dei problemi"_). ⚠ Nothing states
+that she can run the load, and no second engineer is named — Anita Aga is on
+another project and her own Pienissimo task is five days overdue
+([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md),
+[OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)).
+**It is presence cover, not capability cover.**
+
+### 🔴 The client has still not answered
+
+The migration mail of 4/12 09:02:41Z invited corrections — _"se qualcosa non vi
+torna, rispondete a questa mail"_. **Three days and two working days later the
+thread still carries one message.** The 7/12 recap mail is likewise unanswered, two
+hours after sending. 🔴 **No inbound client mail of any kind — a seventeenth day.**
+So every date in the plan remains ROMI's assertion, including the one the client's
+own people helped set on 3 December.
+
+### 🟡 And the estimate moved
+
+Elena Spini's _stima giornate a finire_ went from **15** on 30 November to
+**20 gg** — _"(con migrazione e scadenziario e note di credito)"_ — the first
+upward revision since the PEC. See
+[OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md).

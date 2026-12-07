@@ -6,13 +6,13 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Fabrizio Paganelli, Daniela Morgese
 org: both
 raised: 2026-11-30
-updated: 2026-12-04
+updated: 2026-12-07
 depends_on: [OI-380, OI-387]
 blocks: [fase-1-closure]
 severity: high
 uncertain: the 10 January completion date and the 15-day estimate are Aurel Mrruku's own figures given in a two-person internal call and are not confirmed by Angelo Pastorelli, who was to be told a number the same afternoon; what that number was is not recorded. The distinction between fatturato and incassato was asked of the client twice and never answered. No requirement id exists for any of this
 source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Gmail thread 1a22d694d9acad23 2026-11-30 17:03:12Z; notes/meetings/2026-11-30 INTERNA Scadenziario e note di credito.md; Slack C0B5T3RB4FM 2026-12-07 12:00 CET
 ---
 
 # OI-388 - The scadenziario reverse flow is agreed and unbuilt
@@ -201,3 +201,34 @@ Campaign record type, not on this.
 migration takes 10-11 December, go-live is the 14th, and Aurel Mrruku is on leave
 15-18 December
 ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+
+## 🟡 2026-12-07 - the estimate rose from 15 days to 20, and still no code
+
+Elena Spini's weekly status in `#tproj-pienissimo`, **7 December 12:00 CET**:
+
+> _":spiral_calendar_pad: **Stima giornate a finire: 20 gg** (con migrazione e
+> scadenziario e note di credito)"_
+
+🔑 **The first upward revision of the remaining estimate since the PEC** — 15 days
+on 30 November, **20 days** on 7 December. ⚠ **It is not a like-for-like
+comparison**: the 15 days were Aurel Mrruku's figure for the agreed scadenziario and
+credit-note work, while the 20 explicitly bundle **the migration** in. So part of
+the increase is scope relabelling rather than slippage, and **nothing states the
+split.**
+
+🟡 **The commitment to the client did not move with it.** The 4 December mail says
+_"idealmente avrete questa parte da metà gennaio"_ and the status repeats
+_"idealmente da metà gennaio"_ — so a 20-day estimate is being reported against an
+unchanged mid-January date, with the migration and go-live consuming the days
+between.
+
+🔴 **Still no code and no requirement id, a fifth consecutive run.** The status
+confirms the design is settled and client-validated (the reverse flow, the manual
+credit notes, the task to the commercial, _"in sospeso"_ on the order) — all of it
+already in this note from 30 November — and repeats that neither blocks adoption:
+_"non bloccano l'uso della piattaforma, il cliente può partire anche prima che lo
+sviluppo sia finito"_.
+
+⚠ **And the calendar lost more of December.** Go-live is **14/12**, the import is
+**10-11/12**, Aurel Mrruku is on leave **15-18/12**, and he is the named owner of
+both the import and this build. Nothing has been scheduled against the 20 days.

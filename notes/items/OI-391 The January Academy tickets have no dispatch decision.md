@@ -6,12 +6,13 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Rebecca Marmo, Aurel Mrruku, Angelo Pastorelli
 org: both
 raised: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-07
 depends_on: [OI-387, OI-392]
 blocks: [go-live]
 severity: high
 uncertain: the Academy dates are given twice and differently in the same call - Daniela Morgese says 18, 19 and 20 January, Fabrizio Paganelli says the 19th, and Elena Spini and Rebecca Marmo settle on 19 to 21. Nothing states who decides, or by when
 source: notes/meetings/2026-11-30 Next step - scadenziario e note di credito.md
+also_source: Slack C0B5T3RB4FM 2026-12-07 12:00 CET
 ---
 
 # OI-391 - The January Academy tickets have no dispatch decision
@@ -81,3 +82,36 @@ piu il problema."_
 - **If Zoho: who records the check-ins**, and whether that data can ever reach
   Salesforce — [OI-361](OI-361%20Pienissimo%20Live%20attendance%20cannot%20be%20recorded%20in%20Salesforce.md)
   says identifiers differ between the systems, so probably not.
+
+## 🟡 2026-12-07 - Salesforce, conditionally, and the condition is unexplained
+
+Elena Spini's weekly status in `#tproj-pienissimo`, **7 December 12:00 CET**, one
+line under _Biglietti_:
+
+> _"**L'invio dei biglietti dell'Academy può partire da Salesforce se ci confermano
+> quanto fatto finora.**"_
+
+🟢 **The first time anyone has said Salesforce.** Since 30 November the answer has
+been parked behind the start date; the start date now exists (**14 December**,
+[OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+and ROMI's reading is that the Academy send can go from the new platform. **That
+avoids the self-reinforcing outcome this item was raised for** — dispatch from Zoho
+meaning check-in on Zoho.
+
+🔴 **But it is conditional, and the condition is not defined.** _"se ci confermano
+quanto fatto finora"_ names no artefact, no approver and no deadline. ⚠ Candidate
+readings — the 3 December end-to-end run, the migration plan, the marketing
+training, the ticket flow as built — are **all plausible and none is stated**. It is
+also the same shape as the request already sitting unanswered: ROMI has had **no
+inbound client mail for seventeen days**, so a confirmation is being waited on from
+a party that is not replying.
+
+🔴 **The arithmetic has not improved.** The Academy is **18-20 or 19-21 January**
+(still stated both ways), the scadenziario and credit-note work is _"idealmente da
+metà gennaio"_ ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)),
+and ROMI's remaining estimate rose to **20 days** on the same day. The 60-day
+dispatch window closed in November and nobody has confirmed it is waived.
+
+🔴 **Still owed:** what _"quanto fatto finora"_ means and who confirms it, by when;
+the Academy's actual dates; and the fallback if the confirmation does not arrive
+before the tickets must go out.

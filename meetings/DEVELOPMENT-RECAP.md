@@ -10764,3 +10764,111 @@ has widened: a client-committed go-live now sits in front of six items with no
 requirement id and no acceptance criteria. The org was not opened, so `STATUS.md` and
 its Notion mirror stay stale, and five production facts in this window went
 unverified.
+
+## Update 2026-12-07 - the lifecycle ran end to end in production and passed
+
+**Nightly `requirements-check`, watermark 2026-12-04T22:00Z, three days.**
+
+**The headline reverses the last one.** On 4 December this record concluded that the
+3 December production demo and both marketing training sessions had left no trace of
+any kind. They had. One mail on **7 December 17:18:05Z** — Fabrizio Mastracci's
+`Pienissimo: Recap check Flusso Marketing e Formazione MKT 03-04/12`, to six
+Pienissimo recipients, cc Elena Spini and Aurel Mrruku — documents all three, and
+the sessions ran on the dates last proposed. **The 4 December finding was an
+artefact of the reporting pipeline, not a project failure.**
+
+### The ticket chain ran end to end, in production
+
+> _"Sessione "Flusso Finale MKT": **test end-to-end in produzione** del flusso
+> biglietti (opportunità, preventivo firmato con DocuSign, ordine, pagamento della
+> fattura, asset da "Ordinato" a "Disponibile", invio email di registrazione
+> all'evento), **con esito positivo**."_
+
+That is the exact chain the record has tracked as unproven since **3 August**, and
+the specific thing Fabrizio Mastracci said on 2 December nobody had ever watched:
+the marketing leg joined to the sales leg in one unbroken run. It was watched, by
+the client, in production, and it worked. Elena Spini's weekly status corroborates
+it from the other side of the room, and the reminder contract documented on
+9 November — up to 15 mails, an empty next interval drops the contact, `Rinuncia`
+stops the chase — was confirmed by observation rather than by its author.
+
+**The lifecycle risk drops from high to medium. It is not closed**, because the one
+recording that would prove it returns _"Requested entity was not found"_ for this
+account while both *training* recordings are shared, there is no transcript or
+Gemini notes for any of the three sessions, it was a single run, the org was not
+opened, and check-in remains unobserved.
+
+**And the run left residue.** Every stage it named is a record written into the
+client's live org — an opportunity, a signed quote, an order, a paid invoice, an
+asset, an event invitation. Nothing inventories them and nobody owns removing them,
+three days before the client's **full** export loads into the same org on 10-11
+December. That is **#403**, new, and it is a consequence of the flow having no test
+seam: a successful rehearsal and a set of fake production records are the same
+event.
+
+### The marketing training was delivered
+
+Two modules — **3/12** segments on the unified contact base, promotional and
+transactional email, sends by campaign and by flow, performance; **4/12** forms
+linked to the Lead, landing pages, automatic confirmation by flow, lead
+consultation and reports — followed by a Q&A on building custom flows
+autonomously, with `ROMI_Guida-Marketing-Cloud-Next_2026-12.pdf` attached. **The
+first training artefact this record has ever been able to point to.** #378 is
+**resolved**; attendance is still unstated by any source, the 19 November client
+no-show is unchanged, and ROMI's training record against the 20 contractual hours
+still does not exist.
+
+### The migration plan has its missing names, and the fallback has a cover
+
+Elena Spini's weekly status — the first message in `#tproj-pienissimo` in ten days —
+closes three gaps at once. **The 3 December migration meeting happened and is
+named**: _"piano deciso il 3/12 con Fabrizio P. ed Elisa"_, so the _"bocciato"_ was
+ROMI's 8-11/12 plan being replaced in a working session with Fabrizio Paganelli and
+Elisa Migliano — the question five consecutive runs have carried. **The full export
+is a client capability limit**, not a preference: _"il delta non riescono a farlo"_,
+which makes the 10-11/12 invoicing freeze a consequence rather than a choice. And
+**the 15 December fallback has a mitigation at last** — _"se slitta si va al 15 e
+Aurel non c'è per qualche giorno, ci sarei io"_ — though that is presence cover, not
+capability cover: the import is Aurel Mrruku's named task in her own next-step list
+and no second engineer is named.
+
+**The client has still not answered.** Neither the 4 December migration plan, which
+explicitly invited corrections, nor the 7 December recap has a reply, and no inbound
+client mail of any kind has arrived for **seventeen days**. Every date in the plan
+remains ROMI's assertion, including the ones the client's own people helped set.
+
+### Build and configuration
+
+- **PR #133 merged** 7/12 11:09:07Z as `0376c61` — **with zero reviews and zero
+  comments**. The `Marketing` Campaign record type now has a purpose stated to the
+  client (_"separata da Evento ed Edizione, per gli invii non legati ai
+  biglietti"_), and **two constraints arrived after the merge** — no required
+  fields, visible only from the Marketing app — unchecked against the metadata,
+  which also modifies `Full_Permission`. Still no deployment record and no
+  requirement id.
+- **The ticket flow sender changed in production** from the client's resigned
+  commercial lead to _Pienissimo Eventi_ in two live flows. Right in substance;
+  **`force-app/` holds no Flow metadata at all**, so there is no diff, reviewer or
+  rollback, and nothing records which org (**#402**, new).
+- **`Nome Form Origine`** is now a written client commitment with a purpose (form
+  attribution) and a mechanism (a hidden field per form, client-set preset value) —
+  **still unbuilt**, owned by Aurel Mrruku with no date, in migration week and
+  before his leave.
+- **WhatsApp** is restated as a pending **Meta Business Manager verification** with
+  **Matteo Distaso** sourcing a new number — which undercuts the reason the
+  marketing admin grant was given.
+- **The Academy send** _"può partire da Salesforce se ci confermano quanto fatto
+  finora"_ — the first time anyone has said Salesforce, against a condition nobody
+  has defined.
+- **The remaining estimate rose from 15 days to 20**, the first upward revision
+  since the PEC, with the mid-January date to the client unchanged.
+- **#394 is unconfirmed a fifth day**, with only 9 December left before a load that
+  resolves editions by product and date, and a fix that takes two steps while one
+  was instructed.
+
+The requirement register stays at **v1.6** for a fifth consecutive run, now with
+eight items in front of a client-committed go-live that carry no requirement id and
+no acceptance criteria. The org was not opened, so `STATUS.md` and its Notion mirror
+stay stale, and the production facts in this window — the test records, the sender
+change, the merged record type, the edition mapping and the two failing lead flows —
+went unverified.
