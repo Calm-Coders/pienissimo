@@ -6,13 +6,13 @@ owner: Aurel Mrruku
 with: Elena Spini
 org: ROMI
 raised: 2026-11-30
-updated: 2026-12-04
+updated: 2026-12-09
 depends_on: [OI-353, OI-388]
 blocks: [go-live]
 severity: high
 uncertain: the finding is Elena Spini's, reported in a one-to-one DM with one example record and no analysis. Aurel Mrruku answered on 2 December, but from memory and with an explicit caveat that he had to check the meeting records - so the agreed remedy is attested as his recollection, not as a decision read off a record. How many assets are affected and across which editions is still unestablished, and nobody has yet distinguished a migration artefact from a state-machine gap
 source: Slack D0B5QHS2T7H 2026-11-30 16:46:51-16:47:54 CET
-also_source: Slack D0B5QHS2T7H 2026-12-02 16:41:28-16:49:52 CET
+also_source: Slack D0B5QHS2T7H 2026-12-02 16:41:28-16:49:52 CET; Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc 2026-12-09
 ---
 
 # OI-390 - Migrated assets for past editions are left Disponibile in production
@@ -202,3 +202,65 @@ be ready for.
   the 15th**. Nothing in the mail or the DMs names the day it runs.
 - **Its interaction with [OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)** —
   unchanged, and still the thing that lets the backdating be reverted.
+
+## 🔑 2026-12-09 - the failure mode is named, the owner is not
+
+**The 9 December client call put this item first on its agenda and produced the one
+thing it never had: a concrete description of what goes wrong if the cleanup does
+not run.** Aurel Mrruku, on the call:
+
+> _"facciamo finta di fare tutto il lavoro su Salesforce. Quando sarà il primo di
+> gennaio, la Rebecca farà invio biglietti e manderà via **tutti i biglietti
+> relativi ai clienti che hanno comprato l'Academy nel 2026** per partecipare al
+> gennaio 27, **ma anche quelli che l'avevano comprata negli anni precedenti**"_
+
+🔑 **That is the defect in one sentence.** Every past-edition asset still in
+`Disponibile` is a ticket the January dispatch will send. The guard is not the asset
+state but the backdated event date
+([OI-353](OI-353%20Production%20event%20end%20dates%20are%20backdated%20to%20stop%20ticket%20mails%20during%20the%20load.md)),
+and the January send is precisely the moment those dates stop protecting anything.
+🔴 **So this is no longer a reporting-hygiene item** — _"anche per avere una
+reportistica corretta"_, as the client was told on 4 December — **it is a
+mis-delivery risk aimed at real customers on a known date.**
+
+### 🟢 Confirmed, and 🔴 unassigned
+
+🟢 **The remedy is restated unchanged**: after the migration, a mass update of
+past-event tickets to `Utilizzato`. It is the first item in the Gemini notes, and the
+client's own people were in the room for it.
+
+🔴 **And it went into the action list as `[Unassigned]`**: _"Aggiornare massivamente i
+biglietti degli eventi passati dallo stato disponibile allo stato utilizzato al
+termine della migrazione."_ 🔴 **The owner this note has carried since 30 November —
+Aurel Mrruku — is not named on it**, four days before he goes on leave, and the only
+window is between the load finishing (11/12) and the 14-15/12 go-live. 🔴 **Still no
+script, no count, no day.**
+
+### 🔑 Why the participants cannot be recovered, and where the history now lives
+
+Two facts from the same call explain the shape of this data and are new to the
+record:
+
+1. 🔑 **Past-edition tickets carry no participants.** Aurel Mrruku: the historic
+   tickets are linked only to the order and the company referente, not to individual
+   contacts, _"poiché la procedura di inserimento dei nomi non è stata completata dai
+   rappresentanti d'azienda"_. So a past-edition asset cannot be closed out
+   per-person even in principle — only in bulk, which is what the remedy does.
+2. 🔑 **The old system stays alive to hold the history.** Fabrizio Paganelli:
+   _"continueremo a pagare una licenza … rimarrà attivo solo l'utente master"_,
+   because _"su Zoho adesso abbiamo tutti i documenti, tutti i moduli, tutti i
+   contratti"_, and _"se spegniamo definitivamente, metti che tra un anno e mezzo
+   dobbiamo cercare qualche cosa"_. Rebecca Marmo and he agreed that looking up who
+   actually attended a past event happens **in Zoho, not in Salesforce**.
+
+🟢 **This closes a question the migration record never answered** — past-event
+attendance is out of scope by design, not by omission. ⚠ **It also contradicts the
+project's standing assumption that Zoho ends with its contract**, which
+[AGENTS.md](../../AGENTS.md) still records as expiring 31 October 2026; a paid master
+licence continuing past that date is **stated by the client on this call and recorded
+nowhere else**, with no end date and no cost attached.
+
+🟡 Related, from the same call: the contacts the client's extract could not attach to
+a company are parked in a shared list view **`Lead referenti marketing`** which
+Fabrizio Paganelli's team is to work through and match progressively — see
+[OI-351](OI-351%20Referenti%20without%20a%20Mexal%20code%20are%20imported%20as%20marketing%20leads.md).

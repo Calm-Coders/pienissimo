@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku, Elena Spini
 org: ROMI
 raised: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-09
 depends_on: [OI-340]
 blocks: []
 severity: high
@@ -87,3 +87,25 @@ December do**, and they close the question:
   the register.
 - ⚠ **An org inspection.** Everything here comes from notification mail; the pages
   and their guest access have **not** been looked at.
+
+## 🔴 2026-12-09 - a third page, published as a copy, with the defects unfixed
+
+**Salesforce CMS notified a new publication at 9 December 18:51:35Z:**
+
+> _Your Form "**Copia di Pienissimo Pro - Form Home**" was published successfully._
+
+🔑 **The name is the finding.** It is a **copy** of the Pienissimo Pro home form —
+so the public lead-capture stack is being extended by duplication while every
+question this note asks is still open: who builds it, whether the pages are publicly
+reachable, whether the marketing consent field is on them
+([OI-340](OI-340%20The%20website%20lead%20forms%20have%20no%20field%20for%20the%20marketing%20consent.md)),
+and whether the flows behind them work
+([OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md) —
+still failing on `DUPLICATES_DETECTED`, and its root-cause question was asked eight
+minutes **after** this form went live and left unanswered).
+
+🔴 **Five days before the client adopts the platform**, and on the eve of the full
+data load, net-new public functionality is going into production with no commit, no
+PR, no requirement id and no org inspection. ⚠ As with the first three notifications,
+the mail names **neither the org nor the author**, so authorship remains inferred and
+not established.

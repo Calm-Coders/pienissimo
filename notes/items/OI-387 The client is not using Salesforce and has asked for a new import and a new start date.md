@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -315,3 +315,34 @@ and the marketing training was actually delivered and documented
 
 🟡 ROMI's remaining estimate rose to **20 days** on the same day
 ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)).
+
+## 🟡 2026-12-09 - the client turned up and worked, and still has not written
+
+**The best adoption signal this item has recorded, and it is a meeting rather than a
+message.** The 9 December call ran 68 minutes with **Fabrizio Paganelli and Rebecca
+Marmo** on the client side — the project lead and the administrative lead — working
+through ticket data, invoicing configuration and access, with screen shares and live
+changes. 🟢 **Rebecca Marmo pushed back on operational burden** (_"la cosa che mi
+preoccupa … è questa parte della firma"_), 🟢 **Fabrizio Paganelli raised a security
+concern unprompted** ([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)),
+and 🟢 **he brought ROMI a statutory change ROMI did not know about**
+([OI-404](OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)).
+🔑 **That is a client engaged with the system, not one avoiding it.**
+
+🔴 **And still no inbound client mail — a nineteenth day.** Neither the 4/12 migration
+plan (which asked for corrections) nor the 7/12 recap has a reply, and the 9/12
+procedure mail went out unanswered. 🟢 The dates are no longer only ROMI's assertion —
+Fabrizio Paganelli said _"se riusciamo lunedì 14 siamo live, sennò martedì 15"_ on the
+recording ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)) —
+but 🔴 **nothing is in writing from them**, and the export due on 10 December is being
+chased **by telephone**.
+
+🔴 **Why they never adopted is still unasked — a twelfth day**, with the client in the
+room for 68 minutes and the question never put.
+
+🟢 **The scope boundary held.** Asked whether to start building the new omaggio flow,
+Elena Spini drew it back to the two agreed items: _"ci hanno già detto che le cose che
+servivano solo scadenziario + note di credito, il resto sarà fase 2"_
+([OI-405](OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md)).
+🟡 ROMI also offered the client places on its own Cloud training courses, which
+Fabrizio Paganelli and Rebecca Marmo had not received — _"È un regalo che fa Romi"_.

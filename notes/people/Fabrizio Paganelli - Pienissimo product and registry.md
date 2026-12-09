@@ -3,7 +3,7 @@ id: person-fabrizio-paganelli
 type: person
 status: active
 org: Pienissimo
-updated: 2026-09-21
+updated: 2026-12-09
 ---
 
 # Fabrizio Paganelli - Pienissimo product and registry
@@ -75,3 +75,24 @@ go-live date.
 ⚠ **He shares client data from a personal Google account** outside the Pienissimo
 organisation. Recorded as a fact about where the migration files live; no value from
 them is in this repository.
+
+## 🔑 2026-12-09 - he is the client's compliance channel, and he sets the dates
+
+**Two things on the 9 December call put him beyond "product and registry".**
+
+1. 🔑 **He brought ROMI a statutory change it did not know about** — the San Marino
+   e-invoicing obligation from 1 January 2027, already switched on in Mexal
+   _"venerdì scorso"_, and he dictated the two parameter changes Salesforce needed
+   ([OI-404](../items/OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)).
+   🔴 **ROMI's record carried no trace of the obligation.**
+2. 🔑 **He set the go-live date, out loud** — _"se riusciamo lunedì 14 siamo live,
+   sennò martedì 15"_ — the first time since the PEC that a date came from the client
+   side rather than from ROMI
+   ([OI-392](../items/OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+
+🟢 He also raised, unprompted, the risk of several marketing staff sharing one admin
+account and changing mapping tables or product codes
+([OI-397](../items/OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)),
+and 🟢 he chose to keep the old system's master licence alive for historical
+consultation. ⚠ He prefers the telephone for status — he committed to phoning the
+technical team about the migration tables rather than writing.

@@ -11298,3 +11298,118 @@ ne' criteri di accettazione. L'org non e' stata aperta, quindi `STATUS.md` e il 
 mirror Notion restano obsoleti, e i fatti di produzione di questa finestra - i
 record di test, il cambio di mittente, il record type mergiato, la mappatura
 edizione e i due flussi lead in errore - non sono stati verificati.
+
+## Aggiornamento 09/12/2026 - una modifica normativa e finita in produzione fuori processo, e il biglietto omaggio non ha un percorso nel sistema
+
+**`requirements-check` notturno, watermark 2026-12-07T22:00Z, due giorni** (l'8
+dicembre era l'Immacolata e non ha prodotto nulla).
+
+**La finestra cliente piu ricca dalla PEC.** `[ROMI-PIENISSIMO] - Temi aperti
+biglietti`, 9 dicembre 11:01 CET, **70 minuti** con **Elena Spini, Aurel Mrruku,
+Fabrizio Paganelli e Rebecca Marmo**, con **Appunti di Gemini e trascrizione
+completa** — il primo artefatto testuale di una sessione Pienissimo dal 2 dicembre, e
+il primo di una sessione *con il cliente* dal 19 novembre. E conservata in
+[meetings/2026-12-09-temi-aperti-biglietti-transcript.it.md](2026-12-09-temi-aperti-biglietti-transcript.it.md)
+e analizzata nel
+[recap](results/2026-12-09-temi-aperti-biglietti.it.md).
+
+### 🔴 La fatturazione elettronica San Marino e stata configurata in produzione, dal vivo, e il repository non e allineato
+
+Fabrizio Paganelli ha portato a ROMI un obbligo di cui non esisteva traccia nei
+record: dal **1° gennaio 2027** la fatturazione elettronica diventa obbligatoria
+anche tra societa e clienti di San Marino, e Mexal era stato attivato il **4
+dicembre**. La riga `Residenza_Fiscale` di San Marino e stata quindi modificata dal
+vivo, in produzione — `Sezionale_IVA__c` **1 → 5**, `Fatturazione_Elettronica__c`
+**P → S** — dopo _"non si può fare il deploy in ogni caso"_ e _"allora la facciamo
+direttamente in produzione"_. L'Italia e stata controllata e correttamente lasciata
+invariata.
+
+🔴 **A `52f9b95` il `Residenza_Fiscale.SM` del repository contiene ancora `P` e `1`.**
+E la prima modifica in questo record in cui source e produzione **risultano**
+divergenti su un campo con una scadenza normativa: a differenza dei metadati dei
+Flow, il file e nel repository, e il prossimo deploy che lo includa annullerebbe
+l'impostazione. Nessuno ha menzionato il file in source. Nessun commit, nessun record
+di deploy, nessun id di requisito, nessun test → **[#404](open-items.it.md)**, nuovo.
+
+### 🔴 Il biglietto omaggio e stato deciso, e poi si e scoperto che non e realizzabile
+
+🟢 **Il caso dei ~50 biglietti Academy e chiuso e il numero ha finalmente una
+derivazione.** E una sola edizione — l'**Academy 2026** — e riguarda clienti che
+hanno pagato senza partecipare; la decisione del cliente e **biglietti omaggio per
+l'Academy 2027**, il che elimina la dipendenza dalla nota di credito non sviluppata e
+**non** rientra nel carico del 10-11 dicembre.
+
+🔴 **Ma non esiste un percorso a valore zero.** Elena Spini ha provato la scorciatoia
+che si dava per esistente e _"obiettivamente non si crea sto cavolo di ordine"_:
+DocuSign e il trigger dell'ordine e non esiste un modo manuale per attivarlo, mentre
+la fattura a zero _"non è contemplata nei sistemi contabili come Mexal"_. Alle
+**18:20:15Z** il cliente ha ricevuto una **procedura manuale in sette passaggi**, il
+cui passaggio 5 fa forzare a mano le righe d'ordine a `pagato` alla sua
+amministrazione su ~50 record reali; l'automazione e proposta come _"primo passaggio
+della Fase 2"_, che non ha sviluppatori → **#405**, nuovo. 🔴 Nella stessa mail un
+tampone dice al cliente di **sostituire temporaneamente il referente principale** per
+sopprimere la mail del preventivo, con _"il rischio è lasciare il database sporco"_
+dichiarato e nessun presidio associato → **#406**, nuovo.
+
+🔑 **La posizione di ROMI sul perimetro e ora per iscritto** — _"elena è un flusso
+nuovo"_, _"altrimenti questo progetto non finisce mai"_, _"prima voglio un documento
+dove verrà definito cosa si deve fare"_ — e il confine ha tenuto: dentro la Fase 1
+restano solo lo scadenziario e la nota di credito.
+
+### 🟢 Il go-live ha una data detta dal cliente, e 🔴 il ripiego cade ancora nell'assenza
+
+Fabrizio Paganelli, sulla registrazione: _"se riusciamo **lunedì 14 siamo live, sennò
+martedì 15**"_, preceduto da un allineamento di gruppo **venerdì 11 dicembre**. 🔑 La
+prima volta dalla PEC che una data arriva dal lato cliente. 🔴 Aurel Mrruku ha detto
+_"io dal 15 al 18 non c'[i sono]"_ nella stessa call e il gruppo ha accettato la
+copertura fino al 14. 🔴 L'export atteso per il 10 viene sollecitato per
+**telefono**. 🔴 **Nessuna mail in entrata dal cliente da diciannove giorni.**
+
+⚠ **Gemini colloca tutta la call a gennaio.** La trascrizione non nomina alcun mese,
+il 14 dicembre 2026 e un lunedi e l'assenza del 15-18 dicembre e gia a record: il
+mese e un'inferenza del riassunto automatico e **non** e prova di uno slittamento.
+
+### 🟢 Risolto, e 🔴 dichiarato ma assente
+
+🟢 **Il #394 e risolto.** La mappatura edizione e stata ripristinata da **Aurel
+Mrruku** alle 14:22 CET del 9 dicembre — sette giorni in ritardo, e non da Anita Aga,
+a cui era stata affidata con una DM di due righe il 2 dicembre e che non ne ha mai
+dato riscontro in cinque sweep. Elena Spini l'ha chiesto direttamente e ci sono voluti
+sei minuti.
+
+🔴 **Il record type e il campo marketing non sono nel repository.** Aurel Mrruku
+riferisce _"la struttura l'ho fatto in uat e l'ho portato sul branch per il deploy in
+prod"_, e non esiste **alcun commit su alcun branch** dopo `52f9b95`, nessuna nuova
+pull request, e `DevAnita09/12` non ha commit propri. Il vincolo _senza campi
+obbligatori_ e stato indirizzato; quello _visibile solo da app Marketing_ **non e
+implementabile come dichiarato** (_"ma rt se non mi sbaglio non centra con l'app"_) e
+la regola provvisoria e il suo opposto. Un deploy in produzione e previsto per il
+**10 dicembre**, dietro un check del project manager e non una code review →
+**#395, #401**.
+
+### 🔴 E lo stack dei lead pubblici e cresciuto di nuovo
+
+Salesforce CMS ha pubblicato _"Copia di Pienissimo Pro - Form Home"_ alle
+**18:51:35Z** — lo stack esteso per **duplicazione** mentre entrambi i flussi lead
+esistenti continuano a fallire con `DUPLICATES_DETECTED`. 🟡 Otto minuti dopo Elena
+Spini ha posto per la prima volta la domanda sulla causa — come debba comportarsi il
+controllo per un lead che e in realta un contatto di un'azienda esistente — e Aurel
+Mrruku l'ha rinviata al giorno successivo → **#398, #399**.
+
+### 🔑 Due fatti che chiudono questioni di migrazione invece di aprirne
+
+🟢 **I biglietti delle edizioni passate non contengono partecipanti** — solo l'ordine
+e il referente aziendale, perche i rappresentanti del cliente non hanno completato
+l'inserimento dei nominativi — quindi la chiusura massiva e l'unica strada anche in
+principio, e 🟢 **le presenze agli eventi passati si consulteranno nel sistema
+precedente**, che il cliente mantera attivo su un'unica licenza master a pagamento
+senza data di fine dichiarata. 🔴 L'aggiornamento massivo a `Utilizzato` che da questo
+dipende e finito nella lista azioni **senza responsabile**, e Aurel Mrruku ne ha
+nominato per la prima volta la modalita di guasto: il 1° gennaio l'invio
+raggiungerebbe tutti i clienti che hanno mai comprato un biglietto Academy →
+**#390**.
+
+🔴 **Sei delle quattordici azioni prodotte da questo meeting non hanno un
+responsabile, e sono tutte quelle tecniche.** Il registro dei requisiti resta
+invariato a **v1.6** per il sesto run consecutivo, ora con **undici** item non
+registrati davanti a un go-live impegnato col cliente.

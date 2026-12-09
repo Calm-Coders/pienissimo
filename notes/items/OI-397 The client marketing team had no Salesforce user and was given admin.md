@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Fabrizio Mastracci
 org: both
 raised: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-356, OI-363]
 blocks: [OI-378]
 severity: high
@@ -155,3 +155,72 @@ System Administrator profile. Still no written production user list
 ([OI-356](OI-356%20The%20definitive%20list%20of%20production%20users%20is%20still%20incomplete.md))
 and still no marketing profile
 ([OI-363](OI-363%20The%20marketing%20and%20Performance%20Plus%20profiles%20do%20not%20exist.md)).
+
+## 🔑 2026-12-09 - the grant is described out loud, and the client objected to it
+
+**The 9 December call is the first first-hand source on this account, and it is worse
+than the second-hand record.** Elena Spini, asked by Rebecca Marmo who does not have
+the credentials (_"l'account marketing, gli accessi marketing sono stati fatti dati
+perché io non li ho"_):
+
+> _"abbiamo creato un'utenza marketing **con gli stessi permessi di Fabrizio**,
+> quindi attenzione, e c'è l'accesso, diciamo, **da amministratore** per la parte di
+> marketing. **Così non avete limiti.**"_
+
+🔑 **Three things are now established that the `uncertain:` field above listed as
+unknown.**
+
+1. 🔴 **The scope is "the same permissions as Fabrizio Paganelli"** — the client's own
+   administrator. Not a marketing profile, not a scoped clone: a copy of the broadest
+   client-side access in the org. Elena Spini confirmed it reaches tickets and assets
+   too: _"vedi tutto comunque in ogni caso"_.
+2. 🔴 **It is one shared account for the team, confirmed by its users.** Rebecca
+   Marmo: _"siccome anch'io sarò con l'account marketing"_. This is the arrangement
+   ROMI refused in substance for the tutors on 3 November, and **nobody made that
+   objection here either.**
+3. 🔴 **The credentials have not reached the people who need them.** Rebecca Marmo was
+   told to request the account _"direttamente a Matteo"_, with Proton named as the
+   mechanism for sharing the passkey. ⚠ So a day before go-live the client's marketing
+   lead still has no access.
+
+### 🔑 The client raised the risk, not ROMI
+
+Fabrizio Paganelli, unprompted:
+
+> _"quindi qualsiasi persona del reparto marketing che utilizza quell'account per
+> accedere a Salesforce può entrare dentro…"_
+
+and per the Gemini notes he _"ha espresso preoccupazione riguardo al fatto che più
+persone del reparto marketing possano accedere con le stesse credenziali e
+**modificare accidentalmente tabelle di mappatura o codici prodotto critici per
+l'azienda**"_.
+
+🔑 **That is the client identifying, correctly, the exact blast radius** — the
+edition-mapping and product-code tables, which this project has already broken by
+hand twice this month
+([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md),
+[OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md)).
+🔴 **ROMI's answer was that restriction is hard and the client must specify it
+first**: Aurel Mrruku and Elena Spini explained that _"la gestione dei permessi in
+Salesforce non è banale e richiede competenze specifiche"_, so the marketing team is
+asked to define its operational requirements before anything is narrowed. 🔴 **The
+admin grant therefore persists by default**, and _"definire i permessi dell'utenza
+marketing"_ went into the action list as **`[Unassigned]`**.
+
+🔴 **Its stated justification is now openly conditional**: Elena Spini — _"per ora è
+stato dato questo accesso perché c'è ancora la parte di WhatsApp che Matteo deve
+fare, e se serve poi limitiamo"_ — against a WhatsApp activation that is still
+waiting on Meta's verification of a number the client does not yet have
+([OI-382](OI-382%20WhatsApp%20is%20blocked%20because%20Meta%20blocked%20the%20client%20number.md)).
+**An open-ended grant is being held open by an open-ended blocker.**
+
+🟡 **One new deliverable came out of it**, also `[Unassigned]`: _"includere la matrice
+degli accessi utente all'interno della documentazione tecnica di progetto da
+rilasciare al cliente"_ — the first time an access matrix has been named as a
+contractual artefact. It is still owed alongside
+[OI-356](OI-356%20The%20definitive%20list%20of%20production%20users%20is%20still%20incomplete.md)
+and [OI-363](OI-363%20The%20marketing%20and%20Performance%20Plus%20profiles%20do%20not%20exist.md).
+
+🔴 **Still unknown:** the user's identity and email, which org holds it, and whether
+"admin" is the System Administrator profile. ⚠ The call named no username, and this
+sweep does not open the org.

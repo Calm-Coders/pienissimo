@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-353, OI-387, OI-390, OI-394]
 blocks: [go-live, fase-1-closure]
 severity: gating
@@ -401,3 +401,51 @@ Elena Spini's _stima giornate a finire_ went from **15** on 30 November to
 **20 gg** — _"(con migrazione e scadenziario e note di credito)"_ — the first
 upward revision since the PEC. See
 [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md).
+
+## 🔑 2026-12-09 - the client's own project lead sets the date, and the Friday check is real
+
+**For the first time the go-live date is spoken by Pienissimo rather than asserted by
+ROMI.** Fabrizio Paganelli, on the 9 December call, first-hand:
+
+> _"Domani, domani mattina … Poi dopo **se riusciamo lunedì 14 siamo live, sennò
+> martedì 15**."_
+>
+> _Elena Spini:_ _"Esatto. Ci sentiamo comunque **prima venerdì** per aggiornamenti
+> della situazione."_
+
+🟢 **Three things this settles.**
+
+1. 🟢 **14/12 with a 15/12 fallback is now a shared date**, stated by the client side
+   and agreed in the room, not a ROMI proposal in a mail nobody answered. The
+   nineteen-day inbound silence is unchanged — but this is better than a written
+   reply: it is the client's own words on a recording.
+2. 🟢 **The 11 December check-in exists and has a purpose** — _"aggiornarsi venerdì
+   sullo stato della migrazione prima del go-live"_, carried in the Gemini notes as a
+   group action. The gap this item carried between "load runs 11/12" and "live 14/12"
+   now has a gate in it.
+3. 🟢 **The data is still the dependency, and the client owns it.** Fabrizio Paganelli
+   committed to _"contattare telefonicamente il team tecnico il giorno seguente per
+   aggiornare sull'avanzamento della compilazione delle tabelle necessarie alla
+   migrazione dei dati"_ — i.e. a phone call on **10 December**, the day the export
+   was due. ⚠ **A phone call leaves no record**, and the export had not arrived by the
+   close of this window.
+
+### 🔴 The fallback still lands inside the leave, and now it is on the record
+
+Aurel Mrruku said it on the call himself, in front of the client:
+
+> _"io **dal 15 al 18 non c'**[i sono]"_
+
+and the group's answer, per the Gemini summary, was that _"la presenza fino al 14
+garantirà il supporto necessario per la gestione di eventuali criticità"_.
+
+🔴 **So the 15/12 fallback is accepted in the knowledge that the named engineer is
+away from that exact day.** The cover Elena Spini offered on 7 December —
+_"ci sarei io"_ — remains presence cover, not capability cover; nothing on this call
+named a second engineer, and the import is still Aurel Mrruku's task.
+
+⚠ **Gemini renders every one of these dates as January** (_"lunedì 14 o martedì 15
+gennaio"_, _"assenza dal 15 al 18 gennaio"_). **The transcript says no month at all**
+and the days match December exactly — 14 December 2026 is a Monday, 15 a Tuesday —
+so the month is a Gemini inference and is **not** evidence of a slip to January. The
+raw transcript governs.

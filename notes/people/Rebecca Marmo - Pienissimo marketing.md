@@ -3,7 +3,7 @@ id: person-rebecca-marmo
 type: person
 status: active
 org: Pienissimo
-updated: 2026-11-30
+updated: 2026-12-09
 ---
 
 # Rebecca Marmo - Pienissimo marketing
@@ -60,3 +60,21 @@ client attendee:
 The call was moved to a slot where [Matteo Distaso](Matteo%20Distaso%20-%20Pienissimo%20marketing%20lead.md)
 is present, which is the escalation this note anticipated.
 → [OI-378](../items/OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)
+
+## 🔑 2026-12-09 - she is the one who has to run it
+
+**On the 9 December client call she is not a marketing stakeholder but the operator.**
+Not on the invitation — it listed the `amministrazione@pienissimo.com` mailbox — she
+spoke throughout, verified specific customer cases, and is the named executor of the
+complimentary-ticket procedure
+([OI-405](../items/OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md)),
+of the January ticket send, and of the Academy template changes.
+
+🔴 **She objected to the workload twice and was not answered** — _"a me diciamo che la
+cosa che mi preoccupa, Fabri, è questa parte della firma … su queste 50
+dell'Academy"_. 🔴 **And she has no Salesforce access yet**: _"l'account marketing,
+gli accessi marketing sono stati fatti dati perché io non li ho"_, five days before
+go-live ([OI-397](../items/OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)).
+
+⚠ **Her note's role line says marketing**; the work assigned to her on this call is
+administrative. Both are true and nobody has stated which is her remit.

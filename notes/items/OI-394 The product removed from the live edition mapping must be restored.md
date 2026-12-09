@@ -1,21 +1,26 @@
 ---
 id: OI-394
 type: open-item
-status: open
-owner: Anita Aga
+status: resolved
+owner: Aurel Mrruku
 with: Aurel Mrruku, Elena Spini
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-393]
 blocks: []
 severity: high
 uncertain: the instruction is a two-message Slack DM in Albanian, with no stated verification step and no confirmation that Anita Aga understood it as a production change. Which edition the product must go back onto is not certain either - Aurel Mrruku said "lo devo aggiungere sul 2027" on the call and "Pienissimo Live 2027" in the DM, but also said on the call "mettere il prodotto nel pianissimo live" and "rifare in quella che abbiamo cancellato", and the mapping that was deleted was the one on the current live edition, not the 2027 one
 source: Slack D0BKK1D5GF9 2026-12-02 12:49:35-12:50:05 CET
-also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0BKK1D5GF9 2026-12-07 09:16:17-18:54:58 CET
+also_source: meetings/2026-12-02-interna-pre-flusso-mkt-transcript.it.md; Slack D0BKK1D5GF9 2026-12-07 09:16:17-18:54:58 CET; Slack D0B5QHS2T7H 2026-12-09 14:15:16-14:26:01 CET
 ---
 
 # OI-394 - The product removed from the live edition mapping must be restored
+
+✅ **Resolved 2026-12-09 14:22 CET, the day before the load, by Aurel Mrruku and not
+by the person it was assigned to.** See
+[the resolution](#-2026-12-09---done-by-the-wrong-person-on-the-last-available-day)
+at the foot of this note. The rest is the finding as it stood.
 
 **To build the test edition for the 3 December client demo, an active product was
 unmapped from a live edition in Pienissimo Production. The restore is one Slack
@@ -153,3 +158,45 @@ is not being tracked anywhere outside this note.
 🔴 It is also now one of **three** unresolved production-data facts standing in
 front of the same load: this, the test edition, and the 3 December test records
 ([OI-403](OI-403%20The%203%20December%20production%20test%20records%20have%20no%20cleanup%20owner%20before%20the%20load.md)).
+
+## 🟢 2026-12-09 - done, by the wrong person, on the last available day
+
+**It was restored, and Anita Aga never touched it.** The ROMI DM `D0B5QHS2T7H`:
+
+| Time (CET) | |
+| --- | --- |
+| **14:15:16** | _Elena Spini:_ _"il record di mappatura edizione è ora ok?"_ |
+| **14:16:17** | _Aurel Mrruku:_ _"adesso ci sto olavorando"_ |
+| **14:17:29** | _Elena Spini:_ _"fammi sapere quando è ok"_ |
+| **14:22:34** | _Aurel Mrruku:_ _"**fatto**"_ |
+| **14:26:01** | _Aurel Mrruku:_ a link to the restored `Mappatura_Edizione__c` record |
+
+🟢 **This is the verification step the instruction never asked for**, supplied by
+the requester: Elena Spini chased it, Aurel Mrruku did the work and posted the
+record as evidence. ⚠ **The record reference is deliberately not copied here.**
+
+🔑 **The seven-day chase ends with the instruction having failed, not the fix.** The
+2 December DM to Anita Aga was never acknowledged in any source read across five
+sweeps; what closed the item was Elena Spini asking a direct question on the last
+working day before the export. 🟢 Worth keeping as a pattern note: a production
+change handed over in a one-line chat message in a second language, with no
+verification asked for, was not done — and the same change took six minutes once
+someone asked for it by name.
+
+### ⚠ What is still not established
+
+- **Which edition the product went back onto.** The `uncertain:` field above records
+  that the call and the DM named two different editions; the resolution message says
+  only _"fatto"_ and links one record. 🔴 **The ambiguity is unresolved, and the load
+  on 10-11/12 resolves editions by product and date.**
+- **The two-step trap.** Nobody ever said the re-add would be refused while the test
+  edition's dates still covered the product
+  ([OI-393](OI-393%20Edition%20mapping%20rejects%20a%20product%20already%20on%20an%20active%20edition%20in%20the%20same%20dates.md)).
+  It evidently did not block — ⚠ which implies the test edition was retired, re-dated
+  or never overlapped, and **none of those is stated**.
+- **The test edition's disposal.** Still open, and now partly owned: Elena Spini's
+  own next step from the 9/12 call is _"cancellare il record di test identificato
+  tramite l'ID annotato sull'edizione test"_ → see
+  [OI-403](OI-403%20The%203%20December%20production%20test%20records%20have%20no%20cleanup%20owner%20before%20the%20load.md).
+- ⚠ **The org was not opened by this sweep**, so this rests on Aurel Mrruku's word
+  plus a record link, which is the strongest evidence this procedure can obtain.

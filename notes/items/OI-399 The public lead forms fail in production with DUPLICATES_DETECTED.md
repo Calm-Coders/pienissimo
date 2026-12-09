@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-398]
 blocks: [OI-378]
 severity: high
@@ -106,3 +106,34 @@ hidden origin field to future forms
 
 🔴 Both flows remain `Attivo` in production as far as any reachable source says, and
 nothing has been verified in the org — this session is read-only on it.
+
+## 🟡 2026-12-09 - the question behind the failure was finally asked, and not answered
+
+**Nineteen days after the first `DUPLICATES_DETECTED`, somebody inside ROMI asked how
+the matching is supposed to behave.** Elena Spini, ROMI DM, 9 December 18:59:22 CET:
+
+> _"se arriva un lead (da form che faranno loro) che è in realtà un **contatto di
+> un'azienda già esistente**, com'è la **logica del controllo**?"_
+
+🔑 **That is this item's root cause, stated as a design question rather than an error
+report** — and it comes from the person writing the client's instructions, about the
+forms _"che faranno loro"_, i.e. forms the client will build after the Modulo 2
+training taught them the pattern.
+
+🔴 **It was not answered.** Aurel Mrruku: _"non ho capito un tubo"_ · _"cosa centra il
+lead con il contatto?"_ · and then _"**faccio un check domani** e te lo dico"_ at
+19:01:14 CET, the last message of the day. ⚠ So the duplicate rule is still unnamed
+after a nineteenth day, and the answer is promised for 10 December — the day of the
+data load and of the marketing deploy.
+
+🔴 **Meanwhile another public form was published to production inside this window.**
+Salesforce CMS notified at **9 December 18:51:35Z**: _Your Form "**Copia di
+Pienissimo Pro - Form Home**" was published_ — a **copy** of the home form, published
+**eight minutes before** the dedup question was asked and while the two existing lead
+flows are still failing. 🔴 **So the broken pattern has been duplicated, not fixed**
+→ [OI-398](OI-398%20A%20public%20marketing%20form%20and%20landing%20page%20were%20published%20in%20production.md).
+⚠ The notification names neither org nor author.
+
+🟡 **Still no further error notices** in this window, and neither the 9 December call
+nor any mail mentions the failure. ⚠ Silence remains consistent with nobody
+submitting the forms, **not** with a fix.

@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku, Anita Aga
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-398]
 blocks: []
 severity: medium
@@ -109,3 +109,29 @@ keeps its filename and id; the field to build is **`Nome Form Origine`**.
   type per l'app marketing e campo "Nome form" sul lead"_ — so the owner is Aurel
   Mrruku, with **no date**, in the week of the migration and before his leave.
 - **A requirement id**, or an explicit decision that it is a minor admin change.
+
+## 🟡 2026-12-09 - a field was reportedly built, and nobody said which one
+
+**This item may have been delivered without being named.** In the marketing catch-up
+in the ROMI DM on 9 December, Elena Spini set the scope as _"rt + campo"_ (16:08:24)
+and Aurel Mrruku answered _"già fatto"_ (16:08:30), adding that _"la struttura l'ho
+fatto in uat e l'ho portato sul branch per il deploy in prod"_
+([OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md)).
+
+⚠ **"Campo" is never resolved.** The rest of the exchange is entirely about the
+Campaign record type, its layout and its visibility; the Lead, the form attribution
+and the words _Nome Form Origine_ do not appear once. So this is **a plausible but
+unestablished match** and is recorded as such rather than claimed.
+
+🔴 **Nothing in the repository supports either reading**: zero commits on any branch
+since `52f9b95`, no new or updated PRs, and `DevAnita09/12` carries no commits of its
+own. 🔴 **The API name — now a client-facing contract, since Pienissimo has been told
+to wire a hidden field per form with a preset value — is still unstated**, a third
+run.
+
+🟡 A related question arrived at the end of the day and bears on how this field will
+be used: Elena Spini, 18:59:22 — _"se arriva un lead (da form che faranno loro) che è
+in realtà un contatto di un'azienda già esistente, com'è la logica del controllo?"_
+Aurel Mrruku did not follow it (_"non ho capito un tubo"_, _"cosa centra il lead con
+il contatto?"_) and closed with _"faccio un check domani e te lo dico"_ → see
+[OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md).

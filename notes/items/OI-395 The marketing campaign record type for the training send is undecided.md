@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-378, OI-393]
 blocks: [OI-378]
 severity: high
@@ -221,3 +221,64 @@ PR #133 satisfies either constraint is unverified.
 - **A requirement id.** A new Campaign record type agreed with the client in a
   recorded session, now merged, still has no entry in the register — **v1.6, a
   fifth consecutive run.**
+
+## 🔑 2026-12-09 - the merged PR was not the deliverable, and the rest is not in the repository
+
+**Six hours of work went into this item on 9 December and none of it is in git.** The
+ROMI DM `D0B5QHS2T7H`, from 16:07 CET, reopened it from scratch — Elena Spini: _"azzz
+ci siamo dimenticati delle cose marketing"_, _"già stanno rompendo quindi priorità a
+questo"_, scope _"rt + campo"_.
+
+### What Aurel Mrruku says exists
+
+| Time (CET) | |
+| --- | --- |
+| **16:08:30** | _"già fatto"_ |
+| **16:08:39** | _"li porto su ?"_ |
+| **16:08:47** | _"non mh ai detto chi li deve vedere ecc"_ |
+| **16:09:29** | _"comunque la struttura l'ho fatto **in uat** e l'ho portato **sul branch per il deploy in prod**"_ |
+
+🔴 **No such branch carries it.** Verified at the close of this window: **zero commits
+on any branch** since `52f9b95` (7/12 22:07Z), no new or updated pull requests, and
+the only branch touched is `DevAnita09/12`, which points at that same nightly commit
+and holds **no commits of its own**. ⚠ So either the work is unpushed local metadata
+or it was pushed somewhere this repository cannot see. **The claim and the repository
+disagree**, and the deploy is planned for the next day.
+
+### 🟢 The two late constraints were worked, and one was answered wrong-footed
+
+🟢 **Layout:** _"il layout Fabrizio aveva detto standard campaign + nessun campo
+mandatory"_ (16:15:41), re-checked at 16:57:48, and settled at 18:56:20 — _"il layout
+è quello degli screenshot, senza campi mandatory ecc"_, with _"che vedi i 3 record
+type"_. 🟢 So the _senza campi obbligatori_ constraint is **addressed**, with
+screenshots as the evidence. ⚠ Not verified against metadata by this sweep.
+
+🔴 **Visibility:** Elena Spini asked the second constraint directly — _"questo RT
+potrebbe essere visibile solo se fai nuova campagna quando sei da app Marketing?"_ —
+and Aurel Mrruku's answer is that it does not work that way: _"ma rt se non mi sbaglio
+non centra con l'app"_. 🔑 **He is right, and it means the constraint the client was
+given on 7 December is not implementable as stated.** Nobody has told the client.
+🔴 **And the interim rule is the opposite of it**: Elena Spini, 16:16:35 —
+_"per ora fai che **li devono vedere tutti** non ho regole (come gli ho detto oggi
+-.-)"_.
+
+🔴 **A third answer is missing entirely**: Aurel Mrruku asked who should see the
+record types (_"non mh ai detto chi li deve vedere"_) and the answer was "everyone,
+for now". So the profile/permission question this note has carried — which the
+merged PR's `Full_Permission` change touches — is **deliberately deferred, not
+resolved.**
+
+### 🟡 Deployment
+
+Elena Spini, 18:57:43: _"dimmi quando hai fatto cosi faccio il check e poi si può
+portare in prod"_. Aurel Mrruku: _"domani"_. 🟡 **So a production deploy is scheduled
+for 10 December** — the same day the client's full export is due — behind a review by
+the project manager rather than a code review. 🔴 **Still no requirement id**, a
+**sixth** consecutive run.
+
+### ⚠ And the field
+
+Elena Spini's scope was _"rt + campo"_ and Aurel Mrruku reported both done. ⚠ **The
+field is never named in the exchange**, so whether this is the client-committed
+`Nome Form Origine` ([OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md))
+or a Campaign field is **not established**, and no API name appears anywhere.

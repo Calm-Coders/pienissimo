@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Rebecca Marmo, Aurel Mrruku, Angelo Pastorelli
 org: both
 raised: 2026-11-30
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-387, OI-392]
 blocks: [go-live]
 severity: high
@@ -115,3 +115,34 @@ dispatch window closed in November and nobody has confirmed it is waived.
 🔴 **Still owed:** what _"quanto fatto finora"_ means and who confirms it, by when;
 the Academy's actual dates; and the fallback if the confirmation does not arrive
 before the tickets must go out.
+
+## 🟡 2026-12-09 - "metà gennaio" from the client's side, and still no date
+
+**The Academy's timing was restated on the 9 December client call and it got vaguer,
+not sharper.** Elena Spini, describing the next event in order to explain the ticket
+close-out:
+
+> _"per il prossimo evento che è la Academy … **che sarà a metà gennaio**"_
+
+🔴 **So the record now holds three mutually inconsistent versions of the same
+event's dates** — 18-20 January (Daniela Morgese), 19-21 January (Elena Spini and
+Rebecca Marmo), and _"metà gennaio"_ (this call) — and **nobody in the room asked**,
+although the client's own project lead and administrative lead were both present and
+the whole agenda was about tickets for that edition.
+
+🔑 **The dispatch question moved, though, and it moved onto this item's critical
+path.** The ~50 complimentary tickets decided on this same call
+([OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md))
+are for the **Academy 2027** edition, and they are to be created by a seven-step
+manual procedure ([OI-405](OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md))
+whose last step works only _"a patto che l'edizione sia configurata correttamente (in
+particolare **la data di invio biglietto**)"_. 🔴 **An edition whose dates are stated
+three different ways cannot be known to have a correct ticket-send date.**
+
+🟢 **One technical reassurance was given**: Elena Spini and Aurel Mrruku checked the
+Academy 2027 product and edition mapping live on the call and _"confermando che i
+test preliminari sono stati completati"_. ⚠ Not an org inspection by this sweep, and
+not the send date.
+
+🔴 **_"Quanto fatto finora"_ is unchanged, a third run** — no artefact, no approver,
+no deadline, and the party that must confirm it has not written in nineteen days.

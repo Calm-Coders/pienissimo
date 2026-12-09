@@ -4,9 +4,10 @@ type: flow
 status: in-progress
 owner: ROMI
 org: ROMI
-updated: 2026-11-13
+updated: 2026-12-09
 requirement: SAL-17
 source: meetings/results/2026-08-06-chiusura-punti-aperti.md
+also_source: Slack D0B5QHS2T7H 2026-12-09 12:49:59-13:11:56 CET; Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc 2026-12-09
 ---
 
 # The quote to order flow
@@ -126,3 +127,46 @@ nothing: a quote can be accepted through the page and no order will follow.
 Whether that is a first pass or a change of design is unresolved —
 [OI-111](../items/OI-111%20DocuSign%20licences%20are%20not%20confirmed%20with%20the%20client.md).
 Until someone says, **do not treat the quote-to-order chain as started.**
+
+## 🔑 2026-12-09 - the DocuSign trigger is confirmed by a failed attempt to bypass it
+
+**The order's trigger was tested against on 9 December and held.** Elena Spini built
+a clean zero-value quote in the org, tried to force it to signed and generate the
+order, and nothing happened: _"obiettivamente non si crea sto cavolo di ordine"_.
+
+Aurel Mrruku's statement of the contract, from the same exchange — the clearest
+first-hand account in this record:
+
+> _"l'ordine si crea quando docusign trigera"_
+>
+> _"per il momento l'ordine viene generato **quando docusign, in modo asincrono,
+> triggera lo stato**"_
+
+🔑 **So the signature is not a step in a sequence, it is the only entry point.** There
+is **no manual path** into order creation — _"se c'è un modo manuale di triggerare
+docusign"_ → _"per il momento non c'è"_ — and forcing `Quote.Status` by hand does not
+substitute for it. 🟢 This is the behaviour the design intended; it is recorded here
+because it was proven by a deliberate attempt to circumvent it, which is stronger
+evidence than the design document.
+
+🔴 **The consequences, downstream:**
+
+- **A zero-value quote cannot complete the chain.** Past the signature there is
+  nothing to invoice, and _"l'emissione di fatture a zero non è supportata dal sistema
+  contabile"_, so the asset never reaches `Disponibile` by itself. The order lines
+  have to be set to `pagato` **by hand** →
+  [OI-405](../items/OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md).
+- **`pagato` on the order line is what moves the asset.** Aurel Mrruku, same DM:
+  _"sulle righe d'ordine si deve aggiornare lo stato"_, _"metti tutto in pagato e
+  controlla l'asset"_, and the tranches follow automatically — _"le tranche vengono
+  aggiornate in automatico"_. 🟢 That names the actual hinge between payment and
+  ticket availability.
+- **Bypassing it is a build, not a setting.** _"volendo si può prevedere un pulsante
+  che faccia il passaggio, ma stiamo parlando di un flusso nuovo"_, and the suggested
+  shape is a dedicated Opportunity record type — _"in teoria devi creare un nuovo RT
+  di OPP tipo opp omaggio"_. ⚠ Neither exists.
+
+⚠ **Unchanged**: this was observed in the org by Elena Spini and Aurel Mrruku, not by
+this sweep, and `force-app/` still holds no Flow metadata at all
+([OI-402](../items/OI-402%20The%20ticket%20flow%20email%20sender%20was%20changed%20in%20production%20with%20no%20source%20copy.md)),
+so none of it can be read off the repository.

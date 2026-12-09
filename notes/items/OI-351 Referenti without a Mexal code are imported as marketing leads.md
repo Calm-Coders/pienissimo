@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini, Sabatino Rinaldi
 org: both
 raised: 2026-11-10
-updated: 2026-11-16
+updated: 2026-12-09
 depends_on: [OI-290, OI-352]
 blocks: [go-live]
 severity: high
@@ -230,3 +230,33 @@ from for the 41,880 rows whose file held none was never asked.
 rows whose Mexal code matches no Azienda (100 as reported on 16/11, 107 in the
 earlier record — the discrepancy is unexplained); and any visibility design for
 50,000 Leads now sitting in a production org in daily use.
+
+## 🟢 2026-12-09 - the client accepted the list view and owns the matching
+
+**The parking place for the unattachable contacts was explained to the client on the
+9 December call and accepted.** Elena Spini, first-hand:
+
+> _"ci sono nel database anche su Salesforce, ma non siamo stati in grado di
+> collegarli ad un account, quindi ad un'azienda, perché **nell'estrazione che ci
+> avete dato non c'è** … Quindi **con Sabatino** — anche con Fabrizio — abbiamo
+> deciso di mettere questi contatti privi di account, di azienda, in una list view che
+> si chiama **`Lead referenti marketing`** ed è un po' un mix: potrebbero esserci
+> contatti che lavorano per alcune aziende, **perché voi magari li conoscete e quindi
+> li potete connettere e mettere sotto le aziende**, o possono essere dei lead."_
+
+🟢 **Three things improve.** The decision has named authors — Elena Spini with
+**Sabatino Rinaldi** and Fabrizio Paganelli — rather than being an unattributed
+import rule; the cause is restated as a **gap in the client's own extract**, not a
+migration defect; and Fabrizio Paganelli acknowledged it on the call
+(_"questa cosa me la ricordo"_), so **the matching work is the client's and they know
+it**.
+
+🔴 **But it is a list view, not a plan.** Nobody stated a volume, a target date, a
+priority order or what happens to rows nobody recognises. Elena Spini's own
+description of its contents is _"c'è veramente la qualsiasi"_. 🔴 **So the 50,000-Lead
+visibility question this note closes with is unchanged**, five days before the client
+starts using the org in anger, and the cleanup option — A or B — is still unchosen.
+
+🟡 Related, from the same call: past-event tickets carry only the company referente
+and no participants, and that history stays in the old system →
+[OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md).

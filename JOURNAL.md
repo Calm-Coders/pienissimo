@@ -10,6 +10,96 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-09 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (4 queries incl. `in:sent`), Slack (6 conversations, 1 thread,
+  1 search, the canvas), Drive (3 queries + the 404 re-verification + one full
+  document read), Fathom, git and GitHub from watermark **2026-12-07T22:00Z**,
+  **two days** (8/12 Immacolata, nothing). 🟢 **Drilled one meeting properly** —
+  the first drillable Pienissimo session since 2 December — and ran one targeted
+  repository check that turned a suspicion into a verified finding.
+- **State:** 🔑 **The 9 December client call is the richest window since the PEC**:
+  `[ROMI-PIENISSIMO] - Temi aperti biglietti`, 11:01 CET, **70 minutes**, Elena
+  Spini, Aurel Mrruku, **Fabrizio Paganelli and Rebecca Marmo**, with **Gemini notes
+  *and* a full transcript** (Drive `1_wzLB_…`, shared 11:17:51Z) and 🔴 no recording.
+  Preserved at `meetings/2026-12-09-temi-aperti-biglietti-transcript.it.md` (~58 KB),
+  with a meeting note and a per-meeting recap in both languages.
+  🔴🔑 **A statutory change went into production off-book, and this time the
+  repository proves the divergence.** Fabrizio Paganelli brought an obligation ROMI
+  had no record of — San Marino e-invoicing mandatory from **1 January 2027**, Mexal
+  switched on 4/12 — and the `Residenza_Fiscale` row for San Marino was edited live
+  in production: `Sezionale_IVA__c` **1 → 5**, `Fatturazione_Elettronica__c`
+  **P → S**, after _"non si può fare il deploy in ogni caso"_ → _"allora la facciamo
+  direttamente in produzione"_. **At `52f9b95` `Residenza_Fiscale.SM.md-meta.xml`
+  still holds `P` and `1`.** Unlike OI-402, where no Flow metadata exists to diverge,
+  the file **is** in source and is now wrong, so the next deploy that includes it
+  reverts a statutory setting — **OI-404, new.** Italy was inspected and correctly
+  left alone (`S`, sezionale 3, matching source).
+  🟢 **The ~50 Academy case is decided and _"circa 50"_ is finally derived** — one
+  edition, the **Academy 2026**, and the client's own ruling is complimentary Academy
+  2027 tickets, which drops the credit-note dependency and sits outside the 10-11/12
+  load (OI-400). 🔴 **And the mechanism does not exist.** Elena Spini tested the
+  assumed shortcut: _"obiettivamente non si crea sto cavolo di ordine"_ — DocuSign is
+  the only entry point to order creation and a zero invoice is impossible — so the
+  client was sent a **seven-step manual procedure** whose step 5 has their
+  administration forcing order lines to `pagato` by hand on ~50 live records
+  (**OI-405**, new), plus a stopgap telling them to **swap the main referente** with
+  _"il rischio è lasciare il database sporco"_ stated and no control attached
+  (**OI-406**, new). 🔑 ROMI's scope objection is in writing for the first time:
+  _"elena è un flusso nuovo"_, _"altrimenti questo progetto non finisce mai"_,
+  _"prima voglio un documento dove verrà definito cosa si deve fare"_ — and the Fase 1
+  boundary held (scadenziario + credit note only).
+  🟢 **Go-live came from the client's own mouth** — Fabrizio Paganelli: _"se riusciamo
+  lunedì 14 siamo live, sennò martedì 15"_, with an **11/12 check-in** (OI-392); 🔴
+  Aurel Mrruku stated his **15-18 absence on the call** and the group accepted cover
+  to the 14th; the 10/12 export is being chased **by telephone**.
+  🟢 **OI-394 is resolved** — the edition mapping was restored at 14:22 CET by **Aurel
+  Mrruku**, seven days late and not by Anita Aga, who was assigned it in a two-line DM
+  and never acknowledged it across five sweeps; six minutes once Elena Spini asked by
+  name. ⚠ Which edition it went back onto is still unstated.
+  🔴 **The marketing record type and field are claimed built and are not in git** —
+  _"la struttura l'ho fatto in uat e l'ho portato sul branch per il deploy in prod"_
+  against **zero commits on any branch** since `52f9b95`, no new PRs, and
+  `DevAnita09/12` carrying no commits of its own. _Senza campi obbligatori_ is
+  addressed; **_visibile solo da app Marketing_ is not implementable as stated**
+  (_"ma rt se non mi sbaglio non centra con l'app"_) and the interim rule is its
+  opposite; prod deploy set for **10/12** behind a PM check (OI-395, OI-401).
+  🔴 **A third public form was published as a copy** — _"Copia di Pienissimo Pro -
+  Form Home"_, 18:51:35Z — **eight minutes before** the dedup root-cause question was
+  asked for the first time and deferred to the next day (OI-398, OI-399).
+  🔑 **Two facts close migration questions**: past-edition tickets carry **no
+  participants** (order + company referente only), and that history stays in the old
+  system on a paid **master licence the client will keep** — ⚠ which the project
+  record still has ending with the 31 October contract. 🔴 The `Utilizzato` mass
+  update that depends on it went into the action list **unassigned**, and its failure
+  mode is named for the first time: on 1 January the send reaches everyone who ever
+  bought an Academy ticket (OI-390).
+  🔴 **Six of the meeting's fourteen actions have no owner, and they are all the
+  engineering ones.** 🔴 **No inbound client mail a nineteenth day.**
+- **Next:** 1) **Back-port `Residenza_Fiscale.SM` to `S` and `5` on `DevMain`** before
+  any deploy, and verify the two values in the org — it is a one-line metadata fix and
+  this sweep deliberately did not make it (knowledge writes only). 2) Chase the branch
+  that supposedly carries the marketing RT and field; nothing in git supports it, and
+  a prod deploy was planned for 10/12. 3) Get the list of the ~50 Academy customers
+  and an executor for the manual procedure. 4) Give the `Utilizzato` mass update an
+  owner and a day between 11/12 and the 15th. 5) **The register is v1.6 for a sixth
+  run with eleven unregistered items**, one of them statutory with a 1 January
+  deadline — that needs a person, since `AGENTS.md` forbids restructuring it from a
+  note.
+- **Watch:** ⚠ **Gemini dates the whole 9/12 call in January** — _"lunedì 14 o martedì
+  15 gennaio"_, _"assenza dal 15 al 18 gennaio"_, _"il go-live è stato fissato per
+  metà gennaio"_. The transcript names **no month**, 14 December 2026 is a Monday, and
+  the 15-18 December leave is already on record. **Do not read the auto-summary as a
+  slip to January.** ⚠ _"Campo"_ in the marketing exchange is never resolved, so do
+  **not** record `Nome Form Origine` as built. ⚠ The referente-swap stopgap (OI-406)
+  is live client-facing advice with no tracking; if anyone has used it, accounts need
+  restoring before the nomination mails go out. ⚠ The `requirements-check` skill still
+  cites a non-existent "step 6a-bis" of `org-status-check`; the Flows page was again
+  not regenerated. ⚠ "Claudio" is named twice in the 9/12 DM as a source to consult
+  and appears nowhere else in the record.
+
+---
+
 ## 2026-12-07 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (5 queries incl. `in:sent` and an attachment check), Slack

@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Mastracci, Elena Spini, Anita Aga
 org: ROMI
 raised: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 depends_on: [OI-392, OI-394]
 blocks: [go-live]
 severity: high
@@ -91,3 +91,36 @@ equally unrecorded whether somebody deleted them the same afternoon.
   which is the same question OI-394 has been waiting on for five days.
 - **A rule for the next rehearsal.** The flow has no test seam, so every future
   demonstration creates the same residue; nothing says who clears it.
+
+## 🟡 2026-12-09 - one record has an owner, the rest still do not
+
+**Elena Spini took one action out of this item and nobody took the others.** From the
+9 December call's next-step list, under her name:
+
+> _"**Cancellare il record di test** identificato tramite l'ID annotato
+> sull'edizione test"_
+
+🟢 **So an id does exist somewhere** — written onto the test edition itself — which
+is the first evidence in this item that any of the 3 December production records can
+be located at all. 🟢 And it is owned, by name, by the person who created it.
+
+🔴 **It is one record.** The chain the 3 December session ran end to end wrote an
+opportunity, a signed quote, an order, a paid invoice, an asset moved to
+`Disponibile` and an event registration mail
+([the lifecycle risk](../risks/Risk%20-%20the%20ticket%20lifecycle%20has%20never%20run%20end%20to%20end.md)).
+**One deletion does not cover that**, and no inventory of the rest was produced,
+asked for or mentioned on a call that spent 68 minutes on ticket data with the
+client's administrative lead present.
+
+🔴 **The deadline passed inside this window.** The client's full export was due
+**10 December** and the load runs **10-11/12**
+([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)),
+so the test records are now going to be in the org while real data lands on top of
+them. ⚠ The 3 November finding that production test orders could not be deleted still
+stands and was not raised.
+
+🟢 **The related test-edition mapping is at least no longer half-done** — the product
+was restored on 9 December at 14:22 CET
+([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md),
+now **resolved**) — ⚠ which implies something happened to the test edition's dates or
+status, and **nothing says what.**

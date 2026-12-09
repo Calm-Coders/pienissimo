@@ -10872,3 +10872,111 @@ no acceptance criteria. The org was not opened, so `STATUS.md` and its Notion mi
 stay stale, and the production facts in this window — the test records, the sender
 change, the merged record type, the edition mapping and the two failing lead flows —
 went unverified.
+
+## Update 2026-12-09 - a statutory change went into production off-book, and the complimentary ticket has no path through the system
+
+**Nightly `requirements-check`, watermark 2026-12-07T22:00Z, two days** (8 December
+was the Immacolata holiday and produced nothing).
+
+**The richest client window since the PEC.** `[ROMI-PIENISSIMO] - Temi aperti
+biglietti`, 9 December 11:01 CET, ran **70 minutes** with **Elena Spini, Aurel
+Mrruku, Fabrizio Paganelli and Rebecca Marmo**, and left **Gemini notes and a full
+transcript** — the first text artefact from any Pienissimo session since 2 December,
+and the first from a *client* session since 19 November. It is preserved at
+[meetings/2026-12-09-temi-aperti-biglietti-transcript.it.md](2026-12-09-temi-aperti-biglietti-transcript.it.md)
+and drilled in
+[the recap](results/2026-12-09-temi-aperti-biglietti.md).
+
+### 🔴 San Marino e-invoicing was configured in production, mid-call, and the repository still disagrees
+
+Fabrizio Paganelli brought ROMI an obligation it had no record of: from **1 January
+2027** electronic invoicing becomes mandatory for San Marino-to-San Marino business,
+and Mexal had been switched on for it on **4 December**. The `Residenza_Fiscale` row
+for San Marino was then edited live, in production — `Sezionale_IVA__c` **1 → 5**,
+`Fatturazione_Elettronica__c` **P → S** — after _"non si può fare il deploy in ogni
+caso"_ and _"allora la facciamo direttamente in produzione"_. Italy was inspected and
+correctly left alone.
+
+🔴 **At `52f9b95` the repository's `Residenza_Fiscale.SM` still holds `P` and `1`.**
+This is the first change in this record where source and production are **known** to
+disagree on a field with a statutory deadline: unlike the Flow metadata, the file is
+in the repository, and the next deploy that includes it reverts the setting. Nobody
+mentioned the source file. No commit, no deployment record, no requirement id, no
+test → **[#404](open-items.md)**, new.
+
+### 🔴 The complimentary ticket was decided, and then found to be unbuildable
+
+🟢 **The ~50 Academy case is settled and its number is finally derived.** It is one
+edition — the **Academy 2026** — and customers who paid and did not attend; the
+client's decision is **complimentary tickets for Academy 2027**, which drops the
+dependency on the unbuilt credit note and is **not** part of the 10-11 December load.
+
+🔴 **But there is no zero-value path.** Elena Spini tested the assumed shortcut and
+_"obiettivamente non si crea sto cavolo di ordine"_: DocuSign is the order trigger
+and there is no manual way to fire it, while a zero invoice _"non è contemplata nei
+sistemi contabili come Mexal"_. What the client received at **18:20:15Z** is a
+**seven-step manual procedure** whose step 5 has their administrative team forcing
+order lines to `pagato` by hand on ~50 live records; the automation is proposed as
+_"primo passaggio della Fase 2"_, which has no developer → **#405**, new. 🔴 A stopgap
+in the same mail tells the client to **temporarily swap the main referente** to
+suppress the customer-facing quote mail, with _"il rischio è lasciare il database
+sporco"_ stated and no control attached → **#406**, new.
+
+🔑 **ROMI's own scope position is now in writing** — _"elena è un flusso nuovo"_,
+_"altrimenti questo progetto non finisce mai"_, _"prima voglio un documento dove
+verrà definito cosa si deve fare"_ — and the boundary held: only the scadenziario and
+the credit note remain inside Fase 1.
+
+### 🟢 Go-live has a date from the client, and 🔴 the fallback still lands in the leave
+
+Fabrizio Paganelli, on the recording: _"se riusciamo **lunedì 14 siamo live, sennò
+martedì 15**"_, with a group check-in on **Friday 11 December** first. 🔑 The first
+time since the PEC that a date comes from the client side. 🔴 Aurel Mrruku said
+_"io dal 15 al 18 non c'[i sono]"_ on the same call and the group accepted cover to
+the 14th. 🔴 The export due on the 10th is being chased by **telephone**. 🔴 **No
+inbound client mail for a nineteenth day.**
+
+⚠ **Gemini dates the whole call in January.** The transcript names no month, 14
+December 2026 is a Monday, and the 15-18 December leave is already on record — the
+month is an auto-summary inference and is **not** evidence of a slip.
+
+### 🟢 Resolved, and 🔴 claimed-but-absent
+
+🟢 **#394 is resolved.** The edition mapping was restored by **Aurel Mrruku** at
+14:22 CET on 9 December — seven days late, and not by Anita Aga, who was assigned it
+in a two-line DM on 2 December and never acknowledged it across five sweeps. Elena
+Spini asked directly and it took six minutes.
+
+🔴 **The marketing record type and field are not in the repository.** Aurel Mrruku
+reports _"la struttura l'ho fatto in uat e l'ho portato sul branch per il deploy in
+prod"_, and there are **zero commits on any branch** since `52f9b95`, no new pull
+requests, and `DevAnita09/12` carries no commits of its own. The _senza campi
+obbligatori_ constraint was addressed; the _visibile solo da app Marketing_ one is
+**not implementable as stated** (_"ma rt se non mi sbaglio non centra con l'app"_) and
+the interim rule is its opposite. A production deploy is planned for **10 December**
+behind a project-manager check rather than a code review → **#395, #401**.
+
+### 🔴 And the public lead stack grew again
+
+Salesforce CMS published _"Copia di Pienissimo Pro - Form Home"_ at **18:51:35Z** —
+the stack extended by **duplication** while both existing lead flows still fail on
+`DUPLICATES_DETECTED`. 🟡 Eight minutes later Elena Spini asked the root-cause
+question for the first time — how the check should behave for a lead that is really a
+contact of an existing company — and Aurel Mrruku deferred it to the next day →
+**#398, #399**.
+
+### 🔑 Two facts that close migration questions rather than opening them
+
+🟢 **Past-edition tickets carry no participants** — only the order and the company
+referente, because the client's representatives never completed the name entry — so
+bulk close-out is the only option even in principle, and 🟢 **past-event attendance
+will be looked up in the old system**, which the client will keep alive on a single
+paid master licence with no stated end date. 🔴 The mass update to `Utilizzato` that
+depends on this went into the action list **unassigned**, and Aurel Mrruku named its
+failure mode for the first time: on 1 January the send would reach every customer who
+ever bought an Academy ticket → **#390**.
+
+🔴 **Six of the fourteen actions this meeting produced have no owner, and they are all
+the engineering ones.** The requirement register is untouched at **v1.6** for a sixth
+consecutive run, now with **eleven** unregistered items in front of a client-committed
+go-live.
