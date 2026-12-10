@@ -39,6 +39,16 @@
     </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Order.Pagamento_In_Sospeso__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>OrderItem.Pagamento_Stornato__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Account.Agente__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -900,6 +910,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Lead.UTM_Source__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Lead.Nome_Form_Origine__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

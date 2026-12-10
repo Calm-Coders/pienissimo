@@ -1,4 +1,12 @@
-trigger OrderItemTrigger on OrderItem(after insert, after update) {
+trigger OrderItemTrigger on OrderItem(
+  before update,
+  after insert,
+  after update
+) {
+  if (Trigger.isBefore && Trigger.isUpdate) {
+    PaymentReversalService.updateLineReversalFlags(Trigger.new, Trigger.oldMap);
+  }
+
   if (Trigger.isAfter) {
     if (Trigger.isInsert) {
       OrderItemTriggerHandler.afterInsert(Trigger.new);

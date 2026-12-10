@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Payment_Reversal_Subject</fullName>
+        <categories>Payment Reversal</categories>
+        <language>it</language>
+        <protected>false</protected>
+        <shortDescription
+    >Payment reversal Task subject and notification title. {0} is the Order number.</shortDescription>
+        <value>Pagamento stornato - Ordine {0}</value>
+    </labels>
+    <labels>
+        <fullName>Payment_Reversal_Task_Body</fullName>
+        <categories>Payment Reversal</categories>
+        <language>it</language>
+        <protected>false</protected>
+        <shortDescription
+    >Payment reversal Task description. {0} is the Order number.</shortDescription>
+        <value
+    >Un pagamento precedentemente registrato come pagato per l ordine {0} risulta ora non pagato. Verificare lo storno con l amministrazione e contattare il cliente se necessario. L ordine presenta un pagamento in sospeso; l opportunita resta Chiusa Vinta.</value>
+    </labels>
+    <labels>
+        <fullName>Payment_Reversal_Notification_Body</fullName>
+        <categories>Payment Reversal</categories>
+        <language>it</language>
+        <protected>false</protected>
+        <shortDescription
+    >Payment reversal bell notification. {0} is the Task subject.</shortDescription>
+        <value
+    >{0}. Verificare il pagamento in sospeso. E stata creata un attivita a tuo carico.</value>
+    </labels>
+    <labels>
+        <fullName>Payment_Reversal_Task_Lines</fullName>
+        <categories>Payment Reversal</categories>
+        <language>it</language>
+        <protected>false</protected>
+        <shortDescription
+    >Heading for reversed Order Product lines in Task comments.</shortDescription>
+        <value>Righe ordine con pagamento stornato:</value>
+    </labels>
+</CustomLabels>
