@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-378, OI-393]
 blocks: [OI-378]
 severity: high
@@ -282,3 +282,26 @@ Elena Spini's scope was _"rt + campo"_ and Aurel Mrruku reported both done. ⚠ 
 field is never named in the exchange**, so whether this is the client-committed
 `Nome Form Origine` ([OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md))
 or a Campaign field is **not established**, and no API name appears anywhere.
+
+## 2026-12-10 - 🟢 the layout work is committed, and the pressure is explicit
+
+Anita Aga's commit `6c0dc3c` (**16:07:43Z**, branch `ReversePaymentAutomation`)
+carries a new **288-line `Campaign_Record_Page` flexipage** and **+37 lines on
+`Campaign.object-meta.xml`**, titled _"Fixed the page layout for marketing record
+type"_. 🟢 The `Marketing` record type itself has been on `DevMain` since PR #133.
+🔴 This work is **unmerged**, in PR #134 →
+[OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
+
+🔑 **The client's framing, and ROMI's answer to it.** Elena Spini, DM 10:42:35 CET,
+listed exactly two blockers before the migration — _"rilascio in prod di record type
++ campo"_ and _"logiche di deduplica lead"_ — and on the call: _"marketing è
+bloccato, perché senza quello non possono mandare le mail"_. Aurel Mrruku's reply:
+
+> _"digli a marketing se non andiamo in live non potete mandare le mail perché non ci
+> sono i record in produzione per mandare le mail"_
+
+⚠ **Nobody has tested it with the client.** Aurel Mrruku: _"Non abbiamo fatto nessun
+test con loro, vero?"_ — and Elena Spini reported the client intends to run marketing
+itself: _"vogliono fare una cosa loro … il marketing se lo gestiscono loro"_. 🔴 The
+_"visibile solo da app Marketing"_ constraint recorded on 9 December as not
+implementable as stated was **not revisited** and the client has not been told.

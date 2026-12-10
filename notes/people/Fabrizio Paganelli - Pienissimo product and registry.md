@@ -3,7 +3,7 @@ id: person-fabrizio-paganelli
 type: person
 status: active
 org: Pienissimo
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Fabrizio Paganelli - Pienissimo product and registry
@@ -96,3 +96,26 @@ account and changing mapping tables or product codes
 and 🟢 he chose to keep the old system's master licence alive for historical
 consultation. ⚠ He prefers the telephone for status — he committed to phoning the
 technical team about the migration tables rather than writing.
+
+## 2026-12-10 - he delivered the export, telephoned to sequence it, and answered in writing
+
+The migration day was his. He sent `Anagrafica ACCOUNT` (08:21:25Z), `Anagrafica
+ARTICOLI` (08:23:57Z), `Anagrafica REFERENTI` (08:36:07Z — 🔴 **with no file
+attached**) and `Impor ORDINI` (10:30:06Z), and **telephoned Aurel Mrruku** to hold
+the order load back: _"Guarda, non iniziare con gli ordini perché sto facendo una
+bonifica"_. 🟢 That answers a standing question from the 9 December sweep.
+
+🟢 **He answered all five account-import points inline, in red, at 16:29:00Z** —
+authorising a production deletion, confirming 22 agent changes, ruling that 457
+VAT-less companies need not be imported and that duplicate history is not to be moved
+— and offered the phone: _"Se non è chiaro chiamami pure"_. He also withdrew a
+last-minute file change rather than risk it, then supplied `rev_01` 25 minutes after
+ROMI rejected the first order file.
+
+🔴 **His registry work is the source of the day's data problems**: six companies
+re-created in Mexal under new codes for existing VAT numbers
+([OI-408](../items/OI-408%20Six%20client%20accounts%20arrived%20with%20a%20new%20Mexal%20code%20for%20an%20existing%20VAT%20number.md)),
+an order file with 188 missing tranche dates and the order amount written into the
+tranche-date column, ragioni sociali truncated at 60 characters, asterisk prefixes and
+a deliberately invalid PEC. ⚠ He did not say which Mexal code is the valid one, which
+is what ROMI actually asked.

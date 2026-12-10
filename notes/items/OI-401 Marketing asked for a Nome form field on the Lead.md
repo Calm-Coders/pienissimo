@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku, Anita Aga
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-398]
 blocks: []
 severity: medium
@@ -135,3 +135,31 @@ in realtà un contatto di un'azienda già esistente, com'è la logica del contro
 Aurel Mrruku did not follow it (_"non ho capito un tubo"_, _"cosa centra il lead con
 il contatto?"_) and closed with _"faccio un check domani e te lo dico"_ → see
 [OI-399](OI-399%20The%20public%20lead%20forms%20fail%20in%20production%20with%20DUPLICATES_DETECTED.md).
+
+## 2026-12-10 - 🟢 the field exists in source, with an API name
+
+Committed by **Anita Aga** at **16:07:43Z** on branch `ReversePaymentAutomation`
+(`6c0dc3c`), as `force-app/main/default/objects/Lead/fields/Nome_Form_Origine__c.field-meta.xml`:
+
+| | |
+| --- | --- |
+| API name | **`Nome_Form_Origine__c`** |
+| Type | **Text(255)**, `required` false, `unique` false |
+| Label | `Nome Form Origine` |
+| Description | _"Identifies the form that generated the Lead, populated through a hidden form field"_ |
+
+🟢 **So the API name question closes, and the population mechanism is stated**: a
+hidden field on the form, not a Salesforce-side derivation. The same commit adds the
+field to `Lead_Record_Page_Three_Column`.
+
+🔴 **It is not merged.** It sits in **PR #134** against `DevMain`, unreviewed, mixed
+with a new financial automation →
+[OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
+⚠ Aurel Mrruku said on the 17:12 call he would take it to production that evening —
+_"entro stasera porto anche quello in produzione"_ — and nothing confirms he did.
+
+🔑 **Why marketing wanted it is now on the record.** Aurel Mrruku, DM 15:37:32 CET:
+_"se quel lead arriva da web non tracciamo nada perché non abbiamo nessun punto dove
+tracciarlo"_. ⚠ **Nothing yet writes the value** — the forms are Marketing Cloud
+forms the client builds, so populating the hidden field is theirs to do, and nobody
+has told them.

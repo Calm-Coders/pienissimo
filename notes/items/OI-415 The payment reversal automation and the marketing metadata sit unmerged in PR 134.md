@@ -1,0 +1,100 @@
+---
+id: OI-415
+type: open-item
+status: open
+owner: Anita Aga
+with: Aurel Mrruku, Elena Spini
+org: ROMI
+raised: 2026-12-10
+depends_on: [OI-388, OI-395, OI-401]
+blocks: [go-live]
+severity: high
+updated: 2026-12-10
+uncertain: whether any of it is deployed to production is unknown. Aurel Mrruku said on the call he intended to take the record type and field to production that evening - "entro stasera porto anche quello in produzione" - and no message or mail confirms it. The branch and PR are verified from GitHub and git
+source: GitHub Calm-Coders/pienissimo PR 134, commits 6c0dc3c and fe45c67
+also_source: meetings/2026-12-10-pienissimo-interno-transcript.it.md 00:24 and 00:40
+---
+
+# OI-415 - The payment reversal automation and the marketing metadata sit unmerged in PR 134
+
+**The scadenziario reverse flow - agreed on 30 November and unbuilt since - was
+written on 10 December, together with the marketing record-type layout fix and the
+Lead field marketing has been blocked on. All of it is in one unreviewed pull
+request against `DevMain`, mixed together.**
+
+## What exists, verified in git
+
+Branch `ReversePaymentAutomation`, created **10 December 13:27:27Z** by `anitaaga`,
+cut from `DevMain` at `fba8d60`. **PR #134** _"Reverse payment automation"_ opened
+**16:47:56Z**, base `DevMain`, 2 commits, 18 files, **+790 / -2**, **no description,
+no reviews, no comments**, mergeable.
+
+🟢 **These are the first human commits on this project since 7 December.**
+
+### `6c0dc3c` 16:07:43Z - _"Fixed the page layout for marketing record type added a costum field in lead"_
+
+| File | What it is |
+| ---- | ---------- |
+| `objects/Lead/fields/Nome_Form_Origine__c.field-meta.xml` | 🔑 **Text(255), not required**, _"Identifies the form that generated the Lead, populated through a hidden form field"_ |
+| `objects/Campaign/Campaign.object-meta.xml` | +37 lines |
+| `flexipages/Campaign_Record_Page.flexipage-meta.xml` | new, 288 lines |
+| `flexipages/Lead_Record_Page_Three_Column.flexipage-meta.xml` | +10 lines |
+
+🟢 **This answers the API name question open in
+[OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md)**, and it
+is the field Elena Spini called _"quel cavolo di campo che sembra la cosa più
+importante del mondo"_. 🟢 The `Marketing` Campaign record type itself is already on
+`DevMain` from PR #133.
+
+### `fe45c67` 16:37:24Z - _"Payment reverse automation logic"_
+
+The build for [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md):
+
+- `PaymentReversalService` - on an order line leaving `Paid`, sets
+  `OrderItem.Pagamento_Stornato__c`; the flag survives further non-paid transitions
+  and clears only when payment returns. Rolls up to `Order.Pagamento_In_Sospeso__c`
+  with a `FOR UPDATE` lock before aggregating sibling lines.
+- **Ticket reversal** - tickets in `Disponibile`, or in `Ordinato` with
+  `Fattura_Pagata__c` true, go back to `Ordinato` with `Fattura_Pagata__c` false.
+  🔑 **Tranche-wide**: _"a tranche releases its tickets together, so losing payment
+  affects every line in that tranche"_. Other lifecycle states, including used and
+  cancelled tickets, are preserved.
+- `PaymentReversalAlertService` and a `Payment Reversal` custom notification type
+  (_"Pagamento stornato"_, desktop and mobile).
+- `OrderItemTrigger` / `OrderItemTriggerHandler` wiring, the two new checkbox fields,
+  the Order compact layout, a `Order_Product_Record_Page` region, 41 lines of custom
+  labels, and grants on the `Agente` and `Full_Permission` permission sets.
+
+## 🔴 Why this is an item
+
+1. 🔴 **One PR carries two unrelated changes.** The marketing unblock the client is
+   waiting on cannot be merged without also merging a new financial automation, and
+   the financial automation cannot be reviewed on its own.
+2. 🔴 **Nothing is merged and nothing is reviewed**, four days before go-live, with
+   #133 having already merged unreviewed on 7 December.
+3. 🔴 **It touches the order and ticket state machines.** The reversal moves tickets
+   backwards, which the project has repeatedly recorded as impossible
+   ([OI-331](OI-331%20A%20reversed%20collection%20cannot%20move%20the%20order%20and%20asset%20states%20back.md)).
+   This is the first code that does it, and it lands in the same window as a
+   177-order import whose invoices link at 05:00
+   ([OI-407](OI-407%20The%2010%20December%20account%20and%20order%20load%20ran%20in%20production.md)).
+4. ⚠ **It is not the trigger agreed for the forms.** The Lead trigger promised for
+   11 December ([OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md))
+   is not in this PR.
+5. ⚠ **Anita Aga was reallocated off Pienissimo from 1 December**
+   ([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)),
+   and wrote this. The staffing record and the commit log disagree.
+6. 🔴 **No requirement id covers either change**, so there are no acceptance criteria
+   for a reverse-payment state machine.
+
+## 🔴 What is owed
+
+- **A review, and preferably a split** - the marketing metadata is urgent and small;
+  the reversal automation is neither.
+- **An answer on whether the record type and field reached production on 10 December**
+  outside this branch, which would be a second source-versus-production divergence
+  after [OI-404](OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md).
+- **A requirement id and acceptance criteria** for the reversal, before it deploys.
+- ⚠ **No Apex test class is requested or proposed here** - standing instruction; see
+  [OI-66](OI-66%20No%20test%20classes%20for%20the%20Biglietto%20stack.md) and
+  [the deploy risk](../risks/Risk%20-%20production%20deploy%20is%20blocked%20by%20Apex%20coverage.md).

@@ -3,7 +3,7 @@ id: person-sabatino-rinaldi
 type: person
 status: active
 org: Pienissimo
-updated: 2026-09-21
+updated: 2026-12-10
 ---
 
 # Sabatino Rinaldi - Pienissimo project lead
@@ -91,3 +91,21 @@ question on that workstream, still unasked.
 ⚠ He remains flat out with the **Food Marketing Festival on 28–29 September** —
 _"io ritorno alla mia triste vita a preparare il food marketing"_ — and he is on
 the UAT invitations only as an optional attendee on the rotating sessions.
+
+## 2026-12-10 - he escalated the form question and got a meeting the same day
+
+Sabatino Rinaldi telephoned Elena Spini and then messaged her during the ROMI
+internal call, relaying his marketing team: after the training they still _"non hanno
+idea di come si faccia in modo che dalla generazione di un form … quel contatto che
+compila il form arriva nello stato nuovo lead"_ or becomes an Opportunity when the
+company already exists — and _"lo vuole vedere ora"_.
+
+🟢 **It worked.** An invitation went out at 17:15:36Z for
+`[ROMI-PIENISSIMO] - Gestione Lead/Account da form`, **11 December 16:00-17:00 CET**,
+to him and two client colleagues
+([OI-414](../items/OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).
+⚠ He asked for 14:00; both ROMI participants were unavailable until 16:00.
+
+🔑 **He is the client-side continuity on this topic.** Elena Spini: _"So che Sabatino
+era già stato sulla tematica perché l'avevamo detto"_ — the commitment she then found
+in §6.1.1 of the Blueprint.

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Rebecca Marmo, Aurel Mrruku, Angelo Pastorelli
 org: both
 raised: 2026-11-30
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-387, OI-392]
 blocks: [go-live]
 severity: high
@@ -146,3 +146,22 @@ not the send date.
 
 🔴 **_"Quanto fatto finora"_ is unchanged, a third run** — no artefact, no approver,
 no deadline, and the party that must confirm it has not written in nineteen days.
+
+## 2026-12-10 - the send is gated by a date, not by a decision
+
+The condition is now explicit: the ticket mail fires only while `data invio biglietto`
+is earlier than `Inizio evento`, and **Academy 2027 carries 31/12/2027**, read from
+production by Elena Spini. 🟢 So the January send **cannot happen by accident**.
+
+🔴 **It equally cannot happen on purpose without someone choosing a date.** The
+dispatch decision this item asks for is still absent; what exists is a field the
+client is expected to edit, unattended, with the blast radius of
+[OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)
+behind it.
+
+⚠ **The Academy's real dates are still unknown** — 18-20, 19-21 or _"metà gennaio"_ —
+and three sibling 2027 editions now have no dates at all
+([OI-411](OI-411%20The%202027%20editions%20have%20no%20event%20dates%20and%20Sold%20Out%202027%20sends%20after%20its%20event.md)).
+⚠ `Data invio biglietto` is still missing from the campaign page in production
+([OI-319](OI-319%20Data%20invio%20biglietto%20is%20missing%20from%20the%20campaign%20page%20in%20production.md)),
+so the field the whole safety argument rests on is not on screen for whoever edits it.

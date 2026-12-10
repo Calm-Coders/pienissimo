@@ -10980,3 +10980,137 @@ ever bought an Academy ticket → **#390**.
 the engineering ones.** The requirement register is untouched at **v1.6** for a sixth
 consecutive run, now with **eleven** unregistered items in front of a client-committed
 go-live.
+
+---
+
+## Update 2026-12-10 - the data went in, and the public forms turned out to be blocked by our own code
+
+**The export the project had been chasing by telephone arrived on 10 December and was
+loaded into production the same day. In the same window, the client's marketing team
+escalated that nobody can show them how a public form becomes a Lead, the real cause
+of the form failures was found in this repository, and two production controls were
+switched off to make the load possible with nobody owning their return.**
+
+### 🟢 The migration leg the client promised was delivered
+
+Four inbound client mails before 09:00 — accounts, articoli, referenti and the locali
+list — then the orders, a rejected file, a correction, and **five answered questions
+in writing by 16:29:00Z**. This ends **nineteen days with no inbound client mail**.
+
+**Loaded into production the same day** (→ **#407**), keyed on the Mexal customer
+code:
+
+- **48 new companies**, **10 updated** (ragione sociale, addresses, email, ATECO, Zoho
+  id), **nothing sent to Mexal**, the agent unchanged on existing companies;
+- **177 new orders** with their lines, tranches and **tickets**, **no order sent to
+  Mexal and no mail to customers**;
+- the November rules reapplied — agent from the file, **payment code 4 → 12 on 29
+  orders**, **tranche date 01/01/2021 left as-is on 75**;
+- **22 agent changes** then applied after the client confirmed them: _"Ho aggiornato
+  tutto in prod"_.
+
+🔴 **The first order file was rejected with numbers**: 188 rows with no tranche date at
+all, and on the rest the order amount written into the tranche-date column. `rev_01`
+arrived 25 minutes later.
+
+🔑 **The rest happens by itself.** _"Le fatture di questi ordini verranno collegate
+dalla sincronizzazione notturna con Mexal. Gli ordini pagati passeranno quindi a
+Incassato e i loro biglietti a Disponibile"_ — at **05:00**. ⚠ The analysis of which
+loaded orders are already paid is **owed and unassigned**, and switching the dispatch
+flows off was raised and left undecided.
+
+### 🟢 Three client decisions in writing
+
+- **The twenty production test companies may be deleted**, with their orders,
+  referenti, opportunities and locali — _"Ok, cancellate pure tutto per le aziende di
+  test"_ (→ **#409**). The first written cleanup authorisation this project has had,
+  and **not yet executed**.
+- **The 457 companies with no VAT number will not be imported** — _"Potete non
+  importarle anche perché non ci sono ordini collegati"_ (→ **#410**, resolved).
+- **Duplicate history is not to be moved** — _"No lo storico non va spostato"_.
+
+### 🔴 Six customers now exist twice, deliberately
+
+Six companies arrived with a **new Mexal code for a VAT number already in Salesforce**.
+The code is system-generated, so an edit cannot mint a new one; the reading on the
+internal call is that the records were deleted and re-created in Mexal. 🔴 **The old
+Salesforce records carry the invoices, the scadenziario and the orders** — 13 orders,
+20 referenti and 4 locali across the six — and the client has ruled the history stays
+there. 🔴 **Which Mexal code is valid was asked and not answered** → **#408**.
+
+### 🔴 Two of the four registries did not land
+
+`Anagrafica REFERENTI` says _"vi giro i referenti"_ and **carries no attachment**; the
+locali list arrived and **nothing was done with it**; the article registry was declared
+in sync **from memory** — _"se non ricordo male"_ — and never verified → **#416**. The
+freeze is **11 December**, and **177 orders with their tickets are now loaded ahead of
+their referenti**.
+
+### 🔴 The form failures are caused by our own Apex
+
+A Salesforce flow error at **14:51:57Z** on a **fourth** public form,
+`Richiesta Info Diretta 15/12/2026`, failed at `Create_Lead` with
+`FIELD_CUSTOM_VALIDATION_EXCEPTION: Esiste gia un Lead aperto con la stessa Partita
+IVA oppure con la stessa email e lo stesso telefono.`
+
+🔑 **That string is in this repository**, in `LeadConversionTriggerHandler`, raised by
+`addError`. It blocks on **open unconverted Leads** matching on normalised VAT, or on
+email **and** phone together. 🔴 So the failure is **Lead-versus-Lead**, not
+Lead-versus-Contact; _"la validation rule e standard, non abbiamo creato noi nada"_ is
+wrong; and **lowering the standard duplicate rules does not clear it** → **#412**,
+correcting **#399**.
+
+### 🔑 The form-to-Lead design, agreed seventy-nine days after it was first asked
+
+Sabatino Rinaldi escalated that his marketing team _"non hanno idea"_ how a form
+submission becomes a Lead or an Opportunity, and _"lo vuole vedere ora"_. 🔴 Neither
+ROMI participant could say either — _"non lo sapevamo neanche noi"_ — and the work was
+done by a developer who was not on the call.
+
+🔑 **Elena Spini then found the commitment in the Blueprint**, §6.1.1: _"Se invece un
+cliente già esistente manifesta una nuova richiesta, questa entra direttamente come
+opportunità senza passare da nuovo lead"_, with _"matching su email + partita IVA"_ —
+after Aurel Mrruku had said _"Non ce l'hai per scritto"_.
+
+**Agreed:** let every form Lead in; a trigger checks for an Account with that Partita
+IVA and a Contact with that email; if both match, convert to **Opportunity only**,
+record type `Standard`, owner and agent from the Account; no VAT match leaves it a
+Lead. This answers **#163** and reverses **#100**.
+
+⚠ **Checked against source**: the Account path is built, but the Contact match requires
+**account + email + phone**, so a form without a phone creates a second Contact — not
+the email match the Blueprint promises. 🔴 **It is to be built and tested directly in
+production on 11 December** for a **16:00 CET** client demo → **#414**.
+
+### 🔴 Two production controls are off with nobody owning their return
+
+To run the load, the **Account, Lead and Contact creation flows were switched off** and
+the **standard duplicate rules were ordered lowered**. 🔴 This is the realised form of
+the risk **#307** has carried since 30 October — _"solo per l'import"_, with no
+re-enable step — four days before go-live and five before the technical lead's leave.
+🔴 The public forms are live while the creation flows are off, and the client's
+marketing team is testing against them → **#413**.
+
+### 🟢 The scadenziario reverse flow is built, and unmerged
+
+**PR #134**, opened 16:47:56Z, carries the first human commits since 7 December: the
+marketing record-type layout, **`Nome_Form_Origine__c`** on Lead (Text(255), populated
+through a hidden form field — closing the API-name question in **#401**), and the whole
+**payment-reversal automation** for **#388** — a reversal flag on the order line, a
+roll-up suspension flag on the Order under a `FOR UPDATE` lock, a custom notification,
+and **tickets moved backwards across the whole tranche**. 🔑 **The first code in this
+project that reverses a ticket**, which **#331** records as impossible. 🔴 One
+unreviewed PR, two unrelated changes, **no requirement id** → **#415**.
+
+### 🟢 The ticket send will not fire tonight
+
+The dispatch condition was stated out loud and is now on the record: the mail fires
+only while **`Data invio biglietto` is earlier than `Inizio evento`**. Academy 2027
+carries **31/12/2027**, so nothing sends. 🔴 **The safety is accidental** — the client
+is expected to move that date, and when it moves every paid ticket on the edition
+sends at once (**#390**). 🔴 Three further 2027 editions have **no dates at all** and
+Sold Out 2027 sends ten months after its event → **#411**.
+
+🔴 **The requirement register is untouched at v1.6 for a seventh consecutive run**, now
+with **eighteen** unregistered items in front of a client-committed go-live — the
+reverse-payment state machine among them.

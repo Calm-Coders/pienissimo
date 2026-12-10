@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Davide Losco
 org: ROMI
 raised: 2026-11-24
-updated: 2026-12-04
+updated: 2026-12-10
 depends_on: [OI-376]
 blocks: [fase-2]
 severity: high
@@ -260,3 +260,17 @@ grown: a **14 December go-live**
 and a **mid-January scadenziario build** she was named for
 ([OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md))
 now sit either side of Aurel Mrruku's 15-18 December leave.
+
+## 2026-12-10 - she is still writing Pienissimo code
+
+Anita Aga cut branch `ReversePaymentAutomation` at **13:27:27Z**, made both of the
+day's commits (`6c0dc3c` 16:07:43Z, `fe45c67` 16:37:24Z) and opened **PR #134** at
+16:47:56Z — the marketing record-type layout, the `Nome_Form_Origine__c` Lead field
+and the whole payment-reversal automation
+([OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md)).
+
+🟢 **These are the only human commits on the project since 7 December.** 🔴 **So the
+staffing record and the commit log disagree**: she was reported reallocated to another
+project from 1 December, and in the same window she is also working VFL1 — her DM with
+Aurel Mrruku on 10 December is otherwise entirely VFL1 branches, PRs and
+documentation. ⚠ **Nothing states how her time is split, or who agreed it.**

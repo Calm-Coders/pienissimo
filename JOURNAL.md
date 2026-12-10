@@ -10,6 +10,58 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-10 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail (3 queries incl. `in:sent` and the client-domain/participant
+  scan, **8 new threads all read in full**), Slack (6 conversations, 1 thread, 1
+  search, the canvas), Drive (3 queries + the 404 re-verification + one full document
+  read), Fathom, git and GitHub from watermark **2026-12-09T22:00Z**, **one day**.
+  🟢 **Drilled one meeting properly** and ran five targeted repository checks, two of
+  which turned a recorded diagnosis into a verified correction.
+- **State:** 🟢🔑 **The migration day.** The client's export arrived and **both the
+  account and the order loads went into production** — 48 new companies, 10 updated,
+  **177 orders** with lines, tranches and tickets, nothing to Mexal, no customer mail
+  (**OI-407**). 🟢 **Four inbound client mails and five written answers end nineteen
+  days of silence**; three client decisions in writing (**OI-409**, **OI-410**
+  resolved, and _"No lo storico non va spostato"_). 🔴 **Two of the four registries did
+  not land** — the referenti mail carries no attachment (**OI-416**). 🔴 **Six
+  customers now exist twice in production, deliberately** (**OI-408**).
+  🔴🔑 **The public form failure is ROMI's own Apex guard**, verified at
+  `LeadConversionTriggerHandler.cls:3`/213 — **not** a Salesforce duplicate rule, so
+  the remedy agreed hours later does not clear it (**OI-412**, correcting **OI-399**).
+  🔑 **The form-to-Lead design was settled** under a client escalation, seventy-nine
+  days after it was first asked, and is to be **built and tested directly in production
+  on 11 December** for a 16:00 CET client demo (**OI-414**, answering **OI-163**,
+  reversing **OI-100**). 🔴 **The Account/Lead/Contact creation flows were switched off
+  and the standard duplicate rules ordered lowered, with no restoration owner**
+  (**OI-413**) — the realised form of the **OI-307** risk. 🟢 **The scadenziario
+  reverse flow is built at last** and sits unmerged in **PR #134** with
+  `Nome_Form_Origine__c` and the marketing layout (**OI-415**, **OI-388**,
+  **OI-401**). 🟢 **The ticket send will not fire tonight**, by accident rather than
+  design (**OI-411**). 10 new ids **OI-407-OI-416**, next free **417**; 17 notes
+  updated; `vault:check` passes.
+- **Next:** 🔴 **Back-port `Residenza_Fiscale.SM` to `S` and `5`** — still owed, second
+  run, 1 January obligation inside Aurel Mrruku's leave (**OI-404**). 🔴 **Decide what
+  happens to the Apex duplicate guard** before the 11/12 demo; without that decision the
+  demo shows a path that still fails for a repeat enquiry. 🔴 **Name an owner and a date
+  for switching the creation flows and duplicate rules back on** (**OI-413**), and put
+  both on the manual-steps tracker. 🔴 **Review and preferably split PR #134** — the
+  marketing metadata is urgent and small, the reversal automation is neither, and it has
+  no requirement id. 🔴 **Ask for the referenti file** and report the locali load
+  (**OI-416**). 🔴 **Get the four 2027 editions' dates** (**OI-411**).
+- **Watch:** ⚠ **The 05:00 Mexal sync runs against 177 freshly loaded orders** — the
+  paid-order analysis was raised on the call and left undecided, and the only safety
+  check performed covers one edition. ⚠ **The Contact match in code requires email AND
+  phone**, which is not what Blueprint §6.1.1 promises; do not record the design as
+  built until that is reconciled. ⚠ **_"Anna"_ in the transcript is inferred to be Anita
+  Aga** from a 17:51 DM — do not harden that without confirmation. ⚠ **The counts in
+  OI-407 are as reported by Aurel Mrruku, not as verified in the org**; the org was not
+  opened and `STATUS.md` and the Notion mirror stay stale. ⚠ **PR #134 adds ~310 lines of
+  new Apex with no tests** — that enlarges the brief for the test-suite task; **do not
+  act on it**.
+
+---
+
 ## 2026-12-09 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (4 queries incl. `in:sent`), Slack (6 conversations, 1 thread,

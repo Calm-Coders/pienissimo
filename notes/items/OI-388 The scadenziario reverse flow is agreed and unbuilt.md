@@ -1,12 +1,12 @@
 ---
 id: OI-388
 type: open-item
-status: open
+status: in-progress
 owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Fabrizio Paganelli, Daniela Morgese
 org: both
 raised: 2026-11-30
-updated: 2026-12-07
+updated: 2026-12-10
 depends_on: [OI-380, OI-387]
 blocks: [fase-1-closure]
 severity: high
@@ -232,3 +232,34 @@ sviluppo sia finito"_.
 ⚠ **And the calendar lost more of December.** Go-live is **14/12**, the import is
 **10-11/12**, Aurel Mrruku is on leave **15-18/12**, and he is the named owner of
 both the import and this build. Nothing has been scheduled against the 20 days.
+
+## 2026-12-10 - 🟢 it is built, and it is unmerged
+
+Anita Aga committed `fe45c67` at **16:37:24Z** on branch `ReversePaymentAutomation`
+— _"Payment reverse automation logic"_, 14 files, the first code this item has ever
+had. Full inventory in
+[OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
+
+**What the design turned out to be**, read from source:
+
+- `OrderItem.Pagamento_Stornato__c` is set when a line leaves `Paid`; it **survives
+  further non-paid transitions** and clears only when payment returns, so an ordinary
+  unpaid instalment never counts as a reversal;
+- `Order.Pagamento_In_Sospeso__c` is a roll-up of all unresolved lines, written under
+  a `FOR UPDATE` lock on the Order before the siblings are aggregated;
+- **tickets go backwards** — `Disponibile`, and `Ordinato` with `Fattura_Pagata__c`
+  true, return to `Ordinato` with `Fattura_Pagata__c` false — **across the whole
+  tranche**, because a tranche releases its tickets together. Used and cancelled
+  tickets are left alone;
+- a `Payment Reversal` custom notification (_"Pagamento stornato"_), desktop and
+  mobile, via `PaymentReversalAlertService`;
+- grants added to the `Agente` and `Full_Permission` permission sets.
+
+🔑 **This is the first code in the project that moves a ticket backwards**, which
+[OI-331](OI-331%20A%20reversed%20collection%20cannot%20move%20the%20order%20and%20asset%20states%20back.md)
+has recorded as impossible since 16 November.
+
+🔴 **Nothing is merged, nothing is reviewed, and no requirement id covers it** — so a
+new financial state machine has no acceptance criteria, four days before go-live, in
+the same PR as the marketing metadata the client is waiting for. ⚠ The R1 date for
+this work was **14 December**.

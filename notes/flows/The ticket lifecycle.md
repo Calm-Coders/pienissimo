@@ -4,7 +4,7 @@ type: flow
 status: in-progress
 owner: ROMI
 org: ROMI
-updated: 2026-09-03
+updated: 2026-12-10
 source: meetings/results/2026-08-06-chiusura-punti-aperti.md
 requirement: BIG-01
 ---
@@ -80,3 +80,45 @@ target is standard **Asset**, `Biglietto__c` was deleted with its 37 records on
 28 August, and the Asset build is still from scratch.
 
 So the lifecycle now has a data-entry page and no ticket.
+
+## 2026-12-10 - the dispatch window, stated, and a reverse gear in source
+
+Two mechanisms were pinned down on 10 December, both from primary evidence.
+
+### The dispatch condition
+
+Aurel Mrruku, on
+[the internal call](../meetings/2026-12-10%20INTERNA%20PIENISSIMO%20Interno.md),
+checking whether a 177-order import could fire a mass send:
+
+> _"lui controlla che la data invio biglietto sia minore della start date, quindi va
+> nel periodo da data invio biglietto a start date"_
+
+So the send fires **only while `Data invio biglietto` is earlier than `Inizio
+evento`**, and the window runs between those two dates. A send date after the event
+start never fires — which is why Academy 2027, set to **31/12/2027** against a
+January event, is dormant
+([OI-390](../items/OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md),
+[OI-411](../items/OI-411%20The%202027%20editions%20have%20no%20event%20dates%20and%20Sold%20Out%202027%20sends%20after%20its%20event.md)).
+
+⚠ **Unverified**: the behaviour with a null `Inizio evento` — three 2027 editions have
+no dates at all — and whether deactivating the campaign suppresses the send. Elena
+Spini deactivated a test edition's campaign and said so: _"Spero ci sia un controllo
+sulla disattivazione."_
+
+### Tickets can now go backwards, in source
+
+`PaymentReversalService` (`fe45c67`, branch `ReversePaymentAutomation`, **unmerged**)
+adds the first reverse transition this lifecycle has ever had:
+
+| From | To | When |
+| ---- | -- | ---- |
+| `Disponibile` | `Ordinato`, `Fattura_Pagata__c` false | its order line leaves `Paid` |
+| `Ordinato` + `Fattura_Pagata__c` true | `Ordinato`, `Fattura_Pagata__c` false | same |
+
+🔑 **It reverses the whole tranche, not the line** — _"a tranche releases its tickets
+together, so losing payment affects every line in that tranche"_. Used and cancelled
+tickets are explicitly preserved. See
+[OI-388](../items/OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)
+and [OI-415](../items/OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
+🔴 Nothing is merged or reviewed, and no requirement id covers the reverse path.

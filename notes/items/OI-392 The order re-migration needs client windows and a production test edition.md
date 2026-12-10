@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Daniela Morgese, Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-11-30
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-353, OI-387, OI-390, OI-394]
 blocks: [go-live, fase-1-closure]
 severity: gating
@@ -449,3 +449,32 @@ gennaio"_, _"assenza dal 15 al 18 gennaio"_). **The transcript says no month at 
 and the days match December exactly — 14 December 2026 is a Monday, 15 a Tuesday —
 so the month is a Gemini inference and is **not** evidence of a slip to January. The
 raw transcript governs.
+
+## 2026-12-10 - 🟢 the export arrived and the load ran, on the day the client named
+
+The 10 December export the project had been chasing **by telephone** landed: accounts
+at 08:21:25Z, the orders at 10:30:06Z and a corrected `rev_01` at 16:33:41Z. Both
+loads went into production the same day — **48 new companies, 10 updated, 177 orders**
+with their lines, tranches and tickets →
+[OI-407](OI-407%20The%2010%20December%20account%20and%20order%20load%20ran%20in%20production.md).
+
+🟢 **The 10/12 leg of the client's own plan — exports 10/12, migration 11/12, live
+14/12 with 15/12 as fallback — was met**, and it is the first commitment in this
+record that the client has delivered on time since the PEC.
+
+🔴 **Two of the four registries did not land**: the referenti mail carries no
+attachment and the locali list is unloaded →
+[OI-416](OI-416%20The%20referenti%20export%20was%20announced%20with%20no%20file%20and%20the%20locali%20list%20is%20unloaded.md).
+**One day remains for both.**
+
+🔴 **Three things were left behind in production to make the load possible** — the
+Account/Lead/Contact creation flows were switched off and the standard duplicate rules
+were ordered lowered, with no restoration owner
+([OI-413](OI-413%20Account%20Lead%20and%20Contact%20creation%20flows%20were%20switched%20off%20in%20production.md)),
+and six customers now exist twice by the client's own ruling
+([OI-408](OI-408%20Six%20client%20accounts%20arrived%20with%20a%20new%20Mexal%20code%20for%20an%20existing%20VAT%20number.md)).
+
+⚠ **Still no written client acceptance of 14-15 December.** The dates remain as said
+out loud on 9 December. ⚠ The production **test edition** this item asks about was not
+discussed, except that Elena Spini **deactivated its campaign** as a precaution
+(OI-411).

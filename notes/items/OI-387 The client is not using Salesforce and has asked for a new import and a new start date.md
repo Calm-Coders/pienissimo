@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -346,3 +346,31 @@ servivano solo scadenziario + note di credito, il resto sarà fase 2"_
 ([OI-405](OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md)).
 🟡 ROMI also offered the client places on its own Cloud training courses, which
 Fabrizio Paganelli and Rebecca Marmo had not received — _"È un regalo che fa Romi"_.
+
+## 2026-12-10 - 🟢 the silence broke, in volume
+
+**Four inbound client mails in one morning** — `Anagrafica ACCOUNT` (08:21:25Z),
+`Anagrafica ARTICOLI` (08:23:57Z), `Anagrafica REFERENTI` (08:36:07Z) and
+`LISTA LOCALI AGGIORNATA` (08:56:32Z, from Elisa Migliano) — then `Impor ORDINI`
+(10:30:06Z), a correction, and **five answered questions in writing at 16:29:00Z**.
+
+🟢 **This ends nineteen days with no inbound client mail**, and it is substantive:
+the client confirmed agent changes, authorised a production deletion, ruled on 457
+registry entries and resolved three verification points
+([OI-407](OI-407%20The%2010%20December%20account%20and%20order%20load%20ran%20in%20production.md),
+[OI-409](OI-409%20The%20client%20authorised%20deleting%20the%20twenty%20production%20test%20companies.md),
+[OI-410](OI-410%20The%20457%20companies%20without%20a%20VAT%20number%20will%20not%20be%20imported.md)).
+🟢 Fabrizio Paganelli also **telephoned Aurel Mrruku** to hold the order load back
+while he ran a bonifica, and offered the phone again — _"Se non è chiaro chiamami
+pure"_.
+
+🔑 **And the client's marketing team is pressing to use the system.** Sabatino
+Rinaldi escalated mid-afternoon that they cannot see how a form becomes a Lead and
+_"lo vuole vedere ora"_ →
+[OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md).
+Elena Spini, DM 10:41:22 CET: _"stanno iniziando ad arrivare i primi dati per la
+migrazione"_.
+
+⚠ **This is engagement with the migration, not adoption of the platform.** The
+question this item carries — why the client never used what was delivered — has still
+never been asked of them, a **thirteenth** day.

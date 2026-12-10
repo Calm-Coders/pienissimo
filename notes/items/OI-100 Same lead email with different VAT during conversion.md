@@ -5,7 +5,7 @@ status: in-progress
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-08-27
-updated: 2026-10-19
+updated: 2026-12-10
 depends_on: [OI-72, OI-80]
 blocks: [lead-conversion]
 source: user question, 2026-08-27 Codex session
@@ -149,3 +149,27 @@ no longer describes the system, and it should not be cited as a live failure
 mode. It was the standing lead for
 [OI-254](OI-254%20Creating%20a%20Referente%20and%20an%20Account%20failed%20for%20the%20client.md),
 and that lead is now dead.
+
+## 2026-12-10 - the 16 October ruling does not match the code, and has been reversed in talk
+
+Read at `fba8d60`, `LeadConversionQueueable` **reuses a Contact**: when an Account
+resolves, it looks up `buildAccountPersonKey(accountId, email, phone)` and calls
+`setContactId` on a hit. 🔴 **So "always create a new Contact" is not what source
+does**, and the record has carried that ruling since 16 October.
+
+🔑 **The 10 December design goes further the other way** — a matching Account plus a
+matching Contact converts to **Opportunity only**, creating neither
+([OI-163](OI-163%20Lead%20conversion%20has%20no%20agreed%20duplicate%20rule.md),
+[OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).
+Of the three options in this note, that is **option 1, email wins**, scoped within an
+Account resolved by VAT.
+
+⚠ **The key is email *and* phone, both required.** `buildAccountPersonKey` returns
+null if either is blank, so a form supplying only an email **creates a second Contact
+on the same Account** — not what §6.1.1 of the Blueprint promises. **Which of the two
+is correct has not been decided.**
+
+⚠ Aurel Mrruku's own worked example on the call is the case this note was opened for:
+_"Io Aurel lavoro per Romi … Domani vado a lavorare per un'altra azienda. Compilo il
+form … Creo opportunity su Romi?"_ Elena Spini's answer is that the new VAT routes it
+elsewhere. **Neither tested it.**

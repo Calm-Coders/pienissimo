@@ -4,7 +4,7 @@ type: person
 status: active
 org: ROMI
 team: Calm-Coders
-updated: 2026-10-30
+updated: 2026-12-10
 ---
 
 # Rexhina Hysi - Salesforce developer ROMI
@@ -109,3 +109,24 @@ is recorded as inheriting them.**
 🔴 **Anita Aga is now the only developer on Pienissimo**, seventeen days from
 go-live, carrying the Lead field, the picklists, the lookup filter and whatever the
 2 November contract meeting produces.
+
+## 2026-12-10 - she owns the Web-to-Lead work, and she is the only one who has it
+
+Named twice on
+[the 10 December internal call](../meetings/2026-12-10%20INTERNA%20PIENISSIMO%20Interno.md)
+as the author of the form-to-Lead implementation, transcribed as _"Regina"_:
+
+> Aurel Mrruku: _"Ma l'ha fatto Regina, non è che l'abbiamo fatto io e te."_
+>
+> Elena Spini, looking for the UAT forms: _"Chi è che devo scrivere per avere i form
+> di UAT?"_ — Aurel Mrruku: _"penso che ce li ha Regina"_.
+
+🔴 **Neither the project manager nor the technical lead could say how her work
+behaves**, and she was not on the call or asked
+([OI-414](../items/OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).
+A client demo of exactly that behaviour is booked for 11 December 16:00 CET.
+
+⚠ **She holds the only copies of the Web-to-Lead HTML** for UAT, and the production
+`Diretta` form was never built at all — _"l'abbiamo fatto solo simulato"_. Two
+`lead-web-to-lead` HTML files were circulated in the ROMI DM at 18:00 and 18:03 CET
+and neither participant could say which record type each belongs to.

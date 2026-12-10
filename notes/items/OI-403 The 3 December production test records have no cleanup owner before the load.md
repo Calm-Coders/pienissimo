@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Mastracci, Elena Spini, Anita Aga
 org: ROMI
 raised: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-392, OI-394]
 blocks: [go-live]
 severity: high
@@ -124,3 +124,19 @@ was restored on 9 December at 14:22 CET
 ([OI-394](OI-394%20The%20product%20removed%20from%20the%20live%20edition%20mapping%20must%20be%20restored.md),
 now **resolved**) — ⚠ which implies something happened to the test edition's dates or
 status, and **nothing says what.**
+
+## 2026-12-10 - 🟢 permission arrived, for a wider set
+
+Pienissimo authorised deleting the **twenty test companies** in production together
+with their orders, referenti, opportunities and locali — _"Ok, cancellate pure tutto
+per le aziende di test"_, 16:29:00Z →
+[OI-409](OI-409%20The%20client%20authorised%20deleting%20the%20twenty%20production%20test%20companies.md).
+
+🟢 **The permission this item was missing now exists in writing.** ⚠ **It is not the
+same list.** That authorisation is scoped to companies present in Salesforce and
+absent from the export; whether all six of the 3 December records fall inside it is
+**unverified**, and nothing records the deletion being executed.
+
+**Still owed:** an inventory of the 3 December records against the authorised twenty,
+and confirmation that whatever is deleted does not trigger the ticket, invoice or
+Mexal automations while the migration is mid-flight.

@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini
 org: ROMI
 raised: 2026-11-30
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-353, OI-388]
 blocks: [go-live]
 severity: high
@@ -264,3 +264,33 @@ nowhere else**, with no end date and no cost attached.
 a company are parked in a shared list view **`Lead referenti marketing`** which
 Fabrizio Paganelli's team is to work through and match progressively — see
 [OI-351](OI-351%20Referenti%20without%20a%20Mexal%20code%20are%20imported%20as%20marketing%20leads.md).
+
+## 2026-12-10 - 🔑 the dispatch condition is now stated, and the population just grew
+
+Checking whether the 177-order load could fire a mass send, Aurel Mrruku stated the
+rule the flow evaluates:
+
+> _"lui controlla che la data invio biglietto sia minore della start date, quindi va
+> nel periodo da data invio biglietto a start date"_ — `start date` being
+> **`Inizio evento`**.
+
+🟢 **For tonight that means nothing sends.** Elena Spini read the value out of
+production: _"Campagna Academy 2027 data invio biglietto 31/12/2027, quindi siamo a
+posto"_, and deactivated the test edition's campaign as a precaution.
+
+🔴 **The relief is accidental and temporary.** The same far-future date is what the
+client is expected to change in order to dispatch at all — _"quando loro vogliono
+mandare i biglietti … aggiornano quella data e chi ha pagato rientra nel ciclo lì
+della morte"_ (Elena Spini's own phrase). **The moment it moves, every paid ticket on
+that edition sends at once**, which is this item.
+
+🔴 **The population grew today.** The load created tickets for 177 orders, and the
+nightly Mexal sync at **05:00** will flip paid orders to `Incassato` and their tickets
+to `Disponibile` ([OI-407](OI-407%20The%2010%20December%20account%20and%20order%20load%20ran%20in%20production.md)).
+⚠ Aurel Mrruku said he still owes _"un'analisi se in tutti gli ordini che ci sono ci
+sono degli ordini pagati"_ and raised switching the dispatch flows off; Elena Spini
+said she would — _"Io li spegnerei momentaneamente"_ — and **no decision was taken**.
+
+🔴 **The `Utilizzato` mass update still has no owner and no day**, and three further
+2027 editions have no dates at all →
+[OI-411](OI-411%20The%202027%20editions%20have%20no%20event%20dates%20and%20Sold%20Out%202027%20sends%20after%20its%20event.md).

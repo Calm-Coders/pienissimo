@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini
 org: ROMI
 raised: 2026-09-22
-updated: 2026-10-19
+updated: 2026-12-10
 depends_on: [OI-149]
 blocks: [go-live]
 severity: gating
@@ -220,3 +220,37 @@ of it has been.
 - ⚠ **Four reversals in four days is itself the finding.** A human should decide
   whether the current rule is final, because the next sweep cannot tell a
   settled design from the fifth iteration.
+
+## 2026-12-10 - 🔑 answered, seventy-nine days later, under client pressure
+
+The question in the table above was settled on
+[the 10 December internal call](../meetings/2026-12-10%20INTERNA%20PIENISSIMO%20Interno.md),
+because the client's project lead demanded to see the behaviour the same afternoon.
+
+**The agreed rule:** let every form Lead in, then a **trigger on Lead** checks for an
+Account with that Partita IVA **and** a Contact with that email beneath it; if both
+match, convert to **Opportunity only** — _"non ti fa una conversione a tre, quindi
+contatto, account, opportunity, ma solo opportunity"_. Record type **`Standard`**;
+**owner and agent from the Account**. No VAT match leaves it a Lead — Elena Spini:
+_"tutto ciò che non c'è match tra partita IVA e email del contatto per me è lead"_.
+
+🔑 **The "working direction" above — deduplicate on Partita IVA alone — is what was
+adopted**, with email used to identify the Contact rather than the company.
+
+🔑 **And it was already a written commitment.** Elena Spini read §6.1.1 of the
+Blueprint out mid-call: _"Se invece un cliente già esistente manifesta una nuova
+richiesta, questa entra direttamente come opportunità senza passare da nuovo lead"_,
+with _"matching su email + partita IVA"_. 🔴 Aurel Mrruku had just said _"Non ce
+l'hai per scritto"_.
+
+🔴 **Still gating, for three reasons** carried in
+[OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md):
+the Contact match in code requires email **and** phone, not email; the actual blocker
+at form entry is ROMI's own Apex guard
+([OI-412](OI-412%20The%20form%20Lead%20block%20is%20ROMI%20own%20Apex%20guard%20not%20a%20standard%20duplicate%20rule.md));
+and the build is planned straight into production on 11 December.
+
+⚠ **It also contradicts
+[OI-100](OI-100%20Same%20lead%20email%20with%20different%20VAT%20during%20conversion.md)**,
+where Aurel Mrruku ruled on 16 October that conversion must always create a new
+Contact.

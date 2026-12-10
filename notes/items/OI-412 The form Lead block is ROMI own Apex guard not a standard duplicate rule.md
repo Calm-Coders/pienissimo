@@ -1,0 +1,91 @@
+---
+id: OI-412
+type: open-item
+status: open
+owner: Aurel Mrruku
+with: Elena Spini, Rexhina Hysi
+org: ROMI
+raised: 2026-12-10
+depends_on: [OI-399]
+blocks: [OI-414, go-live]
+severity: gating
+updated: 2026-12-10
+requirement: DM-04
+uncertain: the Salesforce error mail proves the Apex guard fired on 10 December at 14:51:57Z; whether a Contact-level duplicate rule ALSO blocks other submissions - the DUPLICATES_DETECTED recorded in OI-399 - is not disproved by it. Both may be live. No production inspection was made by this sweep
+source: Gmail thread 1a260708c9ad8d94 2026-12-10 14:51:57Z
+also_source: force-app/main/default/classes/LeadConversionTriggerHandler.cls lines 3 and 199-213 at fba8d60
+---
+
+# OI-412 - The form Lead block is ROMI own Apex guard not a standard duplicate rule
+
+**A public form submission failed in production on 10 December. The record has
+carried this failure as a standard Salesforce duplicate rule since 4 December. It is
+not: the error comes from ROMI's own Apex in this repository, and the remedy agreed
+hours later - switching the standard duplicate rules off - does not touch it.**
+
+## The error, verbatim
+
+Salesforce flow error mail, **10 December 14:51:57Z**, flow
+`Richiesta Info Diretta 15/12/2026 Flow` (`flow_zyAlYxHEiBdYo9a9`, public-based flow,
+version 1, Active), org `Pienissimo srl`, run as **Tech Romi**:
+
+> Errore nell'elemento **`Create_Lead`** (FlowRecordCreate).
+>
+> `FIELD_CUSTOM_VALIDATION_EXCEPTION: Esiste gia un Lead aperto con la stessa Partita
+> IVA oppure con la stessa email e lo stesso telefono.`
+
+## 🔑 Where that message lives
+
+**In this repository**, at `fba8d60`:
+
+- `force-app/main/default/classes/LeadConversionTriggerHandler.cls:3` -
+  `private static final String DUPLICATE_LEAD_ERROR = 'Esiste gia un Lead aperto con la stessa Partita IVA oppure con la stessa email e lo stesso telefono.';`
+- the same class, line 213 - `leadRecord.addError(DUPLICATE_LEAD_ERROR);`
+
+The guard queries **open, unconverted Leads only** (`WHERE IsConverted = false`) and
+blocks the insert when either key collides:
+
+| Key | Built from | Fires when |
+| --- | ---------- | ---------- |
+| VAT | normalised `Partita_IVA__c` | an open Lead has the same VAT |
+| person | normalised email **`\|`** normalised phone | an open Lead has the same email **and** phone |
+
+⚠ `buildPersonKey` returns null unless **both** email and phone are present, so a
+form that collects email alone can only ever collide on VAT.
+
+## 🔴 Why this matters today
+
+1. 🔴 **It is Lead-versus-Lead, not Lead-versus-Contact.** The diagnosis in the
+   record - and the one Aurel Mrruku gave Elena Spini in writing at 15:36:43 CET,
+   _"se esiste già un contatto e da un form arriva un lead con la stessa mail, il
+   lead non viene creato. Il flow si blocca con `DUPLICATES_DETECTED`"_ - describes a
+   different mechanism from the one that actually fired ninety minutes earlier.
+2. 🔴 **_"La validation rule e standard, non abbiamo creato noi nada"_**
+   (15:53:34 CET) **is wrong.** It is ROMI's Apex, it is in source, and it is
+   version-controlled here.
+3. 🔴 **The agreed remedy does not clear it.** The design settled on the 17:12 CET
+   call ([OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md))
+   is to lower the **standard** duplicate rules and add a Lead trigger. **With this
+   guard in place, a second enquiry from a company that already has an open Lead
+   still fails**, and the form still has no callback to report it.
+4. 🔴 **The repository holds no Account duplicate rule.** `force-app/main/default/duplicateRules/`
+   contains exactly three: one on Lead (duplicate Contacts) and two on Contact. The
+   instruction issued at 17:51 CET - remove the duplicate rules _"ne account dhe
+   contact"_ - names an Account rule that is not in source.
+5. ⚠ **A fourth public form exists.** `Richiesta Info Diretta 15/12/2026` is a
+   date-named flow not previously in the record, alongside the three in
+   [OI-398](OI-398%20A%20public%20marketing%20form%20and%20landing%20page%20were%20published%20in%20production.md).
+
+## 🔴 What is owed
+
+- **A decision on the Apex guard**: keep it, scope it to non-form entry, or remove
+  it. It is the actual blocker and nobody has discussed it.
+- **A corrected statement to whoever was told the cause** - the record, the client
+  demo and the instruction to the developer all rest on the wrong mechanism.
+- **Confirmation of which rules are actually active in production**, since
+  [OI-307](OI-307%20The%20Lead%20import%20needs%20the%20duplicate%20rules%20disabled.md)
+  already planned to disable them for the import and nothing records them coming
+  back on.
+- ⚠ **A path for a rejected form submission.** Web-to-Lead has no callback -
+  _"non possono gestire errori per causa di duplicate rules"_ - so every rejection
+  is silent for the customer and invisible to the client.

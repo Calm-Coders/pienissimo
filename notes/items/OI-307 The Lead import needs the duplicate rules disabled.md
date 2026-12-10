@@ -5,7 +5,7 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-10-30
-updated: 2026-11-13
+updated: 2026-12-10
 depends_on: [OI-290]
 blocks: [go-live]
 severity: gating
@@ -91,3 +91,27 @@ once and refused for every other row. Disabling duplicate rules would not have h
 masked value was therefore **written to no Lead** (the field is not mandatory); only 1,301 real
 P.IVA were stored. Result and counts: see
 [OI-351](OI-351%20Referenti%20without%20a%20Mexal%20code%20are%20imported%20as%20marketing%20leads.md).
+
+## 2026-12-10 - 🔴 the rules are off, and the risk this item named is now live
+
+Aurel Mrruku, on the 17:12 internal call: _"ho detto a **Anna** di abbassare tutte le
+duplication rule, quelli standard"_ — and separately, _"ha già spento i flussi di
+creazione account, lead contatti perché sta facendo la migrazione"_ →
+[OI-413](OI-413%20Account%20Lead%20and%20Contact%20creation%20flows%20were%20switched%20off%20in%20production.md).
+
+🔴 **This is the realised form of point 2 above.** _"Solo per l'import"_ was the whole
+of the plan on 30 October; six weeks later the rules are down, **go-live is 14-15
+December**, the owner is on leave from the 15th, and still **nothing owns turning them
+back on** — not this item, not
+[the Manual Steps tracker](../Manual%20Steps%20Pienissimo%20tracker.md).
+
+🔴 **And now they are not meant to come back.** The design agreed the same evening
+depends on the standard rules staying off so that every form Lead can enter
+([OI-163](OI-163%20Lead%20conversion%20has%20no%20agreed%20duplicate%20rule.md),
+[OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).
+**Point 3 of this item — which rules, on which object — is therefore now a design
+question, not a housekeeping one.**
+
+⚠ The repository holds **three** duplicate rules: one on Lead and two on Contact.
+**There is no Account duplicate rule in source**, although the instruction issued at
+17:51 CET names one. ⚠ The Lead import itself still has not run.

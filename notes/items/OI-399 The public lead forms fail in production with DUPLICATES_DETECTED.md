@@ -6,8 +6,9 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-10
 depends_on: [OI-398]
+superseded_in_part_by: OI-412
 blocks: [OI-378]
 severity: high
 uncertain: both interviews were started by the Tech Romi user, so these are most probably ROMI's own test submissions rather than public traffic - but nothing states that, and the flows are active, so the same failure reaches a real visitor whose address already exists. Which duplicate rule or matching rule fires, and on which object, is not named in the notification
@@ -137,3 +138,32 @@ flows are still failing. 🔴 **So the broken pattern has been duplicated, not f
 🟡 **Still no further error notices** in this window, and neither the 9 December call
 nor any mail mentions the failure. ⚠ Silence remains consistent with nobody
 submitting the forms, **not** with a fix.
+
+## 2026-12-10 - 🔑 the cause was found, and it is not what this item says
+
+A **third** failure notice arrived at **14:51:57Z**, and it names a different
+mechanism: flow `Richiesta Info Diretta 15/12/2026 Flow` failed at `Create_Lead` with
+
+> `FIELD_CUSTOM_VALIDATION_EXCEPTION: Esiste gia un Lead aperto con la stessa Partita
+> IVA oppure con la stessa email e lo stesso telefono.`
+
+🔑 **That string is in this repository**, in `LeadConversionTriggerHandler`. The
+blocker on that submission is **ROMI's own Apex guard against open duplicate Leads**,
+not a Salesforce duplicate rule and nothing to do with Contacts →
+[OI-412](OI-412%20The%20form%20Lead%20block%20is%20ROMI%20own%20Apex%20guard%20not%20a%20standard%20duplicate%20rule.md),
+which carries the correction and the verification.
+
+⚠ **This does not retract the 4 December notices.** Those reported
+`DUPLICATES_DETECTED`, which is a duplicate rule; today's is a custom validation
+exception. **Both failure modes are plausibly live**, and the diagnosis Aurel Mrruku
+gave in writing at **15:36:43 CET** — _"se esiste già un contatto e da un form arriva
+un lead con la stessa mail, il lead non viene creato. Il flow si blocca con
+`DUPLICATES_DETECTED`"_ — describes only one of them, ninety minutes after the other
+one fired.
+
+🔴 **The promised 10 December check happened and produced the wrong answer.** _"La
+validation rule e standard, non abbiamo creato noi nada"_ (15:53:34 CET) is
+contradicted by source. 🔴 **A fourth form now exists** — this one date-named for
+15/12/2026 — and the remedy agreed hours later lowers only the standard rules
+([OI-413](OI-413%20Account%20Lead%20and%20Contact%20creation%20flows%20were%20switched%20off%20in%20production.md),
+[OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).

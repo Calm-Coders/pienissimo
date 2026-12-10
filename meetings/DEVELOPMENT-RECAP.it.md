@@ -11413,3 +11413,142 @@ raggiungerebbe tutti i clienti che hanno mai comprato un biglietto Academy →
 responsabile, e sono tutte quelle tecniche.** Il registro dei requisiti resta
 invariato a **v1.6** per il sesto run consecutivo, ora con **undici** item non
 registrati davanti a un go-live impegnato col cliente.
+
+---
+
+## Aggiornamento 10/12/2026 - i dati sono entrati, e i form pubblici si sono rivelati bloccati dal nostro stesso codice
+
+**L'export che il progetto rincorreva per telefono e arrivato il 10 dicembre ed e
+stato caricato in produzione lo stesso giorno. Nella stessa finestra il team marketing
+del cliente ha segnalato che nessuno sa mostrargli come un form pubblico diventa un
+Lead, la vera causa dei fallimenti dei form e stata trovata in questo repository, e due
+controlli di produzione sono stati spenti per rendere possibile il caricamento, senza
+che nessuno abbia in carico il loro ripristino.**
+
+### 🟢 La tappa di migrazione promessa dal cliente e stata rispettata
+
+Quattro mail in ingresso dal cliente prima delle 09:00 — account, articoli, referenti e
+lista locali — poi gli ordini, un file respinto, una correzione e **cinque risposte
+scritte entro le 16:29:00Z**. Si chiudono **diciannove giorni senza posta in ingresso
+dal cliente**.
+
+**Caricato in produzione lo stesso giorno** (→ **#407**), con chiave il codice cliente
+Mexal:
+
+- **48 nuove aziende**, **10 aggiornate** (ragione sociale, indirizzi, email, ATECO, id
+  Zoho), **nessun invio a Mexal**, agente non modificato sulle aziende esistenti;
+- **177 nuovi ordini** con righe, tranche e **biglietti**, **nessun ordine inviato a
+  Mexal e nessuna mail ai clienti**;
+- riapplicate le regole di novembre — agente dal file, **codice pagamento 4 → 12 su 29
+  ordini**, **data tranche 01/01/2021 lasciata com'e su 75**;
+- **22 cambi agente** poi applicati dopo la conferma del cliente: _"Ho aggiornato tutto
+  in prod"_.
+
+🔴 **Il primo file degli ordini e stato respinto con numeri alla mano**: 188 righe senza
+alcuna data tranche, e sul resto l'importo dell'ordine scritto nella colonna della data
+tranche. `rev_01` e arrivato 25 minuti dopo.
+
+🔑 **Il resto avviene da solo.** _"Le fatture di questi ordini verranno collegate dalla
+sincronizzazione notturna con Mexal. Gli ordini pagati passeranno quindi a Incassato e
+i loro biglietti a Disponibile"_ — alle **05:00**. ⚠ L'analisi su quali ordini caricati
+siano gia pagati e **dovuta e non assegnata**, e lo spegnimento dei flussi di invio e
+stato proposto e lasciato indeciso.
+
+### 🟢 Tre decisioni del cliente per iscritto
+
+- **Le venti aziende di test in produzione possono essere cancellate**, con ordini,
+  referenti, opportunita e locali — _"Ok, cancellate pure tutto per le aziende di
+  test"_ (→ **#409**). La prima autorizzazione scritta a una bonifica che questo
+  progetto abbia avuto, e **non ancora eseguita**.
+- **Le 457 aziende senza partita IVA non verranno importate** — _"Potete non importarle
+  anche perche non ci sono ordini collegati"_ (→ **#410**, risolto).
+- **Lo storico dei duplicati non va spostato** — _"No lo storico non va spostato"_.
+
+### 🔴 Sei clienti esistono ora due volte, deliberatamente
+
+Sei aziende sono arrivate con un **nuovo codice Mexal per una partita IVA gia presente
+in Salesforce**. Il codice e generato dal sistema, quindi una modifica non puo crearne
+uno nuovo; la lettura data nella call interna e che le anagrafiche siano state
+cancellate e ricreate in Mexal. 🔴 **Le anagrafiche Salesforce vecchie portano le
+fatture, lo scadenziario e gli ordini** — 13 ordini, 20 referenti e 4 locali sulle sei
+— e il cliente ha stabilito che lo storico resta la. 🔴 **Quale codice Mexal sia valido
+e stato chiesto e non e stato risposto** → **#408**.
+
+### 🔴 Due dei quattro registri non sono arrivati
+
+`Anagrafica REFERENTI` dice _"vi giro i referenti"_ e **non porta alcun allegato**; la
+lista locali e arrivata e **non ne e stato fatto nulla**; l'anagrafica articoli e stata
+dichiarata sincronizzata **a memoria** — _"se non ricordo male"_ — e mai verificata →
+**#416**. Il freeze e l'**11 dicembre**, e **177 ordini con i loro biglietti sono ora
+caricati prima dei loro referenti**.
+
+### 🔴 I fallimenti dei form sono causati dal nostro stesso Apex
+
+Un errore di flusso Salesforce alle **14:51:57Z** su un **quarto** form pubblico,
+`Richiesta Info Diretta 15/12/2026`, e fallito su `Create_Lead` con
+`FIELD_CUSTOM_VALIDATION_EXCEPTION: Esiste gia un Lead aperto con la stessa Partita IVA
+oppure con la stessa email e lo stesso telefono.`
+
+🔑 **Quella stringa e in questo repository**, in `LeadConversionTriggerHandler`,
+sollevata con `addError`. Blocca sui **Lead aperti non convertiti** che corrispondono
+sulla partita IVA normalizzata, oppure su email **e** telefono insieme. 🔴 Il
+fallimento e quindi **Lead contro Lead**, non Lead contro Contatto; _"la validation
+rule e standard, non abbiamo creato noi nada"_ e errato; e **abbassare le duplication
+rule standard non lo rimuove** → **#412**, che corregge **#399**.
+
+### 🔑 Il disegno form → Lead, concordato settantanove giorni dopo la prima domanda
+
+Sabatino Rinaldi ha segnalato che il suo team marketing _"non hanno idea"_ di come una
+compilazione di form diventi un Lead o un'Opportunita, e _"lo vuole vedere ora"_. 🔴
+Nessuno dei due partecipanti ROMI sapeva dirlo — _"non lo sapevamo neanche noi"_ — e il
+lavoro era stato fatto da una sviluppatrice che non era in call.
+
+🔑 **Elena Spini ha poi trovato l'impegno nel Blueprint**, §6.1.1: _"Se invece un
+cliente gia esistente manifesta una nuova richiesta, questa entra direttamente come
+opportunita senza passare da nuovo lead"_, con _"matching su email + partita IVA"_ —
+dopo che Aurel Mrruku aveva detto _"Non ce l'hai per scritto"_.
+
+**Concordato:** far entrare ogni Lead da form; un trigger verifica un Account con quella
+partita IVA e un Contatto con quella email; se entrambi corrispondono, converte in
+**sola Opportunita**, record type `Standard`, owner e agente dall'Account; senza match
+sulla partita IVA resta un Lead. Risponde a **#163** e rovescia **#100**.
+
+⚠ **Verificato sul sorgente**: il percorso Account e realizzato, ma il match sul
+Contatto richiede **account + email + telefono**, quindi un form senza telefono crea un
+secondo Contatto — non il match sulla email che il Blueprint promette. 🔴 **Va
+sviluppato e testato direttamente in produzione l'11 dicembre** per una demo al cliente
+alle **16:00 CET** → **#414**.
+
+### 🔴 Due controlli di produzione sono spenti e nessuno ne ha in carico il ritorno
+
+Per eseguire il caricamento sono stati **spenti i flussi di creazione di Account, Lead
+e Contatti** e si e ordinato di **abbassare le duplication rule standard**. 🔴 E la
+forma realizzata del rischio che **#307** porta dal 30 ottobre — _"solo per l'import"_,
+senza passo di riattivazione — a quattro giorni dal go-live e a cinque dall'assenza del
+referente tecnico. 🔴 I form pubblici sono attivi mentre i flussi di creazione sono
+spenti, e il team marketing del cliente ci sta provando sopra → **#413**.
+
+### 🟢 Il flusso inverso dello scadenziario e realizzato, e non mergiato
+
+La **PR #134**, aperta alle 16:47:56Z, porta i primi commit umani dal 7 dicembre: il
+layout del record type marketing, **`Nome_Form_Origine__c`** sul Lead (Testo(255),
+popolato tramite un campo nascosto del form — chiude la domanda sull'API name in
+**#401**), e l'intera **automazione di storno pagamento** per **#388** — un flag di
+storno sulla riga d'ordine, un flag di sospensione aggregato sull'Ordine sotto lock
+`FOR UPDATE`, una notifica personalizzata e **i biglietti riportati indietro su tutta la
+tranche**. 🔑 **Il primo codice del progetto che riporta indietro un biglietto**, cosa
+che **#331** registra come impossibile. 🔴 Una sola PR non revisionata, due modifiche
+non correlate, **nessun id di requisito** → **#415**.
+
+### 🟢 L'invio dei biglietti non partira stanotte
+
+La condizione di invio e stata enunciata a voce ed e ora a verbale: la mail parte solo
+mentre **`Data invio biglietto` e anteriore a `Inizio evento`**. Academy 2027 ha
+**31/12/2027**, quindi non parte nulla. 🔴 **La sicurezza e accidentale** — il cliente
+dovra spostare quella data, e quando la sposta tutti i biglietti pagati dell'edizione
+partono insieme (**#390**). 🔴 Altre tre edizioni 2027 **non hanno date affatto** e Sold
+Out 2027 invia dieci mesi dopo il suo evento → **#411**.
+
+🔴 **Il registro dei requisiti resta intoccato alla v1.6 per la settima volta
+consecutiva**, ora con **diciotto** item non registrati davanti a un go-live preso con il
+cliente — fra cui la macchina a stati dello storno pagamento.
