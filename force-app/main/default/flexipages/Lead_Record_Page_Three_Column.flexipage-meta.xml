@@ -132,6 +132,16 @@
                 <identifier>RecordCompanyField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Nome_Form_Origine__c</fieldItem>
+                <identifier>RecordNome_Form_Origine_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-51506e76-f7ca-486c-9ec7-bac0793a6797</name>
         <type>Facet</type>
     </flexiPageRegions>
