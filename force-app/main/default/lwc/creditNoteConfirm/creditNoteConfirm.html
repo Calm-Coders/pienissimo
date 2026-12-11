@@ -1,0 +1,107 @@
+<template>
+  <lightning-quick-action-panel header="Conferma Nota di Credito">
+    <div class="content" aria-busy={isLoading}>
+      <template lwc:if={isLoading}
+        ><lightning-spinner
+          alternative-text="Verifica in corso"
+          size="small"
+        ></lightning-spinner
+      ></template>
+      <template lwc:if={errorMessage}
+        ><div role="alert" class="error-banner">{errorMessage}</div></template
+      >
+      <template lwc:if={summary}>
+        <div class="document-heading">
+          <lightning-icon
+            icon-name="standard:credit_memo"
+            size="small"
+            alternative-text="Nota di credito"
+          ></lightning-icon>
+          <div>
+            <span class="eyebrow">NOTA DI CREDITO</span>
+            <h2>{summary.noteNumber}</h2>
+            <p>Ordine {summary.orderNumber}</p>
+          </div>
+        </div>
+        <div class="warning">
+          <strong>La conferma è definitiva.</strong>
+          <p>
+            Tutti i biglietti collegati alle righe ordine elencate passeranno ad
+            Annullato.
+          </p>
+        </div>
+        <p class="scope-note">
+          In questa fase la conferma non modifica importi o stato di ordine,
+          tranche e contratto.
+        </p>
+        <template lwc:if={hasProblems}>
+          <div role="alert" class="error-banner">
+            <strong>Impossibile confermare</strong>
+            <ul>
+              <template for:each={problems} for:item="problem"
+                ><li key={problem.id}>{problem.message}</li></template
+              >
+            </ul>
+          </div>
+        </template>
+        <div class="line-list">
+          <template for:each={summary.lines} for:item="line">
+            <div class="line" key={line.orderItemId}>
+              <div class="line-description">
+                <strong>{line.productName}</strong
+                ><span
+                  >Quantità {line.quantity} · {line.ticketCount} biglietti
+                  collegati</span
+                >
+              </div>
+              <strong
+                ><lightning-formatted-number
+                  value={line.amount}
+                  minimum-fraction-digits="2"
+                  maximum-fraction-digits="2"
+                ></lightning-formatted-number
+              ></strong>
+            </div>
+          </template>
+        </div>
+        <div class="totals">
+          <div>
+            <span>Biglietti da annullare</span
+            ><strong>{summary.ticketCount}</strong>
+          </div>
+          <div class="amount">
+            <span>Totale nota</span
+            ><strong
+              ><lightning-formatted-number
+                value={summary.total}
+                minimum-fraction-digits="2"
+                maximum-fraction-digits="2"
+              ></lightning-formatted-number
+            ></strong>
+          </div>
+        </div>
+        <lightning-input
+          class="acknowledgement"
+          type="checkbox"
+          label="Confermo lo storno delle righe e l'annullamento di tutti i biglietti collegati. La nota non sarà più modificabile."
+          checked={acknowledged}
+          disabled={acknowledgementDisabled}
+          onchange={handleAcknowledgement}
+        ></lightning-input>
+      </template>
+    </div>
+    <div slot="footer" class="actions">
+      <lightning-button
+        label="Annulla"
+        onclick={close}
+        disabled={isLoading}
+      ></lightning-button>
+      <lightning-button
+        label="Conferma nota di credito"
+        variant="destructive"
+        onclick={confirm}
+        disabled={confirmDisabled}
+      ></lightning-button>
+    </div>
+  </lightning-quick-action-panel>
+</template>
