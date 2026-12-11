@@ -10,6 +10,50 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-11 - claude-opus-5-5 - Past-edition tickets closed to Utilizzato
+
+- **Did:** closed all 18,582 `Disponibile` tickets on the eight `0000` editions and on
+  Live, Intensive and LAB 2026 to `Utilizzato` in **Pienissimo Prod**. A CSV backup and a
+  rolled-back dry run came first. The run used 13 chunks of about 1,500 tickets, each
+  kept whole per order.
+- **State:** verified. All 9,076 invitations of those editions are `Completed`. There
+  were 0 mails, callouts, jobs and logs, and `Data_CheckIn__c` was left empty. OI-390 is
+  resolved.
+- **Next:** a summary mail to the client is drafted for Aurel Mrruku's review. The
+  complimentary Academy 2027 tickets (OI-400) are still to do. The January dispatch
+  population is now 1,412 `Disponibile` tickets and 734 Ready invitations, all on 2027
+  editions or on test data.
+
+## 2026-12-11 - claude-opus-5-5 - Paid orders back on their editions, unpaid ones on 2027
+
+- **Did:** applied Aurel Mrruku's rule in **Pienissimo Prod**: a paid order keeps its own
+  edition, and an order that is not fully paid moves to 2027. 30 paid orders from the
+  morning reload were restored to their Mexal date and to their previous editions. 15
+  invoiced but not fully paid orders moved to 01/01/2027. A backup and a rolled-back dry
+  run came first. Activated orders were set to draft only for the length of the date
+  change.
+- **State:** verified, and the general check was rerun. No `Ordinato` ticket is left on a
+  past edition, 18,582 `Disponibile` tickets remain there, there are no orphan
+  invitations, and nothing was sent. Detail in OI-390.
+- **Next:** the `Utilizzato` close-out of the 18,582 tickets, using the Bulk API with a
+  backup. The `ROMI Training` test data still holds inconsistent tickets.
+
+## 2026-12-11 - claude-opus-5-5 - General check: 99 invoices linked, the 2027 move rested on a wrong premise
+
+- **Did:** ran a read-only general check of Pienissimo Prod. It found 99 orders whose 2026
+  Mexal invoice was in production but not linked, 33 of them among the orders reloaded
+  onto 2027 earlier today. On Aurel Mrruku's instruction, ran
+  `MexalInvoiceLineImportBatch` on those 99 invoices.
+- **State:** verified. 99/99 invoices and 189/189 lines are linked. The orders are 72
+  `Incassato` and 27 `Fatturato`. There is no mail, no log and no send due. The rest of the
+  check was clean: no duplicate keys, every line has a tranche, every invitation has
+  tickets, the Mexal jobs are scheduled. Two `Mexal_Clienti_Sync` errors on 10/12 ("Duplicate
+  id in list" on one Account) did not recur today.
+- **Next:** 30 of the reloaded orders were paid before the 2026 events, so their move to
+  2027 was decided on a wrong "not invoiced" premise. Aurel Mrruku is to decide whether to
+  restore the original date and the 2026 editions. Fabrizio Paganelli is to rule on the 4
+  orders that have no invoice. The `Utilizzato` close-out comes after. Detail in OI-390.
+
 ## 2026-12-11 - claude-opus-5-5 - Lead automation (PR 135) in Prod
 
 - **Did:** took Anita Aga's PR #135 (`LeadConversionQueueable`, `LeadConversionTriggerHandler`,
@@ -28,6 +72,21 @@ Keep the twenty most recent entries here; archive older ones to
 - **Next:** test it with a real form submission before or at the 16:00 CET client
   call. The Contact rule is still email + phone (OI-414). The standard duplicate rules
   and creation flows are still OI-413.
+
+## 2026-12-11 - claude-opus-5-5 - 37 open orders reloaded onto the 2027 editions
+
+- **Did:** analysed the `Utilizzato` close-out of past-edition tickets (OI-390). It covers
+  18,538 `Disponibile` tickets on the `0000` editions and on Live, Intensive and LAB 2026.
+  It is not run yet. On Aurel Mrruku's instruction, deleted and reloaded the 37 orders
+  that were not yet invoiced and whose tickets sat on past editions, with order date
+  2027-01-01, in **Pienissimo Prod**. A backup and a rolled-back dry run came first.
+- **State:** verified. There are 37 orders with the same Mexal keys, totals and agents and
+  new order numbers (00009302 to 00009338). Their 85 tickets are all on 2027 editions and
+  their 51 invitations are Pending. No Mexal call, log or mail. Detail in OI-390.
+- **Next:** decide on the 4 invoiced Intensive "AT HOME" orders and on the 27 `Ordinato`
+  tickets of invoiced-but-unpaid orders. The paid-tranche trigger would put those
+  tickets back to `Disponibile` after a close-out. Then run the close-out with the Bulk
+  API.
 
 ## 2026-12-11 - claude-opus-5-5 - Marketing record type and Lead form field in Prod
 
