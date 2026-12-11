@@ -9,7 +9,7 @@ raised: 2026-12-10
 depends_on: [OI-388, OI-395, OI-401]
 blocks: [go-live]
 severity: high
-updated: 2026-12-10
+updated: 2026-12-11
 uncertain: whether any of it is deployed to production is unknown. Aurel Mrruku said on the call he intended to take the record type and field to production that evening - "entro stasera porto anche quello in produzione" - and no message or mail confirms it. The branch and PR are verified from GitHub and git
 source: GitHub Calm-Coders/pienissimo PR 134, commits 6c0dc3c and fe45c67
 also_source: meetings/2026-12-10-pienissimo-interno-transcript.it.md 00:24 and 00:40
@@ -33,12 +33,12 @@ no reviews, no comments**, mergeable.
 
 ### `6c0dc3c` 16:07:43Z - _"Fixed the page layout for marketing record type added a costum field in lead"_
 
-| File | What it is |
-| ---- | ---------- |
-| `objects/Lead/fields/Nome_Form_Origine__c.field-meta.xml` | 🔑 **Text(255), not required**, _"Identifies the form that generated the Lead, populated through a hidden form field"_ |
-| `objects/Campaign/Campaign.object-meta.xml` | +37 lines |
-| `flexipages/Campaign_Record_Page.flexipage-meta.xml` | new, 288 lines |
-| `flexipages/Lead_Record_Page_Three_Column.flexipage-meta.xml` | +10 lines |
+| File                                                          | What it is                                                                                                             |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `objects/Lead/fields/Nome_Form_Origine__c.field-meta.xml`     | 🔑 **Text(255), not required**, _"Identifies the form that generated the Lead, populated through a hidden form field"_ |
+| `objects/Campaign/Campaign.object-meta.xml`                   | +37 lines                                                                                                              |
+| `flexipages/Campaign_Record_Page.flexipage-meta.xml`          | new, 288 lines                                                                                                         |
+| `flexipages/Lead_Record_Page_Three_Column.flexipage-meta.xml` | +10 lines                                                                                                              |
 
 🟢 **This answers the API name question open in
 [OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md)**, and it
@@ -98,3 +98,35 @@ The build for [OI-388](OI-388%20The%20scadenziario%20reverse%20flow%20is%20agree
 - ⚠ **No Apex test class is requested or proposed here** - standing instruction; see
   [OI-66](OI-66%20No%20test%20classes%20for%20the%20Biglietto%20stack.md) and
   [the deploy risk](../risks/Risk%20-%20production%20deploy%20is%20blocked%20by%20Apex%20coverage.md).
+
+## 🟢 2026-12-11 - the marketing metadata is in Prod, the payment reversal is not
+
+Deployed to **Pienissimo Prod** by Claude Code at Aurel Mrruku's request (deploy
+`0AfSW000001OzjJ0AS`, after a validation on Prod; no Apex, 0 tests), as a **targeted
+package built on the current Prod versions**, not copied from UAT:
+
+- record type `Campaign.Marketing` and field `Lead.Nome_Form_Origine__c`, as in UAT;
+- `Campaign_Record_Page` from UAT: the Campagna_Figlio sections also show for Marketing,
+  plus five Marketing-only fields;
+- `Lead_Record_Page_Three_Column` = the Prod page plus the new field. The consent manager
+  and Data Cloud engagement components, added in Prod on 04/12 and missing in UAT, stay;
+- the Sales app: six Marketing assignments of the Campaign page (Agente, Plus, Admin,
+  desktop and phone), as in UAT. The **org-default** Campaign page override that UAT has
+  was **not** deployed: Prod assigns the page per app, profile and record type;
+- `Full_Permission` (Marketing record type visible, field editable) and the `Agente`
+  permission set (field read) = the Prod versions plus those entries only. The credit-note
+  objects, class and fields that UAT's versions carry were left out;
+- profiles Agente, Plus and Admin, partial files: Marketing not visible, `Campaign Layout`
+  for Marketing, the field readable for Agente and Plus. The read/edit on
+  `Campaign.Orario_Fine__c` and `Campaign.Wait_Interval__c` granted on the Prod Agente
+  profile on 11/12 at 09:32Z was checked after the deploy and is intact.
+
+Only Full_Permission holders see the Marketing record type: Tech Romi, Amministratore
+Pienissimo, Pienissimo Marketing. Left out on purpose: the `Campaign-Edizione Layout`
+(Prod is ahead of UAT), the UAT `AllOpenLeads` list view change, and all of the payment
+reversal work. ⚠ **Drift, after PR 134 was merged into `DevMain` the same day (`c8ce60d`):** the
+record type, the field, both pages and the two permission sets are now in source. Not in
+source: the six Marketing assignments in the Sales app and the Agente, Plus and Admin
+profile entries. And the source `Lead_Record_Page_Three_Column` lacks the consent manager
+and Data Cloud engagement components that Prod has, so a full `DevMain` deploy of that page
+would remove them from Prod.

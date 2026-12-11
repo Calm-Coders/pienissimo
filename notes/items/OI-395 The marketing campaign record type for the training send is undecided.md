@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Aurel Mrruku
 org: ROMI
 raised: 2026-12-02
-updated: 2026-12-10
+updated: 2026-12-11
 depends_on: [OI-378, OI-393]
 blocks: [OI-378]
 severity: high
@@ -133,10 +133,10 @@ December — it is a third, separate record type.
 17:04:56Z** by Anita Aga from `DevAnitaMarketingUser` into `DevMain`, one commit
 `ece9a3e` at 17:04:15Z, _"Marketing record type in Campaign"_:
 
-| File | Change |
-| --- | --- |
+| File                                                                                | Change        |
+| ----------------------------------------------------------------------------------- | ------------- |
 | `force-app/main/default/objects/Campaign/recordTypes/Marketing.recordType-meta.xml` | **added**, +6 |
-| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml` | modified, +4 |
+| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml`      | modified, +4  |
 
 🟢 **The first commit by a person on this project since 27 November.** Mergeable,
 state `clean`.
@@ -168,10 +168,10 @@ Merged **7 December 11:09:07Z** by `aureliii` into `DevMain`, merge commit
 `review_comments: 0`, `comments: 0` — three days open, then merged by the technical
 lead who is not the author. Two files, +10/-0:
 
-| File | Change |
-| --- | --- |
-| `force-app/main/default/objects/Campaign/recordTypes/Marketing.recordType-meta.xml` | added |
-| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml` | modified |
+| File                                                                                | Change   |
+| ----------------------------------------------------------------------------------- | -------- |
+| `force-app/main/default/objects/Campaign/recordTypes/Marketing.recordType-meta.xml` | added    |
+| `force-app/main/default/permissionsets/Full_Permission.permissionset-meta.xml`      | modified |
 
 🔴 **Still nothing records a deployment.** The record type exists in `DevMain`; the
 campaigns are being created in production, where the client's marketing team now
@@ -195,7 +195,7 @@ and lists it first under _"Punti da completare lato ROMI"_:
 🟢 **So the record type has a purpose at last**, which _"le usano per farci le cose
 loro"_ did not give: **sends not tied to tickets**, deliberately separated from the
 `Evento` and `Edizione` campaign logic. ⚠ It is still not a specification — no
-layout, no fields, no statement about parent-campaign rules — but the *reason* is
+layout, no fields, no statement about parent-campaign rules — but the _reason_ is
 now written down and agreed with the client.
 
 ### 🔴 Two constraints arrived after the merge
@@ -231,11 +231,11 @@ questo"_, scope _"rt + campo"_.
 
 ### What Aurel Mrruku says exists
 
-| Time (CET) | |
-| --- | --- |
-| **16:08:30** | _"già fatto"_ |
-| **16:08:39** | _"li porto su ?"_ |
-| **16:08:47** | _"non mh ai detto chi li deve vedere ecc"_ |
+| Time (CET)   |                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| **16:08:30** | _"già fatto"_                                                                                       |
+| **16:08:39** | _"li porto su ?"_                                                                                   |
+| **16:08:47** | _"non mh ai detto chi li deve vedere ecc"_                                                          |
 | **16:09:29** | _"comunque la struttura l'ho fatto **in uat** e l'ho portato **sul branch per il deploy in prod**"_ |
 
 🔴 **No such branch carries it.** Verified at the close of this window: **zero commits
@@ -294,8 +294,9 @@ type"_. 🟢 The `Marketing` record type itself has been on `DevMain` since PR #
 
 🔑 **The client's framing, and ROMI's answer to it.** Elena Spini, DM 10:42:35 CET,
 listed exactly two blockers before the migration — _"rilascio in prod di record type
-+ campo"_ and _"logiche di deduplica lead"_ — and on the call: _"marketing è
-bloccato, perché senza quello non possono mandare le mail"_. Aurel Mrruku's reply:
+
+- campo"_ and _"logiche di deduplica lead"_ — and on the call: _"marketing è
+  bloccato, perché senza quello non possono mandare le mail"_. Aurel Mrruku's reply:
 
 > _"digli a marketing se non andiamo in live non potete mandare le mail perché non ci
 > sono i record in produzione per mandare le mail"_
@@ -305,3 +306,9 @@ test con loro, vero?"_ — and Elena Spini reported the client intends to run ma
 itself: _"vogliono fare una cosa loro … il marketing se lo gestiscono loro"_. 🔴 The
 _"visibile solo da app Marketing"_ constraint recorded on 9 December as not
 implementable as stated was **not revisited** and the client has not been told.
+
+## 2026-12-11 - 🟢 the Marketing record type is in Prod
+
+`Campaign.Marketing` was deployed to Pienissimo Prod with its Campaign page, visible to
+Full_Permission holders, including the Pienissimo Marketing user. Detail in
+[OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).

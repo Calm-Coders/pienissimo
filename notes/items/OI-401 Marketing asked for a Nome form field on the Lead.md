@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Aurel Mrruku, Anita Aga
 org: ROMI
 raised: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-11
 depends_on: [OI-398]
 blocks: []
 severity: medium
@@ -28,12 +28,12 @@ campaign record type and the marketing user:
 
 ## What it specifies, and what it does not
 
-| Given | Not given |
-| --- | --- |
-| Label: **Nome form** | API name |
-| Object: **Lead** | field length |
-| Type: **text** | whether it is populated by the flows or by hand |
-| Required: **no** | why marketing needs it, and what reads it |
+| Given                | Not given                                       |
+| -------------------- | ----------------------------------------------- |
+| Label: **Nome form** | API name                                        |
+| Object: **Lead**     | field length                                    |
+| Type: **text**       | whether it is populated by the flows or by hand |
+| Required: **no**     | why marketing needs it, and what reads it       |
 
 ## Why it is probably not cosmetic
 
@@ -74,15 +74,15 @@ _"Punti da completare lato ROMI"_:
 Elena Spini states the same in the marketing group DM, **7/12 14:40:07 CET**:
 _"campo text: "Nome Form Origine""_.
 
-| | 04/12 request | 07/12 client commitment |
-| --- | --- | --- |
-| Label | `Nome form` | **`Nome Form Origine`** |
-| Object | Lead | Lead |
-| Type | text, optional | text |
-| Purpose | **not given** | **form attribution** — which form each record came from |
-| Populated by | **not given** | **a hidden field on each form, with a preset value** |
-| Who sets the value | **not given** | **the client**, per form |
-| Status | unanswered | **a written ROMI commitment to the client** |
+|                    | 04/12 request  | 07/12 client commitment                                 |
+| ------------------ | -------------- | ------------------------------------------------------- |
+| Label              | `Nome form`    | **`Nome Form Origine`**                                 |
+| Object             | Lead           | Lead                                                    |
+| Type               | text, optional | text                                                    |
+| Purpose            | **not given**  | **form attribution** — which form each record came from |
+| Populated by       | **not given**  | **a hidden field on each form, with a preset value**    |
+| Who sets the value | **not given**  | **the client**, per form                                |
+| Status             | unanswered     | **a written ROMI commitment to the client**             |
 
 🔑 **The inference the 4 December entry flagged was correct.** The field is for
 multi-form lead attribution, exactly as the connection to the two public forms
@@ -141,11 +141,11 @@ il contatto?"_) and closed with _"faccio un check domani e te lo dico"_ → see
 Committed by **Anita Aga** at **16:07:43Z** on branch `ReversePaymentAutomation`
 (`6c0dc3c`), as `force-app/main/default/objects/Lead/fields/Nome_Form_Origine__c.field-meta.xml`:
 
-| | |
-| --- | --- |
-| API name | **`Nome_Form_Origine__c`** |
-| Type | **Text(255)**, `required` false, `unique` false |
-| Label | `Nome Form Origine` |
+|             |                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------- |
+| API name    | **`Nome_Form_Origine__c`**                                                             |
+| Type        | **Text(255)**, `required` false, `unique` false                                        |
+| Label       | `Nome Form Origine`                                                                    |
 | Description | _"Identifies the form that generated the Lead, populated through a hidden form field"_ |
 
 🟢 **So the API name question closes, and the population mechanism is stated**: a
@@ -163,3 +163,10 @@ _"se quel lead arriva da web non tracciamo nada perché non abbiamo nessun punto
 tracciarlo"_. ⚠ **Nothing yet writes the value** — the forms are Marketing Cloud
 forms the client builds, so populating the hidden field is theirs to do, and nobody
 has told them.
+
+## 🟢 2026-12-11 - the field is in Prod
+
+`Lead.Nome_Form_Origine__c` was deployed to Pienissimo Prod with the Lead page and the
+grants (editable through Full_Permission, read-only for Agente and Plus). Detail and the
+source drift in [OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md). Populating it from the forms' hidden field is not
+verified here.

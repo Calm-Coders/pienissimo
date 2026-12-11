@@ -10,6 +10,20 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-11 - claude-opus-5-5 - Marketing record type and Lead form field in Prod
+
+- **Did:** compared Pienissimo UAT with Prod for the marketing changes (Campaign record
+  type, Lead field, Full_Permission and Agente, Campaign page) and deployed a targeted
+  package to **Pienissimo Prod** (`0AfSW000001OzjJ0AS`), built on the Prod versions so
+  that Prod-only work survived: the Lead page's consent and Data Cloud components and the
+  Agente profile's 11/12 Campaign field grants.
+- **State:** verified after the deploy. Credit-note work, the org-default Campaign page,
+  the Edizione layout and the UAT list view were left out. Detail in OI-415.
+- **Next:** PR 134 was merged into `DevMain` the same day, so most of it is in source.
+  Still to bring in: the Sales app Marketing assignments and the Agente, Plus and Admin
+  profile entries. The source Lead page lacks Prod's consent and Data Cloud components,
+  so it must not be deployed as is.
+
 ## 2026-12-11 - claude-opus-5-5 - Invoices linked to the 10/12 orders
 
 - **Did:** found that 101 of the 102 invoices of the orders loaded on 10/12 were not
