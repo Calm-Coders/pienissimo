@@ -130,3 +130,9 @@ source: the six Marketing assignments in the Sales app and the Agente, Plus and 
 profile entries. And the source `Lead_Record_Page_Three_Column` lacks the consent manager
 and Data Cloud engagement components that Prod has, so a full `DevMain` deploy of that page
 would remove them from Prod.
+
+🟢 **Later on 11/12 the missing pieces were added to source** on `DevMain`: the six
+Marketing assignments in `standard__LightningSales` and the Marketing entries in the Agente
+and Admin profiles. A new partial `Plus.profile-meta.xml` carries only those three entries,
+as deployed. Dry-run against Pienissimo UAT: valid. The Lead page drift above is still
+open.

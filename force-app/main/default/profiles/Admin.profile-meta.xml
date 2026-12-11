@@ -89,9 +89,18 @@
         <recordType>Campaign.Campagna_Padre</recordType>
     </layoutAssignments>
     <layoutAssignments>
+        <layout>Campaign-Campaign Layout</layout>
+        <recordType>Campaign.Marketing</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>Campaign-Edizione Layout</layout>
         <recordType>Campaign.Campagna_Figlio</recordType>
     </layoutAssignments>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Campaign.Marketing</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
     <userLicense>Salesforce</userLicense>
     <userPermissions>
         <enabled>true</enabled>

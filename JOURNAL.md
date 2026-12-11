@@ -20,9 +20,9 @@ Keep the twenty most recent entries here; archive older ones to
 - **State:** verified after the deploy. Credit-note work, the org-default Campaign page,
   the Edizione layout and the UAT list view were left out. Detail in OI-415.
 - **Next:** PR 134 was merged into `DevMain` the same day, so most of it is in source.
-  Still to bring in: the Sales app Marketing assignments and the Agente, Plus and Admin
-  profile entries. The source Lead page lacks Prod's consent and Data Cloud components,
-  so it must not be deployed as is.
+  The Sales app Marketing assignments and the Agente, Plus (new partial file) and Admin
+  profile entries were then added to source. The source Lead page still lacks Prod's
+  consent and Data Cloud components, so it must not be deployed as is.
 
 ## 2026-12-11 - claude-opus-5-5 - Invoices linked to the 10/12 orders
 

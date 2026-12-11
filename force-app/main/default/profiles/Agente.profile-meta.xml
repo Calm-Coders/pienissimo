@@ -2133,6 +2133,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Lead.Nome_Form_Origine__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Lead.NumberOfEmployees</field>
         <readable>true</readable>
@@ -3526,6 +3531,10 @@
         <recordType>Campaign.Campagna_Padre</recordType>
     </layoutAssignments>
     <layoutAssignments>
+        <layout>Campaign-Campaign Layout</layout>
+        <recordType>Campaign.Marketing</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>Campaign-Edizione Layout</layout>
         <recordType>Campaign.Campagna_Figlio</recordType>
     </layoutAssignments>
@@ -4032,6 +4041,11 @@
     <recordTypeVisibilities>
         <default>false</default>
         <recordType>Campaign.Campagna_Padre</recordType>
+        <visible>false</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <default>false</default>
+        <recordType>Campaign.Marketing</recordType>
         <visible>false</visible>
     </recordTypeVisibilities>
     <recordTypeVisibilities>
