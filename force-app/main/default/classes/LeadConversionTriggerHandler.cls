@@ -1,6 +1,5 @@
 public without sharing class LeadConversionTriggerHandler {
   private static final String NON_RISPONDE_STATUS = 'Non Risponde';
-  private static final String DUPLICATE_LEAD_ERROR = 'Esiste gia un Lead aperto con la stessa Partita IVA oppure con la stessa email e lo stesso telefono.';
   private static final String FOLLOW_UP_TASK_SUBJECT = 'Ricontattare Lead - Non Risponde';
   private static final String FOLLOW_UP_TASK_DESCRIPTION = 'Il Lead e stato spostato in Non Risponde. Ricontattare il prospect.';
   private static final String TASK_STATUS_OPEN = 'Open';
@@ -9,11 +8,25 @@ public without sharing class LeadConversionTriggerHandler {
   private static Boolean conversionJobEnqueued = false;
   private static Boolean automationBypassed = false;
 
-  public static void beforeSave(List<Lead> newLeads, Map<Id, Lead> oldLeadMap) {
+  public static Boolean isWebLead(Lead leadRecord) {
+    return !String.isBlank(leadRecord.Nome_Form_Origine__c) ||
+      leadRecord.LeadSource == 'Website' ||
+      leadRecord.LeadSource == 'Web';
+  }
+
+  public static void afterInsert(List<Lead> newLeads) {
     if (automationBypassed) {
       return;
     }
-    preventDuplicateOpenLeads(newLeads);
+    List<Id> webLeadIds = new List<Id>();
+    for (Lead leadRecord : newLeads) {
+      if (!leadRecord.IsConverted && isWebLead(leadRecord)) {
+        webLeadIds.add(leadRecord.Id);
+      }
+    }
+    if (!webLeadIds.isEmpty()) {
+      System.enqueueJob(new LeadConversionQueueable(webLeadIds, null, true));
+    }
   }
 
   public static void afterUpdate(
@@ -119,102 +132,6 @@ public without sharing class LeadConversionTriggerHandler {
     }
   }
 
-  private static void preventDuplicateOpenLeads(List<Lead> newLeads) {
-    Set<String> vatKeys = new Set<String>();
-    Set<String> personKeys = new Set<String>();
-    Set<String> duplicateVatKeys = new Set<String>();
-    Set<String> duplicatePersonKeys = new Set<String>();
-    Set<String> emails = new Set<String>();
-    Set<Id> currentLeadIds = new Set<Id>();
-
-    for (Lead leadRecord : newLeads) {
-      if (leadRecord.Id != null) {
-        currentLeadIds.add(leadRecord.Id);
-      }
-
-      String email = normalizeEmail(leadRecord.Email);
-      String phone = normalizePhone(leadRecord.Phone);
-      String vatNumber = normalizeVat(leadRecord.Partita_IVA__c);
-      String personKey = buildPersonKey(email, phone);
-
-      if (vatNumber != null) {
-        if (vatKeys.contains(vatNumber)) {
-          duplicateVatKeys.add(vatNumber);
-        }
-        vatKeys.add(vatNumber);
-      }
-
-      if (personKey != null) {
-        if (personKeys.contains(personKey)) {
-          duplicatePersonKeys.add(personKey);
-        }
-        personKeys.add(personKey);
-        emails.add(email);
-      }
-    }
-
-    if (vatKeys.isEmpty() && personKeys.isEmpty()) {
-      return;
-    }
-
-    Map<String, Object> queryBinds = new Map<String, Object>();
-    List<String> matchConditions = new List<String>();
-    if (!vatKeys.isEmpty()) {
-      queryBinds.put('vatValues', vatKeys);
-      matchConditions.add('Partita_IVA__c IN :vatValues');
-    }
-    if (!emails.isEmpty()) {
-      queryBinds.put('emailValues', emails);
-      matchConditions.add('Email IN :emailValues');
-    }
-
-    List<Lead> existingOpenLeads = Database.queryWithBinds(
-      'SELECT Id, Email, Phone, Partita_IVA__c ' +
-        'FROM Lead ' +
-        'WHERE IsConverted = false AND (' +
-        String.join(matchConditions, ' OR ') +
-        ')',
-      queryBinds,
-      AccessLevel.SYSTEM_MODE
-    );
-
-    for (Lead existingLead : existingOpenLeads) {
-      if (currentLeadIds.contains(existingLead.Id)) {
-        continue;
-      }
-
-      String existingEmail = normalizeEmail(existingLead.Email);
-      String existingPhone = normalizePhone(existingLead.Phone);
-      String existingVatNumber = normalizeVat(existingLead.Partita_IVA__c);
-      String existingPersonKey = buildPersonKey(existingEmail, existingPhone);
-
-      if (existingVatNumber != null && vatKeys.contains(existingVatNumber)) {
-        duplicateVatKeys.add(existingVatNumber);
-      }
-      if (existingPersonKey != null && personKeys.contains(existingPersonKey)) {
-        duplicatePersonKeys.add(existingPersonKey);
-      }
-    }
-
-    if (duplicateVatKeys.isEmpty() && duplicatePersonKeys.isEmpty()) {
-      return;
-    }
-
-    for (Lead leadRecord : newLeads) {
-      String vatNumber = normalizeVat(leadRecord.Partita_IVA__c);
-      String personKey = buildPersonKey(
-        normalizeEmail(leadRecord.Email),
-        normalizePhone(leadRecord.Phone)
-      );
-      if (
-        duplicateVatKeys.contains(vatNumber) ||
-        duplicatePersonKeys.contains(personKey)
-      ) {
-        leadRecord.addError(DUPLICATE_LEAD_ERROR);
-      }
-    }
-  }
-
   private static List<Task> buildNonRispondeFollowUpTasks(
     List<Lead> newLeads,
     Map<Id, Lead> oldLeadMap
@@ -276,24 +193,7 @@ public without sharing class LeadConversionTriggerHandler {
     }
   }
 
-  private static String buildPersonKey(String email, String phone) {
-    return email == null || phone == null ? null : email + '|' + phone;
-  }
-
   private static String normalizeEmail(String email) {
     return String.isBlank(email) ? null : email.trim().toLowerCase();
-  }
-
-  private static String normalizePhone(String phone) {
-    if (String.isBlank(phone)) {
-      return null;
-    }
-
-    String normalizedPhone = phone.replaceAll('[^0-9]', '');
-    return String.isBlank(normalizedPhone) ? null : normalizedPhone;
-  }
-
-  private static String normalizeVat(String vatNumber) {
-    return String.isBlank(vatNumber) ? null : vatNumber.trim().toUpperCase();
   }
 }

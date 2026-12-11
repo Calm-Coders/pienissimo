@@ -15,6 +15,9 @@ public without sharing class LeadConversionQueueable implements Queueable {
 
   private final List<Id> leadIds;
   private final Map<Id, String> previousStatusByLeadId;
+  private final Boolean webMode;
+  private Map<Id, Id> webAccountIdsByLeadId = new Map<Id, Id>();
+  private List<Id> deferredWebLeadIds = new List<Id>();
 
   public LeadConversionQueueable(List<Id> leadIds) {
     this(leadIds, null);
@@ -24,6 +27,15 @@ public without sharing class LeadConversionQueueable implements Queueable {
     List<Id> leadIds,
     Map<Id, String> previousStatusByLeadId
   ) {
+    this(leadIds, previousStatusByLeadId, false);
+  }
+
+  public LeadConversionQueueable(
+    List<Id> leadIds,
+    Map<Id, String> previousStatusByLeadId,
+    Boolean webMode
+  ) {
+    this.webMode = webMode == true;
     this.leadIds = new List<Id>();
     this.previousStatusByLeadId = new Map<Id, String>();
 
@@ -53,14 +65,29 @@ public without sharing class LeadConversionQueueable implements Queueable {
         Status,
         IsConverted,
         Tipo_Opportunita__c,
-        Agente__c
+        Agente__c,
+        LeadSource,
+        Nome_Form_Origine__c
       FROM Lead
-      WHERE
-        Id IN :leadIds
-        AND IsConverted = FALSE
-        AND Status = :QUALIFIED_STATUS
+      WHERE Id IN :leadIds AND IsConverted = FALSE
       ORDER BY CreatedDate, Id
     ];
+
+    List<Lead> eligibleLeads = new List<Lead>();
+    for (Lead leadRecord : leadsToConvert) {
+      if (webMode) {
+        if (
+          LeadConversionTriggerHandler.isWebLead(leadRecord) &&
+          (leadRecord.Status == 'New' ||
+          leadRecord.Status == QUALIFIED_STATUS)
+        ) {
+          eligibleLeads.add(leadRecord);
+        }
+      } else if (leadRecord.Status == QUALIFIED_STATUS) {
+        eligibleLeads.add(leadRecord);
+      }
+    }
+    leadsToConvert = eligibleLeads;
 
     if (leadsToConvert.isEmpty()) {
       return;
@@ -68,6 +95,12 @@ public without sharing class LeadConversionQueueable implements Queueable {
 
     Savepoint conversionSavepoint = Database.setSavepoint();
     try {
+      if (webMode) {
+        leadsToConvert = prepareWebLeads(leadsToConvert);
+      }
+      if (leadsToConvert.isEmpty()) {
+        return;
+      }
       Map<Id, Id> accountIdsByLeadId = convertQualifiedLeads(leadsToConvert);
       publishCompletionEvents(leadsToConvert, true, accountIdsByLeadId);
     } catch (Exception conversionError) {
@@ -77,11 +110,92 @@ public without sharing class LeadConversionQueueable implements Queueable {
         'Lead conversion transaction rolled back: ' +
         conversionError.getMessage()
       );
-      if (!restorePreviousLeadStatuses(leadsToConvert)) {
+      if (!webMode && !restorePreviousLeadStatuses(leadsToConvert)) {
         throw conversionError;
       }
       publishCompletionEvents(leadsToConvert, false, null);
+    } finally {
+      if (!deferredWebLeadIds.isEmpty()) {
+        System.enqueueJob(
+          new LeadConversionQueueable(deferredWebLeadIds, null, true)
+        );
+      }
     }
+  }
+
+  private List<Lead> prepareWebLeads(List<Lead> candidates) {
+    Map<String, Account> accountsByVat = getAccountsByVat(
+      getNormalizedVatNumbers(candidates)
+    );
+    Map<Id, Id> commercialIds = resolveAccountIds(accountsByVat.values());
+    Set<Id> accountIds = new Set<Id>(commercialIds.values());
+    // Serialize web conversions against the same Account before looking up Contacts.
+    Map<Id, Account> accounts = new Map<Id, Account>(
+      [
+        SELECT Id, OwnerId, Agente__c
+        FROM Account
+        WHERE Id IN :accountIds
+        FOR UPDATE
+      ]
+    );
+    List<Lead> prepared = new List<Lead>();
+    Set<String> personKeys = new Set<String>();
+    for (Lead leadRecord : candidates) {
+      Account vatAccount = accountsByVat.get(
+        normalizeVat(leadRecord.Partita_IVA__c)
+      );
+      Account accountRecord = vatAccount == null
+        ? null
+        : accounts.get(commercialIds.get(vatAccount.Id));
+      if (accountRecord == null || accountRecord.Agente__c == null) {
+        System.debug(
+          LoggingLevel.WARN,
+          'Web Lead left for manual qualification: no VAT-matched Account or Account Agent. Lead ' +
+          leadRecord.Id
+        );
+        continue;
+      }
+      String personKey = buildAccountPersonKey(
+        accountRecord.Id,
+        normalizeEmail(leadRecord.Email),
+        normalizePhone(leadRecord.Phone)
+      );
+      if (personKey != null && personKeys.contains(personKey)) {
+        // A subsequent job will see the Contact created by this one.
+        deferredWebLeadIds.add(leadRecord.Id);
+        continue;
+      }
+      if (personKey != null) {
+        personKeys.add(personKey);
+      }
+      leadRecord.Status = QUALIFIED_STATUS;
+      leadRecord.OwnerId = accountRecord.OwnerId;
+      leadRecord.Agente__c = accountRecord.Agente__c;
+      leadRecord.Tipo_Opportunita__c = STANDARD_OPPORTUNITY_TYPE;
+      webAccountIdsByLeadId.put(leadRecord.Id, accountRecord.Id);
+      prepared.add(leadRecord);
+    }
+    LeadConversionTriggerHandler.setAutomationBypassed(true);
+    try {
+      List<Lead> updates = new List<Lead>();
+      for (Lead leadRecord : prepared) {
+        updates.add(
+          new Lead(
+            Id = leadRecord.Id,
+            Status = leadRecord.Status,
+            OwnerId = leadRecord.OwnerId,
+            Agente__c = leadRecord.Agente__c,
+            Tipo_Opportunita__c = leadRecord.Tipo_Opportunita__c
+          )
+        );
+      }
+      if (!updates.isEmpty()) {
+        update updates;
+      }
+    } finally {
+      LeadConversionTriggerHandler.setAutomationBypassed(false);
+    }
+    return prepared;
   }
 
   private static void publishCompletionEvents(
@@ -116,8 +230,10 @@ public without sharing class LeadConversionQueueable implements Queueable {
     }
   }
 
-  private static Map<Id, Id> convertQualifiedLeads(List<Lead> leadsToConvert) {
-    Map<Id, Id> accountIdsByLeadId = resolveConversionAccounts(leadsToConvert);
+  private Map<Id, Id> convertQualifiedLeads(List<Lead> leadsToConvert) {
+    Map<Id, Id> accountIdsByLeadId = webMode
+      ? webAccountIdsByLeadId
+      : resolveConversionAccounts(leadsToConvert);
 
     Map<String, Contact> contactsByAccountAndPersonKey = getContactsByAccountAndPersonKey(
       leadsToConvert,
@@ -146,7 +262,9 @@ public without sharing class LeadConversionQueueable implements Queueable {
 
       conversionRequest.setSendNotificationEmail(false);
 
-      Id conversionOwnerId = resolveConversionOwnerId(leadRecord.OwnerId);
+      Id conversionOwnerId = webMode
+        ? leadRecord.OwnerId
+        : resolveConversionOwnerId(leadRecord.OwnerId);
 
       if (conversionOwnerId != null) {
         conversionRequest.setOwnerId(conversionOwnerId);
