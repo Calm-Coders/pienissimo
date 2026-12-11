@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >Riferimento mantenuto per le precedenti bozze basate sui singoli biglietti. Le nuove righe stornano l intera riga ordine tramite Riga_Ordine__c e non valorizzano questo campo.</description>
+    <label>Biglietto</label>
+    <referenceTo>Asset</referenceTo>
+    <relationshipLabel>Righe Nota di Credito</relationshipLabel>
+    <relationshipName>Righe_Nota_Credito</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

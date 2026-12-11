@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Dettaglio della nota di credito collegato alla riga ordine originale, con prodotto, quantita e prezzo unitario.</description>
+    <enableActivities>false</enableActivities>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Riga Nota di Credito</label>
+    <nameField>
+        <displayFormat>RNC-{000000}</displayFormat>
+        <label>Numero Riga Nota di Credito</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Righe Nota di Credito</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>
