@@ -10,6 +10,43 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-11 - claude-opus-5-5 - Invoices linked to the 10/12 orders
+
+- **Did:** found that 101 of the 102 invoices of the orders loaded on 10/12 were not
+  linked: they were imported before the orders existed and the nightly sync never
+  revisits them. With Aurel Mrruku's go-ahead, re-read invoices and rates from Mexal
+  from 01/10/2026 in 11 weekly windows (read only) and re-ran the invoice-line import
+  on the 102 invoices, in **Pienissimo Prod**, after a guard on edition send dates.
+- **State:** 102/102 invoices and 122/122 rates linked; the 177 orders are 75
+  Ordinato, 24 Fatturato, 78 Incassato; 160 tickets Disponibile; no invitation with
+  `Invio_Oggi__c`, 0 errors. The 75 Ordinato orders (Oct-Dec 2026) have no invoice in
+  Mexal yet. Detail in OI-244.
+- **Next:** a bulk order load must be followed by the line import on the invoices that
+  reference it, or those invoices stay unlinked.
+- ⚠ **Lost handoff:** this session's 10/12 entry (account re-import, agent moves, 177
+  orders, 31 invoiced orders aligned to the file) was in the working copy and is not in
+  the nightly commit `ae27f71`. It is restated below from the session record.
+
+## 2026-12-10 - claude-opus-5-5 - Aziende re-import, agent moves and new orders in Prod
+
+- **Did:** loaded the client's 10/12 account export into **Pienissimo Prod** as Tech
+  Romi through anonymous Apex with the Mexal customer-update bypass, after rolled-back
+  dry runs: **48 Aziende inserted, 10 updated, 0 async jobs, 0 integration logs.** The
+  Mexal code is the key; Prod Aziende not in the file are untouched. After Fabrizio
+  Paganelli's reply the 22 agent moves were applied the same way (22/22, 0 jobs, 0
+  logs). Detail in OI-392.
+- **Orders:** the 10/12 order file (rev_01) was loaded after rolled-back dry runs:
+  **177 orders, 343 lines, 177 tranches, 248 tickets, 141 invitations Pending; 0 Mexal
+  jobs, 0 logs, 0 mail.** Then, on Aurel Mrruku's ruling "the file wins", the 31
+  invoiced or collected orders that differed from the file were aligned: 31 agents to
+  Pienissimo Commerciale, 8 payment codes to 12, status unchanged, 0 jobs, 0 logs.
+  Detail in OI-244.
+- **Next:** the 20 test Aziende hold 8 orders already sent to Mexal, so their deletion
+  needs Aurel Mrruku's confirmation; the client still owes answers on the 2 orders no
+  longer in the file, the 3 free-ticket orders without edition mapping, the 4 missing
+  customers and the 2027 edition dates. No Gmail draft is to be changed unless Aurel
+  Mrruku asks.
+
 ## 2026-12-10 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (3 queries incl. `in:sent` and the client-domain/participant
@@ -73,7 +110,7 @@ Keep the twenty most recent entries here; archive older ones to
 - **State:** 🔑 **The 9 December client call is the richest window since the PEC**:
   `[ROMI-PIENISSIMO] - Temi aperti biglietti`, 11:01 CET, **70 minutes**, Elena
   Spini, Aurel Mrruku, **Fabrizio Paganelli and Rebecca Marmo**, with **Gemini notes
-  *and* a full transcript** (Drive `1_wzLB_…`, shared 11:17:51Z) and 🔴 no recording.
+  _and_ a full transcript** (Drive `1_wzLB_…`, shared 11:17:51Z) and 🔴 no recording.
   Preserved at `meetings/2026-12-09-temi-aperti-biglietti-transcript.it.md` (~58 KB),
   with a meeting note and a per-meeting recap in both languages.
   🔴🔑 **A statutory change went into production off-book, and this time the
@@ -169,7 +206,7 @@ Keep the twenty most recent entries here; archive older ones to
   positivo"_** — the chain this record has carried as unproven since 3 August, and
   exactly what Fabrizio Mastracci said on 02/12 nobody had watched. The lifecycle
   risk drops **high → medium**; it is **not** closed because the one recording that
-  would prove it **404s for this account** (`1Z-6f81AO…`) while both *training*
+  would prove it **404s for this account** (`1Z-6f81AO…`) while both _training_
   recordings are shared, no transcript exists for any session, it was one run, and
   the org was not opened. 🟢 **Marketing training delivered** in two modules
   plus a Q&A, with `ROMI_Guida-Marketing-Cloud-Next_2026-12.pdf` attached — the first
@@ -227,15 +264,15 @@ Keep the twenty most recent entries here; archive older ones to
 ## 2026-12-04 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (4 queries), Slack (6 conversations + 2 threads + 2 searches
-  + the canvas), Drive (2 queries), Fathom, git and GitHub from watermark
-  **2026-12-02T22:00Z**, **two days**. **No meeting was drilled — none arrived.**
-  ⚠ **Discovered that the 3 December nightly run's work was lost**: its Slack report
-  (`C0BQD34LLF4`, 03/12 22:03:28Z) says it committed `b6158f5` locally and the push
-  to `DevMain` was blocked, and the container was then reclaimed — no 03/12 trace
-  note exists and `DevMain` stood at `72641fa`. **This window covers 3 December in
-  full**, so that run's findings were re-swept from the sources and folded in here,
-  and 🔑 **its `OI-397`/`OI-398` id allocations were honoured, not reused**, because
-  both facts are still live and both numbers had already been quoted to four people.
+  - the canvas), Drive (2 queries), Fathom, git and GitHub from watermark
+    **2026-12-02T22:00Z**, **two days**. **No meeting was drilled — none arrived.**
+    ⚠ **Discovered that the 3 December nightly run's work was lost**: its Slack report
+    (`C0BQD34LLF4`, 03/12 22:03:28Z) says it committed `b6158f5` locally and the push
+    to `DevMain` was blocked, and the container was then reclaimed — no 03/12 trace
+    note exists and `DevMain` stood at `72641fa`. **This window covers 3 December in
+    full**, so that run's findings were re-swept from the sources and folded in here,
+    and 🔑 **its `OI-397`/`OI-398` id allocations were honoured, not reused**, because
+    both facts are still live and both numbers had already been quoted to four people.
 - **State:** 🔑 **The project has a go-live date again — Monday 14 December — and it
   is in writing to the client.** ROMI's 8-11/12 proposal was **rejected seventeen
   hours after it was agreed** (Elena Spini, DM 3/12 09:46:35, _"bocciato, il nostro
@@ -253,7 +290,7 @@ Keep the twenty most recent entries here; archive older ones to
   🟢 **OI-390 is now a written client commitment** (_"dopo la migrazione faremo un
   aggiornamento massivo per portarli a 'Utilizzato'"_, owned by ROMI, first on the
   9/12 agenda) — ⚠ **and this corrects the 2 December entry**: the migration is what
-  *creates* the `Disponibile` assets, so _"dopo"_ is right and "must run before the
+  _creates_ the `Disponibile` assets, so _"dopo"_ is right and "must run before the
   load" was a mistaken inference. 🔑 **New: ~50 tickets paid for a skipped edition**,
   _"tra le ipotesi c'è il biglietto omaggio"_, with a client meeting **booked and
   invited for 9/12 11:00-12:00** (OI-400). 🟢 **Mid-January is client-facing text**
@@ -300,15 +337,15 @@ Keep the twenty most recent entries here; archive older ones to
 ## 2026-12-02 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail (5 queries), Slack (7 conversations + 5 searches + a thread
-  + the canvas), Drive (4 queries incl. the meeting folder), Fathom, git and GitHub
-  from watermark **2026-12-01T22:00Z**, **one day**, and **drilled one meeting** —
-  `PIENISSIMO - Interna Pre-Flusso MKT`, 2/12 12:15-13:00 CET, 00:56:36, ROMI-only
-  (Elena Spini, Aurel Mrruku, Fabrizio Mastracci). Transcript 55 KB / ~14k tokens,
-  **read once in three ordered chunks**, preserved verbatim. 🔑 **Two Slack
-  conversations were swept for the first time** — the Fabrizio Mastracci DM
-  (`D0C2EN890P7`) and the Anita Aga DM (`D0BKK1D5GF9`), both found via
-  `slack_search`, and both carried findings. **The richest window since 30
-  November.**
+  - the canvas), Drive (4 queries incl. the meeting folder), Fathom, git and GitHub
+    from watermark **2026-12-01T22:00Z**, **one day**, and **drilled one meeting** —
+    `PIENISSIMO - Interna Pre-Flusso MKT`, 2/12 12:15-13:00 CET, 00:56:36, ROMI-only
+    (Elena Spini, Aurel Mrruku, Fabrizio Mastracci). Transcript 55 KB / ~14k tokens,
+    **read once in three ordered chunks**, preserved verbatim. 🔑 **Two Slack
+    conversations were swept for the first time** — the Fabrizio Mastracci DM
+    (`D0C2EN890P7`) and the Anita Aga DM (`D0BKK1D5GF9`), both found via
+    `slack_search`, and both carried findings. **The richest window since 30
+    November.**
 - **State:** 🟢 **Mid-January is confirmed by the client side** — Angelo Pastorelli,
   after speaking with Daniela Morgese, gave the ok for _"metà gennaio,
   idealmente"_; ⚠ second-hand through Elena Spini, and it **loosens** the 30/11
@@ -318,9 +355,9 @@ Keep the twenty most recent entries here; archive older ones to
   agreed at 16:17; Elena Spini goes alone (OI-392). ⚠ 8/12 is a public holiday on
   both sides and is the day the data is due; Aurel Mrruku is **on leave 15-18/12**.
   🟢 **OI-390 answered after three days**: the remedy was always a script setting
-  past-edition assets to `Utilizzato`, due *after the event*, never run because
+  past-edition assets to `Utilizzato`, due _after the event_, never run because
   _"hanno deciso di bloccare tutto"_ — ⚠ recalled from memory by both, no script, no
-  count, and it must run *before* the 8-11/12 load, which neither of them said.
+  count, and it must run _before_ the 8-11/12 load, which neither of them said.
   🔑 **The test edition cost 40 minutes and left production half-changed**: the
   edition mapping refuses a product already on an active edition in the same dates
   (**OI-393**, new) and a live product is unmapped awaiting restore (**OI-394**,
@@ -417,12 +454,12 @@ Keep the twenty most recent entries here; archive older ones to
   block using the platform, **Daniela Morgese**: _"assolutamente si... dobbiamo
   cominciare a usare lo strumento"_ — repeated to the client in writing at
   17:03:12Z. So **OI-380 and OI-386 stop being a gate**: they are the first release
-  *after* adoption. 🟢 **Both scenarios are fully specified** (OI-388, OI-389) and
+  _after_ adoption. 🟢 **Both scenarios are fully specified** (OI-388, OI-389) and
   **two ROMI-proposed designs were ruled out by the client** — tickets already sent
   are not controlled, and check-in will not verify asset state. 🔑 **First estimate
   since the PEC: 15 working days, _"entro il 10 di gennaio"_**; before Christmas
   was asked for and refused. 🔑 **The "new import" is a repeat of the ORDER
-  migration** — ticket *creation*, participants and check-ins **cannot** come
+  migration** — ticket _creation_, participants and check-ins **cannot** come
   across — and **it waits on windows the client promised and has not sent**
   (OI-392), which now makes it the one thing between the client and the platform.
   🔴 **Still no new start date**, asked for on the call and not fixed. 🔴 **A

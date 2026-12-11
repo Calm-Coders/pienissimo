@@ -1196,3 +1196,108 @@ aborted the batch on any mail signal.
   the day mails all of them together. A decision for the client and Fabrizio Mastracci.
 - Still open: the Prod nightly jobs, the product active flags on Monday, and the six
   customers missing from the account file.
+
+## 🟢 2026-12-10 - the 10/12 file is in Prod: 177 new orders, nothing reached Mexal, no mail
+
+From `Import Ordini (versione del 2026.12.10) rev_01.xlsx`, loaded by Claude Code into
+**Pienissimo Prod** on Aurel Mrruku's go-ahead, 17:07Z, through a **loader rebuilt a
+third time**. The 13/11 scripts were gone with their scratchpad. The rebuilt loader is
+anonymous Apex in 2 chunks, each all-or-nothing, and skips any key already in Prod. Both
+chunks were dry-run first with a forced rollback, which left nothing behind.
+The rev_01 is identical to the morning version except the 576 `DATA_TRANCHE` cells,
+which had been overwritten with the line amount and now all carry the 2021 placeholder.
+
+| Created                                    | Count                                      |
+| ------------------------------------------ | ------------------------------------------ |
+| Orders (`Origine__c = Mexal`, `Ordinato`)  | **177** (153 from 2026, 24 from 2023-25)   |
+| Order lines                                | 343, every one on a tranche                |
+| Tranches (`Aperta`)                        | 177                                        |
+| Ticket assets                              | 248, all `Ordinato`                        |
+| Event invitations                          | 141, all `Pending`, none `Invio_Oggi__c`   |
+| Integration logs / Mexal or Anticipay jobs | **0 / 0**; only `EventInvitationUrlJob` ×2 |
+
+- **Prod now holds 8,370 Mexal-origin orders.** `TotalAmount` of the 177 equals the file's
+  line sum to the cent, and every order's line count and agent code were asserted in the
+  chunk.
+- **Rules as on 06/11 and 13/11:** payment codes outside the Prod picklist forced to `12`
+  (29 orders with code `4`); agent = the file's `CODICE_AGENTE`, set by an update after
+  insert; 75 orders carry the 2021 placeholder tranche date, loaded as is.
+- 🆕 **Prod drift found while rebuilding:** `Order.ID_Ordine_Mexal__c`,
+  `Tranche__c.Stato_Scadenza__c` and `OrderItem.Stato_Scadenza__c` are **formula fields in
+  Prod**, not writable. The key is built from sigla, serie, number and date. The source
+  still declares the two `Stato_Scadenza__c` as Text.
+- 🆕 **69 standard price book entries were inactive** (on products the Mexal article sync
+  has deactivated). The loader activated them inside the transaction and switched them
+  off again before commit. None is left active.
+- 🟢 **Marketing mail checked before the load** at Aurel Mrruku's question. The only
+  active campaign flows are `Invio Richiesta conferma biglietto` (Invitation `Ready` +
+  link + send date **today**) and `Invio Biglietto assegnato` (ticket `Assegnato`). The
+  load can meet neither. Once the 05:30 invoice sync turns the paid invitations `Ready`,
+  the editions touched send on 31/12/2027, 31/12/2028 or 31/12/2099, or on a date
+  already past (Live 2026: 01/01/2024). So nothing goes out until the client sets a
+  real send date.
+- **Not loaded, 7 orders:**
+  - 3 orders (OC 1/78363, 1/78489, 1/78548, 26/11-09/12) carry free Intensive ticket
+    products that have **no edition mapping**, so ticket generation would fail;
+  - 4 orders from 2024 belong to 4 customers with no Account in Prod.
+- **Not touched, 34 orders, both lists for the client:**
+  - 32 orders already `Fatturato`/`Incassato` differ from the file: 31 agents moved to
+    `610.00001` and 8 payment codes moved to `12`;
+  - 2 Prod orders are no longer in the file (OC 1/77593 of 30/09 and 1/77789 of 09/10,
+    both `Ordinato`), probably cancelled.
+- ⚠ **Edition data to raise with the client:**
+  - LAB 2027, Intensive 2027 and Live 2027 have no event dates;
+  - Sold Out 2027 sends on 31/12/2027, after its 02/03/2027 event.
+- Detail of the release context: [OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md).
+- 📨 **Reply drafted:** a Gmail draft to Fabrizio Paganelli on the `Impor ORDINI`
+  thread (`1a25f80d948d1692`), cc Elena Spini and `amministrazione@`, reporting the load
+  and asking the five open points above, with one table each and an Excel attachment
+  (`Punti aperti import Ordini 10-12-2026.xlsx`, kept outside the repository). Aurel
+  Mrruku sends it.
+- 🟢 **Point 1 closed the same evening - the file wins.** Aurel Mrruku decided that the
+  file governs the 31 invoiced or collected orders that differed from it (OC 1/50020 only
+  had a duplicate line and was not touched). They were updated in Prod by anonymous Apex
+  after a rolled-back dry run: **31 agents to Pienissimo Commerciale, 8 payment codes to
+  12; status unchanged (27 Fatturato, 4 Incassato), 0 async jobs, 0 integration logs, 0
+  callouts or mail.** No record-triggered flow exists on Order and the Order after-update
+  trigger only reacts to status changes, so nothing reached Mexal. No Gmail draft is to be
+  changed unless Aurel Mrruku asks.
+- ⚠ This section was written on 10/12 and dropped from the working copy when the nightly
+  run committed `ae27f71`; it was restored on 11/12 from the session record.
+
+## 🟢 2026-12-11 - the invoices of the 10/12 orders are linked; 75 orders are not invoiced in Mexal
+
+- **Why they were unlinked.** The invoice import links an invoice to its order only when it
+  imports that invoice's lines (`MexalInvoiceLineImportBatch`): it looks the order up by
+  `ID_Ordine_Mexal__c` then. 101 invoices of the 10/12 orders had been imported between
+  13/11 and 10/12, before the orders existed, so their order fields stayed empty while their
+  order reference was kept. The nightly sync only revisits invoices changed in Mexal or
+  without lines, so it never went back to them. Only FT 3/2541, changed in Mexal that night,
+  linked itself. Any later bulk order load will hit the same gap.
+- **What was run in Prod** (asked by Aurel Mrruku; Mexal read only), after a guard found no
+  edition sending today or tomorrow and no invitation with `Invio_Oggi__c`:
+  1. `MexalInvoiceImportService.importByDocumentDate` in 11 weekly windows from 01/10/2026:
+     640 invoices and their rates re-read, 0 errors, 0 mail, 0 Queueable. No new invoice
+     came in, 3 new rates.
+  2. `MexalInvoiceLineImportBatch` on the 102 invoices that reference the 10/12 orders:
+     completed, 0 errors.
+- **Result on the 177 orders:**
+
+  |                                         | Before      | After        |
+  | --------------------------------------- | ----------- | ------------ |
+  | Invoices linked to their order          | 1/102       | 102          |
+  | Rates linked                            | 1/122       | 122          |
+  | Invoice lines linked to a line          | 6/228       | 213          |
+  | Orders Ordinato / Fatturato / Incassato | 176 / 0 / 1 | 75 / 24 / 78 |
+  | Tickets Disponibile                     | 6           | 160          |
+  | Tranches Pagata                         | -           | 78           |
+
+  Invitations went from 9,669 to 9,756 `Ready`, none with `Invio_Oggi__c`, so no mail.
+  The 15 unlinked invoice lines are descriptive or zero-value rows, and the priced rows of
+  two 2024 invoices whose order in the file carries only a zero-value line; both orders are
+  `Incassato`.
+
+- **The 75 orders without an invoice** are all from October to December 2026 (1, 30, 44);
+  the window re-read returned no invoice for them, so they are not invoiced in Mexal yet.
+  32 have payment code 64. The nightly sync will link them as their invoices are issued,
+  because those invoices will be new.
