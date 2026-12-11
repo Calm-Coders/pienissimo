@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli, Mirko Merendi
 org: both
 raised: 2026-11-16
-updated: 2026-11-16
+updated: 2026-12-11
 depends_on: []
 blocks: []
 source: notes/meetings/2026-11-16 Ultimi Check PROD.md
@@ -95,3 +95,29 @@ in the transcript — he names two people and corrects himself.
   — the article flags this window delayed
 - [the Mexal integration mapping workbook](The%20Mexal%20integration%20mapping%20workbook.md)
 - [the Mexal Postman collection](The%20Mexal%20Postman%20collection.md)
+
+## 2026-12-11 - the nightly sync never revisits an invoice it has already imported
+
+🔑 **Established in production, and stated to the client.** Aurel Mrruku, 11 December
+13:21:31Z:
+
+> _"la sincronizzazione con Mexal le aveva importate nelle settimane precedenti. Senza
+> l'ordine corrispondente erano rimaste scollegate, e **la sincronizzazione notturna
+> non torna sulle fatture gia importate**."_
+
+🔴 **So an order loaded after its invoice will never reconcile by itself.** The invoice
+is already in Salesforce, unlinked, and outside the sync's window of interest for good.
+
+**It has happened twice, at scale.** The 177 orders of 10 December needed Mexal
+re-read from **1 October** and relinked by hand; and **99** orders of the November
+migration were found in the same state and relinked on 11/12 with
+`MexalInvoiceLineImportBatch` (72 `Incassato`, 27 `Fatturato` afterwards). Reads only on
+Mexal, no writes.
+
+⚠ **This is a standing property of the integration, not a migration artefact**, and it
+applies to any future spreadsheet load of historical orders
+([OI-244](items/OI-244%20Historical%20orders%20will%20be%20migrated%20from%20Mexal%20by%20spreadsheet.md)).
+**Nothing detects the condition**: an order sits `Ordinato` with a paid invoice beside
+it and no alert. ⚠ Related and open: 645 Mexal order lines still carry the client's
+`01/01/2021` not-yet-invoiced placeholder
+([OI-390](items/OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)).

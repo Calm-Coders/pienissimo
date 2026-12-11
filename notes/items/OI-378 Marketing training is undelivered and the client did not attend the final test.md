@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Matteo D, Rebecca M, Fabrizio Paganelli
 org: both
 raised: 2026-11-19
-updated: 2026-12-07
+updated: 2026-12-11
 depends_on: [OI-375, OI-246]
 blocks: []
 severity: high
@@ -608,3 +608,23 @@ positive_.
   window, now moot.
 - ⚠ **ROMI's training record against the 20 contractual hours** is still not kept.
   Two modules plus a Q&A have now been delivered and nothing counts them.
+
+## 🔴 2026-12-11 - the training did not land where form submissions end up
+
+**A client session had to be convened to re-teach part of it.** Elena Spini opening the
+11 December call, reporting Sabatino Rinaldi:
+
+> _"mi diceva Sabatino che durante la parte di training sembrava come se fosse mancata
+> la parte **del dove finiscono i record una volta che le persone compilano i form** …
+> mi sono rivista un po' anche le trascrizioni e registrazioni. **E stata vista forse
+> un po' velocemente questa parte.**"_
+
+🔑 **So the 3-4 December marketing training is now known to have a gap, identified by
+the client and confirmed by ROMI against its own recordings.** Elisa Migliano reported
+the same for the ticket half in the same breath — _"alcune parti anche legate ai
+biglietti le abbiamo viste … ma molto velocemente"_ — and asked for another session,
+which became the 14 December call
+([OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md)).
+
+🔴 **Two of the two delivered modules have now needed a follow-up session**, and ROMI's
+training record against the 20 contractual hours is still not kept.

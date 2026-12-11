@@ -133,8 +133,8 @@ PR #135 (Anita Aga) was deployed to **Pienissimo Prod** at **14:49:09Z** (deploy
    **17:15:36Z** for **11 December 16:00-17:00 CET**,
    `[ROMI-PIENISSIMO] - Gestione Lead/Account da form`, to **Sabatino Rinaldi** and
    two client addresses not previously in this record -
-   [Roberto C](../people/Roberto%20C%20-%20Pienissimo%20attendee%20role%20unknown.md)
-   and [Christian C](../people/Christian%20C%20-%20Pienissimo%20attendee%20role%20unknown.md).
+   [Roberto Cevoli](../people/Roberto%20Cevoli%20-%20Pienissimo%20marketing%20and%20funnels.md)
+   and [Christian Catalini](../people/Christian%20Catalini%20-%20Pienissimo%20role%20unknown.md).
 3. 🔴 **The production "diretta" form was never shared and was only simulated** -
    Elena Spini: _"Non c'è perché noi l'abbiamo fatto solo simulato"_. Only one of the
    two Lead record types (`Diretta`, `Standard`) ever generated forms, and neither
@@ -154,3 +154,68 @@ PR #135 (Anita Aga) was deployed to **Pienissimo Prod** at **14:49:09Z** (deploy
   plus phone as the code does. These are different systems.
 - **Reconciliation with OI-100 and OI-163**, both of which this supersedes.
 - **The UAT and production Web-to-Lead form HTML**, which only Rexhina Hysi has.
+
+## 🟢 2026-12-11, 16:18-17:25 CET - demonstrated, and the client's own test failed
+
+**The session happened**, ran **01:07:17**, and six Pienissimo people attended:
+Fabrizio Paganelli, Matteo Distaso, Rebecca Marmo, Elisa Migliano,
+[Roberto Cevoli](../people/Roberto%20Cevoli%20-%20Pienissimo%20marketing%20and%20funnels.md)
+and [Christian Catalini](../people/Christian%20Catalini%20-%20Pienissimo%20role%20unknown.md).
+⚠ **Sabatino Rinaldi, who escalated for it, did not attend.** Full record:
+[the meeting note](../meetings/2026-12-11%20Gestione%20Lead%20Account%20da%20form.md).
+
+### 🟢 What was demonstrated
+
+Elena Spini submitted the form live against `test pienissimo srl` in production with a
+VAT the org already held, as a person unknown to the client. **It attached to the
+existing Account.** Aurel Mrruku stated the precedence rule:
+
+> _"quello che viene su lead **non vince** su quello che c'e gia sull'account … se
+> l'informazione non c'e sull'account, per esempio il contatto non esiste ancora,
+> viene creato il nuovo contatto … **vince sempre l'account perche l'account e gia
+> stato consolidato**"_
+
+🟢 **So the three-way behaviour is now shown, not asserted:** unknown VAT → Lead;
+known VAT → Opportunity on the Account, plus a Contact if the person is new; Account
+data always wins over the Lead's. The match key is the **Partita IVA**, _"perche e il
+codice che viene poi inviato anche a Mexal"_.
+
+### 🟢 The acceptance criteria exist in writing
+
+Elena Spini set them out in the internal DM at **09:26:35 CET**, before the call:
+
+> _"se compilo il form (il 3 e quello giusto) con una p.iva che e gia un account **non
+> si crea il lead**, ma deve creare sotto quello stesso account: l'opty tipo 'vendita
+> tutor' con i dati UTM e categoria/sottocategoria presenti nel form; ed il contatto
+> (se non e presente la mail) con i dati di chi compila il form"_
+
+🔑 **That is the first written acceptance statement this item has had.** ⚠ It resolves
+the Contact-match question in the Blueprint's direction — _"se non e presente la
+mail"_ — while the code requires **account + email + phone**. The two still disagree,
+and the call did not touch it.
+
+### 🔴 The client's own test failed
+
+Matteo Distaso rebuilt, republished and submitted the `Diretta` form with an invented
+VAT. **No record was created**, where a Lead was expected. Unexplained and parked on a
+Monday conversation →
+[OI-421](OI-421%20The%20Diretta%20form%20test%20failed%20at%20the%20client%20session.md).
+
+### 🔴 And the advice given on the mandatory fields undoes the match
+
+To allow short forms, the client was told to hide `Azienda` and `Partita IVA` and
+auto-fill them, the VAT with a dynamic value. 🔴 **A generated VAT can never match an
+Account**, so a known customer on a short form becomes a Lead — the outcome this item
+exists to prevent →
+[OI-419](OI-419%20The%20client%20was%20told%20to%20send%20a%20dynamic%20fake%20VAT%20in%20a%20hidden%20form%20field.md).
+
+### 🟢 One standing unreachable is closed
+
+**The production Web-to-Lead HTML exists and is no longer only Rexhina Hysi's.**
+`lead-web-to-lead-PROD.html`, 27,387 bytes, created by Aurel Mrruku in Drive at
+**14:56:28Z** (`15nXJ9XkMnp3xXf35xQye5Sx1spF5BJ3l`) and posted to Elena Spini at
+15:56:37 CET with its behaviour and two picklist warnings. The UAT twin,
+`lead-web-to-lead (9).html`, was posted by Anita Aga at 15:18:43 CET.
+
+**Status stays `in-progress`:** the Account path is demonstrated, the `Diretta` path is
+not, and the Contact-match rule is still undecided.

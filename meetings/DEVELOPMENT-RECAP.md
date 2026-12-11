@@ -11114,3 +11114,103 @@ Sold Out 2027 sends ten months after its event → **#411**.
 🔴 **The requirement register is untouched at v1.6 for a seventh consecutive run**, now
 with **eighteen** unregistered items in front of a client-committed go-live — the
 reverse-payment state machine among them.
+
+---
+
+## Update 2026-12-11 - the migration closed, go-live was declared, and three things the demo was not booked for
+
+**The day the project got a go-live date it did not qualify.** Elena Spini to the
+client at 17:18:35Z: _"tutta la migrazione e stata conclusa … **da lunedi 14/12 i tutor
+potranno utilizzare la piattaforma**"_ — the first unconditional go-live statement this
+project has produced, with no fallback date → **#417**. It rests on work that was
+actually done and verified: the 177 orders of 10 December had their invoices and due
+dates linked, **18,582** past-edition tickets were closed to `Utilizzato` with their
+9,076 invitations `Completed`, 22 unpaid orders moved to the 2027 editions, the Lead
+automation and the marketing metadata reached production, and the client answered every
+outstanding question on the load in writing.
+
+### What closed
+
+🟢 **The order load is closed** → **#407**. Aurel Mrruku, 16:29:05Z: _"Per noi la parte
+ordini e biglietti delle edizioni passate e chiusa."_ 🔑 **And it disclosed a standing
+property of the integration:** _"la sincronizzazione notturna non torna sulle fatture
+gia importate"_ — so an order loaded after its invoice never reconciles by itself. Mexal
+was re-read from **1 October** and the invoices relinked by hand; the same condition had
+stranded **99** orders from the November migration, now linked (72 `Incassato`, 27
+`Fatturato`). **Reads only on Mexal, no writes.** Reported to the client: 102 orders with
+an invoice, 122 due dates, 78 `Incassato`, 24 `Fatturato`, 75 still `Ordinato`, 160
+tickets `Disponibile`, **no customer mail**.
+
+🟢 **The past-edition close-out ran** → **#390**. Eleven editions, 18,582 tickets to
+`Utilizzato`, `Data_CheckIn__c` left empty so a bulk close-out cannot be mistaken for a
+real check-in. 🔑 **Two gaps in the record were closed by the client call:** the
+confirmation on the four invoice-less orders came **on the call**, not by mail; and the
+`01/01/2021` due date on 645 Mexal lines is a **client convention for orders not yet
+invoiced** — _"per gli ordini che devono essere ancora fatturati abbiamo messo a 1121"_ —
+not dirty data.
+
+🟢 **The scadenziario reverse flow is in production** → **#415**. PR #134 merged at
+15:01:47+01:00. 🟢 **The credit notes are built** → **#425**, **#389**: `Nota Credito`
+and `Riga Nota Credito`, two LWCs and an action that cancels the tickets linked to
+selected order products, in PR #136. 🔑 **Both halves of the client's 20 November demand
+now exist in code.** 🟢 **WhatsApp is unblocked** and a template is with Meta → **#426**,
+**#382**.
+
+### What the demo produced
+
+🟢 **The form-to-Lead path was demonstrated** to six Pienissimo people, 01:07:17 →
+**#414**. A submission whose VAT matches a known company attaches to that company, with a
+Contact created if the person is new; an unknown VAT becomes a Lead; and _"vince sempre
+l'account perche l'account e gia stato consolidato"_. **Acceptance criteria exist in
+writing for the first time.** ⚠ Sabatino Rinaldi, who escalated for the session, did not
+attend.
+
+🔴 **And three findings nobody booked it for.**
+
+1. 🔴 **ROMI told the client to defeat the match key** → **#419**. To allow short forms,
+   hide `Azienda` and `Partita IVA` and auto-fill them — the VAT with a **dynamic** value,
+   _"perche noi facciamo un check su partita IVA quando si genera un lead"_. 🔴 **That
+   guard was removed from production twenty-five minutes earlier** by ROMI's own release
+   → **#412**. A generated VAT guarantees the match never succeeds, which Elena Spini said
+   on the call and which is the opposite of the requirement the design exists to satisfy.
+2. 🔴 **The client's own form test produced nothing** → **#421**. The `Diretta` form,
+   rebuilt and submitted live with an invented VAT, created no record where a Lead was
+   expected; a `Standard` Lead arrived in the same window. _"Non so che dirti io qua,
+   sinceramente."_ Parked on Monday — go-live day. 🔴 **And it cannot be diagnosed from
+   outside, because a refused submission leaves no trace at all** → **#420**.
+3. 🔴 **Marketing have been hand-editing a paid ticket's edition in production** with the
+   admin user → **#424**, **#397**. They disclosed it and asked whether it was sound. The
+   edition is chosen once at creation; ROMI had to delete and recreate 37 orders to move
+   tickets between editions.
+
+### What arrived after it
+
+🔑 **A new requirement, ninety minutes after go-live was announced** → **#418**. Rebecca
+Marmo, in writing: a parallel dispatch funnel for the previous academic year with its own
+email and WhatsApp copy, an `EDIZIONE SALTATA` tag on assets not in `PARTECIPATO`, and
+`NON PARTECIPATO` if they skip again. Origin named on the call as Daniela Morgese. ⚠ **It
+adds asset states the machine does not have, and the close-out that ran hours earlier
+removed the distinction the tag would key on.** The 14 December call exists to decide
+whether it is an extra.
+
+🔴 **A production flow error at 20:27:05Z** → **#423**. `Update_Lead_Consent`, version 6,
+active, failing on `Opt_In` with _"L'indirizzo non e valido"_, run as the integration
+user with a null record. **It arrived after everyone had gone and has not been triaged.**
+
+### What goes live unresolved
+
+🔴 **The only developer who knows the migration is in on Monday only** — _"io settimana
+prossima ci soono solo lunedi"_. 🔴 **Two of the four registries never landed**: the
+referenti mail still carries no attachment and nobody has asked for it, a second day, and
+the locali list is unloaded → **#416**. 🔴 **The 2027 ticket-send dates are all wrong and
+the client has chosen to leave them** — _"le date invio biglietto sono tutte da
+aggiornare"_ — so the only thing stopping a mass send is a condition they intend to change
+→ **#411**. 🔴 **The `Categoria` picklists are short, and two values the generated forms
+offer do not exist in either org**, which silently loses the enquiry → **#422**. 🔴 **The
+~50 Academy 2026 tickets were closed with the rest and are now indistinguishable** →
+**#400**.
+
+🔴 **The requirement register is untouched at v1.6 for an eighth consecutive run**, now
+with **nineteen** unregistered items — a reverse-payment state machine live in production
+and a credit-note engine in review among them. 🔴 **Three pull requests have now merged
+without a review**, one of them 26 minutes after it was opened.

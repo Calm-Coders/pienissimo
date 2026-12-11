@@ -10,6 +10,34 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-11 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from the 2026-12-10T22:00Z
+  watermark. Drilled the 11/12 client session (`[ROMI-PIENISSIMO] - Gestione Lead/Account
+  da form`, 01:07:17, ~64 KB) and preserved its transcript. Opened **OI-417 to OI-426**,
+  updated 15 notes, renamed the two placeholder person notes to **Christian Catalini** and
+  **Roberto Cevoli**, and refreshed MAP, INDEX, both trackers and both recaps.
+- **State:** 🟢 **Go-live is declared** — the migration is closed to the client in writing
+  and the tutors start **Monday 14/12**, no fallback (OI-417). The repository already held
+  today's production work from the working sessions, so this run folded in the external
+  sources instead: the client's written answers, the demo, the new requirement, the weekly
+  status and the 20:27Z flow error. **MAP.md had not been touched and still read
+  2026-12-10.**
+- **Next:** three things need a person before Monday. (1) **Tell the client the VAT guard
+  is gone** — they were told at ~16:45 to send a dynamic fake VAT, citing a guard removed
+  at 15:51, and a generated VAT defeats the Account match (OI-419, verified in source).
+  (2) **Diagnose the `Diretta` form test** that produced no record, which Fabrizio
+  Mastracci owns and which is undiagnosable from outside because refused submissions leave
+  no trace (OI-421, OI-420). (3) **Ask Fabrizio Paganelli for the referenti file** — the
+  mail has no attachment, it is two days old and unread, and the tutors go live without it
+  (OI-416).
+- **Watch:** the register is still **v1.6** on an eighth run with **nineteen** unregistered
+  items, now including a reverse-payment state machine live in production and the
+  credit-note engine in PR #136. **OI-418 is a client requirement with named asset states
+  arriving after go-live was announced, and nobody will say whether it is in scope.**
+  Aurel Mrruku is in **on Monday only**; the San Marino back-port is owed for a third run
+  with a 1 January obligation inside his leave. Next free item id is **427**.
+
 ## 2026-12-11 - claude-opus-5-5 - Past-edition tickets closed to Utilizzato
 
 - **Did:** closed all 18,582 `Disponibile` tickets on the eight `0000` editions and on

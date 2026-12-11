@@ -1,12 +1,12 @@
 ---
 id: OI-382
 type: open-item
-status: open
+status: resolved
 owner: Fabrizio Mastracci
 with: Elena Spini, Fabrizio Paganelli
 org: Pienissimo
 raised: 2026-11-20
-updated: 2026-12-07
+updated: 2026-12-11
 depends_on: []
 blocks: [fase-1-closure]
 severity: high
@@ -138,3 +138,19 @@ and WhatsApp cannot be configured until Meta verifies a number nobody has yet.
 
 🔴 Still a **Fase 1 closure** item, still client-side, and now carried past a
 **14 December go-live** with no completion date.
+
+## 🟢 2026-12-11 - unblocked, and a template is with Meta
+
+ROMI's weekly status of 11 December, under positive news: _"**WhatsApp si e
+sbloccato**, grazie Fabrizio M."_, and in the body: _"WhatsApp configurato, **template
+inviato a Meta il 10/12 e in attesa di approvazione**"_.
+
+🟢 **First movement since this item was raised on 20 November.** ⚠ **How the block was
+cleared is not stated** — a lifted block, a different number or a different sender
+identity are all consistent with the sentence — and the number in use is not named.
+Tracked onward as
+[OI-426](OI-426%20The%20WhatsApp%20template%20was%20sent%20to%20Meta%20on%2010%20December.md),
+which is now a gate on the project's own closure date.
+
+**Status moves to `resolved`** on the block itself; the approval and the templates are
+OI-426's.

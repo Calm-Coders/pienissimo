@@ -1,12 +1,12 @@
 ---
 id: OI-387
 type: open-item
-status: open
+status: in-progress
 owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku, Sabatino Rinaldi
 org: both
 raised: 2026-11-27
-updated: 2026-12-10
+updated: 2026-12-11
 depends_on: [OI-375, OI-376, OI-380, OI-385]
 blocks: [fase-1-closure, go-live]
 severity: gating
@@ -374,3 +374,32 @@ migrazione"_.
 ⚠ **This is engagement with the migration, not adoption of the platform.** The
 question this item carries — why the client never used what was delivered — has still
 never been asked of them, a **thirteenth** day.
+
+## 🟢 2026-12-11 - answered: the tutors start on Monday
+
+**The new start date this item asked for exists and is in writing to the client.**
+Elena Spini, 11 December 17:18:35Z: _"tutta la migrazione e stata conclusa … **da
+lunedi 14/12 i tutor potranno utilizzare la piattaforma**"_, with no fallback date
+attached →
+[OI-417](OI-417%20The%20platform%20goes%20live%20for%20the%20tutors%20on%2014%20December.md).
+
+🟢 **And the import this item asked for is done**: 48 new companies and 177 orders on
+10/12, their invoices and scadenziario linked on 11/12, 18,582 past-edition tickets
+closed, 22 unpaid orders moved to 2027.
+
+🟡 **Engagement, measured over the two days:** four inbound client mails on 10/12 and
+seven more messages on the orders thread on 11/12, with five written answers; a client
+session with **six** Pienissimo attendees; and a new requirement raised in writing the
+same afternoon
+([OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md)).
+🔑 **A client that asks for a second dispatch funnel is a client intending to use the
+platform**, which is what this item has been waiting for since 27 November.
+
+🔴 **What is still not answered is the question this item actually opened with: why
+they never adopted it.** Nobody has asked, a fourteenth day. ⚠ **Adoption is still
+prospective** — not one tutor has worked in Salesforce as of this sweep, and the
+reasons given in November (no data, no training that landed) were addressed only this
+week.
+
+**Status moves to `in-progress`:** the blockers this item named are cleared and the
+outcome it tracks has not happened yet.

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Daniela Morgese, Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-11
 depends_on: [OI-392, OI-405]
 blocks: [fase-1-closure]
 severity: high
@@ -173,3 +173,27 @@ were checked is the finding.
 - **A requirement id.** Unchanged.
 - **The Academy date it has to be ready for** — stated on this call only as _"metà
   gennaio"_ ([OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md)).
+
+## 🔴 2026-12-11 - closed with the rest, and the list is owed a sixth time
+
+🔴 **The ~50 Academy 2026 tickets were set to `Utilizzato` with the other 18,582**, as
+Aurel Mrruku ruled on 9 December. They sat inside `Academy 0000`, there was no list to
+separate them by, and `Non utilizzato` was available and not used →
+[OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md).
+🔴 **So the population this item is about is now indistinguishable in production from
+every other closed historic ticket.**
+
+🟡 **The remedy is restated in ROMI's weekly status of 11/12**, unchanged and manual:
+_"Per i circa 50 che hanno saltato il 2026 si rifa il giro a mano con biglietto
+omaggio (recap mandato il 9/12, **flusso dedicato proposto in Fase 2**)"_ →
+[OI-405](OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md).
+🔑 **A dedicated flow being "proposed in Fase 2" is new**: it places the only
+systematic fix behind a phase the client has contested and that has no committed
+developer
+([OI-349](OI-349%20Fase%202%20has%20no%20developer%20committed%20for%20December.md)).
+
+🔴 **The list is still owed — a sixth ask.** Without it the manual round cannot start,
+and the records it would have identified are now closed. ⚠ **The client's own proposal
+of the same afternoon depends on exactly this distinction** — tag the assets not in
+`PARTECIPATO` — and the close-out has removed it →
+[OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md).

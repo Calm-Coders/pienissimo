@@ -1,7 +1,7 @@
 ---
 id: OI-415
 type: open-item
-status: open
+status: resolved
 owner: Anita Aga
 with: Aurel Mrruku, Elena Spini
 org: ROMI
@@ -136,3 +136,28 @@ Marketing assignments in `standard__LightningSales` and the Marketing entries in
 and Admin profiles. A new partial `Plus.profile-meta.xml` carries only those three entries,
 as deployed. Dry-run against Pienissimo UAT: valid. The Lead page drift above is still
 open.
+
+## 🟢 2026-12-11 - merged, released, and the branch pattern repeated
+
+**PR #134 was merged into `DevMain` at 15:01:47+01:00** (`c8ce60d`), after
+`3149d34` _"rilascio in prod 11/12/2026"_. The marketing half went to production
+separately the same afternoon: `ff78a93` _"Record the marketing metadata release to
+Prod"_ at 15:05 and `36dca80` _"Bring the Prod Marketing assignments and profile
+entries into source"_ at 15:11 →
+[OI-401](OI-401%20Marketing%20asked%20for%20a%20Nome%20form%20field%20on%20the%20Lead.md),
+[OI-395](OI-395%20The%20marketing%20campaign%20record%20type%20for%20the%20training%20send%20is%20undecided.md).
+🟢 **Elena Spini showed `Nome form origine` and the Campaign record type to the client
+on the 16:18 call** — _"adesso finalmente avete marketing"_.
+
+🔴 **It went in unreviewed.** `pulls/134` carried 0 reviews and 0 comments when it was
+merged, as PR #133 did before it. 🔴 **And the pattern repeated the same day:** PR #135
+(Lead automation) was opened at 14:17:08Z and merged at 14:43:12Z — **26 minutes** —
+then released to Prod at 15:51; PR #136 (credit notes) was opened at 16:50 and is open
+→ [OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md).
+
+🔴 **The reverse-payment state machine is now live in production with no requirement
+id and no acceptance criteria**, which is what this item flagged. ⚠ The register is
+still **v1.6**.
+
+**Status moves to `resolved`** on the merge; the missing requirement coverage is
+carried by OI-425 and by the register's own backlog.

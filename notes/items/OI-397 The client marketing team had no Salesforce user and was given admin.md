@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Fabrizio Mastracci
 org: both
 raised: 2026-12-03
-updated: 2026-12-09
+updated: 2026-12-11
 depends_on: [OI-356, OI-363]
 blocks: [OI-378]
 severity: high
@@ -224,3 +224,18 @@ and [OI-363](OI-363%20The%20marketing%20and%20Performance%20Plus%20profiles%20do
 🔴 **Still unknown:** the user's identity and email, which org holds it, and whether
 "admin" is the System Administrator profile. ⚠ The call named no username, and this
 sweep does not open the org.
+
+## 🔴 2026-12-11 - the admin access was used to edit a ticket by hand
+
+**The objection recorded here has a consequence now.** On the 11 December client
+session Fabrizio Paganelli disclosed that the marketing team had gone into a paid
+Academy ticket in production with the `amministrazione` user and found they could move
+it to the 2027 edition by hand. Elena Spini named the cause in one sentence —
+_"Lo potete fare perche e l'utenza di amministratore, eppure a marketing e stata data
+quell'utenza"_ →
+[OI-424](OI-424%20Marketing%20hand%20edited%20an%20Academy%20asset%20edition%20with%20the%20administration%20user.md).
+
+🟢 **They disclosed it and asked whether it was sound**, rather than proceeding at
+scale. 🔴 **But the permission set is unchanged, the user access matrix is still an
+unassigned deliverable, and the client now knows a way to change delivery data that
+bypasses the design.**

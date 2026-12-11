@@ -108,3 +108,29 @@ form that collects email alone can only ever collide on VAT.
 - ⚠ **A path for a rejected form submission.** Web-to-Lead has no callback -
   _"non possono gestire errori per causa di duplicate rules"_ - so every rejection
   is silent for the customer and invisible to the client.
+
+## 🔴 2026-12-11, 16:45 CET - the client was told the guard still exists
+
+**Twenty-five minutes after the release that removed it**, on
+[the client session](../meetings/2026-12-11%20Gestione%20Lead%20Account%20da%20form.md),
+Aurel Mrruku cited this guard to the client as a live constraint and designed around
+it:
+
+> _"partita IVA in teoria tu lo puoi mettere nascosto, **ma non e un valore statico**
+> … devi fare un valore dinamico, per esempio, mettere il daytime, quindi il momento
+> in secondi quando e stato creato questo lead … **Perche noi facciamo un check su
+> partita IVA quando si genera un lead. Non puoi avere due lead praticamente con la
+> stessa partita IVA.**"_
+
+🔴 **The check he describes is this item, and `f7874da` removed it at 15:51:52+01:00.**
+`LeadConversionTriggerHandler.cls` at `89da79f` contains no `addError` and the message
+string is gone from the repository.
+
+Matteo Distaso accepted the instruction and said he would implement it. 🔴 **So the
+client is now building production forms to a rule that no longer exists, and the
+work-around it dictates — a unique invented VAT per submission — defeats the Account
+match that the whole design depends on.** The consequence is tracked as
+[OI-419](OI-419%20The%20client%20was%20told%20to%20send%20a%20dynamic%20fake%20VAT%20in%20a%20hidden%20form%20field.md).
+
+⚠ **This note stays `resolved`** — the guard is gone, which is what it records. What is
+owed now is a corrected statement to the client, and that is OI-419's.

@@ -1,12 +1,12 @@
 ---
 id: OI-389
 type: open-item
-status: open
+status: in-progress
 owner: Aurel Mrruku
 with: Anita Aga, Elena Spini, Fabrizio Paganelli, Daniela Morgese, Angelo Pastorelli
 org: both
 raised: 2026-11-30
-updated: 2026-12-04
+updated: 2026-12-11
 depends_on: [OI-380, OI-387]
 blocks: [fase-1-closure]
 severity: high
@@ -216,3 +216,17 @@ Campaign record type, not on this.
 migration takes 10-11 December, go-live is the 14th, and Aurel Mrruku is on leave
 15-18 December
 ([OI-392](OI-392%20The%20order%20re-migration%20needs%20client%20windows%20and%20a%20production%20test%20edition.md)).
+
+## 🟢 2026-12-11 - built, in six commits, and unreviewed
+
+**`Nota Credito` and `Riga Nota Credito` exist.** Anita Aga built them on
+`origin/CreditNotes` between 16:07 and 17:44 CET, with a creation LWC, a confirmation
+LWC and an action that cancels the tickets linked to the selected order products, and
+opened **PR #136** against `DevMain` at 16:50:23Z.
+
+Detail, and what it still lacks — a review, a requirement id and acceptance criteria —
+in [OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md).
+⚠ **The stated delivery expectation is mid-January**, so this is early code, not a
+release.
+
+**Status moves to `in-progress`:** agreed and now written, not yet merged or accepted.

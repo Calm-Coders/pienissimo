@@ -9,7 +9,7 @@ raised: 2026-12-10
 depends_on: [OI-290, OI-407]
 blocks: [go-live]
 severity: high
-updated: 2026-12-10
+updated: 2026-12-11
 uncertain: the referenti mail carries no attachment id and a body size consistent with text only, so the file is absent from this mailbox; whether it was sent elsewhere or simply forgotten is unknown. Both mails were still unread at the close of this window and neither has a reply
 source: Gmail thread 1a25f187a71a2ad1 2026-12-10 08:36:07Z
 also_source: Gmail thread 1a25f2b30c951fb1 2026-12-10 08:56:32Z
@@ -86,3 +86,29 @@ it is an assertion from memory, with the hedge in it, and no verification follow
 - **A load report for the locali list**, or a decision to defer it.
 - **A verification that the article registry really is in sync**, rather than an
   assertion from memory.
+
+## 🔴 2026-12-11 - a second day, and the tutors go live without the referenti
+
+**Nothing changed.** No referenti file arrived, nobody asked Fabrizio Paganelli for it,
+and no load report exists for the locali list. The two mails of 10 December —
+`Anagrafica REFERENTI` with no attachment, and `LISTA LOCALI AGGIORNATA` with
+`Lista_Locali_con_Mexal_10.12.xlsx` — are **still unread** in the mailbox, and neither
+appears in any mail, chat message or Drive file in this window.
+
+🔴 **The freeze passed and go-live was declared anyway.** Elena Spini's mail of
+17:18:35Z says _"tutta la migrazione e stata conclusa"_ and sets the tutors working on
+**Monday 14 December**
+([OI-417](OI-417%20The%20platform%20goes%20live%20for%20the%20tutors%20on%2014%20December.md)).
+🔴 **So two of the four registries the migration was defined around are not in the
+system on the day the users arrive**: the tutors will open companies with their orders,
+their tranches and their tickets, and **without their referenti** — the contacts a
+tutor actually telephones.
+
+⚠ **The articoli registry remains asserted in sync from memory** — _"se non ricordo
+male"_ — and was never verified. ⚠ **The locali list is in Drive as a mail attachment
+and nothing has been done with it**, which is also where
+[OI-333](OI-333%20Locali%20without%20a%20Mexal%20customer%20code%20will%20not%20be%20loaded.md)
+left the previous one.
+
+🔴 **This is now the cheapest open item on the project and the least excusable:** one
+mail asking for a missing attachment, unsent for two days across a go-live.

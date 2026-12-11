@@ -134,7 +134,7 @@ adjacent copies); both were bumped consistently. **Pre-existing, not introduced 
     facendo una bonifica"_.
 
 12. 🟢 **[The client is engaging again](../items/OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)**
-    · 🟡 **[two new client-side attendees appear](../people/Christian%20C%20-%20Pienissimo%20attendee%20role%20unknown.md)**
+    · 🟡 **[two new client-side attendees appear](../people/Christian%20Catalini%20-%20Pienissimo%20role%20unknown.md)**
     · 🔑 **[the ticket lifecycle gained a reverse gear in source](../flows/The%20ticket%20lifecycle.md)**
     · 🟡 **[Anita Aga is still writing Pienissimo code](../items/OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)**.
 

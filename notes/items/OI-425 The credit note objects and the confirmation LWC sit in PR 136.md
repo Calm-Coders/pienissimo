@@ -1,0 +1,78 @@
+---
+id: OI-425
+type: open-item
+status: open
+owner: Anita Aga
+with: Aurel Mrruku
+org: ROMI
+raised: 2026-12-11
+updated: 2026-12-11
+depends_on: [OI-389, OI-157, OI-380]
+blocks: []
+severity: medium
+uncertain: the branch content is read from commit subjects and the pull request metadata only. No file-level review was made, no acceptance criteria exist, and whether this is the design agreed with the client on 30 November is not verified. Whether Anita Aga is still formally allocated to Pienissimo is unresolved in OI-384
+source: GitHub Calm-Coders/pienissimo pull 136, opened 2026-12-11 16:50:23Z
+also_source: git 4d8d035, 40ae9a6, 2157863, 69c23a4, f142610, 5145d4b on origin/CreditNotes 2026-12-11 16:07-17:44+01:00
+---
+
+# OI-425 - The credit note objects and the confirmation LWC sit in PR 136
+
+**The credit-note work the client has demanded since 20 November was built on 11
+December, in six commits between 16:07 and 17:44 CET, and opened as PR #136 against
+`DevMain`. It arrived on the same day as go-live was announced and it is unreviewed.**
+
+## What is in it
+
+`origin/CreditNotes`, cut from `DevMain`, by **Anita Aga**:
+
+| Commit | CET | Subject |
+| --- | --- | --- |
+| `4d8d035` | 16:07 | `Nota Credito and Riga Nota Credito custom objects` |
+| `40ae9a6` | 16:43 | `LWC for Nota di Credito Creation` |
+| `2157863` | 17:28 | `Added modifications` |
+| `69c23a4` | 17:29 | `Confirmation LWC` |
+| `f142610` | 17:34 | `Add credit note confirmation action to cancel tickets linked to selected order products` |
+| `5145d4b` | 17:44 | `Layouts and permissions` |
+
+PR **#136** _"Credit notes"_, `anitaaga`, base `DevMain`, opened **16:50:23Z**, not a
+draft.
+
+🔑 **Two custom objects — `Nota Credito` and `Riga Nota Credito` — plus a creation
+LWC, a confirmation LWC, and an action that cancels the tickets linked to the selected
+order products.** That last commit is the substantive one: it is the second piece of
+code in this project that moves a ticket backwards, after the payment reversal of
+[OI-415](OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
+
+## Where it sits against the record
+
+- [OI-389](OI-389%20The%20credit%20note%20object%20is%20agreed%20and%20unbuilt.md) has
+  carried this as agreed and unbuilt since 30 November. 🟢 **It is now built.**
+- [OI-157](OI-157%20Credit%20notes%20and%20storni%20are%20unbuilt%20and%20undefined.md)
+  recorded it as undefined as well as unbuilt. ⚠ **It is still undefined**: no
+  requirement id, no acceptance criteria.
+- [OI-380](OI-380%20The%20client%20wants%20the%20scadenziario%20and%20the%20credit%20notes%20as%20soon%20as%20possible.md)
+  is the client demand of 20 November. 🔑 **Both halves now exist in code**: the
+  scadenziario reverse flow merged as PR #134 on 11/12 at 15:01 CET, and this.
+- ⚠ **The stated delivery expectation is mid-January.** The weekly status of 11/12:
+  _"Scadenziario e note di credito: idealmente da meta gennaio"_, inside a remaining
+  estimate of **20 days**. So this is early code against a January date, not a release.
+
+## 🔴 What is owed
+
+1. 🔴 **A review.** PR #134 went in unreviewed on 11/12 and PR #133 before it; this
+   would be the third. **It creates two objects and cancels tickets.**
+2. 🔴 **A requirement id and acceptance criteria.** The register is still **v1.6**,
+   and this is now the **nineteenth** item in front of it. `AGENTS.md` forbids
+   restructuring the register from a note, so it needs a person.
+3. 🔴 **No Apex test is written here, and none is to be written.** Standing
+   instruction: Aurel Mrruku requests the suite separately before the production
+   deploy. ⚠ Recorded only because the brief for that task keeps growing — see
+   [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md),
+   [OI-66](OI-66%20No%20test%20classes%20for%20the%20Biglietto%20stack.md) and
+   [the deploy risk](../risks/Risk%20-%20production%20deploy%20is%20blocked%20by%20Apex%20coverage.md).
+4. ⚠ **Its relationship to the reverse-payment state machine.** Both now move tickets
+   backwards. Whether they share a path or duplicate one is unexamined.
+5. ⚠ **Who owns it from Monday.**
+   [OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)
+   has Anita Aga reallocated off Pienissimo from 1 December; she has now written the
+   project's last three pull requests.

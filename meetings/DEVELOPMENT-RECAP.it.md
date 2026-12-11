@@ -11552,3 +11552,108 @@ Out 2027 invia dieci mesi dopo il suo evento → **#411**.
 🔴 **Il registro dei requisiti resta intoccato alla v1.6 per la settima volta
 consecutiva**, ora con **diciotto** item non registrati davanti a un go-live preso con il
 cliente — fra cui la macchina a stati dello storno pagamento.
+
+---
+
+## Aggiornamento 11/12/2026 - la migrazione si e chiusa, il go-live e stato dichiarato, e tre cose per cui la demo non era stata convocata
+
+**Il giorno in cui il progetto ha ottenuto una data di go-live che non si e qualificata.**
+Elena Spini al cliente alle 17:18:35Z: _"tutta la migrazione e stata conclusa … **da
+lunedi 14/12 i tutor potranno utilizzare la piattaforma**"_ — la prima dichiarazione di
+go-live senza condizioni prodotta da questo progetto, senza data di ripiego → **#417**. Si
+appoggia a lavoro realmente eseguito e verificato: i 177 ordini del 10 dicembre hanno
+avuto fatture e scadenze collegate, **18.582** biglietti delle edizioni passate sono stati
+chiusi a `Utilizzato` con le loro 9.076 inviti `Completed`, 22 ordini non saldati sono
+passati alle edizioni 2027, l'automazione lead e i metadati marketing sono arrivati in
+produzione, e il cliente ha risposto per iscritto a ogni domanda aperta sul caricamento.
+
+### Cosa si e chiuso
+
+🟢 **Il caricamento ordini e chiuso** → **#407**. Aurel Mrruku, 16:29:05Z: _"Per noi la
+parte ordini e biglietti delle edizioni passate e chiusa."_ 🔑 **E ha portato alla luce
+una proprieta stabile dell'integrazione:** _"la sincronizzazione notturna non torna sulle
+fatture gia importate"_ — quindi un ordine caricato dopo la sua fattura non si riconcilia
+mai da solo. Mexal e stato riletto **dal 1 ottobre** e le fatture ricollegate a mano; la
+stessa condizione aveva lasciato scollegati **99** ordini della migrazione di novembre,
+ora collegati (72 `Incassato`, 27 `Fatturato`). **Solo letture su Mexal, nessuna
+scrittura.** Comunicati al cliente: 102 ordini con fattura, 122 scadenze, 78 `Incassato`,
+24 `Fatturato`, 75 ancora `Ordinato`, 160 biglietti `Disponibile`, **nessuna mail ai
+clienti**.
+
+🟢 **La chiusura delle edizioni passate e stata eseguita** → **#390**. Undici edizioni,
+18.582 biglietti a `Utilizzato`, `Data_CheckIn__c` lasciato vuoto perche una chiusura
+massiva non possa essere confusa con un check-in reale. 🔑 **Due lacune del record sono
+state chiuse dalla call col cliente:** la conferma sui quattro ordini senza fattura e
+arrivata **in call**, non per mail; e la data di scadenza `01/01/2021` su 645 righe Mexal
+e una **convenzione del cliente per gli ordini non ancora fatturati** — _"per gli ordini
+che devono essere ancora fatturati abbiamo messo a 1121"_ — non un dato sporco.
+
+🟢 **Il flusso di storno dello scadenziario e in produzione** → **#415**. PR #134 mergiata
+alle 15:01:47+01:00. 🟢 **Le note di credito sono costruite** → **#425**, **#389**:
+`Nota Credito` e `Riga Nota Credito`, due LWC e un'azione che annulla i biglietti
+collegati alle righe ordine selezionate, nella PR #136. 🔑 **Entrambe le meta della
+richiesta del cliente del 20 novembre esistono ora in codice.** 🟢 **WhatsApp e
+sbloccato** e un template e presso Meta → **#426**, **#382**.
+
+### Cosa ha prodotto la demo
+
+🟢 **Il percorso da form a Lead e stato dimostrato** a sei persone di Pienissimo, 01:07:17
+→ **#414**. Una compilazione la cui partita IVA corrisponde a un'azienda nota viene
+agganciata a quell'azienda, con il contatto creato se la persona e nuova; una partita IVA
+sconosciuta genera un lead; e _"vince sempre l'account perche l'account e gia stato
+consolidato"_. **I criteri di accettazione esistono per iscritto per la prima volta.**
+⚠ Sabatino Rinaldi, che aveva sollecitato la sessione, non ha partecipato.
+
+🔴 **E tre risultanze per cui non era stata convocata.**
+
+1. 🔴 **ROMI ha indicato al cliente come aggirare la chiave del match** → **#419**. Per
+   consentire form brevi: nascondere `Azienda` e `Partita IVA` e precompilarli — la partita
+   IVA con un valore **dinamico**, _"perche noi facciamo un check su partita IVA quando si
+   genera un lead"_. 🔴 **Quel controllo era stato rimosso dalla produzione venticinque
+   minuti prima** dal rilascio di ROMI stesso → **#412**. Una partita IVA generata
+   garantisce che il match non avvenga mai, come Elena Spini ha detto in call, e cio e
+   l'opposto del requisito per cui il disegno esiste.
+2. 🔴 **Il test del form condotto dal cliente non ha prodotto nulla** → **#421**. Il form
+   `Diretta`, ricostruito e inviato dal vivo con una partita IVA inventata, non ha creato
+   alcun record dove era atteso un lead; un lead `Standard` e arrivato nella stessa
+   finestra. _"Non so che dirti io qua, sinceramente."_ Rinviato a lunedi — il giorno del
+   go-live. 🔴 **E non e diagnosticabile da fuori, perche una compilazione rifiutata non
+   lascia alcuna traccia** → **#420**.
+3. 🔴 **Il marketing ha modificato a mano in produzione l'edizione di un biglietto pagato**
+   con l'utenza admin → **#424**, **#397**. L'hanno dichiarato e hanno chiesto se fosse
+   corretto. L'edizione e scelta una volta sola alla creazione; ROMI ha dovuto cancellare e
+   ricreare 37 ordini per spostare i biglietti tra edizioni.
+
+### Cosa e arrivato dopo
+
+🔑 **Un nuovo requisito, novanta minuti dopo l'annuncio del go-live** → **#418**. Rebecca
+Marmo, per iscritto: un funnel di invio parallelo per l'anno accademico precedente con
+testi e-mail e WhatsApp propri, un tag `EDIZIONE SALTATA` sugli asset non in
+`PARTECIPATO`, e `NON PARTECIPATO` se saltano di nuovo. Origine indicata in call: Daniela
+Morgese. ⚠ **Introduce stati dell'asset che la macchina a stati non ha, e la chiusura
+eseguita poche ore prima ha rimosso la distinzione su cui il tag si baserebbe.** La call
+del 14 dicembre serve a decidere se sia un extra.
+
+🔴 **Un errore di flusso in produzione alle 20:27:05Z** → **#423**. `Update_Lead_Consent`,
+versione 6, attivo, in errore su `Opt_In` con _"L'indirizzo non e valido"_, eseguito come
+utenza di integrazione con record nullo. **E arrivato dopo che tutti erano andati via e non
+e stato preso in carico.**
+
+### Cosa entra in esercizio irrisolto
+
+🔴 **L'unico sviluppatore che conosce la migrazione la prossima settimana c'e solo lunedi**
+— _"io settimana prossima ci soono solo lunedi"_. 🔴 **Due dei quattro registri non sono
+mai arrivati**: la mail dei referenti e ancora senza allegato e nessuno l'ha richiesto,
+secondo giorno, e la lista locali non e caricata → **#416**. 🔴 **Le date di invio dei
+biglietti 2027 sono tutte sbagliate e il cliente ha scelto di lasciarle** — _"le date
+invio biglietto sono tutte da aggiornare"_ — quindi l'unica cosa che impedisce un invio
+massivo e una condizione che intendono cambiare → **#411**. 🔴 **Le picklist di
+`Categoria` sono incomplete, e due valori offerti dai form generati non esistono in
+nessuna delle due org**, cosa che perde la richiesta in silenzio → **#422**. 🔴 **I ~50
+biglietti Academy 2026 sono stati chiusi con gli altri e sono ora indistinguibili** →
+**#400**.
+
+🔴 **Il registro dei requisiti e intoccato a v1.6 per l'ottava run consecutiva**, ora con
+**diciannove** punti non registrati — tra cui una macchina a stati di storno pagamento
+attiva in produzione e un motore di note di credito in review. 🔴 **Tre pull request sono
+state mergiate senza review**, una delle quali 26 minuti dopo l'apertura.

@@ -449,3 +449,34 @@ not come by mail on that thread, and its channel is not recorded.
   that date affects the tranches or the payment reminders is unchecked.
 - The two orders that Fabrizio Paganelli says were cancelled after the customer withdrew
   (11/12, 14:02Z) are still in production from the November load.
+
+### 🟢 2026-12-11, later - the confirmation channel is identified, and the 2021 date explained
+
+Two gaps above are closed by
+[the 16:18 CET client session](../meetings/2026-12-11%20Gestione%20Lead%20Account%20da%20form.md),
+whose transcript this sweep preserved.
+
+1. 🟢 **The confirmation on the four invoice-less orders came on that call, not by
+   mail.** The entry above records it as _"the confirmation did not come by mail on
+   that thread, and its channel is not recorded"_. At 01:00 Aurel Mrruku took Fabrizio
+   Paganelli aside — _"ti posso rubare 2 minuti … prima che facciamo avanti e indietro
+   con le email"_ — showed him `OC 1/77571`, and asked whether orders with no invoice
+   but a 2021 due date should go onto the new editions. Fabrizio Paganelli: **"Si,
+   si."** Aurel Mrruku: _"Quindi gli sposto sulle nuove edizioni … finisco anche questi
+   quattro e ho finito."_ The 16:29:05Z mail thanking him for the confirmation follows
+   it by half an hour.
+2. 🔑 **The 01/01/2021 due date is a client convention, not a data defect.** Asked
+   where it comes from, Fabrizio Paganelli: _"erano quelli che noi avevamo messo …
+   **per gli ordini che devono essere ancora fatturati abbiamo messo a 1121**"_. 🟢 So
+   the 645 Mexal lines carrying it, and the 75 orders of the 10/12 load, are marked
+   that way **deliberately, to mean "not yet invoiced"**. ⚠ Whether the placeholder
+   still distorts the tranches or the payment reminders is unchanged and unchecked —
+   but it is no longer an unexplained artefact of the November migration.
+
+⚠ **And a correction the client needed.** Fabrizio Paganelli stated on the same call
+that the migrated 2025 tickets would be `non utilizzato`; Elena Spini corrected him to
+**`Utilizzato`** — _"hai detto saranno tutti su non partecipato, invece il contrario"_,
+answered _"vabbe, ho sbagliato"_. 🔴 **The client's own understanding of the close-out
+that had run hours earlier was wrong**, which matters because the differentiated-send
+proposal they tabled the same afternoon depends on the distinction →
+[OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md).

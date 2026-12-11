@@ -9,7 +9,7 @@ raised: 2026-12-10
 depends_on: [OI-407]
 blocks: [OI-390, OI-391]
 severity: high
-updated: 2026-12-10
+updated: 2026-12-11
 uncertain: the four editions are named in ROMI's mail to the client; the field values were read from production by Aurel Mrruku and Elena Spini and are not verified by this sweep. Whether deactivating a campaign suppresses the send is explicitly unknown - Elena Spini: "Spero ci sia un controllo sulla disattivazione"
 source: Gmail thread 1a25f80d948d1692 2026-12-10 17:32:09Z
 also_source: meetings/2026-12-10-pienissimo-interno-transcript.it.md 00:52-00:58
@@ -77,3 +77,42 @@ edition that mattered for the ~50 Academy case
 - **A verified answer on campaign deactivation.**
 - **A controlled first send** rather than a date change by the client - this is the
   same remedy OI-390 has been waiting for since 30 November.
+
+## 🟡 2026-12-11 - the client answered, and chose to leave it
+
+Asked point by point in Aurel Mrruku's 10/12 18:32 mail, Fabrizio Paganelli replied in
+red at **08:56:30Z on 11 December**:
+
+| Edition | Problem put to the client | His answer |
+| --- | --- | --- |
+| Pienissimo LAB 2027 | no start or end date | _"ok cosi **ancora non sappiamo le date**"_ |
+| Pienissimo Intensive 2027 | no start or end date | _"ok cosi ancora non sappiamo le date"_ |
+| Pienissimo Live 2027 | no start or end date | _"ok cosi ancora non sappiamo le date"_ |
+| Sold Out 2027 | send date 31/12/2027, after the 02/03/2027 event | _"lasciamo cosi, **le date invio biglietto sono tutte da aggiornare**"_ |
+
+🟢 **So this is now a client decision rather than an oversight**, and the second answer
+is the more useful one: **every** ticket-send date on the 2027 editions is wrong and
+the client knows it. Aurel Mrruku put the consequence back to them the same day — the
+paid tickets _"partiranno solo alla data invio biglietto della loro edizione, che come
+ci avete scritto e ancora da aggiornare"_.
+
+🔴 **What that leaves standing:**
+
+1. 🔴 **Three editions have no dates and now carry live tickets.** The 10/12 load and
+   the 2027 moves put **66 `Ordinato` tickets on 22 orders** and the paid remainder on
+   those editions
+   ([OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)).
+2. 🔴 **The accidental safety is now the only safety, by agreement.** Nothing sends
+   while `Data invio biglietto` is later than `Inizio evento` — and the client has
+   said they will update all of those dates. **The moment they do, every paid ticket
+   on the edition goes at once**, which is the risk
+   [OI-390](OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)
+   and [OI-391](OI-391%20The%20January%20Academy%20tickets%20have%20no%20dispatch%20decision.md)
+   both describe.
+3. 🔴 **Nobody has said what a null `Inizio evento` does to the condition.** With no
+   start date, the comparison that guards the send has no right-hand side. **Unchecked
+   on a third run**, and it is answerable from the repository.
+4. ⚠ **It is assigned, loosely.** The weekly status of 11/12 lists _"Pienissimo –
+   aggiornare le date di invio dei biglietti 2027"_ as a next step, with no date.
+
+**Status stays `open`** — an answer that defers the fix is not the fix.

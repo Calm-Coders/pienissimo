@@ -4,7 +4,7 @@ type: flow
 status: in-progress
 owner: ROMI
 org: ROMI
-updated: 2026-12-10
+updated: 2026-12-11
 source: meetings/results/2026-08-06-chiusura-punti-aperti.md
 requirement: BIG-01
 ---
@@ -122,3 +122,33 @@ tickets are explicitly preserved. See
 [OI-388](../items/OI-388%20The%20scadenziario%20reverse%20flow%20is%20agreed%20and%20unbuilt.md)
 and [OI-415](../items/OI-415%20The%20payment%20reversal%20automation%20and%20the%20marketing%20metadata%20sit%20unmerged%20in%20PR%20134.md).
 🔴 Nothing is merged or reviewed, and no requirement id covers the reverse path.
+
+## 2026-12-11 - every past-edition ticket is terminal, and the client proposed new states
+
+🟢 **The historic population is closed.** 18,582 tickets on the eight `0000` editions
+and on Live, Intensive and LAB 2026 are `Utilizzato`, and all 9,076 of their
+invitations are `Completed`, so none can be sent. `Data_CheckIn__c` was deliberately
+left empty, so a bulk close-out cannot be mistaken for a real check-in →
+[OI-390](../items/OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md).
+
+🔑 **The edition is chosen once, at creation**, from `Mappatura_Edizione__c` on product
+plus order date. Moving a ticket between editions therefore means deleting and
+recreating its order — which is how 37 orders were moved on 11 December. ⚠ **A ticket
+whose edition was edited by hand is outside the state machine**, and marketing have
+done exactly that with an admin user →
+[OI-424](../items/OI-424%20Marketing%20hand%20edited%20an%20Academy%20asset%20edition%20with%20the%20administration%20user.md).
+
+🟢 **A reverse gear now exists in production**: the payment reversal of PR #134, merged
+11/12 15:01 CET, moves tickets backwards across a whole tranche. A second one is
+written and unmerged — the credit-note action that cancels the tickets linked to
+selected order products →
+[OI-425](../items/OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md).
+⚠ **Whether the two share a path or duplicate one is unexamined.**
+
+🔴 **The client has asked for vocabulary this machine does not have.** Rebecca Marmo's
+request of 11/12 16:49 CET names `EDIZIONE SALTATA` as a tag, and `PARTECIPATO` /
+`NON PARTECIPATO` as states, for a parallel dispatch funnel →
+[OI-418](../items/OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md).
+⚠ **The mapping between the client's words and `Ordinato` / `Disponibile` / `Inviato` /
+`Utilizzato` / `Non utilizzato` / `Rinunciato` has never been written down**, and the
+close-out above has just removed the distinction the tag would have keyed on.
