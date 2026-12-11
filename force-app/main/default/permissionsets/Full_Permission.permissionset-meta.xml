@@ -102,6 +102,16 @@
     >Mexal_External_Credential-Mexal_Principal</externalCredentialPrincipal>
     </externalCredentialPrincipalAccesses>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Order.Pagamento_In_Sospeso__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>OrderItem.Pagamento_Stornato__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Account.AccountNumber</field>
         <readable>true</readable>
@@ -1314,6 +1324,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Lead.UTM_Medium__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Lead.Nome_Form_Origine__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

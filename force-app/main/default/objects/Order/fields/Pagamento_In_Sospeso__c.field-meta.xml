@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pagamento_In_Sospeso__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Indicates that at least one order line has an unresolved payment reversal. Managed by automation.</description>
+    <label>Pagamento in sospeso</label>
+    <type>Checkbox</type>
+</CustomField>

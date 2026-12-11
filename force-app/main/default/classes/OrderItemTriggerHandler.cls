@@ -36,6 +36,12 @@ public without sharing class OrderItemTriggerHandler {
     Set<Id> invoiceOrderIds = new Set<Id>();
     Set<Id> firstPaymentOrderIds = new Set<Id>();
 
+    // Detect actual Paid -> non-Paid transitions for the Asset reversal.
+    List<OrderItem> reversedLines = PaymentReversalService.getReversedLines(
+      newLines,
+      oldLineMap
+    );
+
     for (OrderItem line : newLines) {
       OrderItem oldLine = oldLineMap == null ? null : oldLineMap.get(line.Id);
       if (oldLine == null) {
@@ -87,6 +93,7 @@ public without sharing class OrderItemTriggerHandler {
     }
 
     recalculateTranches(trancheIds);
+    PaymentReversalService.reverseTicketAvailability(reversedLines);
     markOrdersCollectedWithoutTranches(paymentOrderIds);
     // After the Incassato rules, so an order they just collected is skipped.
     syncOrdersInvoicedStatus(invoiceOrderIds);
@@ -95,6 +102,8 @@ public without sharing class OrderItemTriggerHandler {
       firstPaymentOrderIds
     );
     PerformancePlusContractService.refreshAmounts(contractOrderIds);
+    PaymentReversalService.refreshOrderSuspension(newLines, oldLineMap);
+    PaymentReversalAlertService.notifyReversals(reversedLines);
   }
 
   // OI-314: an order is Fatturato when every line carries a Mexal invoice link

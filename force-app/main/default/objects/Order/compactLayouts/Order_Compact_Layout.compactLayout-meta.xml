@@ -5,6 +5,7 @@
     <fields>AccountId</fields>
     <fields>EffectiveDate</fields>
     <fields>Status</fields>
+    <fields>Pagamento_In_Sospeso__c</fields>
     <fields>TotalAmount</fields>
     <fields>Anticipay_Consolidato__c</fields>
     <fields>Mexal_Integration_Status__c</fields>

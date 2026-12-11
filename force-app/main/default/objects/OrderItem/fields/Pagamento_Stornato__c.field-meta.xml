@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pagamento_Stornato__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Tracks an unresolved reversal of a previously paid order line. Managed by automation; cleared when payment is restored.</description>
+    <label>Pagamento stornato</label>
+    <type>Checkbox</type>
+</CustomField>

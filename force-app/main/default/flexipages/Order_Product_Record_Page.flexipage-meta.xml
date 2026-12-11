@@ -238,6 +238,16 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Pagamento_Stornato__c</fieldItem>
+                <identifier>RecordPagamento_Stornato_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Mexal_Line_Number__c</fieldItem>
                 <identifier>RecordMexal_Line_Number_cField</identifier>
             </fieldInstance>
