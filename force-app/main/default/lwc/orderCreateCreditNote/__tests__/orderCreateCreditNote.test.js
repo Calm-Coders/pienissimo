@@ -148,8 +148,14 @@ describe("c-order-create-credit-note", () => {
     });
   });
 
-  it("allows a service item with no tickets and exposes no price editor", async () => {
+  it("disables a line without tickets and ignores an attempted selection", async () => {
     const element = await mount();
+    expect(element.shadowRoot.querySelector('[data-id="item3"]').disabled).toBe(
+      true
+    );
+    expect(element.shadowRoot.textContent).toContain(
+      "Nessun biglietto collegato alla riga ordine"
+    );
     await select(element, "item3");
     expect(priceInput(element)).toBeUndefined();
     expect(
@@ -159,9 +165,8 @@ describe("c-order-create-credit-note", () => {
     validate(element);
     button(element, "Salva bozza").click();
     await flush();
-    expect(JSON.parse(saveDraft.mock.calls[0][0].linesJson)).toEqual([
-      { orderItemId: "item3", quantity: 1, unitPrice: 30, totalPrice: 30 }
-    ]);
+    expect(button(element, "Salva bozza").disabled).toBe(true);
+    expect(saveDraft).not.toHaveBeenCalled();
   });
 
   it("validates the document fields before saving and preserves selection", async () => {
@@ -264,7 +269,12 @@ describe("c-order-create-credit-note", () => {
   it("keeps separate order items of the same product as distinct selections", async () => {
     getOrderItems.mockResolvedValue([
       { ...rows[0], name: "Performance Plus", trancheName: "Tranche 1" },
-      { ...rows[2], name: "Performance Plus", trancheName: "Tranche 2" }
+      {
+        ...rows[2],
+        name: "Performance Plus",
+        trancheName: "Tranche 2",
+        ticketCount: 1
+      }
     ]);
     const element = await mount();
     await select(element, "item1");

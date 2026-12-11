@@ -53,6 +53,7 @@ export default class OrderCreateCreditNote extends NavigationMixin(
         selected: false,
         disabled:
           Boolean(row.disabledReason) ||
+          !(row.ticketCount > 0) ||
           row.unitPrice == null ||
           row.unitPrice < 0 ||
           row.quantity == null ||
@@ -68,7 +69,9 @@ export default class OrderCreateCreditNote extends NavigationMixin(
           row.totalPrice == null ||
           row.totalPrice < 0
             ? "Quantità o importi della riga ordine non validi"
-            : "")
+            : !(row.ticketCount > 0)
+              ? "Nessun biglietto collegato alla riga ordine"
+              : "")
       }));
     } catch (error) {
       this.errorMessage = this.message(error);
