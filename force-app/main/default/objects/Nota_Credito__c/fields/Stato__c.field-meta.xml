@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Stato__c</fullName>
     <description
-  >Stato della registrazione. Il valore Confermata non esegue automaticamente lo storno dei biglietti.</description>
+  >Bozza fino alla conferma tramite azione dedicata. La conferma annulla i biglietti delle righe ordine selezionate e blocca la modifica della nota e delle sue righe.</description>
     <label>Stato</label>
     <required>true</required>
     <type>Picklist</type>
