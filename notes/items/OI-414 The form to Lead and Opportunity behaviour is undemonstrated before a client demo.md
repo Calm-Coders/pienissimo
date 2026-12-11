@@ -9,7 +9,7 @@ raised: 2026-12-10
 depends_on: [OI-163, OI-412]
 blocks: [go-live]
 severity: gating
-updated: 2026-12-10
+updated: 2026-12-11
 requirement: DM-04
 uncertain: what is already built versus what will be built on 11 December is stated both ways inside one hour of the same call. Aurel Mrruku first says the trigger must be written - "Domani faccio un trigger" - then, at 00:40, that it already works - "e' gia' cosi'". The code supports the second reading for the Account path and contradicts it for the Contact path. Who wrote the Web-to-Lead work is attributed by Aurel Mrruku to "Regina", read as Rexhina Hysi
 source: meetings/2026-12-10-pienissimo-interno-transcript.it.md 00:10-00:50
@@ -91,6 +91,38 @@ Checked against `fba8d60`:
 - ⚠ **It also contradicts the standing ruling in
   [OI-100](OI-100%20Same%20lead%20email%20with%20different%20VAT%20during%20conversion.md)** -
   that every conversion must always create a new Contact. The code reuses one.
+
+## 🟢 11 December - the form-entry trigger is live in production
+
+PR #135 (Anita Aga) was deployed to **Pienissimo Prod** at **14:49:09Z** (deploy
+`0AfSW000001P0PF0A0`) and to UAT before it. What it does, read from the code:
+
+- **Runs on insert** (`after insert`) for a **web Lead**: `Nome_Form_Origine__c`
+  filled, or `LeadSource` `Website` / `Web`, with status `New` or `Qualificato`. It
+  enqueues `LeadConversionQueueable` in web mode.
+- **Matches on Partita IVA only.** If an Azienda has that VAT (resolved to its
+  commercial Account) **and that Azienda has an agent**, the Lead is set to
+  `Qualificato`, takes **owner and agent from the Account**, type `Vendita da tutor`
+  (record type `Vendita_Standard`), and is converted onto that Account. Design points
+  2, 4 and 5 are met.
+- **No VAT match, or no agent on the Account: the Lead stays a Lead** (`New`) for
+  manual qualification. Design point 6 is met for the VAT half.
+- 🔴 **The Contact rule is still email + phone, not email.** An existing Contact
+  is reused only when account, email and phone all match. Otherwise the conversion
+  **creates a new Contact** on the Account. So a VAT match with a different contact
+  becomes an Opportunity plus a new Contact, not a Lead as design point 6 says, and
+  not "Opportunity only" as point 3 says.
+- Two web Leads for the same person on the same Account in one batch are
+  serialised: the second waits for a follow-up job and reuses the Contact the first
+  one created.
+- The open-Lead Apex guard is gone (see
+  [OI-412](OI-412%20The%20form%20Lead%20block%20is%20ROMI%20own%20Apex%20guard%20not%20a%20standard%20duplicate%20rule.md)).
+  The standard duplicate rules are untouched by this PR
+  ([OI-413](OI-413%20Account%20Lead%20and%20Contact%20creation%20flows%20were%20switched%20off%20in%20production.md)).
+- Tests: `CrmAutomationTest` gained three web-conversion cases. Coverage in the Prod
+  validation: `LeadConversionQueueable` 352/416, handler 114/115, trigger 3/3.
+- ⚠ **Not yet demonstrated on a real form submission in production.** No
+  `LeadConversionQueueable` job had run in Prod on 11/12 by 14:50Z.
 
 ## 🔴 Why this is gating
 

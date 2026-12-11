@@ -1,7 +1,8 @@
 /**
  * Covers the CRM-side automation: Lead duplicate and conflict checks, the
  * Non Risponde follow-up task, the queued Lead conversion onto an existing or
- * new Azienda, the principal-contact invariant on Contact, and the edition
+ * new Azienda, the automatic conversion of web form Leads onto the Azienda of
+ * their VAT, the principal-contact invariant on Contact, and the edition
  * mapping overlap rules on Mappatura_Edizione__c.
  *
  * Leads are saved with duplicate rules allowed: production runs a Lead
@@ -43,19 +44,17 @@ private class CrmAutomationTest {
   // ------------------------------------------------------------ Lead rules
 
   @isTest
-  static void duplicateOpenLeadIsRefused() {
+  // The open-Lead duplicate guard was removed on 11/12 (PR #135, OI-412): it
+  // made public form submissions fail with no way to report the error.
+  static void duplicateOpenLeadsAreSaved() {
     System.runAs(TestDataFactory.runner()) {
       Lead first = buildLead('Bar Uno', 'uno@example.com', 'IT01010101010');
       System.assert(save(first).isSuccess());
 
-      Lead twin = buildLead(
-        'Bar Uno bis',
-        ' UNO@example.com ',
-        'it01010101010'
-      );
+      Lead twin = buildLead('Bar Uno bis', 'UNO@example.com', 'it01010101010');
       twin.Phone = '+39-02-555-0101';
       Database.SaveResult result = save(twin);
-      System.assertEquals(false, result.isSuccess());
+      System.assertEquals(true, result.isSuccess(), result.getErrors() + '');
 
       List<Lead> batch = new List<Lead>{
         buildLead('Bar Due', 'due@example.com', 'IT02020202020'),
@@ -65,8 +64,8 @@ private class CrmAutomationTest {
         batch,
         allowDuplicates()
       );
-      System.assertEquals(false, batchResults[0].isSuccess());
-      System.assertEquals(false, batchResults[1].isSuccess());
+      System.assertEquals(true, batchResults[0].isSuccess());
+      System.assertEquals(true, batchResults[1].isSuccess());
     }
   }
 
@@ -298,6 +297,132 @@ private class CrmAutomationTest {
       Database.LeadConvertResult result = Database.convertLead(request, false);
 
       System.assert(result.isSuccess(), String.valueOf(result.getErrors()));
+    }
+  }
+
+  // --------------------------------------------------- web Lead conversion
+
+  private static Lead buildWebLead(String email, String vat) {
+    Lead leadRecord = buildLead(TestDataFactory.unique('Web'), email, vat);
+    leadRecord.Nome_Form_Origine__c = 'Richiesta Info';
+    return leadRecord;
+  }
+
+  private static Account aziendaWithVat(String vat) {
+    Account aziendaRecord = TestDataFactory.buildAzienda('Cliente Web');
+    aziendaRecord.Partita_IVA__c = vat;
+    TestDataFactory.insertAllowingDuplicates(aziendaRecord);
+    return [
+      SELECT Id, OwnerId, Agente__c
+      FROM Account
+      WHERE Id = :aziendaRecord.Id
+    ];
+  }
+
+  @isTest
+  static void webLeadConvertsOntoTheAziendaOfItsVat() {
+    System.runAs(TestDataFactory.runner()) {
+      Account aziendaRecord = aziendaWithVat('IT08080808080');
+      Contact existingContact = TestDataFactory.contact(
+        aziendaRecord.Id,
+        'web@example.com',
+        false
+      );
+      existingContact.Phone = '+39 02 555 0101';
+      update existingContact;
+
+      Lead leadRecord = buildWebLead('WEB@example.com', 'it08080808080');
+      Test.startTest();
+      System.assert(save(leadRecord).isSuccess());
+      Test.stopTest();
+
+      Lead converted = [
+        SELECT
+          IsConverted,
+          Status,
+          Agente__c,
+          ConvertedAccountId,
+          ConvertedContactId,
+          ConvertedOpportunityId
+        FROM Lead
+        WHERE Id = :leadRecord.Id
+      ];
+      System.assertEquals(true, converted.IsConverted);
+      System.assertEquals(aziendaRecord.Id, converted.ConvertedAccountId);
+      System.assertEquals(existingContact.Id, converted.ConvertedContactId);
+      System.assertEquals(aziendaRecord.Agente__c, converted.Agente__c);
+      Opportunity opportunityRecord = [
+        SELECT OwnerId, RecordType.DeveloperName, Tipo_Opportunita__c
+        FROM Opportunity
+        WHERE Id = :converted.ConvertedOpportunityId
+      ];
+      System.assertEquals(aziendaRecord.OwnerId, opportunityRecord.OwnerId);
+      System.assertEquals(
+        'Vendita_Standard',
+        opportunityRecord.RecordType.DeveloperName
+      );
+      System.assertEquals(
+        'Vendita da tutor',
+        opportunityRecord.Tipo_Opportunita__c
+      );
+    }
+  }
+
+  @isTest
+  static void webLeadWithoutAKnownVatIsLeftForManualQualification() {
+    System.runAs(TestDataFactory.runner()) {
+      Lead leadRecord = buildWebLead('ignoto@example.com', 'IT09090909090');
+      Test.startTest();
+      System.assert(save(leadRecord).isSuccess());
+      Test.stopTest();
+
+      Lead unchanged = [
+        SELECT IsConverted, Status
+        FROM Lead
+        WHERE Id = :leadRecord.Id
+      ];
+      System.assertEquals(false, unchanged.IsConverted);
+      System.assertEquals('New', unchanged.Status);
+    }
+  }
+
+  @isTest
+  // Two web Leads for the same person on the same Azienda: the second waits
+  // for a follow-up job, which reuses the Contact the first one created.
+  static void webLeadsForTheSamePersonShareOneContact() {
+    System.runAs(TestDataFactory.runner()) {
+      Account aziendaRecord = aziendaWithVat('IT06060606060');
+      List<Lead> leads = new List<Lead>{
+        buildWebLead('doppio@example.com', 'IT06060606060'),
+        buildWebLead('doppio@example.com', 'IT06060606060')
+      };
+      LeadConversionTriggerHandler.setAutomationBypassed(true);
+      Database.insert(leads, allowDuplicates());
+      LeadConversionTriggerHandler.setAutomationBypassed(false);
+
+      Test.startTest();
+      new LeadConversionQueueable(
+          new List<Id>{ leads[0].Id, leads[1].Id },
+          null,
+          true
+        )
+        .execute(null);
+      Test.stopTest();
+
+      List<Lead> converted = [
+        SELECT IsConverted, ConvertedAccountId, ConvertedContactId
+        FROM Lead
+        WHERE Id IN :leads
+      ];
+      System.assertEquals(2, converted.size());
+      for (Lead leadRecord : converted) {
+        System.assertEquals(true, leadRecord.IsConverted);
+        System.assertEquals(aziendaRecord.Id, leadRecord.ConvertedAccountId);
+      }
+      System.assertEquals(
+        converted[0].ConvertedContactId,
+        converted[1].ConvertedContactId
+      );
     }
   }
 

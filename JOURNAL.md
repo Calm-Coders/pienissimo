@@ -10,6 +10,25 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-11 - claude-opus-5-5 - Lead automation (PR 135) in Prod
+
+- **Did:** took Anita Aga's PR #135 (`LeadConversionQueueable`, `LeadConversionTriggerHandler`,
+  `LeadConversionTrigger`) to **Pienissimo Prod**. Before the deploy, UAT matched the PR
+  and Prod matched `DevMain` before it, so no Prod-only work was overwritten. The
+  first Prod validation (`0AfSW000001P0KP0A0`) failed: `duplicateOpenLeadIsRefused`
+  asserted the removed guard, and `LeadConversionQueueable` was at 70.4%. On Aurel
+  Mrruku's instruction `CrmAutomationTest` was updated: that test now asserts that
+  duplicates save, and three web-conversion tests were added. Validation
+  `0AfSW000001P0Nd0AK` passed 14/14, then quick deploy `0AfSW000001P0PF0A0` ran at
+  14:49:09Z. The test class went to UAT as well (`0AfMA00000DNUXQ0A5`, 14/14).
+- **State:** verified. The Prod bodies of the 4 components equal `DevMain`, and the
+  trigger is Active on after insert and after update. The open-Lead duplicate guard
+  is gone for every Lead. Web Leads with a VAT matching an Azienda that has an agent
+  convert on insert. Detail in OI-412 (resolved) and OI-414.
+- **Next:** test it with a real form submission before or at the 16:00 CET client
+  call. The Contact rule is still email + phone (OI-414). The standard duplicate rules
+  and creation flows are still OI-413.
+
 ## 2026-12-11 - claude-opus-5-5 - Marketing record type and Lead form field in Prod
 
 - **Did:** compared Pienissimo UAT with Prod for the marketing changes (Campaign record

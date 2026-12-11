@@ -1,7 +1,7 @@
 ---
 id: OI-412
 type: open-item
-status: open
+status: resolved
 owner: Aurel Mrruku
 with: Elena Spini, Rexhina Hysi
 org: ROMI
@@ -9,7 +9,7 @@ raised: 2026-12-10
 depends_on: [OI-399]
 blocks: [OI-414, go-live]
 severity: gating
-updated: 2026-12-10
+updated: 2026-12-11
 requirement: DM-04
 uncertain: the Salesforce error mail proves the Apex guard fired on 10 December at 14:51:57Z; whether a Contact-level duplicate rule ALSO blocks other submissions - the DUPLICATES_DETECTED recorded in OI-399 - is not disproved by it. Both may be live. No production inspection was made by this sweep
 source: Gmail thread 1a260708c9ad8d94 2026-12-10 14:51:57Z
@@ -23,6 +23,25 @@ carried this failure as a standard Salesforce duplicate rule since 4 December. I
 not: the error comes from ROMI's own Apex in this repository, and the remedy agreed
 hours later - switching the standard duplicate rules off - does not touch it.**
 
+## 🟢 Resolved 11 December - the guard is removed in production
+
+The decision owed below was taken in code: **remove it**. PR #135 (`Lead_Modifications`,
+Anita Aga, merged into `DevMain` at 14:43Z) deletes `preventDuplicateOpenLeads` and the
+`before insert` / `before update` trigger events. It went into **Pienissimo Prod** at
+**14:49:09Z** (deploy `0AfSW000001P0PF0A0`, quick deploy of validation
+`0AfSW000001P0Nd0AK`, `RunSpecifiedTests` on `CrmAutomationTest`, 14/14 passed). The
+Prod bodies were read back afterwards and match `DevMain`.
+
+- ⚠ **It is removed for every Lead, not only form Leads.** A manual Lead with the
+  same VAT, or the same email and phone, as an open Lead now saves as well.
+- `CrmAutomationTest.duplicateOpenLeadIsRefused` asserted the guard and failed the
+  first Prod validation; it is now `duplicateOpenLeadsAreSaved`.
+- Still open elsewhere: the standard duplicate rules and the switched-off creation
+  flows ([OI-413](OI-413%20Account%20Lead%20and%20Contact%20creation%20flows%20were%20switched%20off%20in%20production.md)),
+  and the form-entry behaviour itself
+  ([OI-414](OI-414%20The%20form%20to%20Lead%20and%20Opportunity%20behaviour%20is%20undemonstrated%20before%20a%20client%20demo.md)).
+  A rejected submission still has no callback path.
+
 ## The error, verbatim
 
 Salesforce flow error mail, **10 December 14:51:57Z**, flow
@@ -32,7 +51,7 @@ version 1, Active), org `Pienissimo srl`, run as **Tech Romi**:
 > Errore nell'elemento **`Create_Lead`** (FlowRecordCreate).
 >
 > `FIELD_CUSTOM_VALIDATION_EXCEPTION: Esiste gia un Lead aperto con la stessa Partita
-> IVA oppure con la stessa email e lo stesso telefono.`
+IVA oppure con la stessa email e lo stesso telefono.`
 
 ## 🔑 Where that message lives
 
@@ -45,9 +64,9 @@ version 1, Active), org `Pienissimo srl`, run as **Tech Romi**:
 The guard queries **open, unconverted Leads only** (`WHERE IsConverted = false`) and
 blocks the insert when either key collides:
 
-| Key | Built from | Fires when |
-| --- | ---------- | ---------- |
-| VAT | normalised `Partita_IVA__c` | an open Lead has the same VAT |
+| Key    | Built from                                 | Fires when                                    |
+| ------ | ------------------------------------------ | --------------------------------------------- |
+| VAT    | normalised `Partita_IVA__c`                | an open Lead has the same VAT                 |
 | person | normalised email **`\|`** normalised phone | an open Lead has the same email **and** phone |
 
 ⚠ `buildPersonKey` returns null unless **both** email and phone are present, so a
