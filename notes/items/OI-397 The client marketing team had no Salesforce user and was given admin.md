@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Fabrizio Mastracci
 org: both
 raised: 2026-12-03
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-356, OI-363]
 blocks: [OI-378]
 severity: high
@@ -239,3 +239,36 @@ quell'utenza"_ →
 scale. 🔴 **But the permission set is unchanged, the user access matrix is still an
 unassigned deliverable, and the client now knows a way to change delivery data that
 bypasses the design.**
+
+## 🔴 2026-12-14 - stated plainly to the client, and still unscoped
+
+Elena Spini, on the 14/12 call, gave the clearest account of this item in the record
+(**00:03**, **00:06**):
+
+> _"marketing in realta **non dovrebbe poter fare queste modifiche** perche abbiamo
+> detto che gli davamo i permessi giusti nell'attesa momentaneamente, dato che **non
+> sono arrivate i requisiti** per limitare la possibilita di fare modifiche strane, cose
+> per le quali **Fabrizio era super scettico** nel dare l'utenza d'amministratore anche
+> a loro."_
+
+> _"attualmente l'hanno come admin … tu in qualsiasi punto del CRM puoi fare quello che
+> vuoi, quindi spostare a non utilizzato, annullato, **cambiare l'edizione**"_
+
+🔑 **Two things this adds.** First, **the client's own product owner objected to the
+grant at the time** — attributed by Elena Spini to Fabrizio Paganelli, who was in the
+room and did not contest it. Second, the grant was conditional on requirements that
+**still have not arrived**, now eleven days on
+([OI-363](OI-363%20The%20marketing%20and%20Performance%20Plus%20profiles%20do%20not%20exist.md)).
+
+🔴 **And it has been exercised.** Rebecca Marmo confirmed she had tested changing an
+asset's status and edition, **00:03**: _"si puo fare **sia con marketing che con
+amministrazione**"_ →
+[OI-424](OI-424%20Marketing%20hand%20edited%20an%20Academy%20asset%20edition%20with%20the%20administration%20user.md).
+⚠ The same admin users are about to create ~50 orders by hand this week
+([OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md)).
+
+⚠ **Meanwhile the opposite failure appeared on the same day**: named client users who
+cannot create a calendar event at all →
+[OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md).
+**One population has too much access and another has too little, and neither was
+specified.**

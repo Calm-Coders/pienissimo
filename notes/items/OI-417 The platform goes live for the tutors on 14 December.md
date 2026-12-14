@@ -1,12 +1,12 @@
 ---
 id: OI-417
 type: open-item
-status: in-progress
+status: resolved
 owner: Elena Spini
 with: Aurel Mrruku, Fabrizio Paganelli
 org: both
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-387, OI-407, OI-390]
 blocks: []
 severity: high
@@ -89,3 +89,40 @@ l'importazione e terminata"_.
   Spini was named on 7 December to cover the 15 December fallback, which is presence
   cover and not capability cover.
 - **A first-day plan**: who the tutors call, and where a failure is recorded.
+
+---
+
+## 🟢 2026-12-14 - it happened, and the first day did not go quietly
+
+🟢 **The client started using the platform.** Rebecca Marmo to Elena Spini on the 11:00
+call, **00:44**, asked outright whether they were using Salesforce today:
+
+> _"la domanda e pericolosa, non ti rispondo neanche si **per scaramanzia**, pero si,
+> **hanno iniziato a utilizzarlo**."_
+
+Elena Spini: _"**Mi devo aspettare un'altra PEC?**"_ 🟢 **This is the first confirmation
+of actual adoption in this record** — the question
+[OI-387](OI-387%20The%20client%20is%20not%20using%20Salesforce%20and%20has%20asked%20for%20a%20new%20import%20and%20a%20new%20start%20date.md)
+has carried since 30 November. ⚠ It is second-hand: Rebecca Marmo is marketing,
+reporting on the commercial office, and she left the call to go and help them.
+
+🔴 **What the first day produced, in order:**
+
+| Time | What |
+| --- | --- |
+| 09:12:12 CET | 🔴 **The technical lead went unavailable**, unplanned → [OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md) |
+| 11:01 CET | The ticket meeting ran without him → [the meeting](../meetings/2026-12-14%20Invii%20e%20gestione%20biglietti.md) |
+| 15:43-15:52Z | 🔴 **Eleven production consent-flow notifications**, one submission retried ten times → [OI-423](OI-423%20The%20Update%20Lead%20Consent%20flow%20fails%20in%20production%20on%20an%20invalid%20address.md) |
+| 16:01:21Z | 🔴 **The first client bug report**: a named user cannot create a calendar event → [OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md) |
+
+🔴 **None of it was answered.** Every notification and the client's mail were still
+unread when this sweep ran at ~21:40Z.
+
+🟢 **One thing owed by this item was delivered**: the client has a named contact. Elena
+Spini told Rebecca Marmo to call her directly, **00:45**. ⚠ **It is presence cover, not
+capability cover** — exactly the distinction this note drew on 11 December, and the
+calendar permission error is the first thing it cannot absorb.
+
+🔴 **Still never given: the client's written acknowledgement of the go-live.** The
+closest thing in the record is a marketing manager declining to say it out loud for
+luck.

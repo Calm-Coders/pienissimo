@@ -11214,3 +11214,106 @@ offer do not exist in either org**, which silently loses the enquiry → **#422*
 with **nineteen** unregistered items — a reverse-payment state machine live in production
 and a credit-note engine in review among them. 🔴 **Three pull requests have now merged
 without a review**, one of them 26 minutes after it was opened.
+
+## Update 2026-12-14 - go-live day: the client started using it, the client withdrew a requirement, and three things broke
+
+**The platform opened to the tutors as declared, and the first day produced its own
+record.** Three separate things happened, none of which was planned: the client
+confirmed in a meeting that they have actually started using Salesforce, the client
+withdrew the new requirement it had raised three days earlier, and production produced
+its first client-visible defect — with the only developer unavailable from that morning.
+
+### 🟢 Adoption, stated for the first time
+
+Rebecca Marmo, on the 11:00 session, asked outright whether they were using Salesforce:
+_"la domanda e pericolosa, non ti rispondo neanche si **per scaramanzia**, pero si,
+**hanno iniziato a utilizzarlo**"_ — Elena Spini: _"Mi devo aspettare un'altra PEC?"_ →
+**#417 resolved**, and the question **#387** has carried since 30 November is answered.
+⚠ It is second-hand: marketing reporting on the commercial office. 🔴 **The client's
+written acknowledgement of the go-live was never given, for any date.**
+
+### 🟢 The differentiated-send request was withdrawn, not granted
+
+→ **#418**. The meeting booked to settle it ran at 11:01 **without Aurel Mrruku**. Elena
+Spini argued the timing rather than the merit — a month before the send, against a flow
+already built — and Rebecca Marmo agreed: _"facciamo **un invio unico. Amen.** E poi
+dopo sistemeremo la cosa"_. **A single send for the ~50 Academy tickets now; the
+parallel funnel deferred to "the next events", with a further send already planned for
+early February.**
+
+🔑 **ROMI conceded two things in exchange:**
+
+- **A skipped-edition boolean on the ticket** → **#429**. _"lato nostro sara
+  semplicemente vi aggiungiamo un flag true e poi voi fate tutte le regole che volete"_.
+  ⚠ Four candidate names, none chosen; when it is raised, deferred; a second skip has no
+  representation, because a boolean cannot carry a count.
+- **`data inizio evento` and `data fine evento` in the ticket mail** → **#430**. The
+  single `data evento` field resolves to day one and customers reply asking about the
+  other days. ROMI modifies the first template, the client propagates to the other ten.
+  ⚠ Whether the end-date field exists to merge was not established, and the four 2027
+  editions have no dates at all (**#411**).
+
+🔑 **The ticket is reissued, never edited** — _"non dite biglietto vecchio perche il
+biglietto e sempre nuovo"_ — which settles **#418**'s second point in ROMI's favour and
+restates the correct path after **#424**.
+
+### 🔴 What broke, in order
+
+| Time | What | Item |
+| --- | --- | --- |
+| 09:12:12 CET | The technical lead became unavailable, unplanned, with no stated return | **#428** |
+| 15:43-15:52Z | **Eleven** production consent-flow notifications, one submission retried ten times | **#423** |
+| 16:01:21Z | The first client bug report: a named user refused permission to create a calendar event | **#427** |
+
+🔑 **#423 is now diagnosed.** The notifications carry a `consent_import_errors.csv`
+naming the failing value — and the 11 December one carried one too, unopened by the
+previous sweep. 🔒 Values are personal data and are not copied. Both failures are a
+**telephone number**, not an email: on 11/12 an international-prefixed number with too
+many digits to be real, on 14/12 an ordinary Italian mobile in national format with no
+prefix. **So the consent action is refusing malformed phones, most likely because
+nothing normalises the number before it is called** — ⚠ inferred from the two value
+shapes, **not verified in the org**. The ten 14/12 reports carry the same value: **one
+submission retried ten times in nine minutes, not ten people.**
+
+🔴 **#427 is an object-level or record-type create permission**, raised on save. It is
+the mirror image of **#397** and **#363** — the marketing user holds admin because the
+scoping requirements never arrived, while these users cannot create a record at all, and
+neither population was ever specified. 🔴 **Four of the five copied client mailboxes are
+new to this project**, which is the first evidence of who is actually in the org
+(**#356**).
+
+🔴 **Nothing was answered.** Every notification and the client's mail were still unread
+when this sweep ran at ~21:40Z, because the one recipient is away (**#428**).
+
+### 🔑 What closes Fase 1, stated by the project manager
+
+Elena Spini, unprompted: _"il nostro obiettivo adesso e lavorare su **scadenziario e
+nota di credito**. Questi, detti da Daniela, sono **i punti che mancavano per chiudere la
+fase uno**"_ → **#386**. That matches what is in flight — the scadenziario reverse flow
+merged in PR #134, the credit-note objects unreviewed in PR #136 (**#425**). **Named as
+Fase 2 in the same breath:** the infopoint / check-in theme, _"multiedizione,
+multiingresso"_, and the differentiated-send funnel. ⚠ The Fase 2 perimeter was being
+revised internally the same day — `Pienissimo_Offerta_Fase_2_V_4.1.pptx` modified
+14:14:35Z — and then goes to Daniela Morgese with Angelo Pastorelli.
+
+### Also on the record
+
+- 🔴 **The marketing user can edit asset status, edition and campaign** → **#397**,
+  **#424**. _"si puo fare sia con marketing che con amministrazione"_, and the cost was
+  finally stated: _"se tu mi modifichi un record esistente **perdi lo storico**"_, with
+  no ticket generated.
+- 🔴 **The WhatsApp ticket templates are eleven, not one, and their approval state is
+  unknown to both ROMI people on the call** → **#426**. The owner, Matteo Distaso, was
+  not there. The Academy send depends on it this week.
+- 🔴 **The DocuSign-bypass omaggio round runs this week** — about five client people
+  creating ten manual orders each, substituting an internal contact as quote signatory →
+  **#400**, **#405**, and a new risk note. 🔑 It also established that a `prodotto
+  omaggio` **does** exist in the catalogue and is in ordinary commercial use.
+- ⚠ **The omaggio product and campaign design is unresolved** — four proposals, all
+  objected to, closing on doing both _"per estrema sicurezza"_ with nothing written
+  down, owned or dated.
+
+🔴 **No git or GitHub activity in three days.** PR #136, which holds half of what closes
+Fase 1, has sat open and unreviewed since 11 December 16:50:23Z. 🔴 **The requirement
+register is untouched at v1.6 for a ninth consecutive run**, now with **twenty-three**
+unregistered items.

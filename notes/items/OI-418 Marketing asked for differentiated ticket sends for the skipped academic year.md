@@ -6,13 +6,13 @@ owner: Rebecca Marmo
 with: Daniela Morgese, Elena Spini, Fabrizio Mastracci
 org: Pienissimo
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-400, OI-405, OI-382]
 blocks: []
 severity: high
 uncertain: the requirement reaches this record through Rebecca Marmo in writing and through Fabrizio Paganelli on the call, both of whom attribute the wish to Daniela Morgese. Daniela Morgese has not stated it herself in any source read in this sweep. Whether ROMI treats it as in scope or as a change request is explicitly undecided
 source: Gmail 1a265f577f13bfe9 2026-12-11 16:35:03Z, forwarding Rebecca Marmo 2026-12-11 16:49 CET
-also_source: Gmail 1a265fc8150fa063 2026-12-11 16:42:56Z (the meeting ODG); meetings/2026-12-11-gestione-lead-account-da-form-transcript.it.md 00:56-00:59; Slack C0B5T3RB4FM 2026-12-11 18:15:00 CET
+also_source: Gmail 1a265fc8150fa063 2026-12-11 16:42:56Z (the meeting ODG); meetings/2026-12-11-gestione-lead-account-da-form-transcript.it.md 00:56-00:59; Slack C0B5T3RB4FM 2026-12-11 18:15:00 CET; meetings/2026-12-14-invii-e-gestione-biglietti-transcript.it.md 00:13-00:36
 ---
 
 # OI-418 - Marketing asked for differentiated ticket sends for the skipped academic year
@@ -110,9 +110,54 @@ only day next week Aurel Mrruku is available** →
 Guests: Elena Spini (organiser), `amministrazione`, Fabrizio Mastracci, Rebecca
 Marmo, Aurel Mrruku and Fabrizio Paganelli (both optional).
 
+---
+
+## 🟢 14 December: withdrawn by the requester
+
+**The meeting happened, and the request did not survive it.** Elena Spini argued the
+timing rather than the merit — _"c'e veramente cosi tanta urgenza a neanche un mese da
+questo invio? … per questa volta gli date il biglietto … la comunicazione la sistemiamo
+la prossima volta"_ (**00:34**) — and offered to explain it to Daniela Morgese herself.
+
+Rebecca Marmo accepted, **00:36**:
+
+> _"devo dire che **Elena hai ragione** … lasciamo per l'Academy **facciamo un invio
+> unico. Amen.** E poi dopo sistemeremo la cosa … sistemo la cosa per i prossimi
+> eventi."_
+
+🟢 **So: a single send for the ~50 Academy tickets now; the parallel funnel deferred to
+"the next events".** ⚠ **It was still not ruled Fase 1 or change request in contract
+terms** — it was deferred by agreement, which is a different thing, and Rebecca Marmo
+attached a deadline to the revisit on the spot: _"io ho gia **febbraio** un altro invio
+da programmare per i primi di febbraio"_ (**00:44**).
+
+### What ROMI conceded in exchange
+
+- 🔑 **A skipped-edition boolean on the ticket** →
+  [OI-429](OI-429%20A%20skipped%20edition%20flag%20on%20the%20ticket%20was%20agreed%20without%20a%20name%20or%20a%20trigger.md).
+  Unnamed, untriggered, undated.
+- 🔑 **Start and end event dates in the ticket mail** →
+  [OI-430](OI-430%20The%20ticket%20mail%20needs%20an%20event%20end%20date%20as%20well%20as%20a%20start%20date.md).
+
+### 🔴 What the meeting did not resolve
+
+1. 🔴 **Point 2 was argued down, not answered.** Elena Spini's reply to editing
+   `Campagna` and `Stato` together was _"se tu mi modifichi un record esistente **perdi
+   lo storico**"_ (**00:07**) — a reason not to, not a statement of what the triggers do.
+2. 🔴 **Fabrizio Mastracci's objection stands unanswered.** He argued twice that an
+   automated second send requires the asset and campaign to be re-pointed to a new year,
+   and asked whether marketing wanted a hand-campaigned list or real automation —
+   _"**mi cambia tutto**"_ (**00:18**). Nobody chose.
+3. 🔴 **No state mapping was made.** `EDIZIONE SALTATA`, `PARTECIPATO` and `NON
+   PARTECIPATO` still have no correspondence to
+   [the ticket lifecycle](../flows/The%20ticket%20lifecycle.md).
+
 ## What is owed
 
-- **A ruling: Fase 1 or change request.** Nobody has given one.
+- **A ruling in contract terms: Fase 1 or change request.** 🔴 **Still nobody has given
+  one** — the 14/12 meeting deferred the work without classifying it, and the Fase 2
+  perimeter is being revised this week.
+- **An answer to the February date** Rebecca Marmo set for the revisit.
 - **An answer to point 2** — what editing `Campagna` and `Stato` together on an
   asset actually does, which is a question about triggers and is answerable from the
   repository.

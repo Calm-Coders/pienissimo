@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Daniela Morgese, Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-04
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-392, OI-405]
 blocks: [fase-1-closure]
 severity: high
@@ -197,3 +197,28 @@ and the records it would have identified are now closed. ⚠ **The client's own 
 of the same afternoon depends on exactly this distinction** — tag the assets not in
 `PARTECIPATO` — and the close-out has removed it →
 [OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md).
+
+## 🟡 2026-12-14 - the manual round is scheduled, the list is owed a seventh time
+
+🟡 **The round was assigned and dated on the 14/12 call.** Elena Spini, **00:10**:
+_"dato che sono 50, **ve li dividete una decina di ordini a testa**, li mettete
+dentro"_ — about five client people doing ten orders each, through the DocuSign-bypass
+procedure of
+[OI-405](OI-405%20There%20is%20no%20zero%20value%20omaggio%20ticket%20path%20and%20the%20client%20got%20a%20manual%20procedure.md)
+→ [the risk it carries](../risks/Risk%20-%20the%20omaggio%20workaround%20puts%20ROMI%20and%20client%20staff%20on%20the%20customer%20quote.md).
+
+Rebecca Marmo, **00:43**: _"prima di tutto dobbiamo mettere a posto **quei 50** e
+punterei a farlo **oggi e domani**"_, with a test on herself first and a dependency on
+the WhatsApp templates being approved
+([OI-426](OI-426%20The%20WhatsApp%20template%20was%20sent%20to%20Meta%20on%2010%20December.md)).
+
+🟢 **And they will get one send, not two** — the differentiated funnel was withdrawn in
+the same meeting →
+[OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md).
+
+🔴 **The list is still owed — a seventh ask.** The round starts this week against a
+population that production can no longer identify, executed by hand, while the technical
+lead is away
+([OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md)).
+⚠ **Nothing in the agreed procedure records which orders were created this way**, so
+there will be no way to find them afterwards either.

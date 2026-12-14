@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Elena Spini
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-382, OI-271, OI-133]
 blocks: [OI-418]
 severity: medium
@@ -66,3 +66,27 @@ beside the scadenziario and the credit notes.
   if approval does not arrive.
 - ⚠ **An owner on the client side.** The sends are marketing's to run and marketing
   has asked for two funnels before the first template is approved.
+
+## 🔴 2026-12-14 - it is eleven templates, and nobody present knew their state
+
+Elena Spini raised it unprompted at **00:35**: _"non so neanche se **sono stati
+approvati i template**"_. Fabrizio Mastracci could not answer - _"**non e in carico a
+noi questa attivita. Serve Matteo** per questa risposta"_ - and Elena Spini's own read
+was that the project is still waiting on the first: _"siamo ancora a capiamo se hanno
+provato il primo template, figurati il secondo"_.
+
+🔑 **Rebecca Marmo corrected the count on the spot**: _"il primo in realta **dovrebbero
+essere 11 template**"_.
+
+🔴 **So the 10 December _"template inviato"_ is one of eleven**, both ROMI people on the
+call were unaware of the approval state, and the owner is
+[Matteo Distaso](../people/Matteo%20Distaso%20-%20Pienissimo%20marketing%20lead.md), who
+was not there. Rebecca Marmo undertook to ask him: _"ok, chiedo a lui poi"_.
+
+🔴 **The Academy send depends on it this week.** Rebecca Marmo is running the ~50
+manual orders _"oggi e domani"_ and said plainly: _"devo sentire Matteo se i template
+sono approvati"_
+([OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md)).
+⚠ Elena Spini also noted the client pays per WhatsApp message - _"considerate che
+comunque li pagate pure i WhatsApp"_ - the first cost statement on this channel in the
+record.

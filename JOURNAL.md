@@ -10,6 +10,44 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-14 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-11T22:00Z** — **three days**, no run on 12/12 or 13/12. Drilled the 14/12
+  `[ROMI-PIENISSIMO] - Invii e gestione biglietti` client session (00:46:05, ~31 KB,
+  transcript only), downloaded and read the PNG on the client's bug report and **five
+  `consent_import_errors.csv` attachments including the 11/12 one the previous sweep
+  left unopened**.
+- **State:** **go-live day, and the project both arrived and started failing.**
+  🟢 **OI-417 resolved** — Pienissimo said out loud they have started using Salesforce,
+  the first adoption statement this record holds; ⚠ second-hand, and the written
+  acknowledgement was never given. 🟢 **OI-418 withdrawn by the requester** — _"facciamo
+  un invio unico. Amen."_ — in exchange for **OI-429** (a skipped-edition boolean, with
+  no name, no trigger and no date) and **OI-430** (start/end event dates in the ticket
+  mail). 🔴 **OI-428 new**: the technical lead became unavailable at 09:12, unplanned,
+  no stated return, on the Monday meant to be the handover — **the reason is personal
+  and is deliberately not in the record**. 🔴 **OI-427 new**: the first client bug report
+  of the go-live, a named user refused permission to create a calendar event, still
+  unanswered. 🔑 **OI-423 is now diagnosed**: the failing contact point is a telephone
+  number, malformed two different ways, and the ten 14/12 reports carry **the same
+  value** — one submission retried ten times, not ten people.
+- **Next:** three things need the **org** and only the org — which profile refuses the
+  Event create (OI-427), whether the consent flow normalises its phone input (OI-423),
+  and whether any asset carries an edition its order date cannot account for (OI-424).
+  Then: name and build the OI-429 flag, and get a second recipient onto the production
+  notifications.
+- **Watch:** 🔴 **Nothing was written back by anyone in three days** — no commits, no
+  PRs, no notes, no journal entries. PR #136 has been open and unreviewed since 11/12
+  and holds half of what Elena Spini named as closing Fase 1 (_"scadenziario e nota di
+  credito"_, OI-386). 🔴 **Every production notification goes to one mailbox and that
+  person is away** — eleven arrived on 14/12 and nothing shows anyone saw them.
+  ⚠ **OI-418 is still not classified Fase 1 or change request**; deferred by agreement
+  is not a ruling, and the requester set February as the revisit date herself.
+  ⚠ The Fase 2 deck moved on 14/12 at 14:14:35Z and this record has not seen it.
+  🔴 Register still **v1.6**, ninth run, twenty-three items in front of it.
+
+---
+
 ## 2026-12-11 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from the 2026-12-10T22:00Z

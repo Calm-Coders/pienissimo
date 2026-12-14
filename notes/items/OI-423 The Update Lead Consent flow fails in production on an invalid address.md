@@ -5,12 +5,13 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
-uncertain: the mail reports the interview start as 12/11/2026 12:26 PM while it was delivered at 20:27:05Z, so either the timestamp is in a different locale or format or the notification was delayed; the discrepancy is recorded and not resolved. Which record triggered it is not identifiable from the notification, and no org inspection was made by this sweep. Whether this is the first occurrence of this flow failing is unknown - only one notification was found
+uncertain: the interview start times reported in the notifications do not reconcile with their delivery times; recorded as stated, not resolved. The failing contact point is identifiable from the attached error report but is personal data and is not copied here. Whether a refused consent also loses the Lead is still unestablished, and no org inspection was made by this sweep
 source: Gmail 1a266c9b986d9551 2026-12-11 20:27:05Z
+also_source: Gmail 1a27539062ffab33 2026-12-14 15:43:20Z (second flow error); Gmail thread 1a275390535ba5a4 2026-12-14 15:43:20Z-15:52:00Z (ten consent error reports); Gmail 1a266c952abae068 2026-12-11 20:26:39Z (the 11/12 error report)
 ---
 
 # OI-423 - The Update Lead Consent flow fails in production on an invalid address
@@ -74,11 +75,66 @@ with a 20:27Z delivery. Recorded as stated; not resolved.
   the 10 December one was `Richiesta Info Diretta 15/12/2026 Flow`
   ([OI-412](OI-412%20The%20form%20Lead%20block%20is%20ROMI%20own%20Apex%20guard%20not%20a%20standard%20duplicate%20rule.md)).
 
+---
+
+## 🔴 14 December: it happened again, ten times, and now it is diagnosed
+
+**On go-live day the same flow failed again** — `FlowApplication` notification
+`1a27539062ffab33`, **14 December 15:43:20Z**, identical in shape to 11 December:
+element `Opt_In`, version 6 active, run as **Tech Romi**, `$Record` **null**, duration
+23 seconds, the same _"L'indirizzo non e valido"_.
+
+🔴 **And alongside it, ten `ATTENZIONE: Flusso Salesforce completato con errori` reports
+in nine minutes** — thread `1a275390535ba5a4`, **15:43:20Z to 15:52:00Z**, each stating
+_"Errori: 1"_.
+
+### 🔑 The error reports name the failing value, and answer the question
+
+Each of those ten mails carries a `consent_import_errors.csv` attachment. **The 11
+December notification carried one too, which the previous sweep did not open.** Their
+columns are `Errors, ContactPointValue, ConsentCapturedDateTime, ConsentStatus,
+EngagementChannelTypeId, CommSubscriptionChannelTypeId, ConsentLevel`, one data row
+each. 🔒 **The values are personal data and are not copied into this record.** What can
+be said about their shape:
+
+| | 11 December | 14 December |
+| --- | --- | --- |
+| Error | `Address is invalid. Update the address and try again.` | same |
+| Contact point | **a telephone number**, with an international prefix and **too many digits to be a real one** | **a telephone number in national format, with no international prefix** |
+| `ConsentStatus` | `OptIn` | `OptIn` |
+| `ConsentLevel` | `SUBSCRIPTION` | `SUBSCRIPTION` |
+| Channel ids | identical on both dates | identical on both dates |
+
+🔑 **So the failing contact point is a phone, not an email**, and Salesforce's
+_"indirizzo"_ in the Italian message is its generic word for a contact point. **The
+consent action is refusing malformed phone numbers.** The 11 December value looks like a
+test submission; the 14 December value looks like an ordinary Italian mobile written the
+way a person writes it.
+
+🔑 **The ten 14 December reports carry the same contact point value** — verified by
+comparing three of them (15:43:18Z, 15:45:30Z, 15:51:59Z). **It is one submission
+retried ten times in nine minutes, not ten people.**
+
+### What this establishes, and what it does not
+
+1. 🔑 **It is a pattern, not a one-off** — the question the 11 December note asked.
+   Twice in three days, and the second time in volume.
+2. 🔑 **The likely cause is that nothing normalises the phone before the consent action
+   is called.** ⚠ **Inferred from the two value shapes, not verified** — no org
+   inspection and no reading of the flow was made by this sweep.
+3. 🔴 **Still unknown: whether the Lead survives.** If a visitor submits a form with a
+   phone written normally and the consent write fails, does the Lead exist? Nothing in
+   the record says. ⚠ It is the same question as
+   [OI-421](OI-421%20The%20Diretta%20form%20test%20failed%20at%20the%20client%20session.md),
+   where a submission produced no record at all.
+4. 🔴 **Nobody has seen any of it.** All eleven notifications were still unread when this
+   sweep ran, hours later. The one recipient is unavailable →
+   [OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md).
+
 ## What is owed
 
-- **Which record, and what was wrong with the address.** Answerable in the org, not
-  from the notification.
-- **Whether it is one record or a pattern**: how many `Update_Lead_Consent` failures
-  Prod has had, which this record cannot say.
+- 🔴 **Phone normalisation before the consent action**, or a fault path that does not
+  lose the record — **the first production defect of the go-live with a named cause.**
 - **Whether a refused consent loses the lead or only the consent.**
-- **A recipient other than one person's inbox**, before Monday.
+- **A recipient other than one person's inbox**, owed since 11 December and now proven
+  necessary: eleven notifications, nobody reading.

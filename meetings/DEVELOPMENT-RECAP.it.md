@@ -11657,3 +11657,110 @@ biglietti Academy 2026 sono stati chiusi con gli altri e sono ora indistinguibil
 **diciannove** punti non registrati — tra cui una macchina a stati di storno pagamento
 attiva in produzione e un motore di note di credito in review. 🔴 **Tre pull request sono
 state mergiate senza review**, una delle quali 26 minuti dopo l'apertura.
+
+## Aggiornamento 14/12/2026 - giorno del go-live: il cliente ha iniziato a usarla, ha ritirato un requisito, e tre cose si sono rotte
+
+**La piattaforma si e aperta ai tutor come dichiarato, e il primo giorno ha prodotto un
+proprio verbale.** Sono successe tre cose distinte, nessuna delle quali pianificata: il
+cliente ha confermato in riunione di aver davvero iniziato a usare Salesforce, ha
+ritirato il nuovo requisito sollevato tre giorni prima, e la produzione ha prodotto il
+suo primo difetto visibile al cliente — con l'unico sviluppatore indisponibile da quella
+mattina.
+
+### 🟢 L'adozione, dichiarata per la prima volta
+
+Rebecca Marmo, alla sessione delle 11:00, interpellata direttamente sull'uso di
+Salesforce: _"la domanda e pericolosa, non ti rispondo neanche si **per scaramanzia**,
+pero si, **hanno iniziato a utilizzarlo**"_ — Elena Spini: _"Mi devo aspettare un'altra
+PEC?"_ → **#417 risolta**, e la domanda che **#387** porta dal 30 novembre ha risposta.
+⚠ E di seconda mano: il marketing che riferisce sull'ufficio commerciale. 🔴 **La presa
+d'atto scritta del cliente sul go-live non e mai arrivata, per nessuna data.**
+
+### 🟢 La richiesta di invio differenziato e stata ritirata, non concessa
+
+→ **#418**. La riunione convocata per deciderla si e tenuta alle 11:01 **senza Aurel
+Mrruku**. Elena Spini ha contestato la tempistica, non il merito — a un mese dall'invio,
+contro un flusso gia costruito — e Rebecca Marmo ha accettato: _"facciamo **un invio
+unico. Amen.** E poi dopo sistemeremo la cosa"_. **Un invio unico per i ~50 biglietti
+Academy adesso; il funnel parallelo rinviato ai "prossimi eventi", con un ulteriore
+invio gia previsto per i primi di febbraio.**
+
+🔑 **ROMI ha concesso due cose in cambio:**
+
+- **Un booleano edizione saltata sul biglietto** → **#429**. _"lato nostro sara
+  semplicemente vi aggiungiamo un flag true e poi voi fate tutte le regole che volete"_.
+  ⚠ Quattro nomi proposti, nessuno scelto; quando va alzato, rinviato; il secondo salto
+  non ha rappresentazione, perche un booleano non puo portare un conteggio.
+- **`data inizio evento` e `data fine evento` nella mail dei biglietti** → **#430**.
+  L'unico campo `data evento` restituisce il primo giorno e i clienti rispondono
+  chiedendo degli altri. ROMI modifica il primo template, il cliente lo riporta sugli
+  altri dieci. ⚠ Non e stato accertato se il campo di fine evento esista, e le quattro
+  edizioni 2027 non hanno alcuna data (**#411**).
+
+🔑 **Il biglietto viene riemesso, mai modificato** — _"non dite biglietto vecchio perche
+il biglietto e sempre nuovo"_ — il che risolve il secondo punto di **#418** a favore di
+ROMI e ribadisce il percorso corretto dopo **#424**.
+
+### 🔴 Cosa si e rotto, in ordine
+
+| Ora | Cosa | Punto |
+| --- | --- | --- |
+| 09:12:12 CET | Il responsabile tecnico diventa indisponibile, non pianificato, senza rientro dichiarato | **#428** |
+| 15:43-15:52Z | **Undici** notifiche del flusso consensi in produzione, una submission ritentata dieci volte | **#423** |
+| 16:01:21Z | La prima segnalazione del cliente: un'utente senza i privilegi per creare un evento a calendario | **#427** |
+
+🔑 **#423 e ora diagnosticata.** Le notifiche portano un `consent_import_errors.csv` che
+nomina il valore in errore — e anche quella dell'11 dicembre ne aveva uno, non aperto
+dallo sweep precedente. 🔒 I valori sono dati personali e non vengono copiati. In
+entrambi i casi e un **numero di telefono**, non una mail: l'11/12 un numero con prefisso
+internazionale e troppe cifre per essere reale, il 14/12 un normale cellulare italiano in
+formato nazionale senza prefisso. **Quindi l'azione di consenso rifiuta telefoni
+malformati, con ogni probabilita perche nulla normalizza il numero prima della
+chiamata** — ⚠ dedotto dalla forma dei due valori, **non verificato in org**. Le dieci
+notifiche del 14/12 portano lo stesso valore: **una sola submission ritentata dieci volte
+in nove minuti, non dieci persone.**
+
+🔴 **#427 e un permesso di creazione a livello di oggetto o record type**, sollevato al
+salvataggio. E l'immagine speculare di **#397** e **#363** — l'utenza marketing ha i
+permessi di admin perche i requisiti di profilazione non sono mai arrivati, mentre questi
+utenti non riescono a creare un record, e nessuna delle due popolazioni e mai stata
+specificata. 🔴 **Quattro delle cinque caselle del cliente in copia sono nuove per questo
+progetto**, ed e la prima prova di chi sia davvero in org (**#356**).
+
+🔴 **Nulla e stato risposto.** Tutte le notifiche e la mail del cliente erano ancora non
+lette alle ~21:40Z, perche l'unico destinatario e assente (**#428**).
+
+### 🔑 Cosa chiude la Fase 1, detto dalla project manager
+
+Elena Spini, di sua iniziativa: _"il nostro obiettivo adesso e lavorare su
+**scadenziario e nota di credito**. Questi, detti da Daniela, sono **i punti che
+mancavano per chiudere la fase uno**"_ → **#386**. Coincide con cio che e in lavorazione —
+il flusso inverso dello scadenziario mergiato nella PR #134, gli oggetti nota di credito
+non revisionati nella PR #136 (**#425**). **Indicati come Fase 2 nello stesso passaggio:**
+il tema infopoint / check-in, _"multiedizione, multiingresso"_ e il funnel di invio
+differenziato. ⚠ Il perimetro di Fase 2 era in revisione interna lo stesso giorno —
+`Pienissimo_Offerta_Fase_2_V_4.1.pptx` modificata alle 14:14:35Z — e poi va portato a
+Daniela Morgese con Angelo Pastorelli.
+
+### Inoltre, a verbale
+
+- 🔴 **L'utenza marketing puo modificare stato, edizione e campagna dell'asset** →
+  **#397**, **#424**. _"si puo fare sia con marketing che con amministrazione"_, e il
+  costo e stato finalmente dichiarato: _"se tu mi modifichi un record esistente **perdi
+  lo storico**"_, senza generare alcun biglietto.
+- 🔴 **I template WhatsApp dei biglietti sono undici, non uno, e il loro stato di
+  approvazione e ignoto a entrambi i ROMI presenti** → **#426**. Il responsabile, Matteo
+  Distaso, non c'era. L'invio Academy ne dipende questa settimana.
+- 🔴 **Il giro omaggio con aggiramento di DocuSign parte questa settimana** — circa
+  cinque persone del cliente che creano dieci ordini manuali ciascuna, sostituendo un
+  contatto interno come firmatario del preventivo → **#400**, **#405**, e una nuova nota
+  di rischio. 🔑 Ha anche accertato che un `prodotto omaggio` **esiste** in anagrafica ed
+  e in uso commerciale ordinario.
+- ⚠ **Il disegno di prodotto e campagna per l'omaggio e irrisolto** — quattro proposte,
+  tutte contestate, chiuse su farle entrambe _"per estrema sicurezza"_ senza che nulla
+  sia stato messo per iscritto, assegnato o datato.
+
+🔴 **Nessuna attivita git o GitHub in tre giorni.** La PR #136, che contiene meta di cio
+che chiude la Fase 1, e aperta e non revisionata dall'11 dicembre alle 16:50:23Z.
+🔴 **Il registro dei requisiti e intoccato a v1.6 per la nona run consecutiva**, ora con
+**ventitre** punti non registrati.

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Angelo Pastorelli, Fabrizio Paganelli, Sabatino Rinaldi
 org: both
 raised: 2026-11-26
-updated: 2026-12-04
+updated: 2026-12-14
 depends_on: [OI-380, OI-385, OI-375]
 blocks: [fase-1-closure]
 severity: gating
@@ -217,3 +217,28 @@ the credit notes, it predates:
 
 ⚠ **So the one document the client has about Fase 2 now disagrees with the project's
 two firmest dates**, and nothing records a decision to correct it or to withdraw it.
+
+## 🔑 2026-12-14 - the project manager stated what closes Fase 1
+
+Elena Spini, unprompted, **00:38**:
+
+> _"il nostro obiettivo adesso e lavorare su **scadenziario e nota di credito**. Questi,
+> detti da Daniela, sono **i punti che mancavano per chiudere la fase uno**."_
+
+🔑 **That is the correction this item asks for, spoken aloud to the client** — the two
+themes the residual list omitted are now named as the ones that close Fase 1. ⚠ **It was
+said on a call, not written into the deck or any client document.**
+
+**Named as Fase 2 in the same exchange**: the infopoint / check-in theme,
+_"multiedizione, multiingresso"_, and the differentiated-send funnel
+([OI-418](OI-418%20Marketing%20asked%20for%20differentiated%20ticket%20sends%20for%20the%20skipped%20academic%20year.md)).
+Elena Spini on the perimeter: _"ce n'erano diversi, pero poi non so se effettivamente li
+volete includere tutti"_.
+
+⚠ **The deck is being revised.** `Pienissimo_Offerta_Fase_2_V_4.1.pptx` (Drive
+`1G8uQOTnfvLIDFHJdrIXVpxI30mLTXhwr`, owner Elena Spini) was **modified 14 December
+14:14:35Z**, hours after the call, and she told the client _"stiamo rivedendo
+internamente oggi i termini della fase due e poi sentiremo Daniela"_ with
+[Angelo Pastorelli](../people/Angelo%20Pastorelli%20-%20ROMI%20legal%20representative.md).
+🔴 **The corrected deck has not been seen by this record**, and whether the scadenziario
+and credit-note correction reached it is unverified.

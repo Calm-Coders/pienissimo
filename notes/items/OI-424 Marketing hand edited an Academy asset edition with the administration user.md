@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Rebecca Marmo, Daniela Morgese
 org: both
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 depends_on: [OI-397, OI-405, OI-418]
 blocks: []
 severity: high
@@ -79,3 +79,31 @@ Elena Spini's answer names both the limit and the cause:
   still an unassigned deliverable.
 - ⚠ **What editing `Campagna` and `Stato` together on an asset actually triggers**,
   which is answerable from the repository and has not been checked.
+
+## 🔑 2026-12-14 - confirmed with both users, and the cost was finally stated
+
+Rebecca Marmo, asked by Elena Spini which user she had tested with, **00:03**:
+
+> _"si puo fare **sia con marketing che con amministrazione**"_
+
+🔑 **So it is not only the `amministrazione` account** — the marketing user can do it
+too, because it also holds admin
+([OI-397](OI-397%20The%20client%20marketing%20team%20had%20no%20Salesforce%20user%20and%20was%20given%20admin.md)).
+Rebecca Marmo also established that the **campaign** is editable alongside the status
+and the edition (**00:07**).
+
+🔑 **And the consequence was put on the record for the first time.** Elena Spini,
+**00:07**:
+
+> _"facciamo finta Academy, sia andato all'Academy 2026 e poi e passato all'Academy
+> 2027. **Se tu mi modifichi un record esistente perdi lo storico.** Ma perche dovete
+> sporcare in questo modo il CRM?"_
+
+and, **00:06**: _"di certo **non generi il biglietto**"_ — the edit changes the record
+without producing a ticket, so the data says a ticket was issued for an edition when
+none was.
+
+🟢 **The client accepted the reasoning** and the correct path was reaffirmed: a new
+opportunity, quote and order, with the ticket reissued rather than edited →
+[OI-429](OI-429%20A%20skipped%20edition%20flag%20on%20the%20ticket%20was%20agreed%20without%20a%20name%20or%20a%20trigger.md).
+🔴 **Nothing was said about the records already edited**, and no audit was proposed.

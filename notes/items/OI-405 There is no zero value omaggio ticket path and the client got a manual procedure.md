@@ -9,7 +9,7 @@ raised: 2026-12-09
 depends_on: [OI-400, OI-389]
 blocks: [fase-1-closure]
 severity: high
-updated: 2026-12-09
+updated: 2026-12-14
 uncertain: the seven-step procedure in the client mail is ROMI's design, written the same afternoon the shortcut was tested and failed; step 7 depends on the edition being configured correctly, which nobody verified. Whether Pienissimo accepts running it by hand for around fifty customers is unanswered - the mail went out at 18:20:15Z and has no reply. Whether the Fase 2 proposal is a commitment or an offer is not stated
 source: Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc, 2026-12-09 meeting transcript 00:27:22-00:52:56
 also_source: Slack D0B5QHS2T7H 2026-12-09 11:36:14-14:44:54 CET; Gmail thread 1a25c090ead784d1 2026-12-09 18:20:15Z
@@ -124,3 +124,32 @@ scadenziario and the credit note and **not** this.
 - ⚠ **Whether a `prodotto omaggio` exists in the catalogue at all**, and whether a
   zero-price line survives the bundle and Mexal paths. Nothing in the records says
   it does.
+
+## 🔑 2026-12-14 - the procedure was reconfirmed, and a product design appeared
+
+🔴 **The DocuSign bypass was restated in full and scheduled for execution this week** →
+[the risk](../risks/Risk%20-%20the%20omaggio%20workaround%20puts%20ROMI%20and%20client%20staff%20on%20the%20customer%20quote.md),
+[OI-400](OI-400%20About%20fifty%20tickets%20paid%20for%20a%20skipped%20edition%20have%20no%20handling.md).
+Elena Spini called it _"**il trucchetto per ora**"_ and offered the proper flow for Fase
+2: _"come prima cosa, se volete, **per la fase due**, ci concentriamo su quello, pero e
+un flusso nuovo perche dobbiamo mettere mano a una cosa che **non si era mai pensata
+finora**"_ (**00:10**).
+
+🔑 **The second half of the call is the first real design discussion of the omaggio
+path**, and it answers part of what this item asks. Positions, none closed:
+
+| Proposal | Who | Objection raised |
+| --- | --- | --- |
+| Campaign `Academy 2027 omaggio` with product `Academy omaggio` | Elena Spini, 00:26 | 🔴 **`Academy omaggio` already exists and is already sold** - Fabrizio Paganelli, 00:28: _"quando fanno l'ordine possono mettere due omaggi, un omaggio, uno a pagamento"_ |
+| A dedicated product, `Academy edizione passata omaggio` | Elena Spini, 00:29 | Same campaign still sends to everyone _"a meno che non mettiamo un filtro a monte"_ |
+| A separate campaign, `Academy 27 Recall` | Rebecca Marmo, 00:32 | - |
+| **Both**, product hidden from all but `amministrazione` | Elena Spini, 00:32 | 🔴 Rebecca Marmo: _"se gli mettiamo davanti in grassetto non usare, **lo usano**"_ |
+
+🔑 **This closes one standing unknown of this item: a `prodotto omaggio` does exist in
+the catalogue and is in active commercial use** - Fabrizio Paganelli, **00:28**: _"si usa
+il codice prodotto omaggio. Certo, c'e"_. ⚠ **Its code and price are catalogue values and
+are not recorded here.** What is still missing is a product for the *past-edition* case,
+which is what the discussion was trying to invent.
+
+⚠ **Nothing from this discussion was written down, owned or dated.** It happened in a
+meeting called for something else, with no developer present.
