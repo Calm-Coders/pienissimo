@@ -5,13 +5,13 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-14
+updated: 2026-12-15
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
 uncertain: the interview start times reported in the notifications do not reconcile with their delivery times; recorded as stated, not resolved. The failing contact point is identifiable from the attached error report but is personal data and is not copied here. Whether a refused consent also loses the Lead is still unestablished, and no org inspection was made by this sweep
 source: Gmail 1a266c9b986d9551 2026-12-11 20:27:05Z
-also_source: Gmail 1a27539062ffab33 2026-12-14 15:43:20Z (second flow error); Gmail thread 1a275390535ba5a4 2026-12-14 15:43:20Z-15:52:00Z (ten consent error reports); Gmail 1a266c952abae068 2026-12-11 20:26:39Z (the 11/12 error report)
+also_source: Gmail 1a27539062ffab33 2026-12-14 15:43:20Z (second flow error); Gmail thread 1a275390535ba5a4 2026-12-14 15:43:20Z-15:52:00Z (ten consent error reports); Gmail 1a266c952abae068 2026-12-11 20:26:39Z (the 11/12 error report); Gmail 1a2793ba5e179cca and 1a2793b32864d422 2026-12-15 10:24Z (the third occurrence)
 ---
 
 # OI-423 - The Update Lead Consent flow fails in production on an invalid address
@@ -138,3 +138,52 @@ retried ten times in nine minutes, not ten people.**
 - **Whether a refused consent loses the lead or only the consent.**
 - **A recipient other than one person's inbox**, owed since 11 December and now proven
   necessary: eleven notifications, nobody reading.
+
+---
+
+## 🔴 15 December: a third day, one submission, the same shape
+
+**It happened again on the second working day of the platform**, and this time it is a
+single submission rather than a retry storm.
+
+| | |
+| --- | --- |
+| Flow error | `1a2793ba5e179cca`, **15 December 10:24:41Z** |
+| Consent error report | `1a2793b32864d422`, **10:24:12Z**, _"Errori: 1"_, one `consent_import_errors.csv` |
+| Element / version / run-as | `Opt_In`, **version 6 Active**, **Tech Romi**, `$Record` **null** — identical to 11 and 14 December |
+| Duration | 33 seconds |
+| Error | _"Creazione del consenso non riuscita per 1 record. Motivi: L'indirizzo non e valido."_ |
+
+🔑 **The error report was downloaded and its shape inspected. 🔒 The value was not
+copied.** The failing contact point is **ten digits, no international prefix, no
+separators, no `@`** — `ConsentStatus` `OptIn`, `ConsentLevel` `SUBSCRIPTION`, captured
+**10:24:11.071Z**. **That is the same shape as 14 December**: an ordinary Italian mobile
+written the way a person writes it.
+
+### What the third occurrence settles
+
+1. 🔑 **Three occurrences on three separate days, in two distinct shapes, with one
+   common property: the contact point is always a phone and never an email.** The
+   inference recorded on 14 December — that nothing normalises the number before the
+   consent action — now rests on three data points instead of two. ⚠ **It is still an
+   inference from value shapes; no org inspection and no reading of the flow has been
+   made.**
+2. 🔑 **It is not a migration artefact.** Eleven notifications on 14 December could be
+   read as one bad retry; a fresh single submission on 15 December with a well-formed
+   ordinary mobile means **the public form is losing real consents in ordinary use.**
+3. 🔴 **One a day is the rate.** 11/12 one, 14/12 one submission retried ten times,
+   15/12 one. The platform has been open to the tutors for two working days and the
+   consent leg has failed on both.
+4. 🔴 **Nobody has seen any of it.** All thirteen notifications across the three dates
+   were **still unread** when this sweep ran. The single recipient was away and has
+   stated a return for the evening of 16 December →
+   [OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md).
+   **The second recipient asked for on 11 December has still not been added, four days
+   on.**
+
+⚠ **The start-time discrepancy resolves.** The notification reports _"Ora iniziale:
+12/15/2026, 2:23 AM"_ against a 10:24Z delivery and a 10:24:11Z capture — **an
+eight-hour offset, consistent with the running user's display timezone being US
+Pacific rather than Europe/Rome.** 🔑 That would also explain the unreconciled times
+recorded for 11 and 14 December. ⚠ **Inferred from the offset, not verified in the
+org**, and it is a separate concern of its own: the org was never set to Italian.

@@ -11317,3 +11317,153 @@ revised internally the same day — `Pienissimo_Offerta_Fase_2_V_4.1.pptx` modif
 Fase 1, has sat open and unreviewed since 11 December 16:50:23Z. 🔴 **The requirement
 register is untouched at v1.6 for a ninth consecutive run**, now with **twenty-three**
 unregistered items.
+
+---
+
+## Update 2026-12-15 - the first ordinary day of a live platform: the client reports, ROMI answers two of three, and the one that needs the org waits
+
+**The second working day produced no meeting, no commit and no document — and the
+richest set of client-reported defects this record holds.** Fabrizio Paganelli sent
+three mails in four hours, each from real use of the platform. ROMI answered two of
+them inside ninety minutes. The third is still unanswered, and the difference between
+them is whether answering required opening the org.
+
+### 🟢 The go-live calendar refusal is diagnosed, and it is every user
+
+Elena Spini to Fabrizio Paganelli, **15 December 09:02:10Z**, copying the same five
+client mailboxes as the original report:
+
+> _"si **e un problema del profilo Agente, quindi comune per tutti**. Vi aggiorno non
+> appena avremo risolto."_
+
+🟢 **This answers the question actually asked on 14 December** — not one user but the
+**Agente profile**, so every tutor carrying it. 🔑 It also confirms the class of fault
+read off the screenshot: a **profile-level create permission**, not a validation rule
+and not a flow. ⏱ Seventeen hours from report to answer, which is the first working
+hour after it was raised.
+
+⚠ **It is ROMI's own diagnosis, stated to the client and not verified against the
+org**, and neither the specific permission nor the object is named. 🔴 **It is not
+fixed**: _"Vi aggiorno non appena avremo risolto"_ carries no date and no named owner.
+
+### 🔴 A second refusal on the same population, and this one went unanswered
+
+Fabrizio Paganelli, **11:35:58Z**, subject `Filtri in Preventivi`:
+
+> _"ci segnalano i tutor che **vedono tutti i clienti** (anche quelli che non sono
+> clienti loro) e **questo non sarebbe un problema**. Per facilitare la visualizzazione
+> potrebbero utilizzare dei filtri ma ci segnalano che **i filtri sono bloccati**."_
+
+🟢🔑 **Two findings, and the smaller one is the one that matters.** That parenthesis is
+the **first written client acceptance of the org-wide record visibility**. The sharing
+model was never agreed with the client, and this closes half of that gap by consent
+rather than by design — ⚠ in one clause of a mail about something else, covering
+seeing and saying nothing about editing.
+
+🔴 **The remedy for that design is blocked.** With org-wide visibility and no filters, a
+tutor has no way to narrow a list to their own customers, so an accepted behaviour
+becomes a daily obstruction. ⚠ **Plausibly the Agente profile again** — _"Create and
+Customize List Views"_ is a profile permission like the Event create right — but
+**nothing in this sweep read the profile**, and the subject says `Preventivi` while the
+body says `clienti`, which are not the same object.
+
+🔴 **Unanswered after ten hours**, while the day's other two client mails were answered
+within ninety minutes each. The difference is that this one needs the org.
+
+### 🔴 A real signed-contract test produced three defects on three pages
+
+Fabrizio Paganelli, **13:14:45Z**, subject `Contratto CORSI`, attaching
+`Preventivo_00000056_-_firma_digitale.pdf` from _"un test che abbiamo fatto questa
+mattina"_:
+
+| Page | Defect |
+| --- | --- |
+| **4** | the date is missing |
+| **8** | the date is missing **and a signature is missing** |
+| **9** | the bank coordinates must be added under the payment method |
+
+🔒 **The client supplied the bank and account identifiers in the message body. They are
+deliberately not reproduced in this repository** — the mail is the source for them.
+
+🔑 **This is the signed contract, not a preview.** The attachment name says
+`firma digitale`, so the document in the test is the one that reaches a customer
+through DocuSign. 🟢 **ROMI accepted all three in ninety minutes**, Elena Spini at
+14:26:34Z: _"procediamo ad aggiornare il contratto inserendo la data, la firma mancante
+e le coordinate bancarie"_ — 🔴 **with no date, no named owner, and the only developer
+away**.
+
+⚠ **The client says _"di cui avevamo gia parlato"_** and nothing in this record carries
+an earlier report of these three points. 🔴 **A second set of corrections, for the PPLUS
+contract, was promised at 14:31:34Z _"se riesco in giornata"_ and had not arrived when
+this sweep ran.**
+
+### 🔑 The quote state machine was restated from the BBP, and none of it is verifiable
+
+Fabrizio Paganelli, **12:07:23Z**: when the tutor sends the quote for acceptance, the
+Opportunity moves to _"In trattativa (prev.inviato)"_ but the Quote **stays** _"In
+Trattativa"_ and does not move to _"In Attesa Accettazione"_ — _"E corretto?"_ 🟢 An
+observation from real use on day two.
+
+Elena Spini, **14:30:14Z**: _"e il flusso richiesto"_, then the BBP verbatim —
+
+- **5 days of validity** by default, **counted from the moment the _Opportunity_ enters
+  _In Trattativa_** (⚠ not from when the quote is sent);
+- changing that deadline **deliberately left to the tutor** as a manual matter, so that
+  free configurability does not empty the five-day rule of meaning;
+- **on expiry the quote moves automatically to _In Attesa di Accettazione_**;
+- **an automatic task notifies the tutor 2 days after sending** if it is not accepted,
+  with a reminder email to the customer.
+
+🔑 **So the state the client expected on send is the state the design uses for expiry.**
+_In Attesa di Accettazione_ does not mean _awaiting the customer_; it means _the five
+days ran out_.
+
+🔴 **Nothing in this project can confirm any of it is built.** There is **no
+`force-app/main/default/flows` directory at all**, the string `In Attesa di
+Accettazione` appears **nowhere** in `force-app/`, and the requirement register carries
+**no Quote state machine** and still stands at **v1.6**. ⚠ The Business Blueprint note
+already records that the same state table omits `Firmato`, which shipped on 29
+September — **the document just quoted to the client as authoritative is known to be
+incomplete.**
+
+### 🔴 The consent flow failed a third day, and that changes what it means
+
+Flow error at **10:24:41Z** with one consent error report at 10:24:12Z — `Opt_In`,
+version 6 Active, run as **Tech Romi**, `$Record` null, 33 seconds, identical in shape
+to 11 and 14 December. 🔑 The report was downloaded and **its shape inspected; 🔒 the
+value was not copied**: the failing contact point is **ten digits, no international
+prefix, no separators, no `@`**, `OptIn` / `SUBSCRIPTION`, captured 10:24:11.071Z —
+**the same shape as 14 December**.
+
+🔑 **One fresh submission carrying a well-formed ordinary Italian mobile is the finding.**
+Eleven retries of one bad value could be read as a migration artefact; this cannot.
+**The public form is losing real consents in ordinary use**, on both working days the
+platform has been open.
+
+🔴 **All thirteen notifications across the three dates were still unread** when this
+sweep ran. The second recipient asked for on 11 December has still not been added.
+
+⚠ The start-time discrepancy carried since 11 December resolves: the reported _"2:23
+AM"_ against a 10:24Z capture is an **eight-hour offset consistent with a US Pacific
+display timezone** on the running user. Inferred from the offset, not verified — and a
+separate concern of its own, since the org was never set to Italian.
+
+### 🟡 The technical lead states a return
+
+Aurel Mrruku on the internal DM, **20:10:16 CET**: _"ciao, **da domani sera sono
+operativo**"_ — the evening of **16 December**. 🔒 The reason for the absence is personal
+and stays out of this record.
+
+⚠ **A statement of intent on an internal DM, not a confirmed return**, not communicated
+to the project or to the client, and silent on what became of the 15-18 December leave
+already announced on 2 December.
+
+### 🔴 Nothing was built, a fourth day
+
+🔴 **No commit anywhere in the repository since 11 December** — four days. 🔴 **PR #136
+is four days open, unreviewed and uncommented**, `updated_at` still 2026-12-11T16:50:23Z,
+against the credit note the project manager named on 14 December as one of the two
+things that close Fase 1. 🔴 **The requirement register is untouched at v1.6 for a tenth
+consecutive run**, now with **twenty-six** unregistered items — and OI-433 is the
+sharpest case yet, a state machine ROMI has now quoted to the client as authoritative
+that the register does not contain.

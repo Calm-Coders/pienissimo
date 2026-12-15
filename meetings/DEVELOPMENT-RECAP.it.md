@@ -11764,3 +11764,158 @@ Daniela Morgese con Angelo Pastorelli.
 che chiude la Fase 1, e aperta e non revisionata dall'11 dicembre alle 16:50:23Z.
 🔴 **Il registro dei requisiti e intoccato a v1.6 per la nona run consecutiva**, ora con
 **ventitre** punti non registrati.
+
+---
+
+## Aggiornamento 15/12/2026 - la prima giornata ordinaria di una piattaforma in esercizio: il cliente segnala, ROMI risponde a due su tre, e quella che richiede l'org aspetta
+
+**La seconda giornata lavorativa non ha prodotto riunioni, commit o documenti — e ha
+prodotto il piu ricco insieme di segnalazioni del cliente presente in questo registro.**
+Fabrizio Paganelli ha inviato tre mail in quattro ore, tutte nate dall'uso reale della
+piattaforma. ROMI ha risposto a due entro novanta minuti. La terza e ancora senza
+risposta, e la differenza sta nel fatto che rispondere richiedeva aprire l'org.
+
+### 🟢 Il rifiuto del calendario del go-live e diagnosticato, e riguarda tutti gli utenti
+
+Elena Spini a Fabrizio Paganelli, **15 dicembre 09:02:10Z**, in copia le stesse cinque
+caselle del cliente della segnalazione originale:
+
+> _"si **e un problema del profilo Agente, quindi comune per tutti**. Vi aggiorno non
+> appena avremo risolto."_
+
+🟢 **Questo risponde alla domanda effettivamente posta il 14 dicembre**: non un utente
+ma il **profilo Agente**, quindi tutti i tutor che lo portano. 🔑 Conferma anche la
+classe del difetto letta dallo screenshot: un **permesso di creazione a livello di
+profilo**, non una regola di validazione e non un flusso. ⏱ Diciassette ore dalla
+segnalazione alla risposta, nella prima ora lavorativa successiva.
+
+⚠ **E la diagnosi di ROMI, dichiarata al cliente e non verificata sull'org**, e non
+vengono nominati ne il permesso specifico ne l'oggetto. 🔴 **Non e risolto**: _"Vi
+aggiorno non appena avremo risolto"_ non porta ne data ne responsabile.
+
+### 🔴 Un secondo rifiuto sulla stessa popolazione, e questo e rimasto senza risposta
+
+Fabrizio Paganelli, **11:35:58Z**, oggetto `Filtri in Preventivi`:
+
+> _"ci segnalano i tutor che **vedono tutti i clienti** (anche quelli che non sono
+> clienti loro) e **questo non sarebbe un problema**. Per facilitare la visualizzazione
+> potrebbero utilizzare dei filtri ma ci segnalano che **i filtri sono bloccati**."_
+
+🟢🔑 **Due rilevazioni, e la minore e quella che conta.** Quella parentesi e **la prima
+accettazione scritta da parte del cliente della visibilita estesa dei record**. Il
+modello di sharing non e mai stato concordato con il cliente, e questo ne chiude meta
+per consenso anziche per progetto — ⚠ in una sola frase dentro una mail su altro, che
+riguarda la visualizzazione e non dice nulla sulla modifica.
+
+🔴 **Il rimedio a quel progetto e bloccato.** Con visibilita estesa e senza filtri, un
+tutor non ha modo di restringere l'elenco ai propri clienti, quindi un comportamento
+accettato diventa un ostacolo quotidiano. ⚠ **Plausibilmente ancora il profilo Agente**
+— _"Create and Customize List Views"_ e un permesso di profilo come il diritto di
+creare un Event — ma **in questa run nessuno ha letto il profilo**, e l'oggetto della
+mail dice `Preventivi` mentre il corpo dice `clienti`, che non sono lo stesso oggetto.
+
+🔴 **Senza risposta dopo dieci ore**, mentre le altre due mail del cliente della stessa
+giornata hanno avuto risposta entro novanta minuti ciascuna. La differenza e che questa
+richiede l'org.
+
+### 🔴 Un test reale di contratto firmato ha prodotto tre carenze su tre pagine
+
+Fabrizio Paganelli, **13:14:45Z**, oggetto `Contratto CORSI`, con in allegato
+`Preventivo_00000056_-_firma_digitale.pdf` da _"un test che abbiamo fatto questa
+mattina"_:
+
+| Pagina | Carenza |
+| --- | --- |
+| **4** | manca la data |
+| **8** | manca la data **e manca una firma** |
+| **9** | vanno aggiunte le coordinate bancarie sotto la modalita di pagamento |
+
+🔒 **Il cliente ha fornito nel corpo del messaggio gli identificativi bancari e di
+conto. Non sono deliberatamente riprodotti in questo repository**: la fonte per essi e
+la mail.
+
+🔑 **Si tratta del contratto firmato, non di un'anteprima.** Il nome dell'allegato dice
+`firma digitale`, quindi il documento del test e quello che arriva al cliente via
+DocuSign. 🟢 **ROMI ha accettato tutti e tre i punti in novanta minuti**, Elena Spini
+alle 14:26:34Z: _"procediamo ad aggiornare il contratto inserendo la data, la firma
+mancante e le coordinate bancarie"_ — 🔴 **senza data, senza responsabile nominato e con
+l'unico sviluppatore assente**.
+
+⚠ **Il cliente dice _"di cui avevamo gia parlato"_** e in questo registro non risulta
+alcuna segnalazione precedente di questi tre punti. 🔴 **Un secondo gruppo di
+correzioni, sul contratto PPLUS, e stato promesso alle 14:31:34Z _"se riesco in
+giornata"_ e non era arrivato al momento di questa run.**
+
+### 🔑 La macchina a stati del preventivo e stata ribadita dal BBP, e nulla di essa e verificabile
+
+Fabrizio Paganelli, **12:07:23Z**: quando il tutor invia il preventivo per accettazione,
+l'Opportunita passa a _"In trattativa (prev.inviato)"_ ma il preventivo **resta** _"In
+Trattativa"_ e non passa a _"In Attesa Accettazione"_ — _"E corretto?"_ 🟢
+Un'osservazione dall'uso reale, al secondo giorno.
+
+Elena Spini, **14:30:14Z**: _"e il flusso richiesto"_, poi il BBP alla lettera —
+
+- **validita di 5 giorni** di default, **calcolata dal momento in cui l'_Opportunita_
+  passa in _In Trattativa_** (⚠ non dall'invio del preventivo);
+- la modifica di quella scadenza **lasciata deliberatamente al tutor** come gestione
+  manuale, perche la libera configurabilita non svuoti di significato la regola dei
+  cinque giorni;
+- **alla scadenza il preventivo passa automaticamente in _In Attesa di Accettazione_**;
+- **un task automatico avvisa il tutor 2 giorni dopo l'invio** se non ancora accettato,
+  con una mail di sollecito al cliente.
+
+🔑 **Quindi lo stato che il cliente si aspettava all'invio e lo stato che il progetto usa
+per la scadenza.** _In Attesa di Accettazione_ non significa _in attesa del cliente_;
+significa _i cinque giorni sono finiti_.
+
+🔴 **Nulla in questo progetto puo confermare che sia realizzato.** Non esiste **alcuna
+cartella `force-app/main/default/flows`**, la stringa _In Attesa di Accettazione_ non
+compare **da nessuna parte** in `force-app/`, e il registro dei requisiti non contiene
+**alcuna macchina a stati del preventivo** e resta a **v1.6**. ⚠ La nota sul Business
+Blueprint registra gia che la stessa tabella di stati omette `Firmato`, rilasciato il 29
+settembre — **il documento appena citato al cliente come autorevole e notoriamente
+incompleto.**
+
+### 🔴 Il flusso dei consensi e fallito per il terzo giorno, e questo ne cambia il significato
+
+Errore di flusso alle **10:24:41Z** con un report consensi alle 10:24:12Z — `Opt_In`,
+versione 6 Attiva, eseguito come **Tech Romi**, `$Record` null, 33 secondi, identico
+nella forma all'11 e al 14 dicembre. 🔑 Il report e stato scaricato e **ne e stata
+ispezionata la forma; 🔒 il valore non e stato copiato**: il contact point in errore e
+di **dieci cifre, senza prefisso internazionale, senza separatori, senza `@`**, `OptIn`
+/ `SUBSCRIPTION`, acquisito alle 10:24:11.071Z — **la stessa forma del 14 dicembre**.
+
+🔑 **Il punto e una submission nuova con un cellulare italiano ordinario e ben formato.**
+Undici ritentativi di un unico valore errato potevano leggersi come residuo della
+migrazione; questo no. **Il form pubblico perde consensi reali nell'uso ordinario**, in
+entrambe le giornate lavorative di apertura della piattaforma.
+
+🔴 **Tutte e tredici le notifiche sulle tre date erano ancora non lette** al momento di
+questa run. Il secondo destinatario richiesto l'11 dicembre non e ancora stato
+aggiunto.
+
+⚠ La discrepanza sull'orario di avvio trascinata dall'11 dicembre si risolve: le _"2:23
+AM"_ dichiarate contro un'acquisizione alle 10:24Z sono uno **scarto di otto ore
+compatibile con un fuso di visualizzazione US Pacific** sull'utente esecutore. Dedotto,
+non verificato — ed e una questione a se, visto che l'org non e mai stata impostata in
+italiano.
+
+### 🟡 Il responsabile tecnico dichiara un rientro
+
+Aurel Mrruku sul DM interno, **20:10:16 CET**: _"ciao, **da domani sera sono
+operativo**"_ — la sera del **16 dicembre**. 🔒 La ragione dell'assenza e personale e
+resta fuori da questo registro.
+
+⚠ **E una dichiarazione di intenti su un DM interno, non un rientro confermato**, non
+comunicata al progetto ne al cliente, e non dice che fine abbia fatto l'assenza 15-18
+dicembre gia annunciata il 2 dicembre.
+
+### 🔴 Non e stato costruito nulla, quarto giorno
+
+🔴 **Nessun commit in tutto il repository dall'11 dicembre** — quattro giorni. 🔴 **La PR
+#136 e aperta, non revisionata e senza commenti da quattro giorni**, `updated_at` ancora
+2026-12-11T16:50:23Z, a fronte della nota di credito che il project manager ha indicato
+il 14 dicembre come una delle due cose che chiudono la Fase 1. 🔴 **Il registro dei
+requisiti e intoccato a v1.6 per la decima run consecutiva**, ora con **ventisei** punti
+non registrati — e OI-433 e il caso piu netto finora: una macchina a stati che ROMI ha
+appena citato al cliente come autorevole e che il registro non contiene.

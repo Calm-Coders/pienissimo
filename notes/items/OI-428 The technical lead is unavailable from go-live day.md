@@ -6,13 +6,13 @@ owner: Elena Spini
 with: Aurel Mrruku, Gianpaolo Motta
 org: ROMI
 raised: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 depends_on: [OI-417]
 blocks: [OI-417, OI-427, OI-423, OI-421, OI-404]
 severity: high
-uncertain: no return date was given in any source read in this sweep. Whether the absence extends past the leave he had already announced for 15-18 December, and who covers the work in the meantime, is not recorded anywhere. The reason is personal and is deliberately not recorded here
+uncertain: a return was stated by the person himself on 15 December - operational from the evening of 16 December - but it is a statement of intent, not a confirmed return, and it was given on an internal DM rather than to the project. It does not say whether the 15-18 December leave he had already announced still stands or has been overtaken. Who covers the work until then is still not recorded anywhere. The reason for the absence is personal and is deliberately not recorded here
 source: Slack D0B5QHS2T7H 2026-12-14 09:12:12 CET
-also_source: meetings/2026-12-14-invii-e-gestione-biglietti-transcript.it.md 00:45; Gmail 1a265fc8150fa063 (the 11:00 meeting he declined)
+also_source: meetings/2026-12-14-invii-e-gestione-biglietti-transcript.it.md 00:45; Gmail 1a265fc8150fa063 (the 11:00 meeting he declined); Slack D0B5QHS2T7H 2026-12-15 20:10:16 CET (the stated return)
 ---
 
 # OI-428 - The technical lead is unavailable from go-live day
@@ -76,3 +76,34 @@ them.**
 - **A return date, or a decision to resource around its absence** —
   [Gianpaolo Motta](../people/Gianpaolo%20Motta%20-%20ROMI%20staffing%20authority.md)
   is the staffing authority in this record.
+
+---
+
+## 🟡 15 December: a return is stated, for the evening of the 16th
+
+Aurel Mrruku on the same internal DM, **15 December 20:10:16 CET**:
+
+> _"ciao, **da domani sera sono operativo**"_
+
+🟡 **So there is a return date at last: the evening of 16 December.** 🔒 The reason for
+the absence is personal, was discussed on the same DM, and is **not** recorded here.
+
+⚠ **It is a statement of intent on an internal DM, not a confirmed return**, and it was
+not communicated to the project or to the client. ⚠ **It also does not say what became
+of the 15-18 December leave he had already announced** on 2 December — whether this
+supersedes it, or whether he returns on the 16th and then goes on the planned leave, is
+**not stated in any source**.
+
+🔴 **A second full working day passed with the work unowned.** What accumulated on
+15 December alone, against the table above:
+
+| Arrived 15 December | Where |
+| --- | --- |
+| 🟢 The calendar error was answered — by Elena Spini, naming the Agente profile | [OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md) |
+| 🔴 A second permission refusal, **unanswered after ten hours** | [OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md) |
+| 🔴 Three contract defects accepted with no date and no named owner | [OI-431](OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md) |
+| 🔴 A **third** day of consent-flow failures, still unread | [OI-423](OI-423%20The%20Update%20Lead%20Consent%20flow%20fails%20in%20production%20on%20an%20invalid%20address.md) |
+
+🔴 **The second recipient on the production notifications was still not added**, so the
+third day of consent failures landed in the same unattended inbox as the first two.
+**It has now been owed for four days.**

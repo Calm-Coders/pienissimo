@@ -10,6 +10,46 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-15 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-14T22:00Z** (one day). **The first ordinary working day of the live
+  platform**: three client mails in four hours, all from real use, two answered by ROMI
+  inside ninety minutes and one not at all. Opened **OI-431 to OI-433**; updated
+  **OI-423, OI-425, OI-427, OI-428**.
+- **State:** 🟢 **OI-427 is diagnosed** — Elena Spini named the **Agente profile**,
+  _"comune per tutti"_, so every tutor; not fixed, no date, no owner. 🔴 **OI-432, new**
+  — the tutors' quote list filters are blocked, unanswered ten hours, and the same mail
+  carries **the client's first written acceptance of the org-wide record visibility**.
+  🔴 **OI-431, new** — a real signed-contract test found no date on pages 4 and 8, a
+  missing signature on page 8 and bank coordinates owed on page 9 of the CORSI
+  contract; all accepted in ninety minutes with no date or owner, and the promised PPLUS
+  corrections never arrived. 🔑 **OI-433, new** — the quote validity state machine was
+  quoted to the client from the BBP (5 days from the **Opportunity**, automatic expiry
+  to _In Attesa di Accettazione_, a 2-day reminder task) and **none of it is verifiable
+  from source**. 🔴 **OI-423** failed a third day on a fresh well-formed mobile. 🟡
+  **OI-428** has a stated return: the evening of 16 December.
+- **Next:** 🔴 **Four of this run's findings need ten minutes in the org and nothing
+  else** — which permission in the Agente profile blocks the Event create (OI-427), what
+  blocks the filters (OI-432), whether the 5-day transition and 2-day task exist at all
+  (OI-433), and whether the consent flow normalises its phone input (OI-423). Answer
+  Fabrizio Paganelli on the filters; he has asked twice in two days and been answered
+  once. Add the second recipient to the production notifications — **four days owed,
+  thirteen unread notifications**. Review PR #136, four days open against half of what
+  closes Fase 1.
+- **Watch:** 🔑 **Two decisive negatives were established in source this run** — there is
+  **no `force-app/main/default/flows` directory at all**, and `In Attesa di
+  Accettazione` appears **nowhere** in `force-app/`. Any future claim about what the
+  quote state machine does must come from the org, not the repository. ⚠ The 15/12
+  notification's _"2:23 AM"_ against a 10:24Z capture is an **eight-hour offset
+  consistent with a US Pacific display timezone**, which would explain every
+  unreconciled notification time in this record — **inferred, not verified**. 🔒 Three
+  deliberate omissions: the client's bank identifiers, the failing contact-point value,
+  and the personal reason behind OI-428 — the last appears in Slack and in a preserved
+  transcript but in no note. 🔴 Register still **v1.6, tenth run, twenty-six
+  unregistered items**; OI-433 is the sharpest case it has faced.
+
+
 ## 2026-12-14 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

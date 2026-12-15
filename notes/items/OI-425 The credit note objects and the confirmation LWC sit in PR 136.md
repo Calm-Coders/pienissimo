@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-15
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -76,3 +76,22 @@ code in this project that moves a ticket backwards, after the payment reversal o
    [OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md)
    has Anita Aga reallocated off Pienissimo from 1 December; she has now written the
    project's last three pull requests.
+
+---
+
+## 🔴 15 December: four days open, against the half of Fase 1 it closes
+
+**PR #136 has not been touched since it was opened** — `updated_at` still
+**2026-12-11T16:50:23Z**, base `DevMain`, head `CreditNotes`, state **open**. No review,
+no comment, no commit anywhere in the repository since 11 December. **Four days.**
+
+🔴 **In the meantime the project manager told the client, on 14 December, that the
+credit note is one of the two things that close Fase 1** →
+[OI-386](OI-386%20The%20residual%20Fase%201%20list%20omits%20the%20scadenziario%20and%20the%20credit%20notes.md).
+**The work that does it exists, is written, and is sitting in an unreviewed branch.**
+
+⚠ **Nobody is allocated to review it**: its author is reallocated
+([OI-384](OI-384%20Anita%20Aga%20is%20being%20reallocated%20off%20Pienissimo%20while%20Fase%202%20is%20stopped.md))
+and the only other developer has been away since go-live morning and states a return
+for the evening of 16 December
+([OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md)).
