@@ -1524,6 +1524,17 @@ private class MexalIntegrationTest {
     Test.stopTest();
 
     String requestBody = mock.requests[0].getBody();
+    Residenza_Fiscale__mdt sanMarinoSettings = Residenza_Fiscale__mdt.getInstance(
+      'SM'
+    );
+    System.assertNotEquals(
+      null,
+      sanMarinoSettings,
+      'San Marino fiscal-residence configuration must exist'
+    );
+    Map<String, Object> requestPayload = (Map<String, Object>) JSON.deserializeUntyped(
+      requestBody
+    );
     System.assert(
       requestBody.contains('"cod_listino":1'),
       'Customer updates should still send the fixed price-list code'
@@ -1544,14 +1555,15 @@ private class MexalIntegrationTest {
       !requestBody.contains('"cod_cat_pr":'),
       'Blank numeric optional fields should be omitted'
     );
-    System.assert(
-      // Mexal refuses N (OI-211); San Marino now carries P.
-      requestBody.contains('"gest_fatt_el":"P"'),
-      'San Marino customers should send the e-invoicing code P'
+    System.assertEquals(
+      sanMarinoSettings.Fatturazione_Elettronica__c,
+      (String) requestPayload.get('gest_fatt_el'),
+      'San Marino customers should send the configured e-invoicing code'
     );
-    System.assert(
-      requestBody.contains('"serie_fatt_el":1'),
-      'San Marino customers should send VAT sectional 1'
+    System.assertEquals(
+      sanMarinoSettings.Sezionale_IVA__c,
+      Decimal.valueOf(String.valueOf(requestPayload.get('serie_fatt_el'))),
+      'San Marino customers should send the configured VAT sectional'
     );
     System.assert(
       requestBody.contains('"cod_modu_allega":"FT"'),
