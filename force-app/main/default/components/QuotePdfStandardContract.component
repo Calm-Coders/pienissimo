@@ -20,6 +20,13 @@
     required="false"
   />
 
+  <apex:attribute
+    name="documentDate"
+    type="String"
+    description="Data del documento, uguale alla data in intestazione"
+    required="true"
+  />
+
   <div class="plus-terms">
     <!-- =====================================================
              LOGO
@@ -523,6 +530,7 @@
              ===================================================== -->
 
     <div class="plus-signature-block">
+      <p>Falciano, lì&#160;<apex:outputText value="{!documentDate}" /></p>
       <table
         class="plus-signature-table"
         cellpadding="0"
@@ -571,7 +579,7 @@
         11. Responsabilità, 13. Legge applicabile e Foro competente.
       </p>
 
-      <p>Falciano, lì ____________________</p>
+      <p>Falciano, lì&#160;<apex:outputText value="{!documentDate}" /></p>
 
       <table
         class="plus-signature-table"
@@ -964,12 +972,13 @@
       </h3>
 
       <p>
-        Le Parti, a integrazione e corredo del contratto stipulato in data
-        ____________________, dichiarano espressamente che le clausole oggetto
-        della prestazione offerta da Pienissimo, così come formulate nel
-        contratto (PUNTO 1, PUNTO 2, PUNTO 4, PUNTO 5, PUNTO 6 PUNTO 7, PUNTO
-        10, PUNTO 13), sono state oggetto di specifica trattativa, discussione e
-        negoziazione tra loro prima della sottoscrizione del contratto stesso.
+        Le Parti, a integrazione e corredo del contratto stipulato in data&#160;
+        <apex:outputText value="{!documentDate}" />, dichiarano espressamente
+        che le clausole oggetto della prestazione offerta da Pienissimo, così
+        come formulate nel contratto (PUNTO 1, PUNTO 2, PUNTO 4, PUNTO 5, PUNTO
+        6 PUNTO 7, PUNTO 10, PUNTO 13), sono state oggetto di specifica
+        trattativa, discussione e negoziazione tra loro prima della
+        sottoscrizione del contratto stesso.
       </p>
 
       <p>
@@ -1009,6 +1018,10 @@
               <apex:outputText
                 value="{!customer.Nome_Legale_Rappresentante__c}"
               />
+              <div class="signing-line" style="text-align: center">
+                <span style="color: #000000; font-size: 1px">/sig1/</span>
+              </div>
+              <div class="signing-label">Firma del Cliente</div>
             </td>
           </tr>
         </table>
