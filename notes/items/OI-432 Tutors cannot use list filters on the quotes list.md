@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-417, OI-186, OI-356]
 blocks: [OI-417]
 severity: medium
@@ -71,3 +71,47 @@ to this one not at all, because this one needs the org.
   week against that profile.
 - **An answer to the client**, who has now asked twice in two days and been answered
   once.
+
+---
+
+## 🟢 16 December: fixed in source, and the hypothesis was right
+
+Commit **`8b425b2`** (Anita Aga, 16/12 14:51:07+01:00, PR #137, merged 13:56:06Z) adds to
+the **`Agente` permission set**:
+
+```xml
+<userPermissions>
+    <enabled>true</enabled>
+    <name>CreateCustomizeFilters</name>
+</userPermissions>
+```
+
+🔑 **`CreateCustomizeFilters` is _"Create and Customize List Views"_** — exactly the
+permission this note named as the leading hypothesis on 15 December, and exactly the
+population it guessed. 🟢 **The pattern reading was correct**: it was the same Agente
+grant as the Calendar refusal
+([OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md)),
+and both were granted in the same commit.
+
+🔑 **The scope was deliberately narrowed.**
+[The 16 December request tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md),
+row 1: _"Permission Set per profilo Agente per poter fare list view (solo per loro) **Only
+Create and Customize List Views NOT Manage Public List Views**"_, owner Ana, **`Deployed`**.
+🟢 So the tutors get private list views and **not** the right to alter the shared ones —
+a considered decision, not a blanket grant.
+
+## 🔴 What is still open
+
+1. 🔴 **The client was never answered.** Fabrizio Paganelli asked on 15/12 11:35:58Z and
+   again, in substance, on 16/12 13:32:35Z about the home page
+   ([OI-437](OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md)).
+   **No reply was sent on either day.** Elena Spini forwarded the thread to Anita Aga at
+   16/12 10:31:11Z marked _"FYI >> ID 1"_ — so it was routed internally and closed
+   internally, with nothing going back to the person who raised it.
+2. ⚠ **`Deployed` is unverified** against the org by this read-only sweep.
+3. 🟢 **The accepted visibility finding stands unchanged** — _"questo non sarebbe un
+   problema"_ remains the only written client statement about what the tutors should see,
+   and [OI-437](OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md)
+   now shows the same design producing a second complaint one day later.
+
+⏱ **Twenty-six hours from report to a fix in source.**

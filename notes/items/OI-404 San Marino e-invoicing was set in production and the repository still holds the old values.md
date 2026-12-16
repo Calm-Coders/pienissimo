@@ -9,7 +9,7 @@ raised: 2026-12-09
 blocks: [go-live]
 depends_on: [OI-97]
 severity: high
-updated: 2026-12-09
+updated: 2026-12-16
 uncertain: the change was made live on a screen share and attested only by the Gemini transcript of the call - no deployment record, no screenshot and no org query confirms the saved values. Which org was open is not stated in words; it is inferred from Elena Spini's "allora la facciamo direttamente in produzione" and from Fabrizio Paganelli, the client's own admin, watching his own data. Whether the accounting side of the obligation needs anything further from Salesforce is not stated
 source: Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc, 2026-12-09 meeting transcript 00:55:04-00:59:11
 ---
@@ -93,3 +93,45 @@ funzionare tutto."_ ⚠ That is his expectation, **not a test**.
   in the register and no acceptance criteria — the **ninth** such item.
 - ⚠ **Whether any other country row is affected** by the same 1 January change, and
   whether existing San Marino accounts need reprocessing.
+
+---
+
+## 🔴 16 December: the test was decoupled and the values were not back-ported
+
+Commit **`931528f`** (Anita Aga, 16/12 15:16:48+01:00, `DevMain` head), message
+_"Deployment to prod modification"_, is the day's only deployment-shaped change and it
+touches exactly one file: `MexalIntegrationTest.cls`. It replaces the two literal
+assertions
+
+```apex
+System.assert(requestBody.contains('"gest_fatt_el":"P"'), ...);
+System.assert(requestBody.contains('"serie_fatt_el":1'), ...);
+```
+
+with assertions that read `Residenza_Fiscale__mdt.getInstance('SM')` and compare the
+payload against `Fatturazione_Elettronica__c` and `Sezionale_IVA__c` as configured.
+
+🔑 **This is a sensible test change and it is not the back-port.** The test no longer pins
+`P` and `1` — but **`force-app/main/default/customMetadata/Residenza_Fiscale.SM.md-meta.xml`
+still holds `Fatturazione_Elettronica__c = P` and `Sezionale_IVA__c = 1`**, verified in
+source at `931528f`. The file has not been touched since `731c7ac`. **The divergence this
+note records is unchanged on its eighth day.**
+
+🔴 **And the risk is now larger, not smaller.**
+
+1. `customMetadata` is **not** listed in `.forceignore`, so the record is deployable.
+   **A source deployment that includes it writes `P` and `1` over the statutory `S` and
+   `5`.**
+2. ⚠ **The literal assertions were the only thing in the repository that encoded the
+   intended values at all.** They were wrong after 9 December — they asserted the
+   pre-statutory code — but they were a marker. The test now agrees with whatever the
+   record says, so **nothing in source states what San Marino is supposed to send.**
+3. ⚠ **Whether a production deployment actually ran on 16 December, and what it contained,
+   is not established.** The commit message says _"Deployment to prod modification"_ and
+   the Slack DM has Aurel Mrruku at 15:33:18 CET saying _"ok li stiamo portando in prod"_
+   about the day's four fixes — but no deployment record, no org query and no validation
+   output is in evidence. **If that deployment included custom metadata, the statutory
+   values may already be gone.** This is the sharpest open question on this item.
+
+🔴 **Sixteen days to the 1 January obligation**, and a sixth consecutive sweep reporting
+the back-port as owed.

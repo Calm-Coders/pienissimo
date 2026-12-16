@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -95,3 +95,34 @@ credit note is one of the two things that close Fase 1** →
 and the only other developer has been away since go-live morning and states a return
 for the evening of 16 December
 ([OI-428](OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md)).
+
+---
+
+## 🟢 16 December: PR #136 is merged, five days after it opened
+
+**`1999831`** — _"Merge pull request #136 from Calm-Coders/CreditNotes"_, merged by Aurel
+Mrruku at **16/12 13:43:05Z**. The credit-note work Elena Spini named on 14 December as
+one of the two things that close Fase 1 is now on `DevMain`.
+
+🟢 **It was reviewed, in the sense that someone looked and then changed something.** The
+last commit on the branch before the merge, **`3ba0ee0`** (12:24:37+01:00), is _"removed
+some permission not needed"_ and takes **50 lines out of the `Agente` permission set** —
+withdrawing from the tutors:
+
+- read on `Nota_Credito__c` and `Riga_Nota_Credito__c` (both objects entirely),
+- read on `Nota_Credito__c.Totale__c`, `Riga_Nota_Credito__c.Asset__c`,
+  `Riga_Nota_Credito__c.Importo__c`, `Riga_Nota_Credito__c.Prodotto__c`,
+- read on `Order.Pagamento_In_Sospeso__c` and `OrderItem.Pagamento_Stornato__c`.
+
+🔑 **So credit notes are deliberately not a tutor-facing feature**, and neither are the
+reverse-payment flags from PR #134. ⚠ **Who decided that, and whether the client knows, is
+not recorded anywhere** — the commit message says only _"not needed"_.
+
+🔴 **No review is recorded on the PR itself**: no approvals, no review comments, and the
+merge is five days after opening with nothing in between on GitHub. ⚠ Whether anyone read
+the Apex is unknown; the permission trim is evidence that *something* was examined.
+
+🔴 **It is on `DevMain`, not in production.** Nothing in this sweep shows a production
+deployment of the credit-note objects, and the only deployment-shaped commit of the day
+touches a Mexal test class →
+[OI-404](OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md).

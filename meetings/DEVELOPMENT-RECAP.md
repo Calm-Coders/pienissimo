@@ -11320,6 +11320,112 @@ unregistered items.
 
 ---
 
+## Update 2026-12-16 - the client asked for twelve things, ROMI fixed three others and told them none of it
+
+**The third working day broke the five-day silence in both directions at once.** The
+client sent **twelve separate requests in three and a half hours**, all of them from
+tutors using the platform on real work. ROMI, for the first time since 11 December,
+wrote code: seven commits, two pull requests merged, and three of the week's open
+defects closed in source. 🔴 **And not one word went back to Pienissimo.**
+
+### The twelve requests, and the decision not to answer them
+
+Fabrizio Paganelli asked for a call at **11:35:32Z** — _"in questi primi giorni di
+utilizzo di Salesforce, stiamo raccogliendo da parte dei Tutor varie segnalazioni"_.
+Elena Spini booked **Monday 21 December, 12:00-13:00 CET** sixteen minutes later. Then
+the requests arrived anyway, between 13:13:30Z and 16:48:57Z, each its own subject:
+notes and tags across Lead, Account and Opportunity
+([OI-435](../notes/items/OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md)),
+repeated product lines for tranche management
+([OI-436](../notes/items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md)),
+a per-user home page
+([OI-437](../notes/items/OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md)),
+the RID mandate on the Account
+([OI-438](../notes/items/OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md)),
+a handling for changes of company name
+([OI-439](../notes/items/OI-439%20There%20is%20no%20agreed%20handling%20for%20a%20change%20of%20ragione%20sociale.md)),
+the referente name on the quote
+([OI-440](../notes/items/OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md)),
+a new Opportunity record type
+([OI-441](../notes/items/OI-441%20A%20Vendita%20Standard%20Da%20Cliente%20Opportunity%20record%20type%20was%20requested.md)),
+a blocked Lead save
+([OI-442](../notes/items/OI-442%20Lead%20creation%20demands%20a%20codice%20agente%20the%20tutor%20cannot%20see.md)),
+a product window that hides its own rows
+([OI-443](../notes/items/OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md)),
+two figures on the bundle related list
+([OI-444](../notes/items/OI-444%20The%20bundle%20related%20list%20needs%20component%20net%20price%20and%20tranche%20total.md)),
+a wording change
+([OI-445](../notes/items/OI-445%20The%20send%20for%20acceptance%20message%20text%20needs%20changing.md))
+and an order error with a request for an anomaly report
+([OI-446](../notes/items/OI-446%20An%20order%20went%20into%20error%20during%20a%20client%20test%20and%20there%20is%20no%20anomaly%20report.md)).
+
+🔴 **Internally the batch was held.** Elena Spini to Aurel Mrruku, 15:32:51 CET:
+_"per ora per le cose di Fabrizio **prendiamo tempo** gli ho detto che le vediamo e **ne
+parliamo lunedi**"_, with only _"quelle 4"_ on her own tracker to be done meanwhile.
+🔴 **No triage classifies any of the twelve** as Fase 1, maintenance or chargeable
+change — and the Fase 1 perimeter closed on 14 December. See
+[OI-434](../notes/items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md).
+
+### 🟢 What was built
+
+🟢 **PR #136 merged** at 13:43:05Z after five days open, and **PR #137 opened and merged
+in four minutes** at 13:56:06Z. Five commits by Anita Aga, both merges by Aurel Mrruku.
+
+- 🟢 **`8b425b2` closes two of the week's permission refusals at once**, adding
+  `EditEvent` and `CreateCustomizeFilters` to the **`Agente` permission set**. 🔑 That
+  names the permission behind the go-live calendar failure
+  ([OI-427](../notes/items/OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md))
+  and is **exactly the permission and exactly the population** that
+  [OI-432](../notes/items/OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md)
+  had named as a hypothesis the day before. The scope was narrowed deliberately: list
+  views for the tutors, **not** management of the public ones.
+- 🟢 **`2b83aff` fixes all three CORSI contract defects** — the dates on pages 4 and 8
+  through a new `documentDate` attribute, the bank coordinates under the payment method,
+  and the missing signature through a **`/sig1/` DocuSign anchor**, which is the answer
+  to where that fault lay
+  ([OI-431](../notes/items/OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md)).
+  🔒 The bank identifiers are not reproduced in this record.
+- 🟢 **`940143d`** puts a Notes related list on the Lead and Opportunity record pages,
+  37 minutes after the client asked.
+- 🟢 **`3ba0ee0`** withdraws tutor read access to the credit-note objects and the
+  reverse-payment flags — 🔑 **so credit notes are deliberately not tutor-facing**
+  ([OI-425](../notes/items/OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
+- 🟢 **The technical lead returned** a day earlier than stated, read the client's mail,
+  spoke to Anita Aga and did both merges
+  ([OI-428](../notes/items/OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md),
+  resolved). ⚠ The 15-18 December leave he had announced remains unexplained.
+
+### 🔴 What it cost that nobody was watching production
+
+- 🔴 **`LeadConversionTrigger` failed twice**, 10:57:21Z and 15:49:02Z, both
+  `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` on the Opportunity the conversion had
+  just created. Unhandled, no catch, no log, into one unread inbox
+  ([OI-447](../notes/items/OI-447%20LeadConversionTrigger%20fails%20in%20production%20with%20insufficient%20access%20on%20a%20cross%20reference.md)).
+- 🔴 **The consent flow sent roughly a hundred notifications in five minutes** from
+  16:20:11Z, one of them reporting `Errori: 29`. 🔑 That is a **bulk operation, not form
+  traffic**, and nothing in any source says what ran
+  ([OI-423](../notes/items/OI-423%20The%20Update%20Lead%20Consent%20flow%20fails%20in%20production%20on%20an%20invalid%20address.md)).
+  🟢🔑 It did settle one long-running uncertainty: two independent samples put the
+  running user's display timezone **exactly eight hours behind UTC**, confirming US
+  Pacific.
+- 🔴 **The client asked for the missing error surface by name** — _"c'e la possibilita di
+  avere un report anomalie?"_ — which is the gap
+  [OI-420](../notes/items/OI-420%20A%20rejected%20form%20submission%20is%20discarded%20with%20no%20error%20path.md)
+  recorded on the forms, now reported on orders by the client's own project lead.
+
+### 🔴 San Marino went backwards
+
+The day's one deployment-shaped commit, **`931528f`** _"Deployment to prod
+modification"_, rewrote `MexalIntegrationTest.cls` to assert against the
+`Residenza_Fiscale__mdt` record rather than the literals `P` and `1` — **and did not
+back-port the production values**. The custom metadata record in source still holds the
+pre-statutory settings, `customMetadata` is deployable, and the literals were the only
+thing in the repository that stated what San Marino is supposed to send. **Sixteen days
+to the 1 January obligation**
+([OI-404](../notes/items/OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)).
+
+---
+
 ## Update 2026-12-15 - the first ordinary day of a live platform: the client reports, ROMI answers two of three, and the one that needs the org waits
 
 **The second working day produced no meeting, no commit and no document — and the

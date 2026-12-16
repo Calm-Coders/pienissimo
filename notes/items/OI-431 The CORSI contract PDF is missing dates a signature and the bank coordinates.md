@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-326, OI-336, OI-417]
 blocks: [OI-417]
 severity: high
@@ -92,3 +92,46 @@ defects is outstanding against the same unowned fix.
 - **A date for it**, which ROMI did not give.
 - **The PPLUS corrections** the client promised for the same day.
 - **Whether the three defects are template, envelope, or both**, which needs the org.
+
+---
+
+## 🟢 16 December: all three defects are fixed in source
+
+Commit **`2b83aff`** (Anita Aga, 16/12 14:49:29+01:00, PR #137, merged 13:56:06Z) changes
+`QuotePdfStandardContract.component` and `QuotePdf.page`. Each of the three reported
+defects is addressed, in order:
+
+| Page | Defect | Fix in `2b83aff` |
+| --- | --- | --- |
+| 4 | _"Non e presente la data"_ | 🟢 A required `documentDate` attribute was added to the component and `Falciano, li ____________________` is replaced by the rendered value; `QuotePdf.page` passes `documentDate="{!generatedDate}"` |
+| 8 | No date | 🟢 The same substitution in the negotiated-clauses paragraph — _"il contratto stipulato in data ____________________"_ now renders the date |
+| 8 | Missing signature | 🟢 A `signing-line` block with a **`/sig1/`** anchor and the label _"Firma del Cliente"_ was added |
+| 9 | Bank coordinates owed under the payment method | 🟢 A `notes` block was added beneath the payment method carrying the bank, the IBAN and the BIC. 🔒 **The identifiers are not reproduced in this note** |
+
+🔑 **`/sig1/` is a DocuSign anchor tag**, rendered at 1px in the document's own
+background colour — so the missing signature was a missing *envelope anchor*, not a
+missing line on the page. 🔑 **That answers one of the questions this note left open**:
+the fault was in the template, and specifically in what the template offered DocuSign.
+
+🟢 [The 16 December request tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md),
+row 3: _"Mail Fabrizio: Contratto CORSI → tema firme contratti"_, owner Ana,
+**`Deployed`**. Elena Spini forwarded the thread to Anita Aga at 16/12 10:33:05Z, _"FYI >>
+ID 3"_.
+
+## 🔴 What is still open
+
+1. 🔴 **Nobody told the client.** Elena Spini wrote on 15/12 _"procediamo ad aggiornare il
+   contratto"_ and no further mail went to Pienissimo on 16 December. **The client does
+   not know the corrections exist.**
+2. 🔴 **The PPLUS corrections never arrived.** Fabrizio Paganelli promised them _"se
+   riesco in giornata"_ on 15/12 and nothing came on 16/12 either. **A second day owed**,
+   and they were his to send.
+3. ⚠ **`Deployed` is the tracker's word.** This sweep is read-only on the org; nothing
+   confirms the Visualforce reached production, and nothing confirms that a fresh envelope
+   now carries the anchor.
+4. 🔴 **No test of the corrected document is recorded.** The defects were found by the
+   client running a real signed-contract test; nothing shows ROMI has run one.
+5. ⚠ **Row 4 of the same tracker is unresolved** — _"QuotePdfStandardContract >>
+   vorrebbero non passare dal codice perche ora devo fare una modifica"_, owner Aurel, no
+   status. 🔑 **The client would rather the contract text not live in Apex/Visualforce at
+   all**, which this fix makes the case for: a wording change is a deployment.

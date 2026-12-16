@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Elena Spini, Fabrizio Paganelli
 org: both
 raised: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-417, OI-356, OI-363]
 blocks: [OI-417]
 severity: high
@@ -104,3 +104,46 @@ named owner**, and the one developer is away until the evening of 16 December �
 unanswered: the tutors cannot use list filters on the quotes list →
 [OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md).
 ⚠ **Plausibly the same profile**, unverified.
+
+---
+
+## 🟢 16 December: it is fixed in source, and the permission is named at last
+
+Commit **`8b425b2`** (Anita Aga, 16/12 14:51:07+01:00, PR #137, merged 13:56:06Z) adds to
+`force-app/main/default/permissionsets/Agente.permissionset-meta.xml`:
+
+```xml
+<userPermissions>
+    <enabled>true</enabled>
+    <name>EditEvent</name>
+</userPermissions>
+```
+
+🔑 **So the refusal was the `EditEvent` user permission**, withheld from the Agente
+population — the permission that governs creating and editing Events. That is the
+specific permission this note has recorded as unnamed since 14 December, and it is
+consistent with the create-permission class read off the client's screenshot.
+
+🟢 **The remedy is a permission set, not a profile edit.** Elena Spini's diagnosis named
+the *profile*; the fix grants the right through the **`Agente` permission set** instead,
+which is the correct mechanism and leaves the profile alone.
+
+🟢 [The 16 December request tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md)
+carries it as row 2 — _"Abilitare la possibilita di creare eventi a Calendario agli
+Agenti"_, owner Ana, **`Deployed`**.
+
+## 🔴 What is still open
+
+1. ⚠ **`Deployed` is the tracker's word, not a verified production state.** This sweep is
+   read-only on the org; nothing confirms the permission set reached production or that
+   the affected users hold it.
+2. 🔴 **The client has not been told.** Elena Spini promised _"Vi aggiorno non appena
+   avremo risolto"_ on 15 December and no mail went to Pienissimo on 16 December at all —
+   `in:sent` on this mailbox is empty of Pienissimo, and no reply appears on the
+   `Calendario Salesforce` thread. **Valentina Veronesi and the four other copied
+   mailboxes have had no word in two days.**
+3. ⚠ **Whether the users actually have the permission set assigned** is unknown; granting
+   it in metadata does nothing for a user who is not assigned.
+
+⏱ **Two days and twenty-two hours from report to a fix in source** — raised 14/12
+16:01:21Z, committed 16/12 13:51:07Z.

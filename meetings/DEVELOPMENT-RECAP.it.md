@@ -11767,6 +11767,116 @@ che chiude la Fase 1, e aperta e non revisionata dall'11 dicembre alle 16:50:23Z
 
 ---
 
+## Aggiornamento 16/12/2026 - il cliente ha chiesto dodici cose, ROMI ne ha corrette altre tre e non gliene ha comunicata nessuna
+
+**La terza giornata lavorativa ha rotto il silenzio di cinque giorni in entrambe le
+direzioni insieme.** Il cliente ha inviato **dodici richieste distinte in tre ore e
+mezza**, tutte nate dai tutor che usano la piattaforma su lavoro reale. ROMI, per la
+prima volta dall'11 dicembre, ha scritto codice: sette commit, due pull request unite e
+tre dei difetti aperti della settimana chiusi nel sorgente. 🔴 **E non una parola e
+tornata a Pienissimo.**
+
+### Le dodici richieste, e la decisione di non rispondere
+
+Fabrizio Paganelli ha chiesto una call alle **11:35:32Z** — _"in questi primi giorni di
+utilizzo di Salesforce, stiamo raccogliendo da parte dei Tutor varie segnalazioni"_.
+Elena Spini ha fissato **lunedi 21 dicembre, 12:00-13:00 CET** sedici minuti dopo. Poi
+le richieste sono arrivate comunque, tra le 13:13:30Z e le 16:48:57Z, ciascuna con il
+proprio oggetto: note e tag su Lead, Account e Opportunita
+([OI-435](../notes/items/OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md)),
+righe prodotto ripetute per la gestione delle tranche
+([OI-436](../notes/items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md)),
+una pagina iniziale per utente
+([OI-437](../notes/items/OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md)),
+il mandato RID sull'Account
+([OI-438](../notes/items/OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md)),
+una gestione per il cambio di ragione sociale
+([OI-439](../notes/items/OI-439%20There%20is%20no%20agreed%20handling%20for%20a%20change%20of%20ragione%20sociale.md)),
+il nome del referente sul preventivo
+([OI-440](../notes/items/OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md)),
+un nuovo tipo di record Opportunita
+([OI-441](../notes/items/OI-441%20A%20Vendita%20Standard%20Da%20Cliente%20Opportunity%20record%20type%20was%20requested.md)),
+un salvataggio Lead bloccato
+([OI-442](../notes/items/OI-442%20Lead%20creation%20demands%20a%20codice%20agente%20the%20tutor%20cannot%20see.md)),
+una finestra prodotti che nasconde le proprie righe
+([OI-443](../notes/items/OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md)),
+due cifre sull'elenco correlato dei bundle
+([OI-444](../notes/items/OI-444%20The%20bundle%20related%20list%20needs%20component%20net%20price%20and%20tranche%20total.md)),
+una modifica di testo
+([OI-445](../notes/items/OI-445%20The%20send%20for%20acceptance%20message%20text%20needs%20changing.md))
+e un ordine in errore con la richiesta di un report anomalie
+([OI-446](../notes/items/OI-446%20An%20order%20went%20into%20error%20during%20a%20client%20test%20and%20there%20is%20no%20anomaly%20report.md)).
+
+🔴 **Internamente il blocco e stato trattenuto.** Elena Spini ad Aurel Mrruku, 15:32:51
+CET: _"per ora per le cose di Fabrizio **prendiamo tempo** gli ho detto che le vediamo e
+**ne parliamo lunedi**"_, con solo _"quelle 4"_ del suo tracker da fare nel frattempo.
+🔴 **Nessuna triage classifica alcuna delle dodici** come Fase 1, manutenzione o change
+request — e il perimetro di Fase 1 si e chiuso il 14 dicembre. Vedi
+[OI-434](../notes/items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md).
+
+### 🟢 Cosa e stato costruito
+
+🟢 **La PR #136 e stata unita** alle 13:43:05Z dopo cinque giorni di apertura, e la
+**PR #137 aperta e unita in quattro minuti** alle 13:56:06Z. Cinque commit di Anita Aga,
+entrambi i merge di Aurel Mrruku.
+
+- 🟢 **`8b425b2` chiude due dei rifiuti autorizzativi della settimana in un colpo solo**,
+  aggiungendo `EditEvent` e `CreateCustomizeFilters` al **permission set `Agente`**.
+  🔑 Cio da un nome al permesso dietro il fallimento del calendario del go-live
+  ([OI-427](../notes/items/OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md))
+  ed e **esattamente il permesso ed esattamente la popolazione** che il
+  [OI-432](../notes/items/OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md)
+  aveva indicato come ipotesi il giorno prima. Il perimetro e stato ristretto
+  deliberatamente: viste elenco per i tutor, **non** la gestione di quelle pubbliche.
+- 🟢 **`2b83aff` corregge tutti e tre i difetti del contratto CORSI** — le date a pag. 4
+  e 8 tramite un nuovo attributo `documentDate`, le coordinate bancarie sotto la
+  modalita di pagamento, e la firma mancante tramite un'**ancora DocuSign `/sig1/`**, che
+  e la risposta a dove stesse quel guasto
+  ([OI-431](../notes/items/OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md)).
+  🔒 Gli identificativi bancari non sono riprodotti in questo registro.
+- 🟢 **`940143d`** mette un elenco correlato Note sulle record page di Lead e
+  Opportunita, 37 minuti dopo la richiesta del cliente.
+- 🟢 **`3ba0ee0`** revoca ai tutor la lettura degli oggetti nota di credito e dei flag di
+  storno — 🔑 **quindi le note di credito non sono deliberatamente destinate ai tutor**
+  ([OI-425](../notes/items/OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
+- 🟢 **Il referente tecnico e rientrato** un giorno prima del dichiarato, ha letto la mail
+  del cliente, si e sentito con Anita Aga e ha fatto entrambi i merge
+  ([OI-428](../notes/items/OI-428%20The%20technical%20lead%20is%20unavailable%20from%20go-live%20day.md),
+  risolto). ⚠ Le ferie del 15-18 dicembre che aveva annunciato restano inspiegate.
+
+### 🔴 Quanto e costato che nessuno guardasse la produzione
+
+- 🔴 **`LeadConversionTrigger` ha fallito due volte**, alle 10:57:21Z e alle 15:49:02Z,
+  entrambe con `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` sull'Opportunita appena
+  creata dalla conversione. Non gestita, senza catch, senza log, dentro una sola casella
+  non letta
+  ([OI-447](../notes/items/OI-447%20LeadConversionTrigger%20fails%20in%20production%20with%20insufficient%20access%20on%20a%20cross%20reference.md)).
+- 🔴 **Il flusso dei consensi ha inviato circa cento notifiche in cinque minuti** dalle
+  16:20:11Z, una delle quali riporta `Errori: 29`. 🔑 Si tratta di un'**operazione
+  massiva, non di traffico da form**, e nessuna fonte dice cosa sia stato eseguito
+  ([OI-423](../notes/items/OI-423%20The%20Update%20Lead%20Consent%20flow%20fails%20in%20production%20on%20an%20invalid%20address.md)).
+  🟢🔑 Ha pero risolto un'incertezza di lunga data: due campioni indipendenti collocano il
+  fuso di visualizzazione dell'utente in esecuzione **esattamente otto ore indietro
+  rispetto a UTC**, confermando US Pacific.
+- 🔴 **Il cliente ha chiesto per nome la superficie d'errore mancante** — _"c'e la
+  possibilita di avere un report anomalie?"_ — ossia la lacuna che il
+  [OI-420](../notes/items/OI-420%20A%20rejected%20form%20submission%20is%20discarded%20with%20no%20error%20path.md)
+  registrava sui form, ora segnalata sugli ordini dal responsabile di progetto del
+  cliente stesso.
+
+### 🔴 San Marino e andato indietro
+
+L'unico commit a forma di rilascio della giornata, **`931528f`** _"Deployment to prod
+modification"_, ha riscritto `MexalIntegrationTest.cls` perche verifichi contro il record
+`Residenza_Fiscale__mdt` invece dei letterali `P` e `1` — **e non ha riportato nel
+sorgente i valori di produzione**. Il record di custom metadata nel sorgente contiene
+ancora le impostazioni pre-normativa, `customMetadata` e distribuibile, e i letterali
+erano l'unica cosa nel repository che dichiarasse cosa San Marino debba inviare.
+**Sedici giorni all'obbligo del 1 gennaio**
+([OI-404](../notes/items/OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)).
+
+---
+
 ## Aggiornamento 15/12/2026 - la prima giornata ordinaria di una piattaforma in esercizio: il cliente segnala, ROMI risponde a due su tre, e quella che richiede l'org aspetta
 
 **La seconda giornata lavorativa non ha prodotto riunioni, commit o documenti — e ha

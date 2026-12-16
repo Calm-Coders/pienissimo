@@ -1,18 +1,18 @@
 ---
 id: OI-428
 type: open-item
-status: open
+status: resolved
 owner: Elena Spini
 with: Aurel Mrruku, Gianpaolo Motta
 org: ROMI
 raised: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-417]
 blocks: [OI-417, OI-427, OI-423, OI-421, OI-404]
 severity: high
-uncertain: a return was stated by the person himself on 15 December - operational from the evening of 16 December - but it is a statement of intent, not a confirmed return, and it was given on an internal DM rather than to the project. It does not say whether the 15-18 December leave he had already announced still stands or has been overtaken. Who covers the work until then is still not recorded anywhere. The reason for the absence is personal and is deliberately not recorded here
+uncertain: the return is confirmed - Aurel Mrruku wrote "io sono operativo" on 16 December at 15:20:28 CET and worked that afternoon - but it is a day earlier than the evening he had stated, and no source says what became of the 15-18 December leave announced on 2 December. Who covered the work during the absence is still not recorded anywhere. The reason for the absence is personal and is deliberately not recorded here
 source: Slack D0B5QHS2T7H 2026-12-14 09:12:12 CET
-also_source: meetings/2026-12-14-invii-e-gestione-biglietti-transcript.it.md 00:45; Gmail 1a265fc8150fa063 (the 11:00 meeting he declined); Slack D0B5QHS2T7H 2026-12-15 20:10:16 CET (the stated return)
+also_source: meetings/2026-12-14-invii-e-gestione-biglietti-transcript.it.md 00:45; Gmail 1a265fc8150fa063 (the 11:00 meeting he declined); Slack D0B5QHS2T7H 2026-12-15 20:10:16 CET (the stated return); Slack D0B5QHS2T7H 2026-12-16 15:20:28 CET (the actual return)
 ---
 
 # OI-428 - The technical lead is unavailable from go-live day
@@ -107,3 +107,43 @@ supersedes it, or whether he returns on the 16th and then goes on the planned le
 🔴 **The second recipient on the production notifications was still not added**, so the
 third day of consent failures landed in the same unattended inbox as the first two.
 **It has now been owed for four days.**
+
+---
+
+## 🟢 16 December: he is back, and a day earlier than he said
+
+Aurel Mrruku on the Elena Spini DM, **16 December 15:20:28 CET**: _"**io sono
+operativo**"_ — then, at 15:20:55, _"mi sono sentito poco fa con ana e **sto guardando le
+mail di Fabrizio**"_, and at 15:21:24 his own triage of them: _"la maggior parte delle
+cose che chiedono sono **piccole evolutive o mantainance**"_.
+
+🟢 **That is a return, stated in the present tense, and it is the afternoon of 16 December
+rather than the evening.** 🟢 **And it is a return to the work**, not only to the desk: he
+read the client's mail, spoke to Anita Aga, merged both PRs (#136 at 13:43:05Z and #137 at
+13:56:06Z) and asked Elena Spini for a status call — _"facciamo una call domani a fare un
+punto della situazione"_, 15:34:10 CET. ⚠ She did not commit: _"si se riesco si, ti
+aggiorno perche sono un attimo in caos pre-rilascio Zucchet"_, 15:35:09 CET — **so the
+17 December status call is requested, not booked.**
+
+⚠ **The 15-18 December leave announced on 2 December is still unexplained.** He returned
+inside the window, which is evidence that the leave did not run as announced, but **no
+source says it was cancelled, shortened or moved.** The question this note has carried
+since 15 December is not answered, only overtaken.
+
+🔴 **What the absence cost, now that it can be counted.** The three permission refusals
+of the go-live week were all raised while nobody was on the work; **two of them were fixed
+within hours of someone being on it again** — see
+[OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md)
+and [OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md),
+both remedied in `8b425b2`, and
+[OI-431](OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md)
+in `2b83aff`. 🔑 **The work was never hard; it was unowned.**
+
+🔴 **Two things the return has not fixed.** The **second recipient on the production
+notifications** is still not added — five days owed, and 16 December put roughly a hundred
+more unread notifications in that inbox
+([OI-423](OI-423%20The%20Update%20Lead%20Consent%20flow%20fails%20in%20production%20on%20an%20invalid%20address.md)).
+And **nothing went back to the client** on any of the three fixed items.
+
+**Resolved** as an availability item. The unowned-work consequences live on their own
+items.

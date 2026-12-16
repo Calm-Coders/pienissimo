@@ -5,7 +5,7 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-15
+updated: 2026-12-16
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
@@ -187,3 +187,49 @@ eight-hour offset, consistent with the running user's display timezone being US
 Pacific rather than Europe/Rome.** 🔑 That would also explain the unreconciled times
 recorded for 11 and 14 December. ⚠ **Inferred from the offset, not verified in the
 org**, and it is a separate concern of its own: the org was never set to Italian.
+
+---
+
+## 🔴 16 December: it stopped being a trickle
+
+Three separate things happened on 16 December, and the third changes what this item is.
+
+| Time | Source | What |
+| --- | --- | --- |
+| **10:57:41Z** | `FlowApplication` flow error, thread `1a27e8039cb32854` | Element `Opt_In`, v6 Active, run as **Tech Romi** (`005SW00000PV5Ja`), `$Record` **null**, _"Create Consent failed for 1 record(s). Reasons: Address is invalid."_ — identical in every field to 11, 14 and 15 December |
+| **15:49:12Z** | same thread | A second, identical failure |
+| **16:20:11Z - 16:25:04Z** | `noreply@salesforce.com`, thread `1a27fa778391118c` | 🔴 **Roughly one hundred `ATTENZIONE: Flusso Salesforce completato con errori` notifications in five minutes**, each with its own `consent_import_errors.csv` |
+
+🔴🔑 **The burst is not a hundred form submissions.** One of the hundred was opened and it
+reports **`Errori: 29`**, not 1 — so the error count across the burst runs into the
+hundreds, and the shape of it (a hundred notifications in five minutes, each batching
+errors) is a **bulk operation**, not public-form traffic. ⚠ **What ran at 16:20 was not
+established**: no mail, no Slack message and no commit mentions a consent import, and the
+org was not opened. A re-run of the consent import over the migrated population is the
+obvious candidate — the attachment is literally named `consent_import_errors.csv` — but
+nothing confirms it.
+
+🔒 **No contact-point value is recorded here**, from the burst or from the two flow
+errors.
+
+## 🟢 One standing uncertainty is now settled
+
+Both flow errors carry an `Ora iniziale` eight hours behind their send time —
+_"12/16/2026, 2:57 AM"_ against 10:57:41Z, and _"7:48 AM"_ against 15:49:12Z. 🔑 **Two
+independent samples on one day, both exactly eight hours**, which confirms the **US
+Pacific display timezone** inferred on 15 December for the running user. 🟢 **Every
+unreconciled notification time in this record resolves with that offset**, and it should
+be applied rather than re-derived next time. ⚠ Still read off notification text, not from
+the user record.
+
+## 🔴 The reporting gap is now a client request
+
+**All notifications across four dates remain unread**, in the same single inbox, and the
+second recipient has now been owed for **five days**. 🔑 On the same afternoon the client
+asked for exactly this surface —
+[OI-446](OI-446%20An%20order%20went%20into%20error%20during%20a%20client%20test%20and%20there%20is%20no%20anomaly%20report.md),
+_"c'e la possibilita di avere un report anomalie?"_ — so the gap this item has recorded
+since 11 December is no longer only an internal observation.
+
+🔑 **And the flow still cannot be inspected**: there is no `force-app/main/default/flows`
+directory in this repository, so `Update_Lead_Consent` v6 exists only in the org.

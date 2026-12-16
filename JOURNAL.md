@@ -10,6 +10,67 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-16 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-15T22:00Z** (one day). **The day the client started asking for things again
+  and ROMI started building them again, in the same afternoon, without either side
+  telling the other.** Opened **OI-434 to OI-447** and a reference note for ROMI's new
+  triage sheet; updated **OI-404, OI-423, OI-425, OI-427, OI-430, OI-431, OI-432** and
+  resolved **OI-428**.
+- **State:** 🔑 **Twelve separate client mails in three and a half hours** (13:13:30Z to
+  16:48:57Z), every one from tutors using the platform on real work and several written
+  _"stando di fianco ai tutor"_ — OI-435 to OI-446. Fabrizio Paganelli asked for a call
+  at 11:35:32Z, Elena Spini booked **Monday 21/12 12:00 CET** sixteen minutes later, and
+  then held the whole batch internally: _"prendiamo tempo … ne parliamo lunedi"_
+  (OI-434). 🟢 **The five-day repository silence broke** — seven commits, **PR #136
+  merged** after five days, **PR #137 opened and merged in four minutes**. 🟢🔑 **Three
+  of the week's defects are fixed in source**: `8b425b2` adds `EditEvent` and
+  `CreateCustomizeFilters` to the `Agente` permission set, closing **OI-427** and
+  **OI-432** with *exactly* the permission and population OI-432 had guessed from the
+  pattern; `2b83aff` corrects all three **OI-431** contract defects, the missing
+  signature proving to be a missing **`/sig1/` DocuSign anchor**. 🟢 **OI-428 resolved**
+  — _"io sono operativo"_ at 15:20:28 CET, a day early, and he merged both PRs. 🔴 **But
+  nothing went to the client**: `in:sent` holds no Pienissimo mail at all and no thread
+  carries a ROMI reply, so all three fixes — two of them promised in writing — are
+  unannounced. 🔴 **OI-447, new**: `LeadConversionTrigger` threw
+  `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` on the converted Opportunity at
+  10:57:21Z and 15:49:02Z, unhandled, into one unread inbox. 🔴 **OI-423**: ~100 consent
+  notifications in five minutes from 16:20:11Z, one reporting `Errori: 29` — a bulk run,
+  not form traffic. 🔴 **OI-404 got worse**, see Watch.
+- **Next:** 🔴 **Establish what the 16/12 production deployment contained** — if it
+  carried `customMetadata`, San Marino's statutory `S` and `5` may already be gone, with
+  sixteen days to the obligation. That is the first thing to check in the org. 🔴 **Tell
+  the client the three fixes exist**, Valentina Veronesi's calendar error above all:
+  promised in writing on 15/12, silent since. 🔴 **Triage the twelve requests** into
+  Fase 1, maintenance or change request before the 21/12 call, and tell Pienissimo that
+  eleven of the twelve wait until then. 🔴 **OI-442 stops work today** — a tutor cannot
+  save a Lead because the platform demands a field it does not show; it should not wait
+  for Monday. 🔴 **Resolve `005SW00000R9lJV`** and check whether any Lead is
+  half-converted. 🔴 **Add the second notification recipient** — five days owed, now
+  against ~100 more unread notifications. 🔴 **Open the seven screenshots and the
+  WhatsApp photograph**; four findings are incomplete without them.
+- **Watch:** 🔴🔑 **`931528f` rewrote `MexalIntegrationTest.cls` to assert against
+  `Residenza_Fiscale__mdt.getInstance('SM')` instead of the literals `"gest_fatt_el":"P"`
+  and `"serie_fatt_el":1` — and did not back-port the production values.** The custom
+  metadata record is unchanged since `731c7ac`, `customMetadata` is **not** in
+  `.forceignore`, and those literals were the only thing in the repository that stated
+  what San Marino is supposed to send. **Nothing in source states it now.** ⚠ The commit
+  is titled _"Deployment to prod modification"_ and Aurel Mrruku wrote _"ok li stiamo
+  portando in prod"_ at 15:33:18 CET; no deployment record is in evidence. 🟢🔑 **The US
+  Pacific display timezone is settled** — both 16/12 flow errors carry an `Ora iniziale`
+  exactly eight hours behind their send time, two independent samples. Apply the offset;
+  do not re-derive it. 🔑 **ROMI now runs its own triage sheet in Drive**, `New Requests
+  16.12`, whose `Id` column runs 1-6 and is **unrelated to the `OI-NN` numbers the client
+  is cited against** — two numbering schemes for the same work, and its row 6 reassigns
+  and relocates OI-430. ⚠ **"Ana" reads as Anita Aga** on three converging pieces of
+  evidence, still not confirmed. 🔒 Three deliberate omissions: the bank IBAN and BIC
+  added to the contract template, every failing contact-point value behind the
+  notification burst, and the personal reason behind OI-428. 🔴 Register still **v1.6,
+  eleventh run, forty unregistered items** — and the twelve client requests are the
+  sharpest test it has faced.
+
+
 ## 2026-12-15 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

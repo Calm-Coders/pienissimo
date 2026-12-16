@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Rebecca Marmo, Elena Spini
 org: both
 raised: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
 depends_on: [OI-411]
 blocks: []
 severity: medium
@@ -64,3 +64,27 @@ is the first explicitly agreed division of labour on the mail templates in this 
 - **Confirmation that `data fine evento` exists on the Campaign**, or a field request.
 - **The event dates for the four 2027 editions**, a fourth run of asking.
 - **The modified first template**, from Fabrizio Mastracci.
+
+---
+
+## 16 December: it is on ROMI's own tracker, with a different owner and a different surface
+
+[The 16 December request tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md),
+row 6: _"**Pagina community** "Data inizio evento" e "Data fine evento""_, owner
+**Aurel**, status blank.
+
+Two things differ from what this note records:
+
+1. 🔑 **The surface is the community page**, not only the ticket email template. The
+   14 December call produced this as a mail-template change that Fabrizio Mastracci would
+   make on the first template and Rebecca Marmo would propagate to the other ten; the
+   tracker places the two fields on the **community page** instead. ⚠ **Whether that is
+   an additional surface or a correction of the record is not stated.**
+2. ⚠ **The owner is given as Aurel Mrruku**, where this note carries Fabrizio Mastracci
+   from the call. **Nothing says the owner changed**; two surfaces may simply have two
+   owners. The owner here is left unchanged pending a statement.
+
+🔴 **Nothing was built.** Row 6 has no status, against rows 1, 2, 3 and 5 marked
+`Deployed` — so it is one of the two items Elena Spini assigned to Aurel Mrruku and
+neither moved on 16 December. 🔴 **And `data fine evento` still has not been confirmed to
+exist on the Campaign**, which was the open question on 14 December and remains it.
