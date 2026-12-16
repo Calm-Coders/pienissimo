@@ -1,0 +1,230 @@
+<template>
+  <lightning-quick-action-panel header="Crea Nota di Credito">
+    <div class="workspace" aria-busy={isLoading}>
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Operazione in corso"
+          size="small"
+        ></lightning-spinner>
+      </template>
+
+      <div class="intro">
+        <div class="intro-icon">
+          <lightning-icon
+            icon-name="standard:credit_memo"
+            size="small"
+            alternative-text="Nota di credito"
+          ></lightning-icon>
+        </div>
+        <div class="intro-copy">
+          <span class="eyebrow">STORNO RIGHE ORDINE</span>
+          <h2>Prepara la nota di credito</h2>
+          <p>
+            Seleziona le righe ordine e controlla gli importi prima di salvare.
+          </p>
+        </div>
+        <span class="draft-badge">Bozza</span>
+      </div>
+
+      <div class="order-context">
+        <span class="order-context-icon"
+          ><lightning-icon
+            icon-name="standard:orders"
+            size="small"
+            alternative-text="Ordine"
+          ></lightning-icon
+        ></span>
+        <div class="order-context-copy">
+          <span class="eyebrow">ORDINE DI RIFERIMENTO</span>
+          <template lwc:if={orderNumber}
+            ><strong class="order-number"
+              >Ordine {orderNumber}</strong
+            ></template
+          >
+          <template lwc:else
+            ><strong class="order-number">Ordine corrente</strong></template
+          >
+          <template lwc:if={accountName}
+            ><span class="order-account">{accountName}</span></template
+          >
+        </div>
+        <span class="order-line-count">{rows.length} righe</span>
+      </div>
+
+      <template lwc:if={errorMessage}>
+        <div role="alert" class="error-banner">
+          <lightning-icon
+            icon-name="utility:error"
+            size="x-small"
+            variant="error"
+            alternative-text="Errore"
+          ></lightning-icon
+          ><span>{errorMessage}</span>
+        </div>
+      </template>
+
+      <section class="section items-section">
+        <div class="section-heading">
+          <h3>Prodotti dell'ordine</h3>
+          <span class="count-badge">{availableCount} selezionabili</span>
+        </div>
+        <p class="section-description">
+          Seleziona le righe da stornare per intero. Quantità e importi sono
+          quelli dell'ordine originale.
+        </p>
+        <template lwc:if={hasRows}>
+          <div class="item-list">
+            <template for:each={itemRows} for:item="row">
+              <div key={row.id} class={row.cardClass} data-line-id={row.id}>
+                <div class="line-topline">
+                  <span class="line-reference">{row.lineLabel}</span
+                  ><template lwc:if={row.trancheName}
+                    ><span class="tranche-tag"
+                      >{row.trancheName}</span
+                    ></template
+                  >
+                </div>
+                <div class="item-main">
+                  <lightning-input
+                    class="item-checkbox"
+                    type="checkbox"
+                    label={row.name}
+                    data-id={row.id}
+                    checked={row.selected}
+                    disabled={row.selectionDisabled}
+                    onchange={handleSelection}
+                  ></lightning-input>
+                </div>
+                <template lwc:if={row.description}
+                  ><p class="item-description">{row.description}</p></template
+                >
+                <dl class="line-metrics">
+                  <div>
+                    <dt>Quantità</dt>
+                    <dd>
+                      <lightning-formatted-number
+                        value={row.quantity}
+                        maximum-fraction-digits="2"
+                      ></lightning-formatted-number>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Prezzo unitario</dt>
+                    <dd>
+                      <lightning-formatted-number
+                        value={row.unitPrice}
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2"
+                      ></lightning-formatted-number>
+                    </dd>
+                  </div>
+                  <div class="line-total">
+                    <dt>Totale riga</dt>
+                    <dd>
+                      <lightning-formatted-number
+                        class="line-amount"
+                        value={row.totalPrice}
+                        minimum-fraction-digits="2"
+                        maximum-fraction-digits="2"
+                      ></lightning-formatted-number>
+                    </dd>
+                  </div>
+                </dl>
+                <div class="line-footer">
+                  <span class="linked-tickets"
+                    ><lightning-icon
+                      icon-name="utility:link"
+                      size="xx-small"
+                      alternative-text="Collegamenti"
+                    ></lightning-icon
+                    >{row.ticketLabel}</span
+                  ><template lwc:if={row.selected}
+                    ><span class="selection-tag"
+                      ><lightning-icon
+                        icon-name="utility:check"
+                        size="xx-small"
+                        alternative-text="Selezionata"
+                      ></lightning-icon
+                      >Intera riga selezionata</span
+                    ></template
+                  >
+                </div>
+                <template lwc:if={row.disabledReason}
+                  ><p class="disabled-reason">
+                    <lightning-icon
+                      icon-name="utility:lock"
+                      size="xx-small"
+                      alternative-text="Non selezionabile"
+                    ></lightning-icon
+                    >{row.disabledReason}
+                  </p></template
+                >
+              </div>
+            </template>
+          </div>
+        </template>
+        <template lwc:else>
+          <template lwc:if={isLoading}
+            ><p class="empty-state">Caricamento righe ordine...</p></template
+          >
+          <template lwc:else
+            ><div class="empty-state">
+              <lightning-icon
+                icon-name="utility:rows"
+                size="medium"
+                alternative-text="Righe ordine"
+              ></lightning-icon>
+              <h4>Nessuna riga ordine disponibile</h4>
+              <p>Questo ordine non contiene prodotti da selezionare.</p>
+            </div></template
+          >
+        </template>
+      </section>
+
+      <div class="summary-bar" aria-live="polite">
+        <div>
+          <span class="summary-label">Righe selezionate</span
+          ><strong class="summary-count">{selectedCount}</strong>
+        </div>
+        <div class="summary-total">
+          <span class="summary-label">Totale bozza</span
+          ><strong
+            ><lightning-formatted-number
+              value={total}
+              minimum-fraction-digits="2"
+              maximum-fraction-digits="2"
+            ></lightning-formatted-number
+          ></strong>
+        </div>
+      </div>
+      <div class="draft-note">
+        <lightning-icon
+          icon-name="utility:info"
+          size="xx-small"
+          alternative-text="Informazione"
+        ></lightning-icon>
+        <p>
+          Biglietti collegati alle righe selezionate: {selectedTicketCount}. Il
+          salvataggio crea solo una bozza e non annulla alcun biglietto.
+        </p>
+      </div>
+    </div>
+    <div slot="footer" class="action-footer">
+      <lightning-button
+        label="Annulla"
+        variant="neutral"
+        onclick={close}
+        disabled={isLoading}
+      ></lightning-button>
+      <div class="primary-actions">
+        <lightning-button
+          label="Salva bozza"
+          variant="brand"
+          icon-name="utility:save"
+          onclick={save}
+          disabled={saveDisabled}
+        ></lightning-button>
+      </div>
+    </div>
+  </lightning-quick-action-panel>
+</template>

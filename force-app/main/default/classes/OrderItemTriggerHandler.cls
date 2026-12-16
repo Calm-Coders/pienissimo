@@ -354,6 +354,7 @@ public without sharing class OrderItemTriggerHandler {
       FROM Asset
       WHERE
         Order_Product__c IN :paidOrderItemIds
+        AND Status != 'Annullato'
         AND RecordType.DeveloperName = :TICKET_RECORD_TYPE_DEVELOPER_NAME
         AND (Status = :TICKET_STATUS_ORDERED
         OR Fattura_Pagata__c = FALSE)
