@@ -264,6 +264,7 @@
             customer="{!customerAccount}"
             customerName="{!customerName}"
             legalAddress="{!legalAddress}"
+            documentDate="{!generatedDate}"
           />
         </div>
 
@@ -411,6 +412,22 @@
           <div class="notes">
             <apex:outputText value="{!paymentCondition}" /></div
         ></apex:outputPanel>
+        <div
+          class="notes"
+          style="margin-top: 8pt; page-break-inside: avoid; white-space: normal"
+        >
+          <div>Banca Sanmarinese di Investimento &#8211; Filiale Rovereta</div>
+          <table cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td style="padding-right: 8pt; white-space: nowrap">IBAN:</td>
+              <td>SM 88 B 03287 09801 000010307342</td>
+            </tr>
+            <tr>
+              <td style="padding-right: 8pt; white-space: nowrap">BIC:</td>
+              <td>BSDISMSDXXX</td>
+            </tr>
+          </table>
+        </div>
         <apex:outputPanel
           layout="block"
           rendered="{!NOT(ISBLANK(documentNotes))}"
