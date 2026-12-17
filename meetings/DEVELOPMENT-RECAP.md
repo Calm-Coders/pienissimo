@@ -11573,3 +11573,141 @@ things that close Fase 1. 🔴 **The requirement register is untouched at v1.6 f
 consecutive run**, now with **twenty-six** unregistered items — and OI-433 is the
 sharpest case yet, a state machine ROMI has now quoted to the client as authoritative
 that the register does not contain.
+
+## Update 2026-12-17 - the client was finally told, and the day's worst news came from inside
+
+**Watermark 2026-12-16T22:00Z, one day.** The first day of this go-live week in which
+ROMI sent Pienissimo anything at all — and the same day on which the ticket sends broke,
+the client's marketing lead resigned, and a production order failure that has been sitting
+in a screenshot since 15 December turned out to point straight at the San Marino
+obligation.
+
+### 🟢🔑 The silence broke
+
+Elena Spini to Fabrizio Paganelli and `amministrazione@pienissimo.com`, **15:35:32Z**,
+subject `[ROMI-PIENISSIMO] - Modifiche disponibili in produzione`: the Agente list views,
+the Calendar events, the three CORSI contract defects and the Notes related list on Lead,
+Account and Opportunity, all stated as **in produzione** — and the deferral in writing for
+the first time: _"**Le successive richieste le discuteremo nella call di lunedi 21
+dicembre con Fabrizio.**"_
+
+That closes **OI-427**, **OI-432** and **OI-431**, resolves the standing question on
+**OI-434** of whether the client knew the rest was deferred, and ships half of
+**OI-435**. ⏱ Two to four days each, from report to the client being told. ⚠ None of it
+was verified against the org, which this procedure does not open.
+
+Two more got individual replies: the RID mandate (**OI-438**) and the blocked Lead save
+(**OI-442**). 🔴 **The tutor who reported the empty `Account Personali` list got an answer
+to her other point only** (**OI-451**).
+
+### 🔴🔑 The Mexal failure has a name, and it is San Marino shaped
+
+Fabrizio Paganelli, **09:44:20Z**: _"Si tratta dello stesso errore che vi ho gia segnalato.
+**Forse la cosa dipende che il codice Account (anche se di test) e un cliente di San
+Marino**"_.
+
+Both screenshots — the 16 December one this record has been carrying as unopened, and the
+new one — were opened. They carry the identical banner:
+
+> _"Creazione ordine Mexal fallita (HTTP 400): **6001 - errore gestionale [Codice di
+> esenzione con Natura differente da quella prevista N4 (riga 1)]**"_
+
+🔑 `N4` is the e-invoicing _Natura_ code for exempt operations. Order `00009377` of
+15/12 18:00 was created by the **Landing Page Site Guest User** — the public path, not a
+manual test — and order `00009396` of 17/12 is a WooCommerce order. Both sit at `Ordinato`
+with `Mexal Integration Status = Fallito` and no Mexal id. → **OI-448**.
+
+🔴 **If the client is right, this is [OI-404](../notes/items/OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)
+producing its first live failure.** The repository still holds `P` and `1` against the `S`
+and `5` reportedly set in production on 9 December, `customMetadata` is still not in
+`.forceignore`, and there are **fifteen days to the obligation**. ⚠ Nobody at ROMI has
+answered him.
+
+🟢 Opening the screenshots also answered half of **OI-446**: a `Mexal Integration Status`
+field, an `Errore integrazione Mexal` banner and a `Reinvia a Mexal` button already exist
+on the Order. 🔴 What does not exist is anything that tells anyone.
+
+### 🔴 The ticket sends broke, and two causes were found
+
+Elisa Migliano, relayed at **11:50:30 CET**: _"**Abbiamo una grossa urgenza**, abbiamo
+provato a fare dei test per **l'invio biglietti ma non partono**"_. Three hours of ROMI's
+internal marketing channel produced two causes:
+
+1. _"**Non e entrato nulla nel flow**, stanno sbagliando il giro per l'assegnazione"_;
+2. 🔑 _"i nostri contatti **non hanno tutti +39**"_ — and Elena Spini confirmed the origin:
+   _"**confermo che loro su Zoho li avevano cosi e noi quello abbiamo importato**"_.
+
+The division of labour was explicit: _"Io posso permettere che i contatti entrino nel flow,
+**sui prefissi non posso fare niente**"_. 🔴 **So the prefix problem has no owner.**
+→ **OI-449**, **OI-450**.
+
+🔴 At the end of the day **email arrives and WhatsApp does not**, tested only on a ROMI
+employee's own number, and the flow was left with **V57 _"di test"_ active in production
+and V58 _"definitiva per i clienti finali"_ in draft**, to be activated by the client
+pasting a URL (**OI-456**). 🔴 None of this reached any client-facing record; the client
+was handled by telephone and in an unminuted 14:30 meeting.
+
+⚠🔑 **And it may be the same fault as the consent failures.** Enumerating the day before's
+notifications shows the 16 December burst was **253 messages across four threads**, not the
+hundred recorded — and a consent record on a number with no country code is exactly the
+shape of _"L'indirizzo non e valido"_. **Nothing states the connection**; the two problems
+are being handled by people who have not spoken (**OI-423**).
+
+### 🔴 Sabatino Rinaldi has resigned
+
+Elena Spini, **13:04:22 CET**, as a postscript to a 1h30 meeting with Daniela Morgese,
+Angelo Pastorelli and Andrea Galotto: _"**P.S. Sabatino che era quello che doveva far tutto
+da solo lato MKT si e licenziato**"_.
+
+🔴 He wrote and maintains the **WooCommerce → Salesforce plugin** that is pushing live
+orders into production — one of the two failing Mexal orders came in through it — and
+Pienissimo has no WooCommerce equivalent of Kreosoft's Mirko Merendi. He still owes the
+Zoho form-links list, the key-user list and the 3CX status report, all since the May
+kickoff. ⚠ Second-hand, one line, no date, no successor, nothing from Pienissimo.
+→ **OI-455**.
+
+### 🔴 A third class of production failure
+
+`ContactTrigger` `AfterDelete` at **12:40:06Z**: deleting a Contact makes
+`syncAccountPrincipalEmails` update the Account, and a validation rule rejects it with
+_"Agente e obbligatorio"_. 🔑 **Two pieces of this project's own configuration in direct
+conflict**, and the third production fault in four days to touch the agent concept, after
+the blocked Lead save and the `Codice Agente` on both failing orders. → **OI-452**.
+
+### 🔴🔑 What ROMI actually decided to build
+
+Aurel Mrruku asked outright at **13:02:20 CET**: _"ciao, **io devo procedere con le
+implementazioni richieste da pienissimo?**"_ The answer, four minutes later:
+
+> _"devo ancora vedere tutto e te ne vorrei parlare prima … **per ora andiamo avanti con
+> Scadenziario e Nota di credito** se vuoi fare qualcosa di Pienissimo + mi serve dare ad
+> Angelo **un idea di flusso per il cambio edizione senza Docusign** (perche Daniela si e
+> pianta anche quel flusso)"_
+
+🔑 **The scadenziario is Fase 2 R1, dated 14 December and three days overdue. The credit
+notes are Fase 2 R6, dated 12 April 2027. The edition change is Fase 2 R2.** All three are
+the week's work, while twelve Fase 1 requests from live tutors wait for Monday. PR **#138**
+merged the second credit-note tranche at 17:44:05Z, eighteen minutes after it opened, with
+no review (**OI-425**), and it adds **two picklist values the register does not contain** —
+`OrderStatus.Annullato`, and `Tranche__c.Stato__c.Stornata` carrying the label `Annullata`.
+
+🟢 A new request was accepted the same evening: a **configuration guide for the whole ticket
+cycle** (**OI-454**), _"ok lo facciamo"_, unbudgeted and unscoped.
+
+### 🔴 The triage surface, in its author's words
+
+The `New Requests 16.12` sheet grew from **six rows to nineteen**. Aurel Mrruku asked for it
+at 18:12:26 _"cosi facciamo una pipeline con ana"_; Elena Spini sent it at 18:37:29 with:
+
+> 🔴 _"ma e una **lista brutta che dovrei rivedere pre-call** e **le priorita a parte quella
+> della community non le so**"_
+
+Four rows `Deployed`, all Anita Aga's and all from yesterday; **fifteen rows owned by the
+technical lead, none finished**; two duplicate pairs; **one `Priorita` value in nineteen**;
+and still no column saying Fase 1, maintenance or chargeable change.
+
+### 🔴 The register, a twelfth time
+
+**Untouched at v1.6.** Forty-nine items now sit in front of it, and this run adds two
+picklist values and an order state to the list of things the build has that the register
+does not.

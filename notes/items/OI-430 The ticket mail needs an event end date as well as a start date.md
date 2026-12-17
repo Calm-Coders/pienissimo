@@ -6,7 +6,7 @@ owner: Fabrizio Mastracci
 with: Rebecca Marmo, Elena Spini
 org: both
 raised: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-411]
 blocks: []
 severity: medium
@@ -88,3 +88,14 @@ Two things differ from what this note records:
 `Deployed` — so it is one of the two items Elena Spini assigned to Aurel Mrruku and
 neither moved on 16 December. 🔴 **And `data fine evento` still has not been confirmed to
 exist on the Campaign**, which was the open question on 14 December and remains it.
+
+## 2026-12-17 - it is the only prioritised row on ROMI's own tracker
+
+[The tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md) now carries it
+twice — row 6 and row **18**, and row 18 is the **only row in nineteen with a `Priorita`
+value**: `High`, with the note _"Questa se riusciamo come prioritat almeno lato Marketing
+non piangono piu, grazie :)"_, owner Aurel, no status.
+
+🔑 Elena Spini confirmed as much on the internal DM at 18:38:10 CET: _"le priorita **a
+parte quella della community** non le so"_ — so of nineteen requests, this is the one ROMI
+has ranked. 🔴 **And it is still unstarted**, and the client has not been told.

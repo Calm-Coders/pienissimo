@@ -10,6 +10,72 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-17 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-16T22:00Z** (one day). **The day ROMI finally sent the client something, and
+  the worst news came from inside.** Opened **OI-448 to OI-456**; updated **OI-404,
+  OI-423, OI-425, OI-430, OI-434, OI-435, OI-438, OI-442, OI-446, OI-386**, the New
+  Requests tracker note, the Fase 2 offer note and two person notes; **resolved OI-427,
+  OI-431 and OI-432**. 🔑 **Two Gmail attachments were opened** — a first for this record
+  — and they carried the run's sharpest finding.
+- **State:** 🟢 **The silence broke.** Elena Spini's `[ROMI-PIENISSIMO] - Modifiche
+  disponibili in produzione` at **15:35:32Z** announced the Agente list views (with the
+  narrowing stated: private yes, public no), the Calendar events, the three CORSI contract
+  defects and the Notes related list on **Lead, Account and Opportunity**, and put the
+  deferral of the rest in writing for the first time — _"Le successive richieste le
+  discuteremo nella call di lunedi 21 dicembre"_. ⏱ Two to four days each, report to
+  announcement. ⚠ Nothing verified against the org.
+  🔴🔑 **The Mexal order failure has a name.** Both screenshots were opened and both orders
+  carry `HTTP 400 6001 - errore gestionale [Codice di esenzione con Natura differente da
+  quella prevista N4 (riga 1)]`: `00009377` of 15/12, created by the **Landing Page Site
+  Guest User**, and `00009396` of 17/12, a WooCommerce order. Fabrizio Paganelli's reading
+  is _"forse … e un cliente di San Marino"_ — **which would make this OI-404's first live
+  failure, fifteen days from the obligation**, with the repository still at `P` and `1`
+  (OI-448). ⚠ Unverified; the org was not opened.
+  🔴 **Ticket sending broke in production** on a client _"grossa urgenza"_ at 11:50 CET.
+  Two causes: nothing entered the flow, and **the migrated contacts have no international
+  dialling prefix** because that is how Zoho held them — _"noi quello abbiamo importato"_.
+  The flow entry was fixed; **the prefixes were explicitly declined and assigned to
+  nobody**. At day's end **email arrives and WhatsApp does not**, tested only on a ROMI
+  employee's number, and the definitive flow version (**V58**) was left in **draft for the
+  client to activate by pasting a URL** (OI-449, OI-450, OI-456). ⚠ The 16/12 consent burst
+  turns out to be **253 notifications across four threads, not 100**, and the prefix is the
+  obvious candidate cause — **stated by nobody** (OI-423).
+  🔴 **Sabatino Rinaldi has resigned** — the man who wrote and maintains the WooCommerce
+  plugin pushing live orders into production, and who still owes the Zoho form links, the
+  key-user list and the 3CX report since May. One second-hand line, no date, no successor
+  (OI-455).
+  🔴 **A third production fault class**: `ContactTrigger` `AfterDelete` throws because a
+  validation rule demands `Agente__c` — **the third fault in four days touching the agent
+  concept** (OI-452).
+  🔑 **ROMI's build order, asked for outright and answered in four minutes**: _"per ora
+  andiamo avanti con Scadenziario e Nota di credito"_ — Fase 2 **R1** (three days overdue)
+  and **R6** (April 2027) — plus a **DocuSign-free edition change** (R2, OI-453). PR **#138**
+  merged the second credit-note tranche in **eighteen minutes with no review**, adding
+  **`OrderStatus.Annullato`** and **`Tranche__c.Stato__c.Stornata` labelled `Annullata`** —
+  neither in the register, and the label contradicting the API name (OI-425).
+  🔑 **The Mexal RID field names turn out to have been sent to ROMI on 21 October** by
+  Kreosoft, with Aurel Mrruku and Elena Spini both cc'd; ROMI's first answer this week was
+  wrong and the client corrected it in six minutes (OI-438).
+  🔴 **The triage sheet grew 6 rows to 19** and its author calls it _"una lista brutta che
+  dovrei rivedere pre-call"_ with _"le priorita a parte quella della community non le so"_
+  — fifteen rows owned by the technical lead, none finished.
+- **Next:** (1) 🔴 **establish whether the failing orders' exemption code comes from the
+  San Marino fiscal residence** — one org query and one Mexal read, fifteen days from the
+  obligation; (2) 🔴 **find an owner for the telephone prefixes** and count the affected
+  contacts; (3) 🔴 **confirm whether flow V58 was activated** and whether the eleven
+  WhatsApp templates are approved; (4) 🔴 **answer the client on the anomaly report**
+  (OI-446), now three days old; (5) **verify in the org** that the announced permissions
+  reached production and that the users are assigned the `Agente` permission set;
+  (6) ⚠ **get confirmation of Sabatino Rinaldi's departure** and decide who owns the
+  WooCommerce plugin; (7) the register is **twelve runs untouched at v1.6** with
+  **forty-nine** items and now two picklist values in front of it.
+- **Watermark for the next run: 2026-12-17T22:00Z.**
+  Trace: [notes/traces/Source trace 2026-12-17 nightly.md](notes/traces/Source%20trace%202026-12-17%20nightly.md)
+
+---
+
 ## 2026-12-16 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

@@ -9,7 +9,7 @@ raised: 2026-12-09
 blocks: [go-live]
 depends_on: [OI-97]
 severity: high
-updated: 2026-12-16
+updated: 2026-12-17
 uncertain: the change was made live on a screen share and attested only by the Gemini transcript of the call - no deployment record, no screenshot and no org query confirms the saved values. Which org was open is not stated in words; it is inferred from Elena Spini's "allora la facciamo direttamente in produzione" and from Fabrizio Paganelli, the client's own admin, watching his own data. Whether the accounting side of the obligation needs anything further from Salesforce is not stated
 source: Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc, 2026-12-09 meeting transcript 00:55:04-00:59:11
 ---
@@ -135,3 +135,37 @@ note records is unchanged on its eighth day.**
 
 🔴 **Sixteen days to the 1 January obligation**, and a sixth consecutive sweep reporting
 the back-port as owed.
+
+## 🔴🔑 2026-12-17 - the first live failure, and the client named San Marino himself
+
+**Two production orders have failed to reach Mexal with the same error**, and the client's
+own reading of why is this record:
+
+> Fabrizio Paganelli, **17 December 09:44:20Z**, subject `Errore Integrazione Mexal`:
+> _"Si tratta dello stesso errore che vi ho gia segnalato. **Forse la cosa dipende che il
+> codice Account (anche se di test) e un cliente di San Marino**"_
+
+The error, read from the screenshots on both mails — **the first time either was
+opened** — is identical on both orders:
+
+> _"Creazione ordine Mexal fallita (HTTP 400): **6001 - errore gestionale [Codice di
+> esenzione con Natura differente da quella prevista N4 (riga 1)]**"_
+
+🔑 **`N4` is the e-invoicing _Natura_ code for exempt operations**, which is the territory
+this item is about: the San Marino `Residenza_Fiscale__mdt` record carries
+`Fatturazione_Elettronica__c` and `Sezionale_IVA__c`, and those govern how an exempt
+San Marino sale is represented. Full detail →
+[OI-448](OI-448%20The%20Mexal%20order%20integration%20fails%20on%20an%20exemption%20Natura%20mismatch.md).
+
+⚠ **The connection is not proved.** The client says _"forse"_, nobody at ROMI has
+answered him, and no org query was made by this read-only sweep. But it is the first time
+anything outside this record has pointed at the San Marino configuration, and it points
+at it from production.
+
+### The repository is unchanged, a seventh run
+
+`force-app/main/default/customMetadata/Residenza_Fiscale.SM.md-meta.xml` still holds
+**`Fatturazione_Elettronica__c` = `P`** and **`Sezionale_IVA__c` = `1`** against the `S`
+and `5` reported as set in production on 9 December. `customMetadata` is still **not** in
+`.forceignore`, so a deployment from this branch would still carry the old values.
+**Fifteen days to the obligation.**

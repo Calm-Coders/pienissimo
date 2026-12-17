@@ -3,7 +3,7 @@ id: person-golive-users
 type: person
 status: active
 org: Pienissimo
-updated: 2026-12-14
+updated: 2026-12-17
 uncertain: none of these five has a recorded role. They are grouped here because they appeared together on one mail and the project has no user list to place them in; this note is a holding record, to be split into individual person notes as roles become known. Whether they are the tutors is inferred from the date and is not established
 source: Gmail 1a27549891f21473 2026-12-14 16:01:21Z
 ---
@@ -45,3 +45,14 @@ a mix, is not established. The MFA and passkey enrolment of the six tutors
 has never been recorded either, so there is nothing to cross-check against.
 
 **Split this note into individual person notes as roles become known.**
+
+## 🟢 2026-12-17 - "Barbara" has a surname and a role
+
+`barbara@pienissimo.com` signs herself **Barbara Giordani . Tutor** on the report
+administration forwarded to Elena Spini on **17 December 08:27:29Z**
+([OI-451](../items/OI-451%20The%20Account%20Personali%20list%20view%20returns%20nothing%20for%20the%20tutors.md)).
+
+🔑 **So at least one of the five is confirmed a tutor**, which was inferred and not
+established until now, and she is the second named client user to report a production
+defect after Valentina Veronesi. 🔒 Her direct line is in the signature and is not copied
+here. Four of the five still have no recorded role.

@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Fabrizio Paganelli, Elena Spini
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-434]
 severity: medium
 uncertain: the client asks both for a free-text note and for a tag, and the mail treats "Note/Tag" as one need; which of the two the Notes related list answers is not stated. Whether the note transfer from Lead to the Account referente is possible at conversion was not assessed. Whether the Kanban requirement can be met at all with ContentNote, which is not a field, was not assessed
@@ -57,3 +57,26 @@ _"prendiamo tempo"_ is 14:32Z, so this item is the one of the twelve that was pa
 answered before the rest were held for
 [the 21 December call](OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md).
 🔴 **Nobody has told the client any of it.**
+
+## 🟢 2026-12-17 - half of it shipped, and the half that shipped is the easy half
+
+Elena Spini's production-release mail, **17 December 15:35:32Z**:
+
+> _"**Lead, Account e Opportunity: aggiunta la related list Note nel layout.**"_
+
+🟢 **The Notes related list is in production on all three objects** — broader than
+[the tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md) row 5, which named
+only _"Lead / Opportunity"_, and the client asked for all three. ⏱ **One day and two
+hours**. Owner `Ana`, `Deployed`.
+
+🔴 **The tags are untouched.** The client's request was _"Campi Note/Tag"_, and the tag
+half — the part he explained at length, that the tutors cannot create Etichette — has its
+own unstarted tracker row (**17, `Note e Tag`, owner Aurel, no status**) and is held for
+the 21 December call. **Standard Salesforce Topics require a user permission the Agente
+population does not have**, which is the same class of finding as
+[OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md)
+and [OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md) —
+⚠ inferred from the pattern, not verified.
+
+⚠ **Notes are not tags.** A related list of Notes gives the tutors somewhere to write;
+it does not give them the searchable classification the mail asked for.

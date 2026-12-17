@@ -3,7 +3,7 @@ id: person-sabatino-rinaldi
 type: person
 status: active
 org: Pienissimo
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 
 # Sabatino Rinaldi - Pienissimo project lead
@@ -109,3 +109,19 @@ to him and two client colleagues
 🔑 **He is the client-side continuity on this topic.** Elena Spini: _"So che Sabatino
 era già stato sulla tematica perché l'avevamo detto"_ — the commitment she then found
 in §6.1.1 of the Blueprint.
+
+## 🔴🔑 2026-12-17 - he has resigned
+
+Elena Spini to the ROMI marketing group, **17 December 13:04:22 CET**, as a postscript to
+her account of a 1h30 meeting with Daniela Morgese, Angelo Pastorelli and Andrea Galotto:
+
+> _"**P.S. Sabatino che era quello che doveva far tutto da solo lato MKT si e
+> licenziato**"_
+
+⚠ **Second-hand, from one internal line, with no effective date, no notice period and no
+successor named.** Nothing from Pienissimo confirms it.
+
+🔴 **He leaves owning running code and unmet inputs** — the WooCommerce plugin that is
+pushing live orders into production today, the Zoho form-links list, the key-user list and
+the 3CX status report. See
+[OI-455](../items/OI-455%20Sabatino%20Rinaldi%20has%20resigned%20and%20the%20client%20marketing%20side%20has%20no%20owner.md).

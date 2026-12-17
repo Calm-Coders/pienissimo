@@ -6,7 +6,7 @@ owner: Andrea Galotto
 with: Elena Spini
 org: ROMI
 raised: 2026-11-02
-updated: 2026-11-26
+updated: 2026-12-17
 depends_on: [OI-308]
 source: Drive 1nE19jesbBpP2JXdnDOZfAnB--fhaEKMCMrgf9RxkWbY and 1b329SMXkcG3kivDfvoziCFuk2I19DlQQqS_UTQtKFeA
 ---
@@ -381,3 +381,53 @@ Blueprint; l'ordine dei rilasci puo seguire le priorita di Pienissimo."_
 
 🔴 **Still no reconciliation of `150 giornate` against the project plan's
 `58 - 78`**, and the project plan was not re-read in this window.
+
+## 2026-12-17 - V.4.1 was edited the morning after the twelve requests
+
+**`Pienissimo_Offerta_Fase_2_V_4.1.pptx` was modified at 08:55:47Z on 17 December by
+Elena Spini**, its only recorded revision, and the file is now 4.82 MB against the
+6.19 MB recorded on 20 November. Read again the same evening.
+
+⚠ **What changed cannot be stated.** The 26 November read deliberately transcribed no
+figures, so there is no earlier text to diff against; what follows is the deck as it
+stands, not a delta.
+
+### What it now says
+
+🟢 **Unchanged in substance**: seven releases, `150 giornate`, `7 rilasci in produzione`,
+go-live completo **12 aprile 2027**; R0 contratti da palco, R1 scadenziario **14 dicembre
+2026**, R2 annullamento e cambio nome 14/01/2027, R3 Info Point 15/02/2027, R4 eventi
+multi-edizione 08/03/2027, R5 integrazioni e notifiche 22/03/2027, R6 note di credito
+12/04/2027. `Maintenance di rilascio` still _"COPERTURA 10 giornate, da R0 a R6"_, the
+free month of post-go-live support after the last release, and the self-caveat that the
+dates are indicative.
+
+🆕 **The economics are now explicit in the deck**: a per-release breakdown R0-R6, a
+separately priced `Maintenance di rilascio` line, and **`TOTALE INVESTIMENTO € 40.000,00`**
+in three instalments 40% / 30% / 30% over five months — against the **€35,000 + IVA**
+recorded here from V1, and with no `+ IVA` stated on the total. 🔒 The per-release figures
+are not transcribed.
+
+### 🔴 Three things the deck is now wrong about
+
+1. 🔴 **R1, the scadenziario, is dated 14 December 2026 — three days ago — and did not
+   ship.** It is this week's active build instead
+   ([OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)).
+2. 🔴 **R6, the note di credito, is dated 12 April 2027 and is being merged into `DevMain`
+   now** — PR #136 on 16 December, PR #138 on 17 December
+   ([OI-425](items/OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
+   The deck's rationale for April, _"collocata ad aprile in accordo con voi: i casi sono
+   pochi e non bloccano gli eventi"_, is contradicted by ROMI's own build order.
+3. 🔴 **The `CRONOPROGRAMMA` residual-Fase-1 slide is word for word what it was on
+   26 November**: report & dashboard _"In produzione lunedi"_, formazione marketing
+   _"settimana prossima"_, WhatsApp _"non dipende da ROMI"_. **Three weeks on, "lunedi"
+   and "settimana prossima" name nothing**, the marketing training is still undelivered
+   ([OI-378](items/OI-378%20Marketing%20training%20is%20undelivered%20and%20the%20client%20did%20not%20attend%20the%20final%20test.md)),
+   WhatsApp broke in production the same day
+   ([OI-449](items/OI-449%20Ticket%20sending%20failed%20in%20production%20and%20the%20WhatsApp%20messages%20do%20not%20arrive.md)),
+   and the scadenziario and credit notes are still absent from the list while being built
+   ([OI-386](items/OI-386%20The%20residual%20Fase%201%20list%20omits%20the%20scadenziario%20and%20the%20credit%20notes.md)).
+
+⚠ **The whole document is still contested** by the client's PEC of 17 November
+([OI-375](items/OI-375%20Pienissimo%20sent%20a%20PEC%20contesting%20the%20implementation%20and%20suspending%20the%20go-live.md)),
+and ⚠ **nothing records that it has been sent.**

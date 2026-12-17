@@ -1,12 +1,12 @@
 ---
 id: OI-432
 type: open-item
-status: open
+status: resolved
 owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-417, OI-186, OI-356]
 blocks: [OI-417]
 severity: medium
@@ -115,3 +115,24 @@ a considered decision, not a blanket grant.
    now shows the same design producing a second complaint one day later.
 
 ⏱ **Twenty-six hours from report to a fix in source.**
+
+## 🟢 2026-12-17 - in production and announced, with the scope stated to the client
+
+**Resolved.** Elena Spini's `[ROMI-PIENISSIMO] - Modifiche disponibili in produzione`
+mail of **17 December 15:35:32Z** leads with it:
+
+> _"**List view per gli Agenti**: tramite un Permission Set dedicato al profilo Agente,
+> ora possono **creare e personalizzare le proprie list view**. **Non possono invece
+> gestire le list view pubbliche.**"_
+
+🟢🔑 **The deliberate narrowing is now stated to the client**, not only in ROMI's internal
+tracker — private list views yes, public ones no. ⏱ **Two days and four hours** from the
+report to the announcement.
+
+🔴 **But the tutor's second point is unanswered.** The same morning a named tutor reported
+through administration that the `Account Personali` list view _"non c'e nulla di filtrato
+… e vuoto"_. Elena Spini's reply at 15:40:06Z answers the filter question and does not
+mention the empty list →
+[OI-451](OI-451%20The%20Account%20Personali%20list%20view%20returns%20nothing%20for%20the%20tutors.md).
+
+⚠ Production state still unverified by this sweep.

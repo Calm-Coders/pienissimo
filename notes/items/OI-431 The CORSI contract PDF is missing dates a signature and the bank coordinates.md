@@ -1,12 +1,12 @@
 ---
 id: OI-431
 type: open-item
-status: in-progress
+status: resolved
 owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-326, OI-336, OI-417]
 blocks: [OI-417]
 severity: high
@@ -135,3 +135,19 @@ ID 3"_.
    vorrebbero non passare dal codice perche ora devo fare una modifica"_, owner Aurel, no
    status. 🔑 **The client would rather the contract text not live in Apex/Visualforce at
    all**, which this fix makes the case for: a wording change is a deployment.
+
+## 🟢 2026-12-17 - announced to the client as in production
+
+Elena Spini, **17 December 15:35:32Z**, in the production-release mail:
+
+> _"**Modifiche richieste da Fabrizio nel thread: 'Contratto CORSI' (data, firma e
+> coordinate bancarie)**"_
+
+🟢 **All three defects, fixed in source on 16/12 by `2b83aff`, are now stated to be in
+production and the client has been told.** ⏱ **Two days and two hours** from the client's
+report of 15/12 13:14:45Z.
+
+🔴 **Two things are still owed.** The corrected contract has **not been tested** by anyone
+— nothing records a re-run of the signed-contract test that found the defects. And the
+**PPLUS corrections** Fabrizio Paganelli promised _"se riesco in giornata"_ on 15/12 are
+now **two days** overdue and have not arrived.

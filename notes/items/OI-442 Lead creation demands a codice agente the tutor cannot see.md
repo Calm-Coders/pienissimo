@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-434, OI-427]
 severity: high
 uncertain: the field is named only as "codice agente" and its API name was not established, nor whether the demand comes from a validation rule, a required field on the layout or Apex. No screenshot was attached to this mail. Whether this is the same cause as the LeadConversionTrigger failures of the same day is not established
@@ -49,3 +49,27 @@ Fabrizio Paganelli, **16 December 14:36:20Z**, subject `Creazione Lead`:
 - **Whether the tutor should supply it at all.** The agent on a Lead has until now been
   derived from the Account or the owner, not typed; if it is derived, the demand is the
   bug.
+
+## 2026-12-17 - the first ROMI reply, and it asks rather than answers
+
+Elena Spini to Fabrizio Paganelli, **17 December 14:55:50Z**:
+
+> _"per questo problema **qual e il nome del tutor** che ha avuto l'errore e **che
+> tipologia di Lead** stavate creando?"_
+
+🟢 **It is the first contact on this item** and it asks the two right questions — the user
+(for the profile and permission sets) and the record type (for the layout and the
+validation rule). ⏱ **One day and twenty minutes** from the report.
+
+🔴 **It is still open and still blocking.** No answer from the client is in this window,
+nothing was diagnosed, and this remains the one of the twelve that stops a tutor working
+today.
+
+🔑 **`Codice Agente` turns out to be on the Order too.** Both failing Mexal orders carry a
+populated `Codice Agente` field on the Order layout
+([OI-448](OI-448%20The%20Mexal%20order%20integration%20fails%20on%20an%20exemption%20Natura%20mismatch.md)),
+and a validation rule reading _"Agente e obbligatorio"_ on `Account.Agente__c` broke a
+Contact delete the same day
+([OI-452](OI-452%20Deleting%20a%20Contact%20fails%20because%20Agente%20is%20mandatory%20on%20the%20Account.md)).
+⚠ **Three production faults now touch the agent concept.** Whether they share one cause is
+not established.

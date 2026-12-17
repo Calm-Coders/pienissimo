@@ -1,12 +1,12 @@
 ---
 id: OI-427
 type: open-item
-status: open
+status: resolved
 owner: Aurel Mrruku
 with: Elena Spini, Fabrizio Paganelli
 org: both
 raised: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-417, OI-356, OI-363]
 blocks: [OI-417]
 severity: high
@@ -147,3 +147,23 @@ Agenti"_, owner Ana, **`Deployed`**.
 
 ⏱ **Two days and twenty-two hours from report to a fix in source** — raised 14/12
 16:01:21Z, committed 16/12 13:51:07Z.
+
+## 🟢 2026-12-17 - in production, and the client was told in writing
+
+**Resolved.** Elena Spini to Fabrizio Paganelli and `amministrazione@pienissimo.com`,
+**17 December 15:35:32Z**, subject `[ROMI-PIENISSIMO] - Modifiche disponibili in
+produzione`:
+
+> _"vi comunico che le seguenti modifiche sono ora disponibili in ambiente di produzione:
+> … **Eventi a Calendario: gli Agenti ora possono creare nuovi eventi direttamente dal
+> Calendario.**"_
+
+🟢 **That closes both of the open points above**: the client was told, and ROMI states the
+change is in production rather than merely committed. ⏱ **Three days and twenty-three
+hours** from Valentina Veronesi's refusal on 14/12 16:01:21Z to the client being told.
+
+⚠ **Still not verified against the org by this read-only sweep**, and ⚠ **whether the
+affected users hold the `Agente` permission set** is still unestablished — the mail says
+the capability exists, not that these five mailboxes have it. 🔴 **Valentina Veronesi and
+the four others copied on the original report were not copied on the answer**; it went to
+Fabrizio Paganelli and administration only.

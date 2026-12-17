@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -126,3 +126,33 @@ the Apex is unknown; the permission trim is evidence that *something* was examin
 deployment of the credit-note objects, and the only deployment-shaped commit of the day
 touches a Mexal test class →
 [OI-404](OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md).
+
+## 🟢 2026-12-17 - a second tranche, merged in eighteen minutes
+
+**PR #138 `Credit note`**, branch `CreditNoteAndNewModifications`, opened by Anita Aga at
+**17:26:03Z** and merged into `DevMain` by Aurel Mrruku at **17:44:05Z** — **eighteen
+minutes**, 🔴 **no review, no approval, no comment**, like every PR before it.
+
+Three commits, all Anita Aga, 14:43-14:45 CET:
+
+| Commit | What it adds |
+| --- | --- |
+| `c567284` | `Da_Nota_di_Credito__c` and `Ordine_di_Origine__c` on the credit-note object, `Ordine_di_Origine__c` on `Order`, `Nota_Credito__c` on `OrderItem`; `Full_Permission` grants; two picklist values |
+| `e3c231d` | `CreditNoteLifecycleHandler` (new), recalculation in `CreditNoteConfirmationController`, guards in `OrderTriggerHandler` and `OrderItemTriggerHandler`, `PaymentReversalService` |
+| `8c0b6fa` | credit-note references and cancellation details on the Order, Order Product and community record pages and layouts |
+
+### 🔴🔑 Two picklist values that the register does not contain
+
+1. **`OrderStatus` gains `Annullato`**, grouped under `Activated`. 🔴 The register's order
+   lifecycle is `Ordinato → Fatturato → Incassato` and has no cancelled state. **This is a
+   state-machine change made in source**, and the register is the stated authority for
+   state machines.
+2. **`Tranche__c.Stato__c` gains `Stornata`** — 🔴 **with the label `Annullata`.** The API
+   name and the label are different words for different concepts (reversed vs cancelled).
+   ⚠ Whether that is deliberate is not recorded; it will read as a defect to whoever meets
+   it next.
+
+🔑 **The credit notes are priced as Fase 2 release R6, go-live 12 April 2027**, in the
+offer deck Elena Spini edited the same morning — and they are being built now, as the
+week's explicit priority
+([OI-434](OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)).

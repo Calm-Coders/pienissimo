@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-434, OI-420]
 severity: high
 uncertain: the error message itself is in a screenshot that was not opened, so what failed is not in this record. The quoted header shows the client mailed the screenshot to himself on 15 December at 18:09 and forwarded it a day later, so the error occurred on 15/12, not 16/12. Whether it is the same fault as the LeadConversionTrigger exceptions or the Mexal order flow is not established
@@ -53,3 +53,34 @@ during the same first-use session as the contract defects.
 - 🔴 **A decision on an anomaly report**, which is now an explicit client request and not
   only an internal observation. Integration Logs already exist in this org; whether they
   cover order failures and who can read them is not established.
+
+## 🔑 2026-12-17 - the screenshot was opened and the error has a name
+
+**The standing _"the error itself is unknown"_ is resolved.** The attachment on the
+16 December mail was opened on 17 December, and the order page carries:
+
+> **Errore integrazione Mexal** — _"Creazione ordine Mexal fallita (HTTP 400): **6001 -
+> errore gestionale [Codice di esenzione con Natura differente da quella prevista N4
+> (riga 1)]**"_
+
+Order `00009377`, account `TEST PIENISSIMO SRL`, **15/12/2026 18:00**, created by
+**Landing Page Site Guest User**, quote _Richiesta per Performance Plus Rinnovo_, contract
+`00000108`, payment condition `RID FINE MESE DATA FATTURA`, `Mexal Integration Status` =
+**`Fallito`**, `ID Ordine Mexal` empty, order still at `Ordinato`.
+
+🔑 **It happened again on 17 December** on order `00009396`, a WooCommerce order, with the
+identical message — and the client linked it to San Marino. The defect now has its own
+item: [OI-448](OI-448%20The%20Mexal%20order%20integration%20fails%20on%20an%20exemption%20Natura%20mismatch.md).
+
+### 🟢 The per-record surface exists; the aggregate is what is missing
+
+Reading the screenshot also answers part of the anomaly question. The Order page already
+carries a **`Mexal Integration Status`** field, an **`Errore integrazione Mexal`** banner
+with the full message, and a **`Reinvia a Mexal`** button; the app has an **Integration
+Logs** tab. 🔴 **So the record tells you — if you open it.** What does not exist is
+anything that tells anyone a failure happened. The client found both of these by looking
+at orders he had created himself.
+
+🔴 **This item stays open on its own terms**: the client asked _"se dovessero emergere
+anomalie anche su ordini veri, c'e la possibilita di avere una segnalazione?"_ and has had
+no answer in two days.

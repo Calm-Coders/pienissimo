@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-417]
 blocks: [OI-386]
 severity: high
@@ -76,3 +76,60 @@ and this is the strongest evidence yet, still not a confirmation.
    invitation. _"le vediamo"_ was said on an internal DM.
 3. **Five working days pass first** — 17, 18 December and the weekend — with the tutors
    live and no interim answer on any of the twelve.
+
+## 🟢🔑 2026-12-17 - the client was told, the tracker trebled, and the triage turns out to be elsewhere
+
+### 🟢 The deferral is now in writing to the client
+
+The standing uncertainty _"whether the client has been told that eleven of the twelve are
+deferred"_ **is resolved**. Elena Spini, **17 December 15:35:32Z**, closing the
+production-release mail:
+
+> _"**Le successive richieste le discuteremo nella call di lunedi 21 dicembre con
+> Fabrizio.**"_
+
+🟢 So Pienissimo now holds the deferral in writing, not only an invitation. ⏱ **One day
+and four hours** after the batch arrived.
+
+### 🟢 Three of the twelve were answered anyway
+
+The same mail announces three things that overlap the batch: the list views
+([OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md)), the
+calendar events ([OI-427](OI-427%20Client%20users%20cannot%20create%20Calendar%20events%20in%20production.md)),
+the CORSI contract ([OI-431](OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md))
+and — from the batch itself — _"**Lead, Account e Opportunity: aggiunta la related list
+Note nel layout**"_, which is half of
+[OI-435](OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md).
+Two more got individual replies: the RID mandate
+([OI-438](OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md), wrongly)
+and the blocked Lead save
+([OI-442](OI-442%20Lead%20creation%20demands%20a%20codice%20agente%20the%20tutor%20cannot%20see.md), with a question).
+
+### 🔴 The triage exists, and it is not about these twelve
+
+Aurel Mrruku asked outright on the internal DM at **13:02:20 CET**: _"ciao, **io devo
+procedere con le implementazioni richieste da pienissimo?**"_ The answer, 13:06:30:
+
+> **Elena Spini:** _"devo ancora vedere tutto e te ne vorrei parlare prima … **per ora
+> andiamo avanti con Scadenziario e Nota di credito** se vuoi fare qualcosa di
+> Pienissimo"_
+
+🔑 **So the week's build priority is the scadenziario and the credit notes** — both priced
+as **Fase 2** in the current offer deck — **and the twelve Fase 1 requests from live
+tutors are explicitly not it.** Aurel Mrruku's reply, in thread: _"tho detto che non
+finiscono mai"_.
+
+### 🔴 And nobody has prioritised the list
+
+At **18:12:26** Aurel Mrruku asked for it — _"riesci a condividere la lista entro domani
+cosi facciamo una pipeline con ana"_ — and Elena Spini shared
+[the tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md) at 18:37:29 with
+this caveat at 18:38:10:
+
+> 🔴 _"ma e una **lista brutta che dovrei rivedere pre-call** e **le priorita a parte
+> quella della community non le so** perche se le vorrei fare con lui"_
+
+🔑 **The project manager states that the only triage artifact is unreviewed and carries no
+priorities except one.** That is the clearest statement yet of the gap this item records,
+and it is made by the person who owns it. The tracker has grown **6 rows → 19** in
+twenty-four hours.

@@ -12029,3 +12029,146 @@ il 14 dicembre come una delle due cose che chiudono la Fase 1. 🔴 **Il registr
 requisiti e intoccato a v1.6 per la decima run consecutiva**, ora con **ventisei** punti
 non registrati — e OI-433 e il caso piu netto finora: una macchina a stati che ROMI ha
 appena citato al cliente come autorevole e che il registro non contiene.
+
+## Aggiornamento 17/12/2026 - il cliente e stato finalmente informato, e la notizia peggiore della giornata viene da dentro
+
+**Watermark 2026-12-16T22:00Z, un giorno.** Il primo giorno di questa settimana di go-live
+in cui ROMI ha mandato qualcosa a Pienissimo — e lo stesso giorno in cui l'invio biglietti
+si e rotto, il referente marketing del cliente si e licenziato e un errore di produzione
+fermo in uno screenshot dal 15 dicembre si e rivelato puntare dritto all'obbligo San
+Marino.
+
+### 🟢🔑 Il silenzio si e rotto
+
+Elena Spini a Fabrizio Paganelli e ad `amministrazione@pienissimo.com`, **15:35:32Z**,
+oggetto `[ROMI-PIENISSIMO] - Modifiche disponibili in produzione`: le list view per gli
+Agenti, gli eventi a Calendario, i tre difetti del contratto CORSI e la related list Note
+su Lead, Account e Opportunity, tutti dichiarati **in produzione** — e per la prima volta
+il rinvio per iscritto: _"**Le successive richieste le discuteremo nella call di lunedi 21
+dicembre con Fabrizio.**"_
+
+Questo chiude **#427**, **#432** e **#431**, risolve la domanda aperta del **#434** su
+se il cliente sapesse del rinvio, e consegna meta del **#435**. ⏱ Da due a quattro giorni
+ciascuno, dalla segnalazione alla comunicazione. ⚠ Nulla e stato verificato sull'org, che
+questa procedura non apre.
+
+Altri due hanno avuto risposta individuale: il mandato RID (**#438**) e il salvataggio
+Lead bloccato (**#442**). 🔴 **La tutor che aveva segnalato la list view `Account
+Personali` vuota ha ricevuto risposta solo sull'altro punto** (**#451**).
+
+### 🔴🔑 L'errore Mexal ha un nome, e ha la forma di San Marino
+
+Fabrizio Paganelli, **09:44:20Z**: _"Si tratta dello stesso errore che vi ho gia segnalato.
+**Forse la cosa dipende che il codice Account (anche se di test) e un cliente di San
+Marino**"_.
+
+Entrambi gli screenshot — quello del 16 dicembre che il record riportava come non aperto e
+quello nuovo — sono stati aperti. Portano lo stesso banner:
+
+> _"Creazione ordine Mexal fallita (HTTP 400): **6001 - errore gestionale [Codice di
+> esenzione con Natura differente da quella prevista N4 (riga 1)]**"_
+
+🔑 `N4` e il codice Natura della fatturazione elettronica per le operazioni esenti.
+L'ordine `00009377` del 15/12 18:00 e stato creato dal **Landing Page Site Guest User** —
+il percorso pubblico, non un test manuale — e l'ordine `00009396` del 17/12 e un ordine
+WooCommerce. Entrambi sono fermi a `Ordinato` con `Mexal Integration Status = Fallito` e
+senza id Mexal. → **#448**.
+
+🔴 **Se il cliente ha ragione, e il primo fallimento in produzione del #404.** Il
+repository porta ancora `P` e `1` contro la `S` e il `5` dichiarati impostati in produzione
+il 9 dicembre, `customMetadata` non e in `.forceignore`, e mancano **quindici giorni
+all'obbligo**. ⚠ Nessuno a ROMI gli ha risposto.
+
+🟢 Aprire gli screenshot ha anche risposto a meta del **#446**: un campo `Mexal Integration
+Status`, un banner `Errore integrazione Mexal` e un pulsante `Reinvia a Mexal` esistono gia
+sull'ordine. 🔴 Cio che non esiste e qualcosa che avvisi qualcuno.
+
+### 🔴 L'invio biglietti si e rotto, e le cause sono due
+
+Elisa Migliano, riportata alle **11:50:30 CET**: _"**Abbiamo una grossa urgenza**, abbiamo
+provato a fare dei test per **l'invio biglietti ma non partono**"_. Tre ore del canale
+marketing interno di ROMI hanno prodotto due cause:
+
+1. _"**Non e entrato nulla nel flow**, stanno sbagliando il giro per l'assegnazione"_;
+2. 🔑 _"i nostri contatti **non hanno tutti +39**"_ — ed Elena Spini ne ha confermato
+   l'origine: _"**confermo che loro su Zoho li avevano cosi e noi quello abbiamo
+   importato**"_.
+
+La divisione dei compiti e stata esplicita: _"Io posso permettere che i contatti entrino
+nel flow, **sui prefissi non posso fare niente**"_. 🔴 **Quindi il problema dei prefissi
+non ha un responsabile.** → **#449**, **#450**.
+
+🔴 A fine giornata **le mail arrivano e i WhatsApp no**, testati solo sul numero personale
+di un dipendente ROMI, e il flow e stato lasciato con la **V57 _"di test"_ attiva in
+produzione e la V58 _"definitiva per i clienti finali"_ in bozza**, da attivare incollando
+un URL (**#456**). 🔴 Nulla di tutto questo e finito in un documento visibile al cliente:
+il cliente e stato gestito al telefono e in una riunione delle 14:30 senza minuta.
+
+⚠🔑 **E potrebbe essere lo stesso guasto degli errori sui consensi.** Enumerando le
+notifiche del giorno prima, il picco del 16 dicembre risulta di **253 messaggi su quattro
+thread**, non del centinaio registrato — e un record di consenso su un numero senza
+prefisso internazionale e esattamente la forma di _"L'indirizzo non e valido"_. **Nessuna
+fonte afferma il collegamento**; i due problemi sono gestiti da persone che non si sono
+parlate (**#423**).
+
+### 🔴 Sabatino Rinaldi si e licenziato
+
+Elena Spini, **13:04:22 CET**, come poscritto a una riunione di 1h30 con Daniela Morgese,
+Angelo Pastorelli e Andrea Galotto: _"**P.S. Sabatino che era quello che doveva far tutto
+da solo lato MKT si e licenziato**"_.
+
+🔴 Ha scritto e mantiene il **plugin WooCommerce → Salesforce** che oggi scrive ordini in
+produzione — uno dei due ordini falliti su Mexal e entrato da li — e Pienissimo non ha un
+equivalente WooCommerce di Mirko Merendi per Mexal. Deve ancora la lista dei form Zoho, la
+lista dei key user e il report 3CX, dal kickoff di maggio. ⚠ Di seconda mano, una riga,
+nessuna data, nessun successore, nulla da Pienissimo. → **#455**.
+
+### 🔴 Una terza categoria di guasto in produzione
+
+`ContactTrigger` `AfterDelete` alle **12:40:06Z**: eliminando un Contact,
+`syncAccountPrincipalEmails` aggiorna l'Account e una regola di validazione lo rifiuta con
+_"Agente e obbligatorio"_. 🔑 **Due pezzi della configurazione di questo progetto in
+conflitto diretto**, ed e il terzo guasto in produzione in quattro giorni a toccare il
+concetto di agente, dopo il salvataggio Lead bloccato e il `Codice Agente` sui due ordini
+falliti. → **#452**.
+
+### 🔴🔑 Cosa ROMI ha deciso davvero di costruire
+
+Aurel Mrruku ha chiesto esplicitamente alle **13:02:20 CET**: _"ciao, **io devo procedere
+con le implementazioni richieste da pienissimo?**"_ La risposta, quattro minuti dopo:
+
+> _"devo ancora vedere tutto e te ne vorrei parlare prima … **per ora andiamo avanti con
+> Scadenziario e Nota di credito** se vuoi fare qualcosa di Pienissimo + mi serve dare ad
+> Angelo **un idea di flusso per il cambio edizione senza Docusign** (perche Daniela si e
+> pianta anche quel flusso)"_
+
+🔑 **Lo scadenziario e la R1 di Fase 2, datata 14 dicembre e in ritardo di tre giorni. Le
+note di credito sono la R6 di Fase 2, datata 12 aprile 2027. Il cambio edizione e la R2.**
+Tutti e tre sono il lavoro della settimana, mentre dodici richieste di Fase 1 da tutor in
+produzione aspettano lunedi. La PR **#138** ha mergiato la seconda tranche delle note di
+credito alle 17:44:05Z, diciotto minuti dopo l'apertura e senza review (**#425**), e
+aggiunge **due valori di picklist che il registro non contiene** — `OrderStatus.Annullato`
+e `Tranche__c.Stato__c.Stornata` con etichetta `Annullata`.
+
+🟢 La sera stessa e stata accettata una nuova richiesta: una **guida di configurazione di
+tutto il giro biglietti** (**#454**), _"ok lo facciamo"_, non a budget e senza perimetro.
+
+### 🔴 La superficie di triage, nelle parole di chi la tiene
+
+Il foglio `New Requests 16.12` e passato da **sei righe a diciannove**. Aurel Mrruku l'ha
+chiesto alle 18:12:26 _"cosi facciamo una pipeline con ana"_; Elena Spini l'ha mandato alle
+18:37:29 con questa premessa:
+
+> 🔴 _"ma e una **lista brutta che dovrei rivedere pre-call** e **le priorita a parte quella
+> della community non le so**"_
+
+Quattro righe `Deployed`, tutte di Anita Aga e tutte di ieri; **quindici righe in capo al
+responsabile tecnico, nessuna chiusa**; due coppie duplicate; **un solo valore di
+`Priorita` su diciannove**; e ancora nessuna colonna che dica Fase 1, manutenzione o
+richiesta a pagamento.
+
+### 🔴 Il registro, per la dodicesima volta
+
+**Intoccato a v1.6.** Quarantanove punti gli stanno davanti, e questa run aggiunge due
+valori di picklist e uno stato ordine all'elenco delle cose che la build ha e il registro
+no.

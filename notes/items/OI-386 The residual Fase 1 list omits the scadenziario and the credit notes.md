@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku, Angelo Pastorelli, Fabrizio Paganelli, Sabatino Rinaldi
 org: both
 raised: 2026-11-26
-updated: 2026-12-14
+updated: 2026-12-17
 depends_on: [OI-380, OI-385, OI-375]
 blocks: [fase-1-closure]
 severity: gating
@@ -242,3 +242,30 @@ internamente oggi i termini della fase due e poi sentiremo Daniela"_ with
 [Angelo Pastorelli](../people/Angelo%20Pastorelli%20-%20ROMI%20legal%20representative.md).
 🔴 **The corrected deck has not been seen by this record**, and whether the scadenziario
 and credit-note correction reached it is unverified.
+
+## 🔴 2026-12-17 - the list is unchanged after three weeks, and the omission is now absurd
+
+`Pienissimo_Offerta_Fase_2_V_4.1.pptx` was modified by Elena Spini at **08:55:47Z on
+17 December** and re-read the same evening. 🔴 **The `CRONOPROGRAMMA` slide is word for
+word what it was on 26 November** — three items, same wording:
+
+1. **Report & dashboard** — _"In produzione lunedi"_
+2. **Formazione marketing** — _"settimana prossima"_, final test _"data da concordare"_
+3. **Configurazione WhatsApp** — _"Non dipende da ROMI … Lo sblocco e in carico a
+   Pienissimo"_
+
+🔴 **Both relative dates are now meaningless.** _"Lunedi"_ and _"settimana prossima"_ were
+written on 26 November; three Mondays have passed.
+
+🔴🔑 **And the omission has become self-contradicting.** The scadenziario and the credit
+notes are still absent from this closure list while being, by the project manager's own
+instruction of the same day, **the only Pienissimo work ROMI is doing this week** —
+_"per ora andiamo avanti con Scadenziario e Nota di credito"_, 13:06:30 CET — and while
+the credit notes were merged to `DevMain` twice in two days
+([OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
+**The same deck prices them as R1 and R6 of a paid Fase 2.**
+
+🔴 **Item 3 also failed in production the same day.** WhatsApp sends did not reach the
+client's recipients
+([OI-449](OI-449%20Ticket%20sending%20failed%20in%20production%20and%20the%20WhatsApp%20messages%20do%20not%20arrive.md)),
+so _"non dipende da ROMI"_ no longer describes the whole of it.

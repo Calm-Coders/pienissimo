@@ -5,7 +5,7 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-16
+updated: 2026-12-17
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
@@ -233,3 +233,58 @@ since 11 December is no longer only an internal observation.
 
 🔑 **And the flow still cannot be inspected**: there is no `force-app/main/default/flows`
 directory in this repository, so `Update_Lead_Consent` v6 exists only in the org.
+
+## 🔴🔑 2026-12-17 - the 16 December burst was 253 notifications, not 100, and the cause has a name
+
+### The count was understated
+
+The 16 December burst was recorded here as _"roughly a hundred notifications"_ from a
+single Gmail thread. Enumerating every Salesforce sender for that day shows **four
+separate threads**, all `Update_Lead_Consent` consent-processing failures:
+
+| Thread | Messages | Window (16/12) | Language |
+| --- | --- | --- | --- |
+| `1a27e7ff906dee0a` | **8** | from 15:49:29Z | **English** |
+| `1a27f9f297c2c82e` | **100** | from 16:20:09Z | Italian |
+| `1a27fa778391118c` | **100** | 16:20:11Z - 16:25:04Z | Italian |
+| `1a27fabf82b6d6bd` | **45** | to 16:27:31Z | Italian |
+
+🔑 **253 notifications in thirty-eight minutes**, not 100. ⚠ The error counts inside them
+differ — one body reads `Errori: 1`, another `Errori: 29` — so the number of failed
+consent records is larger than the notification count and is not established here. 🔴
+**All 253 are still unread.**
+
+⚠ Two of the four threads are in **English** while the rest of this org's notifications
+are Italian, which is a second unexplained locale signal beside the US Pacific display
+timezone already recorded above.
+
+### 🔑 A cause with a name: the telephone numbers have no country prefix
+
+On 17 December the marketing channel established, independently and without anyone
+connecting it to this item, that **the migrated contacts have no international dialling
+prefix** and that this is why the ticket sends do not start —
+[OI-450](OI-450%20The%20migrated%20contacts%20carry%20no%20international%20dialling%20prefix.md).
+Elena Spini, 12:48:21 CET: _"confermo che loro su Zoho li avevano cosi e noi quello
+abbiamo importato"_.
+
+⚠ **Offered as a reading, not as a finding.** A consent record written against a contact
+point whose number carries no country code is exactly the shape of _"L'indirizzo non e
+valido"_, and a bulk pass over the migrated contact set is exactly the shape of a
+253-notification burst. **Nothing in any source states the connection**, and the two
+problems have been handled by different people who have not spoken to each other.
+
+### ⚠ A bulk operation on the same day, org not named
+
+A separate Salesforce notification of **16 December 12:01:53Z** reports
+_"**16.028 new members have been added to the campaign 'Cmap'** with a Status of 'Sent'"_,
+from the report `New Contacts & Accounts Report`. 🔴 **The notification does not name the
+org.** It is recorded here because it is the only bulk operation visible in this inbox on
+the day of the burst, and because 16,028 is the order of magnitude a migrated contact set
+would have. **Whether it is Pienissimo, and whether it is related, is not established.**
+
+### 🟢 It did not recur
+
+**No consent notification arrived on 17 December at all** — the only Salesforce
+notification that day was the `ContactTrigger` failure
+([OI-452](OI-452%20Deleting%20a%20Contact%20fails%20because%20Agente%20is%20mandatory%20on%20the%20Account.md)).
+That is consistent with a one-off bulk run rather than ongoing form traffic.
