@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nota_Credito__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >Nota confermata che ha stornato integralmente la riga. Gestita dall azione di conferma.</description>
+    <label>Nota di Credito Confermata</label>
+    <referenceTo>Nota_Credito__c</referenceTo>
+    <relationshipLabel>Righe Ordine Stornate</relationshipLabel>
+    <relationshipName>Righe_Ordine_Stornate</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

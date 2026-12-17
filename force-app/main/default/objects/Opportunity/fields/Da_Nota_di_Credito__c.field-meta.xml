@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Da_Nota_di_Credito__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Indica una vendita collegata a una nota di credito sull ordine di origine, anche se la nota deve ancora essere emessa.</description>
+    <inlineHelpText
+  >Seleziona per una vendita collegata a una nota di credito e indica l ordine di origine. La nota puo essere emessa successivamente.</inlineHelpText>
+    <label>Da nota di credito</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

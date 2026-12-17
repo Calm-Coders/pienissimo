@@ -12,6 +12,11 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
+                <fullName>Stornata</fullName>
+                <default>false</default>
+                <label>Annullata</label>
+            </value>
+            <value>
                 <fullName>Aperta</fullName>
                 <default>true</default>
                 <label>Aperta</label>
