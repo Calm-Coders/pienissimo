@@ -26,6 +26,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>Ordine_di_Origine__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>Quote__c</field>
             </layoutItems>
             <layoutItems>
@@ -168,6 +172,7 @@
         <fields>Quantity</fields>
         <fields>UnitPrice</fields>
         <fields>Tranche__c</fields>
+        <fields>Nota_Credito__c</fields>
         <fields>Data_Scadenza__c</fields>
         <fields>TotalPrice</fields>
         <fields>Mexal_Payment_Status__c</fields>

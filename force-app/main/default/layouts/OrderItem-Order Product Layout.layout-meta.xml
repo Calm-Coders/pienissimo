@@ -46,6 +46,10 @@
                 <field>Tranche__c</field>
             </layoutItems>
             <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Nota_Credito__c</field>
+            </layoutItems>
+            <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Data_Scadenza__c</field>
             </layoutItems>

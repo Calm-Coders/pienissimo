@@ -205,6 +205,26 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Da_Nota_di_Credito__c</fieldItem>
+                <identifier>RecordDa_Nota_di_Credito_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ordine_di_Origine__c</fieldItem>
+                <identifier>RecordOrdine_di_Origine_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Origine_WooCommerce__c</fieldItem>
                 <identifier>RecordOrigine_WooCommerce_cField</identifier>
                 <visibilityRule>
