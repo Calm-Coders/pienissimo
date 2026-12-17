@@ -3,6 +3,7 @@ public without sharing class OrderItemTriggerHandler {
   private static final String TRANCHE_STATUS_OPEN = 'Aperta';
   private static final String TRANCHE_STATUS_PARTIAL = 'Parzialmente Pagata';
   private static final String TRANCHE_STATUS_PAID = 'Pagata';
+  private static final String TRANCHE_STATUS_CREDITED = 'Stornata';
   private static final String TICKET_RECORD_TYPE_DEVELOPER_NAME = 'Ticket';
   private static final String TICKET_STATUS_ORDERED = 'Ordinato';
   private static final String TICKET_STATUS_AVAILABLE = 'Disponibile';
@@ -21,7 +22,7 @@ public without sharing class OrderItemTriggerHandler {
       // A new line can complete or break the "every line invoiced" rule.
       invoiceOrderIds.add(line.OrderId);
     }
-    markOrdersCollectedWithoutTranches(orderIds);
+    markOrdersCollected(orderIds);
     syncOrdersInvoicedStatus(invoiceOrderIds);
     OrderTriggerHandler.closeWonOpportunitiesForPaidOrders(orderIds);
   }
@@ -49,6 +50,7 @@ public without sharing class OrderItemTriggerHandler {
       }
 
       if (
+        line.Nota_Credito__c == null &&
         line.Mexal_Payment_Status__c == PAYMENT_STATUS_PAID &&
         oldLine.Mexal_Payment_Status__c != PAYMENT_STATUS_PAID
       ) {
@@ -58,12 +60,14 @@ public without sharing class OrderItemTriggerHandler {
       if (
         line.Mexal_Payment_Status__c != oldLine.Mexal_Payment_Status__c ||
         line.TotalPrice != oldLine.TotalPrice ||
+        line.Nota_Credito__c != oldLine.Nota_Credito__c ||
         line.Data_Scadenza__c != oldLine.Data_Scadenza__c
       ) {
         contractOrderIds.add(line.OrderId);
       }
 
       if (
+        line.Nota_Credito__c != oldLine.Nota_Credito__c ||
         line.Tranche__c != oldLine.Tranche__c ||
         line.Mexal_Payment_Status__c != oldLine.Mexal_Payment_Status__c
       ) {
@@ -71,6 +75,7 @@ public without sharing class OrderItemTriggerHandler {
       }
 
       if (
+        line.Nota_Credito__c != oldLine.Nota_Credito__c ||
         line.Fattura__c != oldLine.Fattura__c ||
         line.Mexal_Payment_Status__c != oldLine.Mexal_Payment_Status__c
       ) {
@@ -78,6 +83,8 @@ public without sharing class OrderItemTriggerHandler {
       }
 
       if (
+        line.Nota_Credito__c != oldLine.Nota_Credito__c ||
+        line.TotalPrice != oldLine.TotalPrice ||
         line.Tranche__c != oldLine.Tranche__c ||
         line.Mexal_Payment_Status__c != oldLine.Mexal_Payment_Status__c ||
         line.Fattura__c != oldLine.Fattura__c ||
@@ -94,7 +101,7 @@ public without sharing class OrderItemTriggerHandler {
 
     recalculateTranches(trancheIds);
     PaymentReversalService.reverseTicketAvailability(reversedLines);
-    markOrdersCollectedWithoutTranches(paymentOrderIds);
+    markOrdersCollected(paymentOrderIds);
     // After the Incassato rules, so an order they just collected is skipped.
     syncOrdersInvoicedStatus(invoiceOrderIds);
     // OI-69: the first paid line wins the Opportunity; no-op once already won.
@@ -121,7 +128,7 @@ public without sharing class OrderItemTriggerHandler {
     for (OrderItem line : [
       SELECT OrderId, Fattura__c, Mexal_Payment_Status__c
       FROM OrderItem
-      WHERE OrderId IN :orderIds
+      WHERE OrderId IN :orderIds AND Nota_Credito__c = NULL
     ]) {
       ordersWithLines.add(line.OrderId);
       if (line.Fattura__c == null) {
@@ -160,8 +167,9 @@ public without sharing class OrderItemTriggerHandler {
     }
   }
 
-  // Without tranches, collection requires every line on the order to be paid.
-  private static void markOrdersCollectedWithoutTranches(Set<Id> orderIds) {
+  // Every remaining line must be paid, either directly or through its tranche.
+  // Credited lines do not represent outstanding payment obligations.
+  private static void markOrdersCollected(Set<Id> orderIds) {
     if (orderIds == null || orderIds.isEmpty()) {
       return;
     }
@@ -169,14 +177,15 @@ public without sharing class OrderItemTriggerHandler {
     Set<Id> ordersWithLines = new Set<Id>();
     Set<Id> blockedOrderIds = new Set<Id>();
     for (OrderItem line : [
-      SELECT OrderId, Tranche__c, Mexal_Payment_Status__c
+      SELECT OrderId, Tranche__c, Tranche__r.Stato__c, Mexal_Payment_Status__c
       FROM OrderItem
-      WHERE OrderId IN :orderIds
+      WHERE OrderId IN :orderIds AND Nota_Credito__c = NULL
     ]) {
       ordersWithLines.add(line.OrderId);
       if (
-        line.Tranche__c != null ||
-        line.Mexal_Payment_Status__c != PAYMENT_STATUS_PAID
+        line.Tranche__c == null
+          ? line.Mexal_Payment_Status__c != PAYMENT_STATUS_PAID
+          : line.Tranche__r.Stato__c != TRANCHE_STATUS_PAID
       ) {
         blockedOrderIds.add(line.OrderId);
       }
@@ -190,7 +199,9 @@ public without sharing class OrderItemTriggerHandler {
     for (Order orderRecord : [
       SELECT Id
       FROM Order
-      WHERE Id IN :ordersWithLines AND Status != :ORDER_STATUS_COLLECTED
+      WHERE
+        Id IN :ordersWithLines
+        AND Status NOT IN (:ORDER_STATUS_COLLECTED, 'Annullato')
     ]) {
       orderUpdates.add(
         new Order(Id = orderRecord.Id, Status = ORDER_STATUS_COLLECTED)
@@ -215,6 +226,8 @@ public without sharing class OrderItemTriggerHandler {
       SELECT
         Id,
         Tranche__c,
+        TotalPrice,
+        Nota_Credito__c,
         Mexal_Payment_Status__c,
         Data_Scadenza__c,
         Fattura__c,
@@ -226,6 +239,12 @@ public without sharing class OrderItemTriggerHandler {
       if (rollup == null) {
         continue;
       }
+
+      if (line.Nota_Credito__c != null) {
+        rollup.creditedLines++;
+        continue;
+      }
+      rollup.amount += line.TotalPrice == null ? 0 : line.TotalPrice;
 
       rollup.totalLines++;
       if (line.Mexal_Payment_Status__c == PAYMENT_STATUS_PAID) {
@@ -264,6 +283,7 @@ public without sharing class OrderItemTriggerHandler {
           Id = trancheId,
           Completamente_Pagata__c = rollup.isFullyPaid(),
           Stato__c = rollup.status(),
+          Importo_Previsto__c = rollup.amount,
           Prima_Scadenza_Aperta__c = rollup.firstOpenDueDate,
           Righe_Da_Fatturare__c = rollup.linesToInvoice
         )
@@ -275,7 +295,8 @@ public without sharing class OrderItemTriggerHandler {
     }
 
     markTicketsAvailableForFullyPaidTranches(fullyPaidTrancheIds);
-    markOrdersCollectedForFullyPaidTranches(fullyPaidTrancheIds);
+    // A fully credited tranche can leave all remaining tranches paid.
+    markOrdersCollectedForFullyPaidTranches(trancheIds);
   }
 
   // An Order is Incassato once every tranche on its lines is Pagata (OI-69).
@@ -299,33 +320,7 @@ public without sharing class OrderItemTriggerHandler {
       return;
     }
 
-    Set<Id> ordersWithUnpaidTranches = new Set<Id>();
-    for (OrderItem line : [
-      SELECT OrderId, Tranche__r.Stato__c
-      FROM OrderItem
-      WHERE OrderId IN :orderIds AND Tranche__c != NULL
-    ]) {
-      if (line.Tranche__r.Stato__c != TRANCHE_STATUS_PAID) {
-        ordersWithUnpaidTranches.add(line.OrderId);
-      }
-    }
-
-    List<Order> orderUpdates = new List<Order>();
-    for (Order orderRecord : [
-      SELECT Id
-      FROM Order
-      WHERE Id IN :orderIds AND Status != :ORDER_STATUS_COLLECTED
-    ]) {
-      if (!ordersWithUnpaidTranches.contains(orderRecord.Id)) {
-        orderUpdates.add(
-          new Order(Id = orderRecord.Id, Status = ORDER_STATUS_COLLECTED)
-        );
-      }
-    }
-
-    if (!orderUpdates.isEmpty()) {
-      update orderUpdates;
-    }
+    markOrdersCollected(orderIds);
   }
 
   private static void markTicketsAvailableForFullyPaidTranches(
@@ -339,7 +334,7 @@ public without sharing class OrderItemTriggerHandler {
     for (OrderItem line : [
       SELECT Id
       FROM OrderItem
-      WHERE Tranche__c IN :trancheIds
+      WHERE Tranche__c IN :trancheIds AND Nota_Credito__c = NULL
     ]) {
       paidOrderItemIds.add(line.Id);
     }
@@ -375,6 +370,8 @@ public without sharing class OrderItemTriggerHandler {
 
   private class TrancheRollup {
     Integer totalLines = 0;
+    Integer creditedLines = 0;
+    Decimal amount = 0;
     Integer paidLines = 0;
     Integer linesToInvoice = 0;
     Date firstOpenDueDate;
@@ -384,6 +381,9 @@ public without sharing class OrderItemTriggerHandler {
     }
 
     String status() {
+      if (totalLines == 0 && creditedLines > 0) {
+        return TRANCHE_STATUS_CREDITED;
+      }
       if (isFullyPaid()) {
         return TRANCHE_STATUS_PAID;
       }

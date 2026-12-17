@@ -4,6 +4,7 @@ trigger OrderItemTrigger on OrderItem(
   after update
 ) {
   if (Trigger.isBefore && Trigger.isUpdate) {
+    CreditNoteLifecycleHandler.checkOrderItems(Trigger.new, Trigger.oldMap);
     PaymentReversalService.updateLineReversalFlags(Trigger.new, Trigger.oldMap);
   }
 

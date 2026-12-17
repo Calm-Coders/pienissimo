@@ -161,6 +161,7 @@ public without sharing class PerformancePlusContractService {
       FROM OrderItem
       WHERE
         OrderId IN :contractOrderIds
+        AND Nota_Credito__c = NULL
         AND Mexal_Payment_Status__c IN :INVOICED_PAYMENT_STATUSES
     ]) {
       Decimal amount = line.TotalPrice == null ? 0 : line.TotalPrice;
