@@ -65,7 +65,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>,Ordinato,Fatturato,Incassato</value>
+            <value>,Ordinato,Fatturato,Incassato,Annullato</value>
         </criteriaItems>
         <criteriaItems>
             <column>Order.Origine__c</column>

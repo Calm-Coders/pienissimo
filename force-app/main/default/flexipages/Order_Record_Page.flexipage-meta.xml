@@ -146,6 +146,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Ordine_di_Origine__c</fieldItem>
+                <identifier>RecordOrdine_di_Origine_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Quote__c</fieldItem>
                 <identifier>RecordQuote_cField</identifier>
             </fieldInstance>

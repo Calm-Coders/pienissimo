@@ -5,7 +5,7 @@
   >Pagata (tutte le righe pagate), Scaduta (una rata fatturata non pagata e gia scaduta), A scadere, o Da fatturare (nessuna riga aperta ancora fatturata).</description>
     <label>Stato Scadenza</label>
     <formula
-  >IF(Completamente_Pagata__c, &quot;Pagata&quot;, IF(ISBLANK(Prima_Scadenza_Aperta__c), &quot;Da fatturare&quot;, IF(Prima_Scadenza_Aperta__c &lt; TODAY(), &quot;Scaduta&quot;, &quot;A scadere&quot;)))</formula>
+  >IF(ISPICKVAL(Stato__c, &quot;Stornata&quot;), &quot;Annullata&quot;, IF(Completamente_Pagata__c, &quot;Pagata&quot;, IF(ISBLANK(Prima_Scadenza_Aperta__c), &quot;Da fatturare&quot;, IF(Prima_Scadenza_Aperta__c &lt; TODAY(), &quot;Scaduta&quot;, &quot;A scadere&quot;))))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <type>Text</type>
     <unique>false</unique>

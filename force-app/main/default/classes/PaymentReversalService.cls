@@ -20,7 +20,10 @@ public without sharing class PaymentReversalService {
       if (oldLine == null) {
         continue;
       }
-      if (line.Mexal_Payment_Status__c == PAYMENT_STATUS_PAID) {
+      if (
+        line.Nota_Credito__c != null ||
+        line.Mexal_Payment_Status__c == PAYMENT_STATUS_PAID
+      ) {
         line.Pagamento_Stornato__c = false;
       } else {
         // Ordinary unpaid instalments never become reversals. An existing
@@ -79,7 +82,10 @@ public without sharing class PaymentReversalService {
     for (AggregateResult result : [
       SELECT OrderId
       FROM OrderItem
-      WHERE OrderId IN :orderIds AND Pagamento_Stornato__c = TRUE
+      WHERE
+        OrderId IN :orderIds
+        AND Pagamento_Stornato__c = TRUE
+        AND Nota_Credito__c = NULL
       GROUP BY OrderId
     ]) {
       suspendedOrderIds.add((Id) result.get('OrderId'));
@@ -118,6 +124,7 @@ public without sharing class PaymentReversalService {
       OrderItem oldLine = oldLineMap.get(line.Id);
       if (
         oldLine != null &&
+        line.Nota_Credito__c == null &&
         oldLine.Mexal_Payment_Status__c == PAYMENT_STATUS_PAID &&
         line.Mexal_Payment_Status__c != PAYMENT_STATUS_PAID
       ) {

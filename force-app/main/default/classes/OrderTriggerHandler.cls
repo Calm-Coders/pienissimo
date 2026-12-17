@@ -10,6 +10,7 @@ public without sharing class OrderTriggerHandler {
   }
 
   public static void beforeInsert(List<Order> newOrders) {
+    copyOriginOrdersFromOpportunities(newOrders);
     Boolean needsDefaultAgent = false;
     Set<Id> quoteIds = new Set<Id>();
     Set<Id> accountIds = new Set<Id>();
@@ -77,6 +78,34 @@ public without sharing class OrderTriggerHandler {
     }
   }
 
+  private static void copyOriginOrdersFromOpportunities(List<Order> newOrders) {
+    Set<Id> opportunityIds = new Set<Id>();
+    for (Order orderRecord : newOrders) {
+      if (
+        orderRecord.OpportunityId != null &&
+        orderRecord.Ordine_di_Origine__c == null
+      ) {
+        opportunityIds.add(orderRecord.OpportunityId);
+      }
+    }
+    if (opportunityIds.isEmpty()) {
+      return;
+    }
+    Map<Id, Opportunity> opportunitiesById = new Map<Id, Opportunity>(
+      [
+        SELECT Id, Ordine_di_Origine__c
+        FROM Opportunity
+        WHERE Id IN :opportunityIds
+      ]
+    );
+    for (Order orderRecord : newOrders) {
+      Opportunity source = opportunitiesById.get(orderRecord.OpportunityId);
+      if (orderRecord.Ordine_di_Origine__c == null && source != null) {
+        orderRecord.Ordine_di_Origine__c = source.Ordine_di_Origine__c;
+      }
+    }
+  }
+
   public static void afterInsert(List<Order> newOrders) {
     OrderMexalIntegrationService.enqueueForCreatedOrders(newOrders);
     closeWonOpportunitiesForConfirmedOrders(newOrders, null);
@@ -120,7 +149,10 @@ public without sharing class OrderTriggerHandler {
     for (OrderItem trancheLine : [
       SELECT OrderId
       FROM OrderItem
-      WHERE OrderId IN :collectedOrderIds AND Tranche__c != NULL
+      WHERE
+        OrderId IN :collectedOrderIds
+        AND Tranche__c != NULL
+        AND Nota_Credito__c = NULL
     ]) {
       collectedOrderIds.remove(trancheLine.OrderId);
     }
@@ -135,6 +167,7 @@ public without sharing class OrderTriggerHandler {
       FROM Asset
       WHERE
         Order_Product__r.OrderId IN :collectedOrderIds
+        AND Order_Product__r.Nota_Credito__c = NULL
         AND RecordType.DeveloperName = :TICKET_RECORD_TYPE_DEVELOPER_NAME
         AND Status = :INITIAL_TICKET_STATUS
     ]) {

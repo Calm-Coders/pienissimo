@@ -59,6 +59,20 @@ public without sharing class CreditNoteConfirmationController {
         update updates;
       }
       update new Nota_Credito__c(Id = noteId, Stato__c = 'Confermata');
+      // Preserve the original sale amounts on the locked credit-note lines.
+      // Zero the source lines so Salesforce also recalculates Order.TotalAmount.
+      List<OrderItem> creditedItems = new List<OrderItem>();
+      for (OrderItem item : state.items.values()) {
+        creditedItems.add(
+          new OrderItem(Id = item.Id, UnitPrice = 0, Nota_Credito__c = noteId)
+        );
+      }
+      update creditedItems;
+      // Re-read the order total after the source-line DML has completed.
+      PerformancePlusContractService.refreshAmounts(
+        new Set<Id>{ state.note.Ordine__c }
+      );
+      cancelOrderIfAllAssetsCredited(state.note.Ordine__c);
     } catch (Exception error) {
       Database.rollback(confirmationSavepoint);
       throw new AuraHandledException(
@@ -66,6 +80,35 @@ public without sharing class CreditNoteConfirmationController {
       );
     } finally {
       CreditNoteLifecycleHandler.confirmingNoteIds.remove(noteId);
+    }
+  }
+
+  private static void cancelOrderIfAllAssetsCredited(Id orderId) {
+    // The parent Order is already locked by loadState. Check every Asset,
+    // including Assets credited by earlier confirmations on the same Order.
+    List<Asset> orderAssets = [
+      SELECT Id
+      FROM Asset
+      WHERE Order_Product__r.OrderId = :orderId
+      LIMIT 1
+    ];
+    if (orderAssets.isEmpty()) {
+      return;
+    }
+    List<Asset> assetsNotCredited = [
+      SELECT Id
+      FROM Asset
+      WHERE
+        Order_Product__r.OrderId = :orderId
+        AND (Status = NULL
+        OR Status != 'Annullato'
+        OR Order_Product__r.Nota_Credito__c = NULL
+        OR Order_Product__r.Nota_Credito__r.Stato__c != 'Confermata'
+        OR Order_Product__r.Nota_Credito__r.Ordine__c != :orderId)
+      LIMIT 1
+    ];
+    if (assetsNotCredited.isEmpty()) {
+      update new Order(Id = orderId, Status = 'Annullato');
     }
   }
 
@@ -117,7 +160,7 @@ public without sharing class CreditNoteConfirmationController {
       itemIds.add(line.Riga_Ordine__c);
     }
     List<OrderItem> items = Database.query(
-      'SELECT Id, OrderId, Product2Id, Product2.Name, Quantity, UnitPrice, TotalPrice ' +
+      'SELECT Id, OrderId, Product2Id, Product2.Name, Quantity, UnitPrice, TotalPrice, Nota_Credito__c ' +
         'FROM OrderItem WHERE Id IN :itemIds' +
         lockClause
     );
@@ -160,12 +203,16 @@ public without sharing class CreditNoteConfirmationController {
         continue;
       }
       itemIds.add(item.Id);
+      if (state.note.Stato__c == 'Bozza' && item.Nota_Credito__c != null) {
+        result.problems.add('Una riga ordine e gia stata stornata.');
+      }
       if (
-        line.Asset__c != null ||
+        state.note.Stato__c == 'Bozza' &&
+        (line.Asset__c != null ||
         line.Quantita__c != item.Quantity ||
         line.Prodotto__c != item.Product2Id ||
         line.Prezzo_Unitario__c != item.UnitPrice ||
-        line.Importo__c != item.TotalPrice
+        line.Importo__c != item.TotalPrice)
       ) {
         result.problems.add(
           'Una riga non corrisponde allo storno completo del prodotto ordine. Ricrea la bozza dalla selezione delle righe ordine.'

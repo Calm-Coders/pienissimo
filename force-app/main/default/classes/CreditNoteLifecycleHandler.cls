@@ -1,6 +1,37 @@
 public without sharing class CreditNoteLifecycleHandler {
   public static Set<Id> confirmingNoteIds = new Set<Id>();
 
+  public static void checkOrderItems(
+    List<OrderItem> lines,
+    Map<Id, OrderItem> oldMap
+  ) {
+    for (OrderItem line : lines) {
+      OrderItem oldLine = oldMap.get(line.Id);
+      if (oldLine.Nota_Credito__c != null) {
+        if (
+          line.Nota_Credito__c != oldLine.Nota_Credito__c ||
+          line.UnitPrice != 0 ||
+          line.Quantity != oldLine.Quantity ||
+          line.PricebookEntryId != oldLine.PricebookEntryId ||
+          line.OrderId != oldLine.OrderId ||
+          line.Tranche__c != oldLine.Tranche__c
+        ) {
+          line.addError(
+            'Una riga stornata deve conservare il valore zero e i riferimenti originali.'
+          );
+        }
+      } else if (
+        line.Nota_Credito__c != null &&
+        (!confirmingNoteIds.contains(line.Nota_Credito__c) ||
+        line.UnitPrice != 0)
+      ) {
+        line.addError(
+          'Usa l azione Conferma Nota di Credito per stornare la riga.'
+        );
+      }
+    }
+  }
+
   public static void checkNotes(
     List<Nota_Credito__c> notes,
     Map<Id, Nota_Credito__c> oldMap
