@@ -10,6 +10,60 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-18 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-17T22:00Z** (one day). **A near-silent Friday with two events and one
+  correction.** Updated **OI-442, OI-447, OI-449 and OI-456**. **No new ids were needed —
+  next free is still 457.** Wrote
+  [the trace](notes/traces/Source%20trace%202026-12-18%20nightly.md) and amended `MAP.md`,
+  `INDEX.md`, `meetings/open-items.md` + `.it.md` and `meetings/DEVELOPMENT-RECAP.md` +
+  `.it.md`.
+- **State:**
+  - 🔴 **OI-447 - LeadConversionTrigger failed a third time**, 18/12 10:58:41Z, the **same
+    user `005SW00000R9lJV`** as both 16/12 failures, Opportunity `006SW00000esYLpYAM`, same
+    `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` at `copyConvertedFields` line 108.
+    **Nothing was done between the second and the third.** Three days, three records, one
+    user, one line, no action.
+  - 🟡 **OI-442 - the client closed the blocked Lead save themselves.**
+    `amministrazione@pienissimo.com`, 11:42:42Z, in full: _"Dovremmo aver risolto"_.
+    Answers neither of Elena Spini's two questions. **No ROMI commit, deploy or permission
+    change stands between the report and the claim**, so the item is **not closed, it is
+    unexplained** — kept `open` deliberately.
+  - 🟢🔑 **OI-449 - correction. The 17/12 record was wrong on its headline.** That sweep read
+    the ROMI marketing DM to 14:23:22 CET and recorded _"email arrives and WhatsApp does
+    not"_. The channel runs five messages further and ends **14:31:22 _"email+whatspp
+    arrivano"_ → 14:34:46 _"Se il test e ok fai attivare la V 58"_ → 14:46:30 _"arrivato
+    tutto"_**. **Fixed in 2h56m**, silent since. The **prefix defect (OI-450) was never
+    addressed** — the sends recovered around it — and **nothing was ever sent to the
+    client** saying they work.
+  - 🔑 **OI-456 - the V58 activation instruction was given** at 14:34:46 CET with its
+    condition met, and **nothing says it was carried out.** Now a one-question item.
+  - 🟢 **No consent-flow notifications at all on 18/12** — first clear day since 14/12,
+    against 253 on 16/12. Recorded as absence, not as remedy; nobody changed anything.
+  - 🔴 Day produced **no commit, no PR, no client mail, nothing in `#tproj-pienissimo`**
+    (seventh silent day), **no Pienissimo file in Drive**, 0 Fathom meetings (61st run).
+    `DevMain` was at `1ccf920` at start — the first day in three with no human work on top.
+- **Next:** the **21 December call is the next working day** and carries the twelve tutor
+  requests and the whole 19-row triage sheet. The three cheapest wins before it are all org
+  lookups `requirements-check` cannot make: **resolve `005SW00000R9lJV`** (OI-447),
+  **confirm whether flow V58 is active** (OI-456), and **check the fiscal-residence fields
+  on the failing orders' account** (OI-448/OI-404) — **fourteen days to the San Marino
+  obligation** and Fabrizio Paganelli has had no answer since 17/12 09:44Z.
+- **Watch:**
+  - ⚠ **OI-449's filename still says _"the WhatsApp messages do not arrive"_** and its body
+    now says they arrived. **The title was deliberately not renamed** — the id and its links
+    are cited in MAP, INDEX, both trackers, both recaps and three traces. If anyone renames
+    it, fix all of those in the same session; `vault:check` will catch the misses.
+  - ⚠ **OI-442 looks closed and is not.** Do not resolve it on the client's _"dovremmo"_;
+    the cause is still unknown and it is the cause that would separate the three
+    agent-shaped faults of this week (OI-442, OI-448, OI-452).
+  - ⚠ **OI-450 is now invisible rather than fixed.** Ticket sends work without the prefixes,
+    so the defect has lost the pressure that was behind it — and it remains the most likely
+    explanation for the 253 consent failures of 16/12 (OI-423), which nothing has connected.
+  - 🔴 The `requirements-check` skill still cites **step 6a-bis of `org-status-check`**,
+    which does not exist. **Ninth** run reporting it.
+
 ## 2026-12-17 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

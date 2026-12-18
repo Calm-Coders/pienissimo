@@ -12098,10 +12098,16 @@ La divisione dei compiti e stata esplicita: _"Io posso permettere che i contatti
 nel flow, **sui prefissi non posso fare niente**"_. 🔴 **Quindi il problema dei prefissi
 non ha un responsabile.** → **#449**, **#450**.
 
-🔴 A fine giornata **le mail arrivano e i WhatsApp no**, testati solo sul numero personale
-di un dipendente ROMI, e il flow e stato lasciato con la **V57 _"di test"_ attiva in
-produzione e la V58 _"definitiva per i clienti finali"_ in bozza**, da attivare incollando
-un URL (**#456**). 🔴 Nulla di tutto questo e finito in un documento visibile al cliente:
+🟢🔑 **Rettificato il 18 dicembre: gli invii sono ripartiti nel pomeriggio stesso.** Questa
+sezione riportava _"a fine giornata le mail arrivano e i WhatsApp no"_ perche l'analisi del
+17/12 si era fermata alle 14:23:22 CET. Il canale prosegue per altri cinque messaggi:
+**14:31:22 _"email+whatspp arrivano"_** → 14:34:46 _"Se il test e ok fai attivare la V 58"_
+→ 14:40:06 _"siamo al flusso 2 ora"_ → **14:46:30 _"arrivato tutto"_**. 🟢 **Dalla
+segnalazione alla soluzione due ore e cinquantasei minuti**, il rimedio piu rapido di questo
+mese. 🔴 Il flow e pero rimasto con la **V57 _"di test"_ attiva in produzione e la V58
+_"definitiva per i clienti finali"_ in bozza**, da attivare incollando un URL (**#456**), e
+🔴 **i prefissi internazionali mancanti (#450) non sono mai stati affrontati**: gli invii
+sono ripartiti aggirandoli, quindi quel difetto ora e invisibile, non risolto. 🔴 Nulla di tutto questo e finito in un documento visibile al cliente:
 il cliente e stato gestito al telefono e in una riunione delle 14:30 senza minuta.
 
 ⚠🔑 **E potrebbe essere lo stesso guasto degli errori sui consensi.** Enumerando le
@@ -12172,3 +12178,89 @@ richiesta a pagamento.
 **Intoccato a v1.6.** Quarantanove punti gli stanno davanti, e questa run aggiunge due
 valori di picklist e uno stato ordine all'elenco delle cose che la build ha e il registro
 no.
+
+## Aggiornamento 18/12/2026 - un venerdi silenzioso con un guasto in produzione e un difetto che il cliente ha chiuso senza spiegare
+
+Analisi notturna, watermark **17/12/2026 22:00Z**, un giorno. **Giornata quasi muta**: nessun
+commit, nessuna pull request, nessuna mail ROMI al cliente, nulla in `#tproj-pienissimo`,
+nessun file Pienissimo toccato su Drive, nessuna riunione. Sono accadute due cose, e una
+terza e emersa rileggendo un canale gia citato in questo record.
+
+### 🔴 LeadConversionTrigger e fallito una terza volta, due giorni dopo la seconda
+
+`ApexApplication`, **18 dicembre 10:58:41Z**, utente **`005SW00000R9lJV`** — lo stesso utente
+di entrambi i fallimenti del 16 dicembre — Opportunita **`006SW00000esYLpYAM`**, lo stesso
+`INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` su
+`LeadConversionTriggerHandler.copyConvertedFields` riga 108
+([#447](../notes/items/OI-447%20LeadConversionTrigger%20fails%20in%20production%20with%20insufficient%20access%20on%20a%20cross%20reference.md)).
+
+🔴 **Tra il secondo e il terzo fallimento non e cambiato nulla.** L'handler non e stato
+aperto, l'utente non e stato risolto, e l'unica query che darebbe un nome a
+`005SW00000R9lJV` e dovuta da due giorni. ⚠ Nessuna mail del cliente parla di un fallimento
+di conversione: chi lo ha incontrato o non lo ha segnalato, o lo ha segnalato al telefono.
+
+🔑 **Tre fallimenti, tre giorni, tre record, un utente, una riga di codice e nessun
+intervento.** E l'unico guasto ricorrente in produzione in questo record di cui si conoscano
+classe, riga e utente.
+
+### 🟡 Il cliente ha chiuso da solo il salvataggio Lead bloccato, e nessuno sa come
+
+`amministrazione@pienissimo.com` a Elena Spini e Fabrizio Paganelli, **18 dicembre
+11:42:42Z**, in risposta alle sue due domande del giorno prima, per intero:
+
+> _"**Dovremmo aver risolto**"_
+
+🟢 **Oggi nessun tutor e bloccato**, a un giorno e ventitre ore dalla segnalazione
+([#442](../notes/items/OI-442%20Lead%20creation%20demands%20a%20codice%20agente%20the%20tutor%20cannot%20see.md)).
+
+🔴 **Nessuna delle due domande ha avuto risposta.** Elena Spini aveva chiesto quale tutor e
+quale record type di Lead; la risposta non nomina ne l'uno ne l'altro, non indica causa ne
+rimedio, e _"dovremmo"_ e un condizionale. ⚠ **ROMI non lo ha corretto**: tra la segnalazione
+e la dichiarazione non risulta alcun commit, deploy o modifica di permessi, e un
+amministratore del cliente non puo modificare una regola di validazione, un layout o la FLS
+in quell'org senza un deploy ROMI. 🔴 **Quindi o la richiesta era una configurazione
+raggiungibile dal cliente, oppure a un tutor e stato semplicemente dato il codice agente e il
+difetto resta per il prossimo.** Il punto resta aperto e inspiegato, e la causa che
+distinguerebbe i tre guasti sull'agente di questa settimana — il salvataggio Lead bloccato,
+il `Codice Agente` sui due ordini che non arrivano a Mexal (**#448**) e la regola _"Agente e
+obbligatorio"_ che rompe l'eliminazione di un Contact (**#452**) — resta ignota.
+
+### 🟢 Una rettifica al record del 17 dicembre: gli invii biglietti sono ripartiti
+
+🔑 **Il titolo della sezione 17/12 sugli invii era errato, e la prova era nello stesso
+canale.** Quell'analisi aveva letto il group DM marketing di ROMI fino alle 14:23:22 CET — un
+messaggio che sembra una battuta di chiusura — e aveva registrato _"a fine giornata le mail
+arrivano e i WhatsApp no"_. I cinque messaggi piu recenti del canale lo smentiscono:
+**14:31:22 _"email+whatspp arrivano"_**, 14:34:46 _"Se il test e ok fai attivare la V 58"_,
+14:40:06 _"siamo al flusso 2 ora"_, **14:46:30 _"arrivato tutto"_**. Da allora il canale non
+ne ha piu parlato.
+
+🟢 Quindi il [#449](../notes/items/OI-449%20Ticket%20sending%20failed%20in%20production%20and%20the%20WhatsApp%20messages%20do%20not%20arrive.md)
+e stato **risolto entro la stessa giornata lavorativa** e non risultano regressioni. ⚠ Il
+titolo della nota riporta ancora lo stato delle 14:22: e mantenuto perche l'id e i suoi
+collegamenti sono citati in tutto il record, e il corpo porta la rettifica con entrambe le
+date.
+
+🔴 **Tre cose sopravvivono alla rettifica.** _"perche esce spam mo?"_ delle 14:31:11 e
+l'unico accenno alla deliverability in tutto questo record e non ha avuto seguito. **I
+prefissi internazionali mancanti non sono mai stati affrontati** (**#450**): gli invii sono
+ripartiti aggirandoli, quindi il difetto e invisibile, non risolto, e resta senza
+responsabile. E **al cliente non e mai stato comunicato nulla**: una _"grossa urgenza"_ e
+stata risolta e la soluzione esiste solo in un DM interno a ROMI.
+
+🔑 **Anche l'istruzione di attivare la V58 e stata data**, alle 14:34:46 CET, con la sua
+condizione soddisfatta — e **nulla, in nessuna fonte, dice che sia stata eseguita**
+([#456](../notes/items/OI-456%20The%20definitive%20ticket%20confirmation%20flow%20version%20is%20left%20in%20draft%20for%20the%20client%20to%20activate.md)):
+la versione etichettata _"di test"_ potrebbe essere ancora quella che serve i clienti reali.
+E ormai un punto con una sola domanda, risolvibile nell'org in pochi secondi.
+
+### Cosa questa giornata non ha prodotto
+
+🔴 **Nessuna mail ROMI al cliente**, il giorno dopo la prima nota di rilascio in undici
+giorni: le tre correzioni annunciate il 17/12 non hanno avuto seguito e la **domanda sul
+report anomalie e senza risposta da tre giorni**. 🔴 **Nessun commit e nessuna pull request**:
+il repository e fermo dal merge della PR #138 del 17/12 alle 18:44 CET. 🔴
+`#tproj-pienissimo` **muto da sette giorni**, e ancora senza status settimanale. 🔴 **Nessun
+essere umano ha mai risposto a un report notturno.** ⚠ **Le dodici richieste dei tutor e
+l'intero foglio di triage attendono ancora la call del 21 dicembre**, ormai il prossimo
+giorno lavorativo.

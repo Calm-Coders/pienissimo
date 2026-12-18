@@ -11641,10 +11641,16 @@ The division of labour was explicit: _"Io posso permettere che i contatti entrin
 **sui prefissi non posso fare niente**"_. 🔴 **So the prefix problem has no owner.**
 → **OI-449**, **OI-450**.
 
-🔴 At the end of the day **email arrives and WhatsApp does not**, tested only on a ROMI
-employee's own number, and the flow was left with **V57 _"di test"_ active in production
-and V58 _"definitiva per i clienti finali"_ in draft**, to be activated by the client
-pasting a URL (**OI-456**). 🔴 None of this reached any client-facing record; the client
+🟢🔑 **Corrected on 18 December: the sends recovered the same afternoon.** This section
+read _"at the end of the day email arrives and WhatsApp does not"_ because the 17/12 sweep
+stopped at 14:23:22 CET. The channel continues five messages further: **14:31:22
+_"email+whatspp arrivano"_** → 14:34:46 _"Se il test e ok fai attivare la V 58"_ → 14:40:06
+_"siamo al flusso 2 ora"_ → **14:46:30 _"arrivato tutto"_**. 🟢 **Failure to fix in two
+hours fifty-six minutes**, the fastest remedy in this record this month. 🔴 But the flow
+was still left with **V57 _"di test"_ active in production and V58 _"definitiva per i
+clienti finali"_ in draft**, to be activated by the client pasting a URL (**OI-456**), and
+🔴 **the missing dialling prefixes (OI-450) were never addressed** — the sends recovered
+around them, so that defect is now invisible rather than fixed. 🔴 None of this reached any client-facing record; the client
 was handled by telephone and in an unminuted 14:30 meeting.
 
 ⚠🔑 **And it may be the same fault as the consent failures.** Enumerating the day before's
@@ -11711,3 +11717,85 @@ and still no column saying Fase 1, maintenance or chargeable change.
 **Untouched at v1.6.** Forty-nine items now sit in front of it, and this run adds two
 picklist values and an order state to the list of things the build has that the register
 does not.
+
+## Update 2026-12-18 - a quiet Friday with one production failure and one defect the client closed without explaining
+
+Nightly sweep, watermark **2026-12-17T22:00Z**, one day. **A near-silent day**: no commit,
+no pull request, no ROMI mail to the client, nothing in `#tproj-pienissimo`, no Pienissimo
+file touched in Drive, no meeting. Two things happened, and a third was found by re-reading
+a channel this record had already quoted.
+
+### 🔴 LeadConversionTrigger failed a third time, two days after the second
+
+`ApexApplication`, **18 December 10:58:41Z**, user **`005SW00000R9lJV`** — the same user as
+both 16 December failures — Opportunity **`006SW00000esYLpYAM`**, the same
+`INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` at
+`LeadConversionTriggerHandler.copyConvertedFields` line 108
+([OI-447](../notes/items/OI-447%20LeadConversionTrigger%20fails%20in%20production%20with%20insufficient%20access%20on%20a%20cross%20reference.md)).
+
+🔴 **Nothing changed between the second failure and the third.** The handler was not opened,
+the user was not resolved, and the one query that would name `005SW00000R9lJV` has now been
+owed for two days. ⚠ No client mail mentions a conversion failure, so whoever hit it either
+did not report it or reported it by telephone.
+
+🔑 **Three failures, three days, three records, one user, one line of code, and no action.**
+It is the only recurring production fault in this record where the class, the line and the
+user are all known.
+
+### 🟡 The client closed the blocked Lead save themselves, and nobody knows how
+
+`amministrazione@pienissimo.com` to Elena Spini and Fabrizio Paganelli, **18 December
+11:42:42Z**, replying to her two questions of the day before, in full:
+
+> _"**Dovremmo aver risolto**"_
+
+🟢 **No tutor is stopped today**, one day and twenty-three hours after the report
+([OI-442](../notes/items/OI-442%20Lead%20creation%20demands%20a%20codice%20agente%20the%20tutor%20cannot%20see.md)).
+
+🔴 **Neither question was answered.** Elena Spini had asked which tutor and which Lead record
+type; the reply names neither, gives no cause and no remedy, and _"dovremmo"_ is
+conditional. ⚠ **ROMI did not fix it** — no commit, deployment or permission change stands
+between the report and the claim, and a client administrator cannot alter a validation rule,
+a layout or field-level security in that org without a ROMI deploy. 🔴 **So either the
+demand was configuration the client could reach, or a tutor was simply handed the agent code
+and the defect is still there for the next one.** The item stays open and unexplained, and
+the cause that would separate the three agent-shaped faults of this week — the blocked Lead
+save, the `Codice Agente` on both orders failing to reach Mexal (**OI-448**) and the
+_"Agente e obbligatorio"_ rule that breaks a Contact delete (**OI-452**) — is still unknown.
+
+### 🟢 A correction to the 17 December record: the ticket sends did recover
+
+🔑 **The 17/12 section's headline on the ticket sends was wrong, and the evidence was in the
+same channel.** That sweep read the ROMI marketing group DM to 14:23:22 CET — a message that
+reads like a closing line — and recorded _"at the end of the day email arrives and WhatsApp
+does not"_. The five newest messages in the channel reverse it: **14:31:22 _"email+whatspp
+arrivano"_**, 14:34:46 _"Se il test e ok fai attivare la V 58"_, 14:40:06 _"siamo al flusso
+2 ora"_, **14:46:30 _"arrivato tutto"_**. The channel has said nothing on it since.
+
+🟢 So [OI-449](../notes/items/OI-449%20Ticket%20sending%20failed%20in%20production%20and%20the%20WhatsApp%20messages%20do%20not%20arrive.md)
+was **fixed inside one working day** and no regression is reported. ⚠ Its note title still
+records the 14:22 state; the title is kept because the id and its links are cited across the
+record, and the body carries the correction with both dates.
+
+🔴 **Three things survive the correction.** _"perche esce spam mo?"_ at 14:31:11 is the only
+mention of deliverability anywhere in this record and nobody followed it up. **The missing
+dialling prefixes were never addressed** (**OI-450**) — the sends recovered around them, so
+the defect is invisible rather than fixed, and still unowned. And **nothing was ever sent to
+the client** saying the sends work: a _"grossa urgenza"_ was resolved and the resolution
+exists only in a ROMI internal DM.
+
+🔑 **The activation instruction for V58 was also given**, at 14:34:46 CET, with its condition
+met — and **nothing anywhere says it was carried out**
+([OI-456](../notes/items/OI-456%20The%20definitive%20ticket%20confirmation%20flow%20version%20is%20left%20in%20draft%20for%20the%20client%20to%20activate.md)),
+so the version labelled _"di test"_ may still be the one serving real customers. That is now
+a one-question item, answerable in the org in seconds.
+
+### What this day did not produce
+
+🔴 **No outbound ROMI mail to the client**, the day after the first release note in eleven
+days, so the three fixes announced on 17/12 have had no follow-up and the **anomaly report
+question is unanswered for a third day**. 🔴 **No commit and no pull request** — the
+repository has been still since the PR #138 merge of 17/12 18:44 CET. 🔴 `#tproj-pienissimo`
+**silent for a seventh day**, with still no weekly status. 🔴 **No human has ever replied to
+a nightly report.** ⚠ **Twelve tutor requests and the whole triage sheet still wait for the
+21 December call**, now the next working day.

@@ -6,11 +6,11 @@ owner: Fabrizio Mastracci
 with: Elena Spini, Rebecca Marmo
 org: both
 raised: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 depends_on: [OI-449]
 severity: medium
-uncertain: what differs between version 57 and version 58 is not stated anywhere - only that 57 is "quella di test" and 58 "quella definitiva per i clienti finali". Whether anyone at Pienissimo has the permission to activate a Flow, or has been told to, is not established. Whether 58 was ever activated is unknown; nothing in this window says so
-source: Slack C0C38JJ9D1T 2026-12-17 14:16:14 CET
+uncertain: the activation instruction was given on 17/12 at 14:34:46 CET once the V57 test passed, but no source says it was carried out, by whom, or when. What differs between version 57 and version 58 is not stated anywhere - only that 57 is "quella di test" and 58 "quella definitiva per i clienti finali". Whether anyone at Pienissimo has the permission to activate a Flow, or has been told to, is not established. Whether 58 was ever activated is unknown; nothing in this window says so
+source: Slack C0C38JJ9D1T 2026-12-17 14:16:14 CET, Slack C0C38JJ9D1T 2026-12-17 14:34:46 CET
 ---
 
 # OI-456 - The definitive ticket confirmation flow version is left in draft for the client to activate
@@ -52,3 +52,26 @@ sending path customers are hitting right now is the one labelled _"di test"_.
 - **What differs between 57 and 58**, written down.
 - **Confirmation that 58 was activated**, and by whom.
 - **The flow in source**, which is the standing gap underneath this.
+
+## 2026-12-18 - the precondition was met and the instruction was given
+
+🔑 **The condition attached to the activation was satisfied the same afternoon.** Fabrizio
+Mastracci made it conditional — _"**se i test della 57 vanno bene**"_ — and at **14:34:46
+CET** he gave the instruction outright:
+
+> _"**Se il test e ok fai attivare la V 58**"_
+
+The test had already come back good three minutes earlier — _"email+whatspp arrivano"_ at
+**14:31:22** — and twelve minutes after the instruction the channel closed with
+_"**arrivato tutto**"_ at **14:46:30** — see
+[OI-449](OI-449%20Ticket%20sending%20failed%20in%20production%20and%20the%20WhatsApp%20messages%20do%20not%20arrive.md).
+
+🔴 **So the only thing still missing is the act and its record.** The instruction exists,
+the precondition is met, and **nothing anywhere says V58 was activated** — not the channel,
+which has been silent since 14:46:30 on 17 December, not a client mail, not the repository.
+⚠ **Until that is confirmed, the version labelled _"di test"_ is the one serving real
+customers**, and the instruction passed through Elena Spini to the client with no procedure
+and no acknowledgement.
+
+🔑 **This is now a one-question item**, and the question is answerable in the org in
+seconds.
