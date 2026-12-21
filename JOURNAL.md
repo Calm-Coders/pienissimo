@@ -10,6 +10,49 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-21 - claude-opus-5-5 - RID mapping deployed and found rejected; full Mexal customer pull
+
+- **Did:**
+  - Deployed the `nr_mandato_sepa` -> `Account.Mandato_RID__c` mapping to **Pienissimo
+    Prod** (deploy `0AfSW000001QBwv0AG`, `MexalIntegrationTest` 59/59), aborting the six
+    Mexal sync `CronTrigger`s and restoring them via `scheduleDaily()` as Tech Romi —
+    names, crons, Europe/Rome and owner verified identical.
+  - 🔴 **Mexal then rejected the field** on `clienti/ricerca` (`6001 Campi non validi`),
+    breaking every customer search. **Hotfixed without a deploy** by pinning the old
+    field list in the Prod `Mexal_Clienti_Ricerca` config record's `Endpoint_Path__c`.
+    Source constant reverted; Prod class still has it, overridden by the record. See
+    [OI-438](notes/items/OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md).
+  - **Full Mexal -> Salesforce customer pull** (user request: every Account, nothing sent
+    to Mexal). One full search exceeds the 6 MB heap, so it ran as anonymous Apex in
+    `data_ult_mod` windows, replicating `MexalCustomerSearchService` mapping and matching
+    with the Account -> Mexal trigger bypassed and a rollback guard on any queueable,
+    future or second callout. **8,823 Mexal customers returned, ~8,290 Azienda Accounts
+    updated, 0 ambiguous, ~470 Mexal customers with no Salesforce Account (not created),
+    53 rows rejected** (52 `INVALID_EMAIL_ADDRESS` — Mexal holds two addresses or a phone
+    number in `email` — and 1 P.IVA validation rule). **No `MexalCustomerUpdateQueueable`
+    ran today**; the four `Mexal_Clienti_Modifica` logs today all predate the work and
+    pair with user order sends.
+  - Pre-pull backup of the 16 synced Account fields kept **outside the repository**
+    (session scratchpad, holds personal data).
+- **State:**
+  - Value changes vs backup: Phone filled on ~6,550 Accounts, Fax ~205, SDI ~87;
+    PEC cleared on 109 Accounts where Mexal has none — **restored from the backup on the
+    user's instruction**: 108 written (trigger bypassed, no queueable), 1 skipped because
+    it already held a PEC again. ⚠ The nightly sync will clear them again whenever the
+    Mexal customer is modified, until the PEC is entered in Mexal.
+  - 🔴 **Windowing side effect, corrected:** 7 Accounts had their Mexal code switched to
+    a second Mexal customer sharing the same P.IVA, arriving in a later window. All 7 old
+    codes still exist in Mexal; each Account was restored with `searchByCustomerCode` on
+    its old code and verified. ⚠ **The nightly sync can do the same** whenever the
+    duplicate is modified (code match is per call). Mexal has duplicate customers per
+    P.IVA — candidate open item, not yet raised.
+  - **Not committed:** the dormant mapping in `MexalCustomerSearchService`.
+- **Next:** Kreosoft to name the resource exposing the SEPA fields; remove the pinned
+  `fields=` from the config record at the next deploy of the constant; ask the client to
+  enter the 108 PECs in Mexal; raise the P.IVA-duplicate issue with the client.
+
+---
+
 ## 2026-12-18 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
@@ -74,7 +117,7 @@ Keep the twenty most recent entries here; archive older ones to
   OI-431 and OI-432**. 🔑 **Two Gmail attachments were opened** — a first for this record
   — and they carried the run's sharpest finding.
 - **State:** 🟢 **The silence broke.** Elena Spini's `[ROMI-PIENISSIMO] - Modifiche
-  disponibili in produzione` at **15:35:32Z** announced the Agente list views (with the
+disponibili in produzione` at **15:35:32Z** announced the Agente list views (with the
   narrowing stated: private yes, public no), the Calendar events, the three CORSI contract
   defects and the Notes related list on **Lead, Account and Opportunity**, and put the
   deferral of the rest in writing for the first time — _"Le successive richieste le
@@ -82,7 +125,7 @@ Keep the twenty most recent entries here; archive older ones to
   announcement. ⚠ Nothing verified against the org.
   🔴🔑 **The Mexal order failure has a name.** Both screenshots were opened and both orders
   carry `HTTP 400 6001 - errore gestionale [Codice di esenzione con Natura differente da
-  quella prevista N4 (riga 1)]`: `00009377` of 15/12, created by the **Landing Page Site
+quella prevista N4 (riga 1)]`: `00009377` of 15/12, created by the **Landing Page Site
   Guest User**, and `00009396` of 17/12, a WooCommerce order. Fabrizio Paganelli's reading
   is _"forse … e un cliente di San Marino"_ — **which would make this OI-404's first live
   failure, fifteen days from the obligation**, with the repository still at `P` and `1`
@@ -147,7 +190,7 @@ Keep the twenty most recent entries here; archive older ones to
   merged** after five days, **PR #137 opened and merged in four minutes**. 🟢🔑 **Three
   of the week's defects are fixed in source**: `8b425b2` adds `EditEvent` and
   `CreateCustomizeFilters` to the `Agente` permission set, closing **OI-427** and
-  **OI-432** with *exactly* the permission and population OI-432 had guessed from the
+  **OI-432** with _exactly_ the permission and population OI-432 had guessed from the
   pattern; `2b83aff` corrects all three **OI-431** contract defects, the missing
   signature proving to be a missing **`/sig1/` DocuSign anchor**. 🟢 **OI-428 resolved**
   — _"io sono operativo"_ at 15:20:28 CET, a day early, and he merged both PRs. 🔴 **But
@@ -181,7 +224,7 @@ Keep the twenty most recent entries here; archive older ones to
   Pacific display timezone is settled** — both 16/12 flow errors carry an `Ora iniziale`
   exactly eight hours behind their send time, two independent samples. Apply the offset;
   do not re-derive it. 🔑 **ROMI now runs its own triage sheet in Drive**, `New Requests
-  16.12`, whose `Id` column runs 1-6 and is **unrelated to the `OI-NN` numbers the client
+16.12`, whose `Id` column runs 1-6 and is **unrelated to the `OI-NN` numbers the client
   is cited against** — two numbering schemes for the same work, and its row 6 reassigns
   and relocates OI-430. ⚠ **"Ana" reads as Anita Aga** on three converging pieces of
   evidence, still not confirmed. 🔒 Three deliberate omissions: the bank IBAN and BIC
@@ -189,7 +232,6 @@ Keep the twenty most recent entries here; archive older ones to
   notification burst, and the personal reason behind OI-428. 🔴 Register still **v1.6,
   eleventh run, forty unregistered items** — and the twelve client requests are the
   sharpest test it has faced.
-
 
 ## 2026-12-15 - claude-opus-5 - nightly requirements-check
 
@@ -220,7 +262,7 @@ Keep the twenty most recent entries here; archive older ones to
   closes Fase 1.
 - **Watch:** 🔑 **Two decisive negatives were established in source this run** — there is
   **no `force-app/main/default/flows` directory at all**, and `In Attesa di
-  Accettazione` appears **nowhere** in `force-app/`. Any future claim about what the
+Accettazione` appears **nowhere** in `force-app/`. Any future claim about what the
   quote state machine does must come from the org, not the repository. ⚠ The 15/12
   notification's _"2:23 AM"_ against a 10:24Z capture is an **eight-hour offset
   consistent with a US Pacific display timezone**, which would explain every
@@ -229,7 +271,6 @@ Keep the twenty most recent entries here; archive older ones to
   and the personal reason behind OI-428 — the last appears in Slack and in a preserved
   transcript but in no note. 🔴 Register still **v1.6, tenth run, twenty-six
   unregistered items**; OI-433 is the sharpest case it has faced.
-
 
 ## 2026-12-14 - claude-opus-5 - nightly requirements-check
 
@@ -273,7 +314,7 @@ Keep the twenty most recent entries here; archive older ones to
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from the 2026-12-10T22:00Z
   watermark. Drilled the 11/12 client session (`[ROMI-PIENISSIMO] - Gestione Lead/Account
-  da form`, 01:07:17, ~64 KB) and preserved its transcript. Opened **OI-417 to OI-426**,
+da form`, 01:07:17, ~64 KB) and preserved its transcript. Opened **OI-417 to OI-426**,
   updated 15 notes, renamed the two placeholder person notes to **Christian Catalini** and
   **Roberto Cevoli**, and refreshed MAP, INDEX, both trackers and both recaps.
 - **State:** 🟢 **Go-live is declared** — the migration is closed to the client in writing

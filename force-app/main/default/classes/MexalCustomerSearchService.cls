@@ -431,6 +431,14 @@ public without sharing class MexalCustomerSearchService {
     account.Email__c = normalizeEmail(getString(customer, 'email'));
     account.PEC__c = normalizeEmail(getString(customer, 'pec'));
     account.Codice_Destinatario_SDI__c = getString(customer, 'codice_sdi');
+    // The RID mandate is entered in Mexal by administration; Mexal is the master.
+    // Written only when the key is in the response, so a payload without it
+    // never clears the value; a blank value does clear a revoked mandate.
+    if (customer.containsKey('nr_mandato_sepa')) {
+      account.Mandato_RID__c = trimToNull(
+        getString(customer, 'nr_mandato_sepa')
+      );
+    }
     return account;
   }
 
@@ -462,6 +470,10 @@ public without sharing class MexalCustomerSearchService {
 
     Object value = source.get(fieldName);
     return value == null ? null : String.valueOf(value);
+  }
+
+  private static String trimToNull(String value) {
+    return String.isBlank(value) ? null : value.trim();
   }
 
   private static String normalizeEmail(String value) {
