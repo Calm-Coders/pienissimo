@@ -1,7 +1,7 @@
 ---
 id: OI-438
 type: open-item
-status: in-progress
+status: resolved
 owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
@@ -161,3 +161,48 @@ the code constant. Verified: the search returns `200` again.
 - 🔴 **So the RID mandate is still not synchronised.** The Kreosoft field names of
   21/10 probably describe the customer **detail** resource (`clienti/{codice}`), not the
   search. **Owed by Kreosoft:** which resource and which read exposes the SEPA fields.
+
+## 2026-12-21 (evening) - 🟢 mandates loaded from the customer detail; nightly sync coded, not deployed
+
+- 🔑 **The SEPA fields come from `GET /webapi/risorse/clienti/{codice}`** (the customer
+  detail, 217 keys), as repeated fields `[[index, value]]`. The search cannot return
+  them. The detail also carries a scalar `nr_mandato_rid`, which tracked the SEPA
+  presence one-for-one on every batch.
+- **One-off load, Pienissimo Prod:** one read-only GET per Azienda Account with a Mexal
+  code (8,341; 2 not found in Mexal), in 95-customer transactions, writing only
+  `Mandato_RID__c` with the Account -> Mexal trigger bypassed and a rollback guard.
+  **575 Accounts now carry a mandate**; no customer had more than one. No
+  `MexalCustomerUpdateQueueable` ran.
+- **Nightly sync, coded in source, not deployed:** `MexalSearchCalloutService.getCustomerDetail`
+  (GET only, path checked), `MexalCustomerSearchService.syncSepaMandates`, and a chained
+  mandate pass of `MexalCustomerSyncBatch` (scope 90) over the customers the search
+  matched. ⚠ It assumes a mandate change bumps the customer's `data_ult_mod` in Mexal —
+  not verified. **Blocked on coverage:** without new test methods
+  `MexalCustomerSearchService` would fall to ~68% under `MexalIntegrationTest`; test
+  writing awaits the user's instruction.
+- Same evening, same mechanism for `Categoria_Statistica_Mexal__c` <- `cod_cat_sta`
+  (scalar, accepted by the search; `0` = none, stored empty): **one-off load done, 251
+  Accounts populated** (values 1-8); mapping in `mapCustomerToAccount` and the search
+  field list coded, not deployed. ⚠ Prod still pins the old field list in the
+  `Mexal_Clienti_Ricerca` config record — remove the query string after the deploy, or
+  the new field is never requested.
+
+## 2026-12-21 (night) - 🟢 nightly sync deployed to Prod
+
+- **Tests added on the user's instruction** to `MexalIntegrationTest` (8 methods: category
+  mapping on the search, mandate read by GET incl. 404/500/non-map/revoked/unchanged,
+  detail guards, logging, batch mandate pass and its failure log, chained search pass).
+- **Validation `0AfSW000001QEQ90AO`, 67/67 passed; quick deploy `0AfSW000001QERl0AO`.**
+  Coverage from the run: `MexalCustomerSearchService` 91%, `MexalCustomerSyncBatch` 95%,
+  `MexalSearchCalloutService` 89%. The six Mexal jobs were aborted by verified id and
+  restored with `scheduleDaily()` as Tech Romi — names, crons, Europe/Rome, owner
+  verified.
+- **The pinned `fields=` was removed** from the `Mexal_Clienti_Ricerca` record; the code
+  constant (now with `cod_cat_sta`) applies again.
+- **Live check:** a 3-hour customer search returned 200 with the new field list (2
+  customers updated); a mandate read by GET returned the stored value unchanged; no
+  `MexalCustomerUpdateQueueable` ran today.
+- **Status:** both fields now refresh after every Clienti sync (05:15 and 13:15) for the
+  customers the search returns. ⚠ Still unverified: that a mandate edit in Mexal bumps
+  `data_ult_mod`. If it does not, a changed mandate waits until the customer is modified
+  for another reason. Not committed.

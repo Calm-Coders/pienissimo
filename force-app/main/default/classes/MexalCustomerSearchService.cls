@@ -96,6 +96,143 @@ public without sharing class MexalCustomerSearchService {
     return buildResult(httpResult, normalizedCode);
   }
 
+  public class MandateSyncResult {
+    public Integer customersRead = 0;
+    public Integer notFound = 0;
+    public Integer failedReads = 0;
+    public Integer updatedAccounts = 0;
+    public Integer failedSaves = 0;
+    public List<String> errors = new List<String>();
+  }
+
+  // Reads each customer's SEPA mandate from the Mexal customer detail (GET,
+  // read-only) and writes only Account.Mandato_RID__c. Mexal is the master: a
+  // customer with no mandate clears the field. Callouts come first and the
+  // single update last, so a caller may pass up to ~90 codes per transaction.
+  public static MandateSyncResult syncSepaMandates(List<String> customerCodes) {
+    MandateSyncResult result = new MandateSyncResult();
+    if (customerCodes == null || customerCodes.isEmpty()) {
+      return result;
+    }
+
+    Map<String, String> mandateByCode = new Map<String, String>();
+    Set<String> queryCodes = new Set<String>();
+    for (String customerCode : customerCodes) {
+      if (String.isBlank(customerCode)) {
+        continue;
+      }
+      try {
+        MexalSearchCalloutService.Result detail = MexalSearchCalloutService.getCustomerDetail(
+          customerCode,
+          false
+        );
+        if (detail.statusCode == 404) {
+          result.notFound++;
+          continue;
+        }
+        if (detail.success != true || String.isBlank(detail.body)) {
+          result.failedReads++;
+          result.errors.add(
+            'Lettura cliente ' + customerCode + ' fallita: ' + detail.statusCode
+          );
+          continue;
+        }
+        Object parsed = JSON.deserializeUntyped(detail.body);
+        if (!(parsed instanceof Map<String, Object>)) {
+          result.failedReads++;
+          continue;
+        }
+        mandateByCode.put(
+          normalizeMatchKey(customerCode),
+          extractSepaMandate((Map<String, Object>) parsed)
+        );
+        queryCodes.add(customerCode.trim());
+        result.customersRead++;
+      } catch (Exception error) {
+        result.failedReads++;
+        result.errors.add(
+          'Lettura cliente ' + customerCode + ' fallita: ' + error.getMessage()
+        );
+      }
+    }
+
+    if (mandateByCode.isEmpty()) {
+      return result;
+    }
+
+    List<Account> accountsToUpdate = new List<Account>();
+    for (Account account : [
+      SELECT Id, Codice_Cliente_Mexal__c, Mandato_RID__c
+      FROM Account
+      WHERE
+        RecordType.DeveloperName = 'Azienda'
+        AND Codice_Cliente_Mexal__c IN :queryCodes
+    ]) {
+      String key = normalizeMatchKey(account.Codice_Cliente_Mexal__c);
+      if (!mandateByCode.containsKey(key)) {
+        continue;
+      }
+      String mandate = mandateByCode.get(key);
+      if (mandate != account.Mandato_RID__c) {
+        accountsToUpdate.add(
+          new Account(Id = account.Id, Mandato_RID__c = mandate)
+        );
+      }
+    }
+
+    if (accountsToUpdate.isEmpty()) {
+      return result;
+    }
+
+    try {
+      AccountTriggerHandler.setBypassMexalCustomerUpdate(true);
+      for (
+        Database.SaveResult saveResult : Database.update(
+          accountsToUpdate,
+          false
+        )
+      ) {
+        if (saveResult.isSuccess()) {
+          result.updatedAccounts++;
+        } else {
+          result.failedSaves++;
+          result.errors.add(buildSaveError(saveResult));
+        }
+      }
+    } finally {
+      AccountTriggerHandler.setBypassMexalCustomerUpdate(false);
+    }
+    return result;
+  }
+
+  // nr_mandato_sepa is a repeated field: [[1, "<number>"], [2, "<number>"]].
+  // Every distinct non-blank number is kept, comma separated.
+  public static String extractSepaMandate(Map<String, Object> customer) {
+    if (customer == null) {
+      return null;
+    }
+    Object raw = customer.get('nr_mandato_sepa');
+    if (!(raw instanceof List<Object>)) {
+      return null;
+    }
+
+    List<String> values = new List<String>();
+    for (Object entry : (List<Object>) raw) {
+      if (!(entry instanceof List<Object>)) {
+        continue;
+      }
+      List<Object> pair = (List<Object>) entry;
+      if (pair.size() < 2 || pair[1] == null) {
+        continue;
+      }
+      String value = String.valueOf(pair[1]).trim();
+      if (!String.isBlank(value) && !values.contains(value)) {
+        values.add(value);
+      }
+    }
+    return values.isEmpty() ? null : String.join(values, ', ').left(255);
+  }
+
   private static Map<String, Object> buildModifiedSinceRequest(
     String mexalDateTime
   ) {
@@ -431,13 +568,13 @@ public without sharing class MexalCustomerSearchService {
     account.Email__c = normalizeEmail(getString(customer, 'email'));
     account.PEC__c = normalizeEmail(getString(customer, 'pec'));
     account.Codice_Destinatario_SDI__c = getString(customer, 'codice_sdi');
-    // The RID mandate is entered in Mexal by administration; Mexal is the master.
-    // Written only when the key is in the response, so a payload without it
-    // never clears the value; a blank value does clear a revoked mandate.
-    if (customer.containsKey('nr_mandato_sepa')) {
-      account.Mandato_RID__c = trimToNull(
-        getString(customer, 'nr_mandato_sepa')
-      );
+    // Categoria statistica cliente (cod_cat_sta, numeric; 0 = none). Mexal is
+    // the master. Written only when the key is in the response, so a payload
+    // without it never clears the value. The RID mandate cannot come from
+    // here: see syncSepaMandates.
+    if (customer.containsKey('cod_cat_sta')) {
+      String category = trimToNull(getString(customer, 'cod_cat_sta'));
+      account.Categoria_Statistica_Mexal__c = category == '0' ? null : category;
     }
     return account;
   }

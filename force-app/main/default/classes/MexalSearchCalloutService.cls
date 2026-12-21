@@ -22,9 +22,10 @@ public without sharing class MexalSearchCalloutService {
   private static final String CUSTOMER_UPDATE_ACTION = 'Mexal_Clienti_Modifica';
   private static final String ORDER_CREATE_ACTION = 'Mexal_Ordini_Creazione';
   private static final String ORDER_DETAIL_ACTION = 'Mexal_Ordini_Dettaglio';
+  private static final String CUSTOMER_DETAIL_ACTION = 'Mexal_Clienti_Dettaglio';
   private static final String ORDER_DETAIL_FIELDS = 'sigla,serie,numero,id_riga,tp_riga,codice_articolo,quantita';
   private static final String SHIPPING_ADDRESS_CREATE_ACTION = 'Mexal_Indirizzi_Spedizione_Creazione';
-  private static final String CUSTOMER_SEARCH_FIELDS = 'codice,cod_alternativo,cod_paese,codice_fiscale,partita_iva,ragione_sociale,indirizzo,cap,localita,provincia,telefono,fax,email,pec,codice_sdi,cod_agente,tp_nazionalita,cod_listino,valuta,gest_fatt_el';
+  private static final String CUSTOMER_SEARCH_FIELDS = 'codice,cod_alternativo,cod_paese,codice_fiscale,partita_iva,ragione_sociale,indirizzo,cap,localita,provincia,telefono,fax,email,pec,codice_sdi,cod_agente,tp_nazionalita,cod_listino,valuta,gest_fatt_el,cod_cat_sta';
   private static final String ARTICLE_SEARCH_FIELDS = 'codice,nr_record,tipologia,descrizione,descr_estesa,descrizione_agg,descr_completa,cod_alternativo,alq_iva,um_principale,dt_creazione,dt_mod,dt_mod_sistema,gest_precanc,gest_annullato,prz_listino,gest_attiva,data_ult_mod,cod_natura,cod_grp_merc,sigla_cat_sta,nr_cat_sta';
   private static final Set<String> READ_ONLY_ACTIONS = new Set<String>{
     CUSTOMER_SEARCH_ACTION,
@@ -169,6 +170,44 @@ public without sharing class MexalSearchCalloutService {
       String.valueOf(numero)
     );
     return send(ORDER_DETAIL_ACTION, config, null, true);
+  }
+
+  // Read-only GET of one customer record (/clienti/{codice}). The SEPA mandate
+  // fields are repeated fields, which clienti/ricerca rejects ("Campi non
+  // validi"), so they can only be read here. It reuses the resource path and
+  // named credential of Mexal_Clienti_Modifica but always sends GET, never a
+  // body. insertLog false lets a caller chain reads and skip per-call logs.
+  public static Result getCustomerDetail(
+    String customerCode,
+    Boolean insertLog
+  ) {
+    if (String.isBlank(customerCode)) {
+      throw new MexalSearchCalloutException(
+        'Il codice cliente Mexal e obbligatorio.'
+      );
+    }
+
+    Integration_Configuration2__c config = resolveConfiguration(
+      CUSTOMER_UPDATE_ACTION
+    );
+    if (config == null || String.isBlank(config.Endpoint_Path__c)) {
+      throw new MexalSearchCalloutException(
+        'Configurazione Mexal non trovata per azione: ' + CUSTOMER_UPDATE_ACTION
+      );
+    }
+    String path = pathWithoutQueryString(config.Endpoint_Path__c);
+    if (!path.endsWith('/clienti/{codice}')) {
+      throw new MexalSearchCalloutException(
+        'Endpoint dettaglio cliente Mexal non consentito.'
+      );
+    }
+    config.Endpoint_Path__c = replacePathParam(
+      path,
+      'codice',
+      EncodingUtil.urlEncode(customerCode.trim(), 'UTF-8')
+    );
+    config.HTTP_Method__c = 'GET';
+    return send(CUSTOMER_DETAIL_ACTION, config, null, insertLog == true);
   }
 
   public static Result updateCustomer(String customerCode, Object requestBody) {

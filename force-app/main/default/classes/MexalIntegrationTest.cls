@@ -418,6 +418,342 @@ private class MexalIntegrationTest {
     );
   }
 
+  // ------------------------------------- customer category and SEPA mandate
+
+  private static Account linkedAzienda(String name, String code) {
+    Account accountRecord = TestDataFactory.buildAzienda(name);
+    accountRecord.Codice_Cliente_Mexal__c = code;
+    return accountRecord;
+  }
+
+  @isTest
+  static void customerSearchMapsTheStatisticalCategory() {
+    User adminUser = mexalAdmin();
+    System.runAs(adminUser) {
+      Account withCategory = linkedAzienda('Con categoria', '501.00021');
+      Account zeroCategory = linkedAzienda('Categoria zero', '501.00022');
+      zeroCategory.Categoria_Statistica_Mexal__c = 'VECCHIA';
+      Account noKey = linkedAzienda('Senza chiave', '501.00023');
+      noKey.Categoria_Statistica_Mexal__c = 'INVARIATA';
+      TestDataFactory.insertAllowingDuplicates(
+        new List<Account>{ withCategory, zeroCategory, noKey }
+      );
+
+      String body = JSON.serialize(
+        new Map<String, Object>{
+          'dati' => new List<Object>{
+            new Map<String, Object>{
+              'codice' => '501.00021',
+              'partita_iva' => withCategory.Partita_IVA__c,
+              'ragione_sociale' => 'Con categoria',
+              'cod_cat_sta' => 3
+            },
+            new Map<String, Object>{
+              'codice' => '501.00022',
+              'partita_iva' => zeroCategory.Partita_IVA__c,
+              'ragione_sociale' => 'Categoria zero',
+              'cod_cat_sta' => 0
+            },
+            new Map<String, Object>{
+              'codice' => '501.00023',
+              'partita_iva' => noKey.Partita_IVA__c,
+              'ragione_sociale' => 'Senza chiave'
+            }
+          }
+        }
+      );
+      TestHttpMock mock = TestHttpMock.install()
+        .when('/clienti/ricerca', 200, body);
+
+      Test.startTest();
+      MexalCustomerSearchService.Result result = MexalCustomerSearchService.searchModifiedSince(
+        System.now().addDays(-1)
+      );
+      Test.stopTest();
+
+      System.assertEquals(3, result.updatedAccounts, result.saveErrors + '');
+      System.assert(
+        mock.requests[0].getEndpoint().contains('cod_cat_sta'),
+        'The customer search must request the statistical category'
+      );
+      Map<Id, Account> accounts = new Map<Id, Account>(
+        [
+          SELECT Id, Categoria_Statistica_Mexal__c
+          FROM Account
+          WHERE
+            Id IN :new List<Id>{ withCategory.Id, zeroCategory.Id, noKey.Id }
+        ]
+      );
+      System.assertEquals(
+        '3',
+        accounts.get(withCategory.Id).Categoria_Statistica_Mexal__c
+      );
+      System.assertEquals(
+        null,
+        accounts.get(zeroCategory.Id).Categoria_Statistica_Mexal__c,
+        'Category 0 means none and clears the field'
+      );
+      System.assertEquals(
+        'INVARIATA',
+        accounts.get(noKey.Id).Categoria_Statistica_Mexal__c,
+        'A payload without the key leaves the field alone'
+      );
+    }
+  }
+
+  @isTest
+  static void mandateSyncReadsTheCustomerDetailWithGet() {
+    Account withMandate = linkedAzienda('Con mandato', CUSTOMER_CODE);
+    Account revoked = linkedAzienda('Mandato revocato', '501.00002');
+    revoked.Mandato_RID__c = 'VECCHIO';
+    TestDataFactory.insertAllowingDuplicates(
+      new List<Account>{ withMandate, revoked }
+    );
+
+    TestHttpMock mock = TestHttpMock.install()
+      .when(
+        '/clienti/501.00001',
+        200,
+        '{"codice":"501.00001","nr_mandato_sepa":[[1,"M1"],[2," M2 "],[3,"M1"],[4,""],[5],"x"]}'
+      )
+      .when('/clienti/501.00002', 200, '{"nr_mandato_sepa":[]}')
+      .when('/clienti/501.00404', 404, '{"error":{}}')
+      .when('/clienti/501.00500', 500, '{"error":{}}')
+      .when('/clienti/501.00777', 200, '[1,2]');
+
+    Test.startTest();
+    MexalCustomerSearchService.MandateSyncResult result = MexalCustomerSearchService.syncSepaMandates(
+      new List<String>{
+        CUSTOMER_CODE,
+        '501.00002',
+        '501.00404',
+        '501.00500',
+        '501.00777',
+        ' '
+      }
+    );
+    Test.stopTest();
+
+    System.assertEquals(2, result.customersRead);
+    System.assertEquals(1, result.notFound);
+    System.assertEquals(2, result.failedReads);
+    System.assertEquals(2, result.updatedAccounts, result.errors + '');
+    System.assertEquals(0, result.failedSaves);
+    for (HttpRequest request : mock.requests) {
+      System.assertEquals('GET', request.getMethod());
+      System.assert(
+        !request.getEndpoint().contains('ricerca'),
+        'The mandate is read from the customer detail'
+      );
+    }
+    System.assertEquals(
+      'M1, M2',
+      [SELECT Mandato_RID__c FROM Account WHERE Id = :withMandate.Id]
+      .Mandato_RID__c
+    );
+    System.assertEquals(
+      null,
+      [SELECT Mandato_RID__c FROM Account WHERE Id = :revoked.Id]
+      .Mandato_RID__c,
+      'A customer with no mandate clears the field'
+    );
+    System.assertEquals(
+      0,
+      [
+        SELECT COUNT()
+        FROM AsyncApexJob
+        WHERE ApexClass.Name = 'MexalCustomerUpdateQueueable'
+      ],
+      'Writing the mandate must never send anything back to Mexal'
+    );
+  }
+
+  @isTest
+  static void mandateSyncHandlesEmptyInputAndUnchangedValues() {
+    Account unchanged = linkedAzienda('Invariato', CUSTOMER_CODE);
+    unchanged.Mandato_RID__c = 'M1';
+    TestDataFactory.insertAllowingDuplicates(unchanged);
+    TestHttpMock.install()
+      .when('/clienti/501.00001', 200, '{"nr_mandato_sepa":[[1,"M1"]]}');
+
+    Test.startTest();
+    MexalCustomerSearchService.MandateSyncResult empty = MexalCustomerSearchService.syncSepaMandates(
+      null
+    );
+    MexalCustomerSearchService.MandateSyncResult same = MexalCustomerSearchService.syncSepaMandates(
+      new List<String>{ CUSTOMER_CODE }
+    );
+    Test.stopTest();
+
+    System.assertEquals(0, empty.customersRead);
+    System.assertEquals(1, same.customersRead);
+    System.assertEquals(0, same.updatedAccounts);
+    System.assertEquals(
+      null,
+      MexalCustomerSearchService.extractSepaMandate(null)
+    );
+    System.assertEquals(
+      null,
+      MexalCustomerSearchService.extractSepaMandate(
+        new Map<String, Object>{ 'nr_mandato_sepa' => 'non una lista' }
+      )
+    );
+  }
+
+  @isTest
+  static void customerDetailGuardsItsInputAndConfiguration() {
+    Exception error;
+    try {
+      MexalSearchCalloutService.getCustomerDetail(' ', false);
+    } catch (MexalSearchCalloutService.MexalSearchCalloutException e) {
+      error = e;
+    }
+    assertThrows('Missing code', error);
+
+    Integration_Configuration2__c modify = config('Mexal_Clienti_Modifica');
+    modify.Endpoint_Path__c = '/webapi/risorse/clienti/ricerca';
+    update modify;
+    error = null;
+    try {
+      MexalSearchCalloutService.getCustomerDetail(CUSTOMER_CODE, false);
+    } catch (MexalSearchCalloutService.MexalSearchCalloutException e) {
+      error = e;
+    }
+    assertThrows('Wrong resource path', error);
+
+    delete modify;
+    error = null;
+    try {
+      MexalSearchCalloutService.getCustomerDetail(CUSTOMER_CODE, false);
+    } catch (MexalSearchCalloutService.MexalSearchCalloutException e) {
+      error = e;
+    }
+    assertThrows('Missing configuration', error);
+
+    MexalCustomerSearchService.MandateSyncResult result = MexalCustomerSearchService.syncSepaMandates(
+      new List<String>{ CUSTOMER_CODE }
+    );
+    System.assertEquals(1, result.failedReads);
+    System.assertEquals(1, result.errors.size());
+  }
+
+  @isTest
+  static void customerDetailLogsWhenAsked() {
+    TestHttpMock.install().when('/clienti/501.00001', 200, '{}');
+
+    Test.startTest();
+    MexalSearchCalloutService.Result result = MexalSearchCalloutService.getCustomerDetail(
+      CUSTOMER_CODE,
+      true
+    );
+    Test.stopTest();
+
+    System.assertEquals(true, result.success);
+    System.assertEquals(
+      1,
+      [
+        SELECT COUNT()
+        FROM Integration_Log__c
+        WHERE Flow_Name__c = 'Mexal_Clienti_Dettaglio'
+      ]
+    );
+  }
+
+  @isTest
+  static void customerSyncBatchMandatePassUpdatesAndLogs() {
+    Account withMandate = linkedAzienda('Batch mandato', CUSTOMER_CODE);
+    TestDataFactory.insertAllowingDuplicates(withMandate);
+    TestHttpMock.install()
+      .when('/clienti/501.00001', 200, '{"nr_mandato_sepa":[[1,"M9"]]}');
+
+    Test.startTest();
+    Database.executeBatch(
+      new MexalCustomerSyncBatch(new List<String>{ CUSTOMER_CODE }),
+      MexalCustomerSyncBatch.MANDATE_SCOPE
+    );
+    Test.stopTest();
+
+    System.assertEquals(
+      'M9',
+      [SELECT Mandato_RID__c FROM Account WHERE Id = :withMandate.Id]
+      .Mandato_RID__c
+    );
+    System.assertEquals(
+      1,
+      [
+        SELECT COUNT()
+        FROM Integration_Log__c
+        WHERE
+          Flow_Name__c = 'Mexal_Clienti_Mandati_Sync'
+          AND Is_Error__c = FALSE
+      ]
+    );
+  }
+
+  @isTest
+  static void customerSyncBatchMandatePassLogsFailures() {
+    TestHttpMock.install().when('/clienti/501.00001', 500, 'errore');
+
+    Test.startTest();
+    Database.executeBatch(
+      new MexalCustomerSyncBatch(new List<String>{ CUSTOMER_CODE }),
+      MexalCustomerSyncBatch.MANDATE_SCOPE
+    );
+    System.assertEquals(
+      0,
+      ((List<String>) new MexalCustomerSyncBatch((List<String>) null)
+          .start(null))
+        .size()
+    );
+    Test.stopTest();
+
+    System.assertEquals(
+      1,
+      [
+        SELECT COUNT()
+        FROM Integration_Log__c
+        WHERE Flow_Name__c = 'Mexal_Clienti_Mandati_Sync' AND Is_Error__c = TRUE
+      ]
+    );
+  }
+
+  @isTest
+  static void customerSyncBatchChainsTheMandatePassForMatchedCustomers() {
+    Account matched = linkedAzienda('Abbinato', CUSTOMER_CODE);
+    TestDataFactory.insertAllowingDuplicates(matched);
+    TestHttpMock.install()
+      .when(
+        '/clienti/ricerca',
+        200,
+        JSON.serialize(
+          new Map<String, Object>{
+            'dati' => new List<Object>{
+              new Map<String, Object>{
+                'codice' => CUSTOMER_CODE,
+                'partita_iva' => matched.Partita_IVA__c,
+                'ragione_sociale' => 'Abbinato',
+                'cod_cat_sta' => 2
+              }
+            }
+          }
+        )
+      );
+
+    Test.startTest();
+    Database.executeBatch(new MexalCustomerSyncBatch(), 1);
+    Test.stopTest();
+
+    System.assertEquals(
+      '2',
+      [SELECT Categoria_Statistica_Mexal__c FROM Account WHERE Id = :matched.Id]
+      .Categoria_Statistica_Mexal__c
+    );
+    System.assertEquals(
+      'Success',
+      config('Mexal_Clienti_Ricerca').Last_Sync_Status__c
+    );
+  }
+
   // --------------------------------------------------------------- articles
 
   @isTest

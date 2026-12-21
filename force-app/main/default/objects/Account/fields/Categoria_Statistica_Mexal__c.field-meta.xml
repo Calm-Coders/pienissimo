@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Categoria_Statistica_Mexal__c</fullName>
     <description
-  >Categoria statistica del locale in Mexal; campo libero in attesa della sincronizzazione con il gestionale.</description>
+  >Categoria statistica del cliente in Mexal (cod_cat_sta); sincronizzata da Mexal, vuota se 0.</description>
     <label>Categoria Statistica Mexal</label>
     <length>255</length>
     <required>false</required>

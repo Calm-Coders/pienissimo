@@ -47,7 +47,19 @@ Keep the twenty most recent entries here; archive older ones to
     duplicate is modified (code match is per call). Mexal has duplicate customers per
     P.IVA — candidate open item, not yet raised.
   - **Not committed:** the dormant mapping in `MexalCustomerSearchService`.
-- **Next:** Kreosoft to name the resource exposing the SEPA fields; remove the pinned
+- **Later the same day:** SEPA fields found on the customer **detail** GET; **575 RID
+  mandates and 251 `Categoria_Statistica_Mexal__c` values (`cod_cat_sta`) loaded into
+  Prod** by read-only reads, nothing sent to Mexal. Nightly-sync code for both written
+  in `MexalSearchCalloutService`, `MexalCustomerSearchService`, `MexalCustomerSyncBatch`
+  — **not deployed: coverage would fall below 75%**, test methods await the user's go.
+  After that deploy, clear the pinned `fields=` on the `Mexal_Clienti_Ricerca` record.
+  Details in OI-438.
+- **Night:** tests added on the user's instruction (8 methods in `MexalIntegrationTest`);
+  **deployed to Prod** (validation `0AfSW000001QEQ90AO` 67/67, quick deploy
+  `0AfSW000001QERl0AO`); jobs aborted and restored identically; pinned `fields=` removed;
+  live search and mandate read verified, no outbound queueable. OI-438 `resolved`.
+  **Uncommitted**: the three classes, the test class, the field description, notes.
+- **Next (superseded in part above):** Kreosoft to name the resource exposing the SEPA fields; remove the pinned
   `fields=` from the config record at the next deploy of the constant; ask the client to
   enter the 108 PECs in Mexal; raise the P.IVA-duplicate issue with the client.
 
