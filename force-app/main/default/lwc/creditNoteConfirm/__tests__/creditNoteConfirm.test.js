@@ -91,11 +91,13 @@ describe("c-credit-note-confirm", () => {
     expect(button(element, "Conferma nota di credito").disabled).toBe(false);
   });
 
-  it("prevents confirmation when the server reports used or cancelled tickets", async () => {
+  it("prevents confirmation when the server reports tickets outside Ordinato or Disponibile", async () => {
     getSummary.mockResolvedValue({
       ...summary,
       canConfirm: false,
-      problems: ["Biglietto Utilizzato o Annullato. Conferma bloccata."]
+      problems: [
+        "1 biglietti non in stato Ordinato o Disponibile. Conferma bloccata."
+      ]
     });
     const element = await mount();
     expect(element.shadowRoot.querySelector("lightning-input").disabled).toBe(

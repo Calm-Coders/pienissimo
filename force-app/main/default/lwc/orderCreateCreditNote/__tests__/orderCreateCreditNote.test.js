@@ -148,6 +148,36 @@ describe("c-order-create-credit-note", () => {
     });
   });
 
+  it("shows an assigned-ticket restriction before saving and excludes that line", async () => {
+    getOrderItems.mockResolvedValue([
+      rows[0],
+      {
+        ...rows[2],
+        ticketCount: 2,
+        disabledReason:
+          "Biglietti non idonei: 1 Assegnato. Sono ammessi solo biglietti in stato Ordinato o Disponibile."
+      }
+    ]);
+    const element = await mount();
+    expect(element.shadowRoot.querySelector('[data-id="item3"]').disabled).toBe(
+      true
+    );
+    expect(
+      element.shadowRoot.querySelector(
+        '[data-line-id="item3"] .disabled-reason'
+      ).textContent
+    ).toContain("1 Assegnato");
+    await select(element, "item3");
+    expect(button(element, "Salva bozza").disabled).toBe(true);
+    await select(element, "item1");
+    validate(element);
+    button(element, "Salva bozza").click();
+    await flush();
+    expect(JSON.parse(saveDraft.mock.calls[0][0].linesJson)).toEqual([
+      { orderItemId: "item1", quantity: 3, unitPrice: 45, totalPrice: 135 }
+    ]);
+  });
+
   it("allows a line without tickets to be selected and credited", async () => {
     const element = await mount();
     expect(element.shadowRoot.querySelector('[data-id="item3"]').disabled).toBe(

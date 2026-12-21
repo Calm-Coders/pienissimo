@@ -247,7 +247,7 @@ public without sharing class CreditNoteConfirmationController {
       }
       row.ticketCount++;
       result.ticketCount++;
-      if (ticket.Status == 'Utilizzato' || ticket.Status == 'Annullato') {
+      if (ticket.Status != 'Ordinato' && ticket.Status != 'Disponibile') {
         row.blockedCount++;
       }
     }
@@ -257,7 +257,7 @@ public without sharing class CreditNoteConfirmationController {
           row.productName +
             ': ' +
             row.blockedCount +
-            ' biglietti Utilizzato o Annullato. Conferma bloccata.'
+            ' biglietti non in stato Ordinato o Disponibile. Conferma bloccata.'
         );
       }
     }

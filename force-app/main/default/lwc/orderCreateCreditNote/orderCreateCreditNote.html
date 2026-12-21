@@ -70,7 +70,9 @@
         </div>
         <p class="section-description">
           Seleziona le righe da stornare per intero. Quantità e importi sono
-          quelli dell'ordine originale.
+          quelli dell'ordine originale. Le righe con biglietti sono
+          selezionabili solo se tutti i biglietti sono in stato Ordinato o
+          Disponibile.
         </p>
         <template lwc:if={hasRows}>
           <div class="item-list">

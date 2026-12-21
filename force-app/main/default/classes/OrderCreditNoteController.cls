@@ -57,6 +57,9 @@ public without sharing class OrderCreditNoteController {
         (Integer) result.get('ticketCount')
       );
     }
+    Map<Id, String> ticketProblems = ticketStatusErrors(
+      new Map<Id, OrderItem>(items).keySet()
+    );
     List<OrderItemRow> rows = new List<OrderItemRow>();
     for (OrderItem item : items) {
       OrderItemRow row = new OrderItemRow();
@@ -75,6 +78,9 @@ public without sharing class OrderCreditNoteController {
       row.disabledReason = reservedIds.contains(item.Id)
         ? 'Riga ordine gia presente in una nota di credito'
         : priceError(item);
+      if (row.disabledReason == null) {
+        row.disabledReason = ticketProblems.get(item.Id);
+      }
       rows.add(row);
     }
     return rows;
@@ -146,6 +152,14 @@ public without sharing class OrderCreditNoteController {
         'Una riga ordine e gia presente in una nota di credito. Aggiorna la selezione.'
       );
     }
+    // Ticket assignments can change after the creation dialog was opened.
+    Map<Id, String> ticketProblems = ticketStatusErrors(selectedIds);
+    if (!ticketProblems.isEmpty()) {
+      throw new AuraHandledException(
+        String.join(ticketProblems.values(), ' ') +
+        ' Riapri l azione per aggiornare la selezione.'
+      );
+    }
     List<Riga_Nota_Credito__c> draftLines = new List<Riga_Nota_Credito__c>();
     for (OrderItem item : selectedItems) {
       String problem = priceError(item);
@@ -189,6 +203,45 @@ public without sharing class OrderCreditNoteController {
         'Impossibile salvare la bozza. Verifica i permessi e i dati delle righe.'
       );
     }
+  }
+
+  private static Map<Id, String> ticketStatusErrors(Set<Id> itemIds) {
+    Map<Id, String> problems = new Map<Id, String>();
+    if (itemIds.isEmpty()) {
+      return problems;
+    }
+    Map<Id, List<String>> statesByItemId = new Map<Id, List<String>>();
+    for (AggregateResult result : [
+      SELECT Order_Product__c itemId, Status ticketStatus, COUNT(Id) ticketCount
+      FROM Asset
+      WHERE
+        Order_Product__c IN :itemIds
+        AND (Status = NULL
+        OR Status NOT IN ('Ordinato', 'Disponibile'))
+      GROUP BY Order_Product__c, Status
+      ORDER BY Order_Product__c, Status
+    ]) {
+      Id itemId = (Id) result.get('itemId');
+      if (!statesByItemId.containsKey(itemId)) {
+        statesByItemId.put(itemId, new List<String>());
+      }
+      String ticketStatus = (String) result.get('ticketStatus');
+      statesByItemId.get(itemId)
+        .add(
+          String.valueOf(result.get('ticketCount')) +
+            ' ' +
+            (String.isBlank(ticketStatus) ? 'stato non definito' : ticketStatus)
+        );
+    }
+    for (Id itemId : statesByItemId.keySet()) {
+      problems.put(
+        itemId,
+        'Biglietti non idonei: ' +
+          String.join(statesByItemId.get(itemId), ', ') +
+          '. Sono ammessi solo biglietti in stato Ordinato o Disponibile.'
+      );
+    }
+    return problems;
   }
 
   private static String priceError(OrderItem item) {
