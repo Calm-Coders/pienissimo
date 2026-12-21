@@ -12264,3 +12264,108 @@ il repository e fermo dal merge della PR #138 del 17/12 alle 18:44 CET. 🔴
 essere umano ha mai risposto a un report notturno.** ⚠ **Le dodici richieste dei tutor e
 l'intero foglio di triage attendono ancora la call del 21 dicembre**, ormai il prossimo
 giorno lavorativo.
+
+---
+
+## Aggiornamento 21/12/2026 - la call di smistamento si e tenuta, il foglio ha le priorita, e un punto e stato consegnato la sera stessa
+
+**Perimetro:** sweep notturno `requirements-check` dal watermark **18/12/2026 22:00Z**, tre
+giorni (sab 19, dom 20, lun 21 dicembre). Gmail, Slack, Drive, Fathom, git e GitHub. Fonti
+complete nella [trace](../notes/traces/Source%20trace%202026-12-21%20nightly.md).
+
+**🟢 La call del 21 dicembre si e tenuta e ha funzionato.** `[ROMI-PIENISSIMO] - Richieste
+Tutor/Fabrizio`, 12:01 CET, **01:33:03** — Elena Spini e Aurel Mrruku per ROMI, Fabrizio
+Paganelli ed Elisa Migliano per Pienissimo. Esistono sia gli **appunti di Gemini sia la
+trascrizione completa**, prima sessione dal 14/12 con entrambi; la trascrizione e conservata
+in [meetings/2026-12-21-richieste-tutor-fabrizio-transcript.it.md](2026-12-21-richieste-tutor-fabrizio-transcript.it.md)
+ed e analizzata nella
+[nota di riunione](../notes/meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md) e nel
+[recap](results/2026-12-21-richieste-tutor-fabrizio.it.md). **#434 risolto.**
+
+**🟢 Il foglio delle richieste ha ora le priorita**, contro una su diciannove del 17/12:
+**sette High, tre Low, due TBD** su venti righe, ed Elena Spini lo ha condiviso dopo la call
+(17:51:06Z) come aveva promesso. Le coppie duplicate sono in gran parte ripulite, la riga 7
+e divisa in 7.1/7.2, e le righe 19 e 20 sono nuove.
+
+**🔑 L'autonomia sui contratti ha una risposta definitiva e il cliente l'ha accettata.** I
+PDF contrattuali sono generati da **Apex piu HTML**, quindi una virgola richiede AT/UAT →
+copertura al **75%** → validazione → rilascio. Fabrizio Paganelli: _"e molto limitante, pero
+e chiarissimo"_. Elena Spini ha poi impegnato ROMI a **formare l'IT interno del cliente a
+chiusura progetto** — **nuovo #457** — nonostante l'obiezione di Aurel Mrruku, ripetuta due
+volte, che la piattaforma non si insegna in due sessioni. 🔑 **La regola del 75% e ora una
+giustificazione esposta al cliente sui tempi di ROMI**, e poggia sulla suite che #64 e #66
+registrano come rotta e in parte assente.
+
+**🔑 I bundle si possono vendere in vendita standard, e il cliente non lo sapeva.** Abilitare
+due righe di preventivo con lo stesso codice articolo (#436, **High**, mezza giornata)
+permette quindi anche a un tutor di scegliere due volte lo stesso **bundle**. Aurel Mrruku
+lo ha segnalato prima dell'approvazione; Fabrizio Paganelli ha rilasciato comunque e deve
+ancora decidere se bloccare del tutto i bundle.
+
+**🔑 Un tipo di record e stato abbandonato per una checkbox.** Il `Vendita Standard Da
+Cliente` di #441 e ora una checkbox `Iniziativa cliente` non obbligatoria sulla schermata di
+nuova opportunita, con default false che significa marketing. Elena Spini ha rifiutato il
+tipo di record perche il processo di vendita e identico; una picklist e stata proposta da
+entrambe le persone ROMI e **rifiutata dal cliente**. La qualita del dato dipende dalla
+memoria del tutor, come Elena Spini ha detto in riunione.
+
+**🟢 Un punto e stato consegnato in giornata.** #438 — mandato RID e categoria statistica
+Mexal mappati, caricati su tutta l'anagrafica, sync notturna di entrambi rilasciata in
+produzione, e **575 Account con mandato / 251 con categoria comunicati al cliente per mail
+alle 17:32:52Z**. Kreosoft ha indicato il campo Mexal `cod_cat_sta` alle 17:15:29Z, **sette
+minuti** dopo la richiesta di Fabrizio Paganelli. 🔑 Aurel Mrruku ha letto ad alta voce il
+proprio commento nel codice durante la call — _"campo libero in attesa della sincronizzazione
+con il gestionale"_ — quindi la categoria era stata lasciata non sincronizzata
+deliberatamente, ed e la call ad aver cambiato le cose.
+
+**🟢 `#tproj-pienissimo` ha rotto un silenzio di dieci giorni.** Elena Spini ha pubblicato lo
+status settimanale alle 10:00:04 CET: go-live il 14/12, funnel Academy attivo dal 18/12,
+prefissi WhatsApp bonificati e invii funzionanti, scadenziario e note di credito in sviluppo
+con Anita Aga, **16 giornate a finire**, e la red flag _"Richieste che continuano ad
+arrivare"_.
+
+**🔴 Tre guasti in produzione, uno dei quali nuovo.**
+- **Nuovo #459** — `OrderItemTrigger` fallito alle **14:10:02Z**: _"Nessuna mappatura
+  edizione trovata per il prodotto **PIENISSIMO LAB (2GG-2PAX)** alla data ordine
+  2026-12-21"_. Una riga d'ordine reale non si e potuta salvare, per un controllo scritto da
+  ROMI, senza fallback. La tabella di mappatura edizioni e senza righe e senza responsabile
+  da agosto (#121, #96); e la prima volta con un **prodotto nominato su un ordine di
+  produzione datato**. 🔴 **Nessuno e stato avvisato.**
+- **#423** — il flusso dei consensi e fallito di nuovo alle **17:12:33Z** dopo tre giorni
+  puliti. La lettura del 18/12 del silenzio come assenza e non rimedio e confermata. **Dieci
+  giorni aperto, nessuno ci ha guardato.**
+- **#447** — nessun quarto fallimento di `LeadConversionTrigger`, ma nemmeno nulla e
+  cambiato; l'unica query che dia un nome a `005SW00000R9lJV` e dovuta da **cinque giorni**.
+
+**🔴 Cosa la call non ha fatto.** Non ha mai separato Fase 1, manutenzione e modifica a
+pagamento — il vuoto per cui #434 esiste. Ha **eliminato la colonna `Owner` del foglio**,
+lasciando senza responsabile quindici righe esplicitamente di Aurel Mrruku. Ha dedicato al
+difetto a priorita piu alta del lotto (#440, la lookup mancante del `Nome referente`)
+**38 secondi** e nessun responsabile. Ha rinviato il cambio ragione sociale per la **terza**
+volta, per mancanza di tempo, senza indicare la prossima occasione e ora con priorita `Low`.
+E non ha mai nominato due delle venti righe, tra cui quella **High** che e ora il **nuovo
+#458**.
+
+**🔴 E fuori dalla call:** le risposte WhatsApp dei clienti non hanno dove andare — **nuovo
+#462**. Il referente marketing di ROMI ha costruito un report, dice che una vista chat _"non
+era previsto all'inizio"_ e che le licenze sembrano mancare, e non riesce a farlo prima
+delle feste; Elena Spini legge nella pagina licenze la presenza di Agentforce Contact Center
+Digital. Nessuno dei due e esperto, il passo suggerito e chiedere al cliente cosa gli ha
+venduto Salesforce, e nessuno l'ha fatto. Al cliente non e stato detto che e fuori perimetro.
+
+**🟢 Anche nuovo, e a costo quasi nullo:** l'utenza Salesforce del reparto Performance Plus
+**esiste gia in produzione** e non e mai stata usata — **nuovo #461**. Servono verifica
+email, password e un controllo di profilo, ed e bloccata solo dal fatto che Fabrizio
+Paganelli deve sapere quali risorse sono in ferie.
+
+**Repository:** cinque commit dal watermark — tre di Anita Aga su `DevMain21/12` (modifiche
+alle note di credito, blocco sullo stato degli asset alla creazione della nota di credito, e
+🔑 **valore di picklist `Stato`/`Stato_Scadenza__c` cambiato da `Stornata` ad `Annullata`**
+su `Tranche__c`), due di Aurel Mrruku su `DevMain` (il lavoro su RID e categoria statistica).
+⚠ La rinomina `Stornata` → `Annullata` e **esattamente la divergenza dal registro che questo
+record porta dal 17/12**: il build conteneva uno stato di tranche che le state machine del
+registro non contengono, ed e stato rinominato di nuovo senza che il registro si muovesse.
+**Il registro dei requisiti resta alla v1.6, quattordicesima run consecutiva.**
+
+**🔴 Calendario:** ROMI e chiusa il **24, 30 e 31 dicembre**; tutte le righe High non sono
+iniziate; l'edizione Academy e il **19 gennaio**.

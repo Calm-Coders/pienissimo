@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 depends_on: [OI-434]
 severity: high
 uncertain: where the one-line-per-code rule lives was not established by this sweep - it may be a Quote line Apex guard, a flow, or standard QuoteLineItem behaviour under a price book entry constraint. Whether removing it breaks the bundle component logic or the tranche rollups was not assessed. No product is named beyond the example "mastery"
@@ -50,3 +50,52 @@ Fabrizio Paganelli, **16 December 13:27:00Z**, subject `Gestione Preventivi`:
   need.
 - **A classification**: this is the most likely of the twelve to be a change request
   rather than maintenance, and nothing has classified it.
+
+## 🟢 2026-12-21 - approved, half a day, and it opens a hole in the bundle guard
+
+Taken in [the 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md),
+01:00:08-01:09:17, as **row 19**, priority **High**.
+
+**The case, stated in full at 01:01:28** (labelled Elisa Migliano; ⚠ content and the
+surrounding turns point to Fabrizio Paganelli):
+
+> _"nel caso della vendita standard noi abbiamo un corso che e molto costoso … quantita
+> 2, prezzo del listino 6009, totale netto €14.000 … i clienti non ce li danno tutti su
+> un'unghia. Siccome noi nelle righe articolo gestiamo anche le tranche … posso inserire
+> un biglietto a 7.000 che glielo faccio pagare il 28 di febbraio e un biglietto sempre
+> 7.000 che glielo faccio pagare al 31 di marzo."_
+
+**Where the rule came from** — answering the `uncertain:` above, from the person who built
+it. Aurel Mrruku, 01:00:08: _"questa e una cosa voluta. L'avevamo anche discusso,
+Fabrizio … quando noi all'inizio avevamo pensato ai prodotti plus che dovevano essere un
+prodotto solo e poi si espandeva in cinque tranche … quindi tu non potevi usare due volte
+lo stesso prodotto plus."_ It is a deliberate guard against duplicating a **Plus** product,
+not an accident. ⚠ Where it is implemented is still not established.
+
+**The side effect, and it was known before approval.** Aurel Mrruku, 01:02:55:
+_"vendita standard per la nostra sfortuna include anche i bundle. Se io lo abilito, poi in
+qualche modo devo escludere i bundle. Se lo lascio sia per i bundle i tutor devono essere
+attenti a non selezionare due volte lo stesso bandle."_
+
+🔑 **Fabrizio Paganelli did not know bundles were sellable on a Vendita Standard at all**
+(01:06:00): _"io ero convintissimo che nella vendita standard i tutor non potessero
+selezionare i bundle"_. Elena Spini corrected him — the WooCommerce opportunity type exists
+only to let tutors send a payment link, _"ma non l'abbiamo limitato sulla vendita
+standard"_.
+
+**Decision:** ship it. Fabrizio Paganelli, 01:07:52: _"questa cosa qua facciamola perche per
+il tutto e importante"_, then _"poi dopo vi faccio sapere se e il caso di sempre nell'ambito
+della vendita standard e bloccare la possibilita di scegliere i bundle."_ Aurel Mrruku
+accepted with _"si complica un po' la logica dietro, pero ok"_ and estimated **half a day**
+(_"lo posso fare anche in meta giornata"_).
+
+- 🔴 **The scope is every Vendita Standard quote**, not just Mastery — Aurel Mrruku:
+  _"quindi tutte le offerte di vendita standard possono mettere … lo stesso prodotto"_.
+- 🔴 **Duplicate-bundle protection is now owed by the tutors' attention**, not by the
+  system, until Fabrizio Paganelli decides. No date was set for that decision.
+- ⚠ Whether removing the guard breaks the bundle component logic or the tranche rollups
+  still was not assessed by anyone.
+- The sheet's 17/12 rewording as _"possibilita togliere filtro se serve, ma e da capire
+  meglio"_, `TBD` — which this record flagged as a misstatement of the client's request —
+  is gone: row 19 now reads the request correctly, with _"(Mastery)"_ added at Fabrizio
+  Paganelli's request so the reason stays attached.

@@ -2,11 +2,11 @@
 id: OI-430
 type: open-item
 status: in-progress
-owner: Fabrizio Mastracci
+owner: Aurel Mrruku
 with: Rebecca Marmo, Elena Spini
 org: both
 raised: 2026-12-14
-updated: 2026-12-17
+updated: 2026-12-21
 depends_on: [OI-411]
 blocks: []
 severity: medium
@@ -99,3 +99,32 @@ non piangono piu, grazie :)"_, owner Aurel, no status.
 🔑 Elena Spini confirmed as much on the internal DM at 18:38:10 CET: _"le priorita **a
 parte quella della community** non le so"_ — so of nineteen requests, this is the one ROMI
 has ranked. 🔴 **And it is still unstarted**, and the client has not been told.
+
+## 🟢 2026-12-21 - priced, prioritised High, and the place is settled
+
+Taken in [the 21 December triage call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md),
+00:23:39-00:26:52, as **row 6** of the requests sheet.
+
+- **Where:** the **community page of the event sub-edition**, not the ticket mail. Aurel
+  Mrruku confirmed the target himself — _"quindi la in quella parte della
+  sottoedizione"_ — and Elena Spini showed a live link reading only `Academy 19 19
+  gennaio`.
+- **Who asked, and it is not who this note carried:** Elena Spini relays **Rebecca Marmo**
+  (_"ci vuole data inizio e data fine ha detto la Rebecca"_, _"diceva Rebecca se
+  effettivamente l'evento dura 3 giorni magari non si capisce"_). ⚠ Rebecca Marmo was
+  **not in the meeting**; the Gemini summary wrongly places her there.
+- **Behaviour agreed:** both dates render even when start and end are the same day. Aurel
+  Mrruku asked explicitly and got a yes from the client side.
+- **Estimate and priority:** Elena Spini _"Mezz'ora"_; **High**, because, per Elisa
+  Migliano, _"incide per l'Academy"_ — the **19 January** edition.
+- 🟢 **Already-sent tickets are not a problem.** Elisa Migliano worried the tickets were
+  already out; Elena Spini and Aurel Mrruku confirmed the community page is served live,
+  so _"nel momento in cui faccio un rilascio in produzione in automatico, anche se lo
+  stesso link vedra la data inizio data fine"_.
+- Aurel Mrruku asked to develop it there and then — _"Posso sviluppare?"_ — and was told to
+  go ahead. 🔴 **No commit touches it** as of this sweep.
+
+⚠ This supersedes the sheet's 17/12 row 18 framing and resolves the owner question this
+note carried: the work is **Aurel Mrruku's**, not Fabrizio Mastracci's. The *mail* merge
+field, which is what this note was originally about, was **not** discussed on 21/12 and
+remains unaddressed.

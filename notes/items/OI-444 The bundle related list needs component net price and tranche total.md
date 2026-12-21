@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 depends_on: [OI-434]
 severity: medium
 uncertain: which related list is meant by "il Correlato dei Bundle" was not established and the screenshot was not opened - the bundle has both a Bundle Components surface and the quote-line relationship. Whether the net component price exists as a field or would have to be calculated is not known. "Da palco" is read as the stage-sale channel on the strength of the stage sale analysis, not stated in the mail
@@ -47,3 +47,39 @@ rolled up, was not established. 🔒 **No price value appears in this record.**
 - **Whether `prezzo netto` exists per component** or needs deriving from the bundle price
   allocation.
 - **Whether the tranche total is already rolled up** anywhere.
+
+## 🟢 2026-12-21 - split into a High half and a Low half, with the reason
+
+[The 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md),
+00:26:52-00:34:44. The sheet now carries the two halves as **separate rows**, 7.1 and 7.2.
+
+**Row 7.1 - component net total price - High.** Fabrizio Paganelli, 00:30:32:
+
+> _"Io quando creo il bundle inserisco una riga articolo, gli metto quantita, prezzo di
+> listino unitario, prezzo netto totale. Io qui vorrei vedere il prezzo netto totale di
+> ogni singolo componente del bundle."_
+
+Aurel Mrruku: _"Corretto, e fattibile"_ — **at line level the information already exists**,
+it is price × quantity and needs no aggregation (00:29:22: _"perche ce l'hai gia
+l'informazione e non e un'informazione aggregata su diverse righe"_).
+
+**Row 7.2 - tranche net total - Low.** Fabrizio Paganelli wanted the total of each tranche
+on the same screen, _"cosi una volta che io ho creato tutta l'infrastruttura … vedo in modo
+diretto che cosa ho creato"_. Aurel Mrruku costed it, 00:31:49:
+
+> _"si deve creare un campo a livello di tranche che verra forse chiamato prezzo netto
+> della tranche … e ogni volta che si fa una modifica della tranche … deve fare aggiornare
+> questo valore su questo campo. Con quello che abbiamo adesso non si puo fare perche ci
+> serve un campo per aggregare il valore delle righe della tranche."_
+
+Fabrizio Paganelli deferred it on that basis: _"per il momento se mi mettete gia il prezzo
+netto dei componenti del bundle e gia sufficiente. Poi dopo con una priorita piu leggera"_.
+Elena Spini wrote it with `list view` in the row text at Aurel Mrruku's request, so the
+surface is recorded: the **tranche list view**, via a new aggregate field.
+
+- **Who it is for:** Fabrizio Paganelli creates the bundles today — _"i bundle li creo solo
+  io"_ — and wants the screen readable for whoever creates them next (_"domani lo crea
+  l'Elisa, dopodomani magari assumiamo una nuova persona in amministrazione"_).
+- ⚠ **Both are still unstarted.** No commit touches either as of this sweep.
+- ⚠ The field name _"prezzo netto della tranche o prezzo tranche"_ is Aurel Mrruku
+  thinking aloud, not a decision.

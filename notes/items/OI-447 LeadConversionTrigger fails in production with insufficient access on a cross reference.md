@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini
 org: ROMI
 raised: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-21
 depends_on: [OI-414, OI-412]
 blocks: [OI-417]
 severity: high
@@ -93,3 +93,19 @@ telephone.
 🔑 **It is now the only recurring production fault in this record with a known class, a
 known line and a known user, and no action.** The one query that would resolve
 `005SW00000R9lJV` has been owed for two days.
+
+## 2026-12-21 - no fourth failure, and still nothing done
+
+Three days on from the third failure (18/12 10:58:41Z), Gmail carries **no further
+`LeadConversionTrigger` exception** — 19, 20 and 21 December are clear.
+
+- ⚠ **Absence of a fourth failure is not a fix.** Recorded as absence. 19 and 20 December
+  were a weekend, and nothing between the third failure and this sweep touched the handler:
+  no commit to `LeadConversionTriggerHandler`, no deploy, no permission change.
+- 🔴 **The one query that would name `005SW00000R9lJV` is now five days owed.** It is still
+  the only recurring production fault in this record where the class, the line and the user
+  are all known, and still nobody has run it.
+- ⚠ A **different** trigger failed in production on 21/12 under a **different** user id
+  prefix — `OrderItemTrigger`, user `005bl000000yFRi`,
+  [OI-459](OI-459%20OrderItemTrigger%20fails%20in%20production%20with%20no%20edition%20mapping%20for%20Pienissimo%20Lab.md).
+  The two are unrelated faults and should not be read together.

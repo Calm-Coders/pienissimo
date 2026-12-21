@@ -11799,3 +11799,101 @@ repository has been still since the PR #138 merge of 17/12 18:44 CET. 🔴 `#tpr
 **silent for a seventh day**, with still no weekly status. 🔴 **No human has ever replied to
 a nightly report.** ⚠ **Twelve tutor requests and the whole triage sheet still wait for the
 21 December call**, now the next working day.
+
+---
+
+## Update 2026-12-21 - the triage call happened, the sheet got priorities, and one item shipped the same night
+
+**Scope:** `requirements-check` nightly sweep from watermark **2026-12-18T22:00Z**, three
+days (Sat 19, Sun 20, Mon 21 December). Gmail, Slack, Drive, Fathom, git and GitHub.
+Full sources in [the trace](../notes/traces/Source%20trace%202026-12-21%20nightly.md).
+
+**🟢 The 21 December call was held and it worked.** `[ROMI-PIENISSIMO] - Richieste
+Tutor/Fabrizio`, 12:01 CET, **01:33:03** — Elena Spini and Aurel Mrruku for ROMI, Fabrizio
+Paganelli and Elisa Migliano for Pienissimo. Both **Gemini notes and a full transcript**
+exist, the first session since 14/12 with both; the transcript is preserved at
+[meetings/2026-12-21-richieste-tutor-fabrizio-transcript.it.md](2026-12-21-richieste-tutor-fabrizio-transcript.it.md)
+and drilled in
+[the meeting note](../notes/meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md) and
+[the recap](results/2026-12-21-richieste-tutor-fabrizio.md). **#434 resolved.**
+
+**🟢 The requests sheet now carries priorities**, against one in nineteen on 17/12: **seven
+High, three Low, two TBD** across twenty rows, and Elena Spini shared it afterwards
+(17:51:06Z) as she had promised. The duplicate pairs are mostly cleaned, row 7 is split
+into 7.1/7.2, and rows 19 and 20 are new.
+
+**🔑 Contract autonomy has a definitive answer and the client accepted it.** The contract
+PDFs are generated from **Apex plus HTML**, so one comma needs AT/UAT → **75%** coverage →
+validation → release. Fabrizio Paganelli: _"e molto limitante, pero e chiarissimo"_. Elena
+Spini then committed ROMI to **training the client's internal IT at project close** —
+**new #457** — over Aurel Mrruku's objection, stated twice, that the platform cannot be
+taught in two sessions. 🔑 **The 75% rule is now a client-facing justification for ROMI's
+lead times**, and it rests on the suite #64 and #66 record as broken and partly absent.
+
+**🔑 Bundles can be sold on a Vendita Standard, and the client did not know.** Approving
+two quote lines with the same product code (#436, **High**, half a day) therefore also lets
+a tutor pick the same **bundle** twice. Aurel Mrruku flagged it before approval; Fabrizio
+Paganelli shipped it anyway and owes a later decision on blocking bundles outright.
+
+**🔑 A record type was dropped for a checkbox.** #441's `Vendita Standard Da Cliente` is
+now a non-mandatory `Iniziativa cliente` **checkbox** on the New Opportunity screen,
+default false meaning marketing. Elena Spini refused the record type because the sales
+process is identical; a picklist was proposed by both ROMI people and **rejected by the
+client**. Data quality rests on the tutor remembering, as Elena Spini said in the room.
+
+**🟢 One item shipped the same day.** #438 — RID mandate and Mexal statistical category
+mapped, loaded across the whole customer base, nightly sync for both deployed to Prod, and
+**575 Accounts with a mandate / 251 with a category reported to the client by mail at
+17:32:52Z**. Kreosoft named the Mexal field `cod_cat_sta` at 17:15:29Z, **seven minutes**
+after Fabrizio Paganelli asked. 🔑 Aurel Mrruku read his own code comment aloud in the
+call — _"campo libero in attesa della sincronizzazione con il gestionale"_ — so the
+category had been left unsynced deliberately, and the call is what changed that.
+
+**🟢 `#tproj-pienissimo` broke a ten-day silence.** Elena Spini posted the weekly status at
+10:00:04 CET: go-live 14/12, Academy funnel live since 18/12, WhatsApp prefixes cleaned and
+sends working, scadenziario and note di credito in development with Anita Aga, **16 days to
+finish**, and the red flag _"Richieste che continuano ad arrivare"_.
+
+**🔴 Three production faults, one of them new.**
+- **New #459** — `OrderItemTrigger` failed at **14:10:02Z**: _"Nessuna mappatura edizione
+  trovata per il prodotto **PIENISSIMO LAB (2GG-2PAX)** alla data ordine 2026-12-21"_. A
+  live order line could not be saved, by ROMI's own guard, with no fallback. The edition
+  mapping table has been rowless and unowned since August (#121, #96); this is the first
+  **named product on a dated production order** failing on it. 🔴 **Nobody was told.**
+- **#423** — the consent flow failed again at **17:12:33Z** after three clear days. The
+  18/12 reading of the silence as absence rather than remedy is confirmed. **Ten days
+  open, nobody has looked at it.**
+- **#447** — no fourth `LeadConversionTrigger` failure, but nothing changed either; the one
+  query that names `005SW00000R9lJV` is **five days owed**.
+
+**🔴 What the call did not do.** It never separated Fase 1 from maintenance from chargeable
+change — the gap #434 exists for. It **deleted the sheet's `Owner` column**, so fifteen
+rows explicitly Aurel Mrruku's are now unowned. It gave the batch's highest-priority defect
+(#440, the missing `Nome referente` lookup) **38 seconds** and no owner. It deferred cambio
+ragione sociale a **third** time, for time, with no next occasion named and now marked
+`Low`. And it never mentioned two of the twenty rows, including the **High** one that is now
+**new #458**.
+
+**🔴 And outside the call:** customer WhatsApp replies have nowhere to go —
+**new #462**. ROMI's own marketing lead built a report, says a chat view _"non era previsto
+all'inizio"_ and that the licences look absent, and cannot build it before the holidays;
+Elena Spini reads the licence page as showing Agentforce Contact Center Digital present.
+Neither is an expert, the suggested next step is to ask the client what Salesforce sold
+them, and nobody did. The client has not been told it is out of scope.
+
+**🟢 Also new and cheap:** the Performance Plus department's Salesforce user **already
+exists in production** and has never been logged into — **new #461**. It needs email
+verification, a password and a profile check, and is blocked only on Fabrizio Paganelli
+finding out which of his staff are on leave.
+
+**Repository:** five commits since the watermark — three by Anita Aga on
+`DevMain21/12` (credit-note modifications, asset-status block on credit-note creation, and
+🔑 **`Stato`/`Stato_Scadenza__c` picklist value changed from `Stornata` to `Annullata`** on
+`Tranche__c`), two by Aurel Mrruku on `DevMain` (the RID and categoria statistica work).
+⚠ The `Stornata` → `Annullata` rename is **exactly the register divergence this record has
+carried since 17/12** — the build held a tranche state the register's state machines do not
+contain, and it has now been renamed again without the register moving. **The requirement
+register stays v1.6, a fourteenth consecutive run.**
+
+**🔴 Calendar:** ROMI is off **24, 30 and 31 December**; every High row is unstarted; the
+Academy edition is **19 January**.

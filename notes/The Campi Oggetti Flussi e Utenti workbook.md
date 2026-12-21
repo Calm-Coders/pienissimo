@@ -5,7 +5,7 @@ status: active
 owner: Elena Spini
 org: ROMI
 raised: 2026-10-02
-updated: 2026-10-26
+updated: 2026-12-21
 source: Drive 121CTGF0mCkL_hiQIZWL1aYEirqwdSVZs
 ---
 
@@ -203,3 +203,21 @@ it over-specifies the source system. Nobody decided what happens to those
 columns.
 
 ⚠ **Not opened in this run.** Recorded by id, owner, size and timestamp only.
+
+## 2026-12-21 - touched for the first time in months
+
+Drive reports `Campi Oggetti, Flussi e Utenti Salesforce - Pienissimo.xlsx`
+(`121CTGF0mCkL_hiQIZWL1aYEirqwdSVZs`, owner `e.spini@romicompany.com`) **last modified
+2026-12-21 17:51:46Z**, 73,756 bytes — within a minute of the requests sheet being updated
+after [the 21 December call](meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md).
+
+🔒 **The file was not opened by this sweep and nothing from it is recorded here.** What
+changed in it is **not established** — the modification time is the whole of the evidence.
+The workbook was never mentioned in the call.
+
+⚠ Worth a look by a session that can open it: the call added a field
+(`Iniziativa cliente` checkbox on Opportunity,
+[OI-441](items/OI-441%20A%20Vendita%20Standard%20Da%20Cliente%20Opportunity%20record%20type%20was%20requested.md))
+and a user question
+([OI-461](items/OI-461%20The%20Performance%20Plus%20user%20exists%20in%20production%20and%20was%20never%20used.md)),
+both of which are this workbook's subject matter.

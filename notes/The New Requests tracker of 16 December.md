@@ -2,7 +2,7 @@
 id: ref-new-requests-16-12
 type: reference
 status: active
-updated: 2026-12-17
+updated: 2026-12-21
 owner: Elena Spini
 org: ROMI
 source: Drive 1nYEaMYsj9gdGomzQ5MtUCjJD8m8RyRMrY1_HsSKevw8
@@ -96,3 +96,60 @@ Re-read from Drive at the end of the run; the sheet was last modified **17 Decem
    ([OI-436](items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md)).
 6. 🔴 **The `Id` column still runs 1-19 against the `OI-NN` numbers the client is cited
    against.** Two numbering schemes now describe the same nineteen items.
+
+## 🔑 2026-12-21 - priced at last, and the Owner column was deleted to make room
+
+Re-read from Drive at **17:51:06Z**, after
+[the 21 December triage call](meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md). The
+sheet Elena Spini promised to share is this one, and sharing it was her action item from
+the call.
+
+**Columns are now `Id, Richiesta, Stato, Priorita, Note`.** 🔴 **`Owner` is gone.** On the
+17/12 read every row carried an owner — four Anita Aga, fifteen Aurel Mrruku; the 21/12
+read carries none. The project's only triage surface now names nobody.
+
+### The twenty rows as of 21/12 17:51Z
+
+| Id | Request | Stato | Priorita | OI |
+| --- | --- | --- | --- | --- |
+| 1 | Agente permission set for own list views | **Deployed** | | [OI-432](items/OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes%20list.md) |
+| 2 | Calendar event creation for Agenti | **Deployed** | | |
+| 3 | Mail Fabrizio - Contratto CORSI, contract signatures | **Deployed** | | [OI-431](items/OI-431%20The%20CORSI%20contract%20PDF%20is%20missing%20dates%20a%20signature%20and%20the%20bank%20coordinates.md) |
+| 4 | `QuotePdfStandardContract` - not via code | | | [OI-457](items/OI-457%20ROMI%20committed%20to%20training%20the%20client%20IT%20department%20to%20change%20the%20contract%20templates.md) |
+| 5 | Lead / Opportunity - Notes as related list | **Deployed** | | [OI-435](items/OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md) |
+| 6 | Community page `Data inizio` / `Data fine evento` | | **High** | [OI-430](items/OI-430%20The%20ticket%20mail%20needs%20an%20event%20end%20date%20as%20well%20as%20a%20start%20date.md) |
+| **7.1** | Bundle component - net price (p×q), list view | | **High** | [OI-444](items/OI-444%20The%20bundle%20related%20list%20needs%20component%20net%20price%20and%20tranche%20total.md) |
+| **7.2** | Tranche row net total, list view | | **Low** | same |
+| 8 | Schermata Invia Per Accettazione | | | [OI-445](items/OI-445%20The%20send%20for%20acceptance%20message%20text%20needs%20changing.md) + [OI-460](items/OI-460%20The%20acceptance%20email%20template%20must%20be%20chosen%20by%20product%20macrocode.md) |
+| 10 | Finestre Gestione Prodotti | | **Low** | [OI-443](items/OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md) |
+| 11 | New Opportunita Vendita Standard - checkbox `Iniziativa Cliente` | | **High** | [OI-441](items/OI-441%20A%20Vendita%20Standard%20Da%20Cliente%20Opportunity%20record%20type%20was%20requested.md) |
+| 12 | Preventivi - Nome Referente, _"qui forse bug"_ | | **High** | [OI-440](items/OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md) |
+| 13 | Cambio Ragione Sociale | **TBD** | **Low** | [OI-439](items/OI-439%20There%20is%20no%20agreed%20handling%20for%20a%20change%20of%20ragione%20sociale.md) |
+| 14 | Account - Mandato Rid | | **High** | [OI-438](items/OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md) 🟢 **done 21/12** |
+| 15 | Pagina Iniziale - tema tutor | | **Low** | [OI-437](items/OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md) |
+| 16 | Gestione Preventivi - remove the filter if needed | **TBD** | | |
+| 17 | Note e Tag | | | [OI-435](items/OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md) |
+| **19** | More products with the same code in vendite standard **(Mastery)** | | **High** | [OI-436](items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md) |
+| **20** | Add `Pienissimo Lab` to the sottocategoria dependent picklist under Corsi | | **High** | [OI-458](items/OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md) |
+
+### What changed, and what it tells you
+
+1. 🟢 **Priorities exist.** Against **one in nineteen** on 17/12, the sheet now carries
+   **seven High, three Low and two TBD**. Elena Spini's _"le priorita a parte quella della
+   community non le so"_ is answered, and so is her _"e una lista brutta che dovrei
+   rivedere pre-call"_ — she did revise it.
+2. 🟢 **The duplicates are mostly cleaned.** Rows 9 and 18 are gone, row 7 is properly split
+   into 7.1/7.2, and the 14/19 Mandato RID pair is resolved into one RID row plus a real
+   new row 19. Row 18's content folded back into row 6.
+3. 🔴 **Four `Deployed` out of twenty, and they are the same four as on 16 December.**
+   Nothing has been delivered in five days against this list. Row 14 **was** done on 21/12
+   and the sheet does not say so.
+4. 🔴 **Rows 17 and 20 were never discussed** in 1h33m. Row 20 is marked **High**.
+5. 🔴 **The `Id` column still runs 1-20 against the `OI-NN` numbers the client is cited
+   against**, and the mapping above exists only here. Two numbering schemes, twenty items.
+6. 🔴 **There is still no classification column** — nothing says Fase 1, maintenance or
+   chargeable change, which is the gap
+   [OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
+   exists for and which the call did not close.
+7. ⚠ Row 4's Note now records the outcome of the contract-autonomy argument: _"Chiarito con
+   Fabrizio/Elisa che verra gestito tramite formazione gruppo IT Pienissimo"_.

@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 depends_on: [OI-434]
 severity: medium
 uncertain: which component is meant was not established - the two screenshots were not opened, and "schermata di gestione prodotti" could be the quote line editor, a custom LWC modal or the standard add-products flow. Whether the size is set in a quick action, a modal class or the component's own markup is unknown
@@ -47,3 +47,47 @@ markup.
 
 - **Which screen**, from the screenshots.
 - **Whether the component is ours**, which decides whether this is a fix or a refusal.
+
+## 2026-12-21 - priority Low, called cosmetic by the client who raised it
+
+[The 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md),
+00:49:45-01:00:08, **row 10**. The longest argument in the call over the smallest change,
+and the client closed it himself.
+
+**What is wanted:** the add-products window at full width with the lines laid out
+_"come se fosse un foglio di Excel … codice articolo, quantita, prezzo di listino, sconto
+netto, tutto su una riga"_, the search box moved underneath, the window made taller, and
+the description field — which eats the middle of the screen — shrunk. Raised from direct
+observation: _"sono andato di la, mi sono messo di fianco ai tutor e vedevo che avevano
+difficolta in alcuni casi"_ (⚠ labelled Elisa Migliano; Aurel Mrruku answers _"Pardon
+**Fabrizio**"_ in the same exchange, so this is Fabrizio Paganelli).
+
+**Aurel Mrruku's two objections, neither disputed:**
+
+1. _"Il problema e anche se tu lo dividi in due, al massimo vedrai quattro o cinque
+   righe … anche se tu metti sulla stessa riga, al massimo guadagni una riga, non
+   quattro."_ A single-line layout buys almost nothing.
+2. 🔑 **The current layout is one the client already approved.** _"Ma era gia cosi? …
+   Prima era cosi. Ne abbiamo parlato."_ Elena Spini put it to them directly:
+   _"Aurel vi sta dicendo era gia cosi, gliel'avete fatto modificare."_ The answer was
+   _"a sto punto rimettiamolo cosi"_ — revert to the layout they asked to have changed.
+
+**Decision:** priority **Low**, and the client said why (01:00:08):
+
+> _"anche questa e una cosa estetica, quindi assegniamogli la priorita bassa"_
+>
+> _"non ho voglia di dibattere su questa cosa … mi sembra che stiamo soltanto perdendo
+> tempo … i tutor adesso comunque ci stanno lavorando. se vediamo che hanno dei problemi
+> particolari vi chiederemo il vostro intervento."_
+
+What ROMI will actually do, agreed at **Low**: make the window taller (about 20% is
+available below; the X button blocks the top) and shrink the buttons. Elena Spini recorded
+it as _"in generale migliorare lo UI"_.
+
+- ⚠ **A second, related complaint was raised and not resolved**: the **edit** screen of an
+  existing quote or order hides the lines when there are more than one or two codes —
+  _"ho fatto un preventivo, devo fare la modifica, la schermata e limitata a questa
+  dimensione. Se ci sono piu di un o due codici sembra tutto che sia tutto nascosto"_, with
+  the reason it matters (_"spesso i tutor … inseriscono gli ordini, si rendono conto che
+  hanno sbagliato, vanno in modifica"_). Elena Spini answered only _"capiamo anche su
+  questo cosa riusciamo a fare"_. It carries **no row, no priority and no owner**.

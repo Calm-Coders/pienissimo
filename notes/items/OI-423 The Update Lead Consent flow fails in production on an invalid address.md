@@ -5,7 +5,7 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-17
+updated: 2026-12-21
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
@@ -288,3 +288,24 @@ would have. **Whether it is Pienissimo, and whether it is related, is not establ
 notification that day was the `ContactTrigger` failure
 ([OI-452](OI-452%20Deleting%20a%20Contact%20fails%20because%20Agente%20is%20mandatory%20on%20the%20Account.md)).
 That is consistent with a one-off bulk run rather than ongoing form traffic.
+
+## 🔴 2026-12-21 - the consent failures are back after two clear days
+
+`Update_Lead_Consent` failed again in production on **21/12 17:12:33Z** (`noreply@salesforce.com`,
+_"ATTENTION: Salesforce flow finished with errors"_, Gmail `1a2999735c9c92b2`) with the
+Italian `FlowApplication` twin at **17:12:52Z** (`1a2999781a823fcd`):
+_"Si e verificato un errore nel flusso Update_Lead_Consent"_.
+
+The run of days now reads: **253** notifications on 16/12, 13 across 14-15/12, **none on
+18, 19 or 20 December**, and the fault back on 21/12.
+
+- 🔑 **The two clear days were not a fix.** The 18/12 record recorded the silence as absence
+  rather than remedy, and that reading is now confirmed: nothing was changed and the fault
+  returned. Ten days open.
+- 🔴 **Nobody has looked at it in the ten days it has been open**, through the heaviest
+  production week of the project. No commit, deploy or flow version touches
+  `Update_Lead_Consent`.
+- ⚠ The failing contact point is in the attached error report. 🔒 It is personal data and is
+  not copied here, and the attachments were not opened.
+- ⚠ Whether the 21/12 occurrence is the same invalid-address cause as 11/12 is **not
+  established** — the body was read, the attached report was not.

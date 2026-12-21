@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-21
 depends_on: [OI-434, OI-432, OI-186]
 severity: medium
 uncertain: which components the home page carries was not established; the screenshot was not opened. Whether the reports behind them can be scoped with "My" filters without new report types or a sharing change was not assessed. Whether the client wants the tutor to see only their own data or merely to be able to switch view was not stated
@@ -51,3 +51,28 @@ so this is a scoping question against work that is known to be live, not a missi
 - **Which components are on the page**, which needs the org.
 - **An answer to the client**, now part of
   [the 21 December batch](OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md).
+
+## 2026-12-21 - agreed in principle, priority Low
+
+[The 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md),
+01:22:50-01:23:57, **row 15**, note _"Aggiungere filtro x utente"_.
+
+Elena Spini put the mechanism on the table: ROMI would **duplicate the dashboards with a
+user filter**, so _"se metti il filtro utente tutor Elena, allora Elena vede tutte le il
+cruscotto aggiornato per Elena"_, with management keeping the unfiltered set. Fabrizio
+Paganelli confirmed the need in the terms this note already carried — _"il tutor non
+gliene frega niente … al tutor e importante guardare le sue di vendite"_ — and set the
+priority: _"questa qui magari segnatelo come priorita bassa"_.
+
+- ⚠ **It is conditional on the dashboards being wanted at all.** Elena Spini framed it as
+  _"se iniziamo a capire se queste dashboard per voi hanno senso, vi potremmo replicare le
+  dashboard con un filtro utente"_. The home page is ROMI's own proposal
+  (_"la pagina iniziale l'abbiamo proposta noi"_), and the client has never said the
+  dashboards are the right ones — which is the gap
+  [OI-377](OI-377%20Reports%20and%20dashboards%20were%20never%20built%20and%20have%20no%20requirements.md)
+  records.
+- ⚠ **Duplicating dashboards per user filter is a maintenance decision nobody costed.** No
+  count of dashboards, no estimate and no date was given.
+- 🔴 A shared departmental login would defeat it —
+  [OI-461](OI-461%20The%20Performance%20Plus%20user%20exists%20in%20production%20and%20was%20never%20used.md).
+  Not raised in the room.

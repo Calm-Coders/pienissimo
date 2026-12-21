@@ -1,12 +1,12 @@
 ---
 id: OI-434
 type: open-item
-status: open
+status: resolved
 owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-21
 depends_on: [OI-417]
 blocks: [OI-386]
 severity: high
@@ -133,3 +133,29 @@ this caveat at 18:38:10:
 priorities except one.** That is the clearest statement yet of the gap this item records,
 and it is made by the person who owns it. The tracker has grown **6 rows → 19** in
 twenty-four hours.
+
+## 🟢 2026-12-21 - the call happened, and it did its job
+
+**Resolved.** `[ROMI-PIENISSIMO] - Richieste Tutor/Fabrizio`, **12:01 CET, 01:33:03** —
+Elena Spini, Aurel Mrruku, Fabrizio Paganelli, Elisa Migliano. Full record in
+[the meeting note](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md).
+
+What this item asked for, against what it got:
+
+- 🟢 **Priorities exist now.** Four High, five Low, two TBD across a twenty-row sheet,
+  against the _"una priorita in diciannove"_ this record carried on 17/12. Elena Spini's
+  own _"le priorita a parte quella della community non le so"_ is answered.
+- 🟢 **The sheet was shared**, as promised: last modified **17:51:06Z**, after the call.
+- 🔴 **The classification gap this item exists for was never closed.** Nothing in 1h33m
+  separates Fase 1 from maintenance from chargeable change. No row carries a cost, a
+  phase or a contract position, and the words did not come up. The client was not told
+  that anything is extra.
+- 🔴 **The `Owner` column was deleted.** The 17/12 sheet named an owner per row; the 21/12
+  sheet replaced that column with `Priorita`. Fifteen rows that were explicitly Aurel
+  Mrruku's are now unowned on the only triage surface the project has.
+- ⚠ **Two of the twenty rows were never spoken about**: row 20
+  ([OI-458](OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md),
+  marked High) and row 17 `Note e Tag`, which the call confirmed as already in production.
+
+The request flood itself has not stopped: the 21/12 weekly status still carries
+_"Richieste che continuano ad arrivare"_ as a red flag.

@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Fabrizio Paganelli, Elena Spini
 org: both
 raised: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-21
 depends_on: [OI-434]
 severity: medium
 uncertain: the client asks both for a free-text note and for a tag, and the mail treats "Note/Tag" as one need; which of the two the Notes related list answers is not stated. Whether the note transfer from Lead to the Account referente is possible at conversion was not assessed. Whether the Kanban requirement can be met at all with ContentNote, which is not a field, was not assessed
@@ -80,3 +80,17 @@ and [OI-432](OI-432%20Tutors%20cannot%20use%20list%20filters%20on%20the%20quotes
 
 ⚠ **Notes are not tags.** A related list of Notes gives the tutors somewhere to write;
 it does not give them the searchable classification the mail asked for.
+
+## 🟢 2026-12-21 - confirmed in production
+
+[The 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md), 00:23:39.
+Elena Spini, going down the sheet: _"le note su Lead account opportunita sono gia in PROD
+in produzione"_, and Fabrizio Paganelli answered _"si"_ — the client confirming receipt,
+not just ROMI asserting delivery.
+
+**Resolved** for the Notes half. Sheet **row 5** carries `Deployed`; it is one of the four
+deployed rows of twenty.
+
+⚠ **The Tags half of this item was never mentioned**, in the call or in the sheet. Sheet
+**row 17** still reads only `Note e Tag` with no status and no priority, and nobody raised
+it. Whether tags were delivered, dropped or forgotten is **not established**.

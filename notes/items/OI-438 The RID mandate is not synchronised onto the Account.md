@@ -206,3 +206,35 @@ the code constant. Verified: the search returns `200` again.
   customers the search returns. ⚠ Still unverified: that a mandate edit in Mexal bumps
   `data_ult_mod`. If it does not, a changed mandate waits until the customer is modified
   for another reason. Not committed.
+
+## 🟢 2026-12-21 (evening) - Kreosoft named the field in writing, and the client was told the result
+
+Two things closed on the mail thread `Categoria Statistica Cliente` (Gmail
+`1a299934ae6d62fc`), hours after the nightly sync was deployed:
+
+- **17:08:14Z** — Fabrizio Paganelli to Mirko Merendi (Kreosoft), cc Aurel Mrruku, Elena
+  Spini, `amministrazione@pienissimo.com`: _"per la categoria statistica in anagrafica
+  clienti, ti chiedo la cortesia di comunicarci il nome del campo API ai fini della
+  integrazione con Salesforce"_. This is the action item he took in
+  [the 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md).
+- **17:15:29Z** — Mirko Merendi, in one line: _"il campo si chiama **`cod_cat_sta`**"_.
+  🟢 **Seven minutes.** This is the field the work already used, so the integration is now
+  **confirmed in writing by the vendor** rather than inferred — closing the standing
+  _"Kreosoft to name the resource exposing the SEPA fields"_ question for the category
+  half.
+- **17:32:52Z** — Aurel Mrruku replied to the thread with the outcome: _"ho fatto
+  l'aggiornamento in prod: **575 Account hanno il mandato RID. 251 hanno la categoria
+  statistica.**"_
+
+🔑 **This is the first substantive ROMI→client mail since 17 December**, and the first time
+the client has been told a number from this work.
+
+**Where the requirement came from**, recorded now that the call is in the archive: Fabrizio
+Paganelli wanted both fields on the Account because the mandate **drives the payment
+method** and the statistical category is where _"cliente insolvente"_ is recorded — _"per il
+tutor e fondamentale sapere se quel cliente e solvente"_ (transcript 01:15:52, 01:23:57).
+Aurel Mrruku read his own code comment aloud in the same stretch: _"campo libero in attesa
+della sincronizzazione con il gestionale, categoria statistica maxal"_ — the field had been
+left unsynced deliberately, and the call is what changed that.
+
+⚠ Still unverified, unchanged by this: that a mandate edit in Mexal bumps `data_ult_mod`.

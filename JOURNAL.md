@@ -10,6 +10,82 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-21 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-18T22:00Z** (three days). **Drilled the 21/12 `[ROMI-PIENISSIMO] - Richieste
+  Tutor/Fabrizio` client call** — 01:33:03, the triage call OI-434 was booked for. The Gemini
+  notes document in Drive carries the **full transcript**, preserved verbatim at
+  [meetings/2026-12-21-richieste-tutor-fabrizio-transcript.it.md](meetings/2026-12-21-richieste-tutor-fabrizio-transcript.it.md)
+  (~85 KB, read once in full) with
+  [a meeting note](notes/meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md) and a
+  bilingual recap. **Six new ids, 457-462; next free is 463.** Updated **OI-423, OI-430,
+  OI-431, OI-434, OI-435, OI-436, OI-437, OI-438, OI-439, OI-440, OI-441, OI-443, OI-444,
+  OI-445, OI-447**, the New Requests tracker note and the Campi Oggetti workbook note. Wrote
+  [the trace](notes/traces/Source%20trace%202026-12-21%20nightly.md) and amended `MAP.md`,
+  `INDEX.md`, `meetings/open-items.md` + `.it.md` and `meetings/DEVELOPMENT-RECAP.md` +
+  `.it.md`.
+- **State:**
+  - 🟢 **OI-434 resolved — the call worked.** The requests sheet now carries **seven High,
+    three Low and two TBD** across twenty rows, against one priority in nineteen, and was
+    shared at 17:51:06Z. 🔴 **But the Fase 1 / maintenance / chargeable classification was
+    never made** — the whole reason OI-434 existed — and the sheet's **`Owner` column was
+    deleted**, leaving fifteen rows unowned.
+  - 🔑 **OI-457 (new): contract text changes are definitively ROMI's.** Apex + HTML, 75%
+    coverage, a release for one comma; the client accepted it, and **Elena Spini committed
+    ROMI to training their internal IT at project close** over Aurel Mrruku's twice-stated
+    objection. No date, no hours, no named resource. The 75% rule is now a client-facing
+    justification for ROMI's lead times.
+  - 🔑 **OI-436: bundles ARE sellable on a Vendita Standard and the client did not know.**
+    Allowing duplicate product codes (approved, High, half a day) therefore opens a
+    duplicate-**bundle** hole knowingly. Fabrizio Paganelli owes a decision on blocking them.
+  - 🔑 **OI-441: the record type was dropped for an `Iniziativa cliente` checkbox**,
+    non-mandatory, default false = marketing. A picklist was proposed by both ROMI people and
+    rejected by the client.
+  - 🟢 **OI-438 shipped the same day and the client was told**: 575 RID mandates, 251
+    statistical categories, nightly sync deployed, mail at 17:32:52Z — the first substantive
+    ROMI→client mail since 17/12. Kreosoft named `cod_cat_sta` seven minutes after being
+    asked.
+  - 🔴 **OI-459 (new): `OrderItemTrigger` failed in production at 14:10:02Z** — _"Nessuna
+    mappatura edizione trovata per il prodotto PIENISSIMO LAB (2GG-2PAX)"_. ROMI's own guard,
+    no fallback, **nobody told**. The edition mapping table has been rowless since August.
+  - 🔴 **OI-423: the consent flow is back** at 17:12:33Z after three clear days — the 18/12
+    reading of the silence as absence, not remedy, is confirmed. Ten days open.
+  - 🔴 Also new: **OI-458** (a High sheet row never discussed), **OI-461** (an unused
+    Performance Plus production user — the cheapest open item there is), **OI-462** (customer
+    WhatsApp replies have nowhere to go, and two ROMI people disagree about the licence).
+  - 🟢 `#tproj-pienissimo` broke a **ten-day silence** with a weekly status: 16 days to
+    finish, Academy funnel live since 18/12, red flag _"richieste che continuano ad
+    arrivare"_.
+  - ⚠ **Anita Aga renamed the Tranche `Stornata` state to `Annullata`** on the new
+    `DevMain21/12` branch (no PR) — exactly the register divergence carried since 17/12,
+    renamed again without the register moving. **Register stays v1.6, fourteenth run.**
+- **Next:**
+  - **Four questions terminate in the org** and `requirements-check` cannot open it: the
+    `PIENISSIMO LAB` edition row (OI-459), whether OI-458's picklist value is the same
+    product, who `005SW00000R9lJV` is (OI-447), and whether flow V58 was activated (OI-456).
+  - **Tell the client an order failed.** Nothing was sent, and OI-446 asked for exactly this
+    surface five days ago.
+  - **Open `Campi Oggetti, Flussi e Utenti Salesforce - Pienissimo.xlsx`** (Drive
+    `121CTGF0mCkL_hiQIZWL1aYEirqwdSVZs`, modified 21/12 17:51:46Z) — this run recorded only
+    its modification time, and the call added a field and a user question that are its
+    subject.
+  - **Decide whether `Iniziativa cliente` and the duplicate-code rule need register
+    entries.** This run did not make that judgement.
+- **Watch:**
+  - **Do not read OI-458 and OI-459 as one fault.** One is a classification picklist, the
+    other a missing edition-mapping row; nothing links them and no org check was made.
+  - **The 21/12 transcript's speaker labels are badly garbled** — long stretches marked Elisa
+    Migliano are Fabrizio Paganelli, and the Gemini summary propagates it and also places
+    Rebecca Marmo in a meeting she did not attend. Attribution in the notes is reconstructed
+    from content.
+  - **No Apex test class was written or proposed** (standing instruction), although the 75%
+    rule was quoted to the client this day as the reason their edits are slow.
+  - `INDEX.md` had **no row for the 16/12, 17/12 or 18/12 traces**; this run added its own and
+    recorded the gap without backfilling.
+
+---
+
 ## 2026-12-21 - claude-opus-5-5 - RID mapping deployed and found rejected; full Mexal customer pull
 
 - **Did:**

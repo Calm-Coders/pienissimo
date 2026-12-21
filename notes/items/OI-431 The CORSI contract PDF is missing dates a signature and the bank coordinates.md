@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli, Aurel Mrruku
 org: both
 raised: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-21
 depends_on: [OI-326, OI-336, OI-417]
 blocks: [OI-417]
 severity: high
@@ -151,3 +151,27 @@ report of 15/12 13:14:45Z.
 — nothing records a re-run of the signed-contract test that found the defects. And the
 **PPLUS corrections** Fabrizio Paganelli promised _"se riesco in giornata"_ on 15/12 are
 now **two days** overdue and have not arrived.
+
+## 2026-12-21 - the client has still not tested it, and PPLUS is a sixth day owed
+
+[The 21 December call](../meetings/2026-12-21%20Richieste%20Tutor%20Fabrizio.md), 00:03:21.
+Sheet **row 3**, `Deployed`, Note _"Fabrizio fornira modifiche anche per la PPlus"_.
+
+Elena Spini stated the fix as delivered — _"il tema firme e contratti e stato corretto,
+erano ad aggiungere i riferimenti bancari, una data e una firma"_. Fabrizio Paganelli's
+answer is weaker than the sheet's `Deployed`:
+
+> _"si, mi sembra di si. **dopo magari faccio un test e vi do conferma**"_
+
+- 🔴 **So the corrected CORSI contract has still not been tested by the client**, seven
+  days after the fix went to production on 17/12, and the confirmation Fabrizio Paganelli
+  promised had not arrived when this sweep ran. This note's `resolved` status rests on
+  ROMI's deploy, not on the client's verification.
+- 🔴 **The PPLUS corrections are a sixth day owed.** Promised 15/12 14:31:34Z, re-promised
+  here: _"vi anticipo gia che dovremmo rivedere anche il contratto quello della PL, sempre
+  piu o meno con la stessa cosa, pero non ho avuto ancora modo"_. Elena Spini pressed —
+  _"su quello stesso tratti mi ricordo che avevi detto ti mando anche la PL, pero poi non
+  era piu arrivato"_ — and got _"arrivera adesso. Non ho avuto tempo, pero arrivera"_. No
+  date.
+- ⚠ With ROMI off **24, 30 and 31 December** and the client's own holidays unstated, a
+  PPLUS correction arriving late in the week has nowhere to land before January.
