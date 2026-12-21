@@ -72,7 +72,7 @@ public without sharing class CreditNoteConfirmationController {
       PerformancePlusContractService.refreshAmounts(
         new Set<Id>{ state.note.Ordine__c }
       );
-      cancelOrderIfAllAssetsCredited(state.note.Ordine__c);
+      cancelOrderIfFullyCredited(state.note.Ordine__c);
     } catch (Exception error) {
       Database.rollback(confirmationSavepoint);
       throw new AuraHandledException(
@@ -83,18 +83,32 @@ public without sharing class CreditNoteConfirmationController {
     }
   }
 
-  private static void cancelOrderIfAllAssetsCredited(Id orderId) {
-    // The parent Order is already locked by loadState. Check every Asset,
-    // including Assets credited by earlier confirmations on the same Order.
-    List<Asset> orderAssets = [
+  private static void cancelOrderIfFullyCredited(Id orderId) {
+    // The parent Order is already locked by loadState. Every line must be
+    // credited, including products without tickets and earlier confirmations.
+    List<OrderItem> orderItems = [
       SELECT Id
-      FROM Asset
-      WHERE Order_Product__r.OrderId = :orderId
+      FROM OrderItem
+      WHERE OrderId = :orderId
       LIMIT 1
     ];
-    if (orderAssets.isEmpty()) {
+    if (orderItems.isEmpty()) {
       return;
     }
+    List<OrderItem> itemsNotCredited = [
+      SELECT Id
+      FROM OrderItem
+      WHERE
+        OrderId = :orderId
+        AND (Nota_Credito__c = NULL
+        OR Nota_Credito__r.Stato__c != 'Confermata'
+        OR Nota_Credito__r.Ordine__c != :orderId)
+      LIMIT 1
+    ];
+    if (!itemsNotCredited.isEmpty()) {
+      return;
+    }
+    // Existing tickets must also remain cancelled before closing the order.
     List<Asset> assetsNotCredited = [
       SELECT Id
       FROM Asset
@@ -238,11 +252,6 @@ public without sharing class CreditNoteConfirmationController {
       }
     }
     for (LineSummary row : result.lines) {
-      if (row.ticketCount == 0) {
-        result.problems.add(
-          row.productName + ': nessun biglietto collegato. Conferma bloccata.'
-        );
-      }
       if (row.blockedCount > 0) {
         result.problems.add(
           row.productName +

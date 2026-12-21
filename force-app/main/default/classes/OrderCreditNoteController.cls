@@ -57,11 +57,6 @@ public without sharing class OrderCreditNoteController {
         (Integer) result.get('ticketCount')
       );
     }
-    if (ticketCounts.isEmpty()) {
-      throw new AuraHandledException(
-        'Non e possibile creare una nota di credito: l ordine non ha biglietti collegati.'
-      );
-    }
     List<OrderItemRow> rows = new List<OrderItemRow>();
     for (OrderItem item : items) {
       OrderItemRow row = new OrderItemRow();
@@ -80,9 +75,6 @@ public without sharing class OrderCreditNoteController {
       row.disabledReason = reservedIds.contains(item.Id)
         ? 'Riga ordine gia presente in una nota di credito'
         : priceError(item);
-      if (row.disabledReason == null && row.ticketCount == 0) {
-        row.disabledReason = 'Nessun biglietto collegato alla riga ordine';
-      }
       rows.add(row);
     }
     return rows;
@@ -141,20 +133,6 @@ public without sharing class OrderCreditNoteController {
     if (selectedItems.size() != selectedIds.size()) {
       throw new AuraHandledException(
         'Una riga non appartiene all ordine o non e accessibile.'
-      );
-    }
-    Set<Id> itemsWithTickets = new Set<Id>();
-    for (AggregateResult result : [
-      SELECT Order_Product__c itemId
-      FROM Asset
-      WHERE Order_Product__c IN :selectedIds
-      GROUP BY Order_Product__c
-    ]) {
-      itemsWithTickets.add((Id) result.get('itemId'));
-    }
-    if (itemsWithTickets.size() != selectedIds.size()) {
-      throw new AuraHandledException(
-        'Ogni riga ordine selezionata deve avere almeno un biglietto collegato. Aggiorna la selezione.'
       );
     }
     List<Riga_Nota_Credito__c> existingLines = [

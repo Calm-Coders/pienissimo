@@ -148,13 +148,13 @@ describe("c-order-create-credit-note", () => {
     });
   });
 
-  it("disables a line without tickets and ignores an attempted selection", async () => {
+  it("allows a line without tickets to be selected and credited", async () => {
     const element = await mount();
     expect(element.shadowRoot.querySelector('[data-id="item3"]').disabled).toBe(
-      true
+      false
     );
     expect(element.shadowRoot.textContent).toContain(
-      "Nessun biglietto collegato alla riga ordine"
+      "Nessun biglietto collegato"
     );
     await select(element, "item3");
     expect(priceInput(element)).toBeUndefined();
@@ -165,8 +165,44 @@ describe("c-order-create-credit-note", () => {
     validate(element);
     button(element, "Salva bozza").click();
     await flush();
-    expect(button(element, "Salva bozza").disabled).toBe(true);
-    expect(saveDraft).not.toHaveBeenCalled();
+    expect(saveDraft).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(saveDraft.mock.calls[0][0].linesJson)).toEqual([
+      { orderItemId: "item3", quantity: 1, unitPrice: 30, totalPrice: 30 }
+    ]);
+  });
+
+  it("supports an order containing only products without tickets", async () => {
+    getOrderItems.mockResolvedValue([rows[2]]);
+    const element = await mount();
+    await select(element, "item3");
+    expect(element.shadowRoot.querySelector(".summary-count").textContent).toBe(
+      "1"
+    );
+    expect(button(element, "Salva bozza").disabled).toBe(false);
+    validate(element);
+    button(element, "Salva bozza").click();
+    await flush();
+    expect(JSON.parse(saveDraft.mock.calls[0][0].linesJson)).toEqual([
+      { orderItemId: "item3", quantity: 1, unitPrice: 30, totalPrice: 30 }
+    ]);
+  });
+
+  it("saves ticket and non-ticket products together with their full amounts", async () => {
+    const element = await mount();
+    await select(element, "item1");
+    await select(element, "item3");
+    expect(
+      element.shadowRoot.querySelector(
+        ".summary-total lightning-formatted-number"
+      ).value
+    ).toBe(165);
+    validate(element);
+    button(element, "Salva bozza").click();
+    await flush();
+    expect(JSON.parse(saveDraft.mock.calls[0][0].linesJson)).toEqual([
+      { orderItemId: "item1", quantity: 3, unitPrice: 45, totalPrice: 135 },
+      { orderItemId: "item3", quantity: 1, unitPrice: 30, totalPrice: 30 }
+    ]);
   });
 
   it("validates the document fields before saving and preserves selection", async () => {

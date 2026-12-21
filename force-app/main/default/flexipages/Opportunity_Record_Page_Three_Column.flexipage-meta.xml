@@ -207,6 +207,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Da_Nota_di_Credito__c</fieldItem>
                 <identifier>RecordDa_Nota_di_Credito_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.CreatedBy.Username}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -217,6 +223,12 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Ordine_di_Origine__c</fieldItem>
                 <identifier>RecordOrdine_di_Origine_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.CreatedBy.Username}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

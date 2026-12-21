@@ -110,6 +110,23 @@ describe("c-credit-note-confirm", () => {
     expect(confirmNote).not.toHaveBeenCalled();
   });
 
+  it("confirms a credit note containing only a product without tickets", async () => {
+    getSummary.mockResolvedValue({
+      ...summary,
+      ticketCount: 0,
+      lines: [{ ...summary.lines[0], ticketCount: 0 }]
+    });
+    const element = await mount();
+    expect(button(element, "Conferma nota di credito").disabled).toBe(true);
+    expect(element.shadowRoot.textContent).toContain("anche");
+    expect(element.shadowRoot.textContent).toContain("quelle senza biglietti");
+    await acknowledge(element);
+    expect(button(element, "Conferma nota di credito").disabled).toBe(false);
+    button(element, "Conferma nota di credito").click();
+    await flush();
+    expect(confirmNote).toHaveBeenCalledWith({ noteId: element.recordId });
+  });
+
   it("confirms once, refreshes the note and closes on success", async () => {
     const element = await mount();
     const closed = jest.fn();
