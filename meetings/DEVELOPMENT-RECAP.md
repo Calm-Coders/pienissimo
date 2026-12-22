@@ -11897,3 +11897,82 @@ register stays v1.6, a fourteenth consecutive run.**
 
 **🔴 Calendar:** ROMI is off **24, 30 and 31 December**; every High row is unstarted; the
 Academy edition is **19 January**.
+
+---
+
+## Update 2026-12-22 - a channel was fixed by a stranger, a rule the client wrote is broken in production, and a form has been losing leads for four days
+
+**Scope:** `requirements-check` nightly sweep from watermark **2026-12-21T22:00Z**, one day
+(Tuesday 22 December). Gmail, Slack, Drive, Fathom, git and GitHub.
+Full sources in [the trace](../notes/traces/Source%20trace%202026-12-22%20nightly.md).
+
+**🟢🔑 The WhatsApp question that nobody would answer took one afternoon.** #462 was raised
+on 21 December with two ROMI people disagreeing about whether the org even had the licence,
+and ROMI's own marketing lead calling a chat view _"uno sviluppo a parte che non era
+previsto all'inizio"_ that he could not build before the holidays. Elena Spini took it to
+`#team-romi-tech` at 18:45:59 that evening. **Davide Bocchieri** — ROMI, not on this project,
+who asked _"che progetto?"_ after agreeing to help — answered at 08:46:27 that Digital
+Engagement does exactly this, and by **13:05** had configured it: Omni-Channel and Messaging
+on, two presence statuses, the `Operatori WhatsApp` permission set on **Messaging Unlimited**,
+the `WhatsApp Assistenza` and `WhatsApp Fallback` queues, the `WhatsApp - Instradamento` flow
+bound to the number, and the Service Console prepared, with an operating procedure written
+out. 🔑 **The licence dispute is settled and the capability was there all along.** It was
+configuration, not development. **#462 is resolved.**
+
+**🔴 But all of it is in production only, and the mitigation is a chat message.** Elena Spini
+to Aurel Mrruku, 14:17:20: _"ricordiamoci di **non sovrascrivere con i prossimi deploy**
+questi setting che ha fatto Davide **direttamente in PROD** ok?"_ — **new #465**. Nothing is
+in the repository, the channel is **untested** (_"Manca ancora il test con un messaggio
+reale"_), the client has been told neither that it was out of scope nor that it now works,
+and the agent-capacity question Aurel Mrruku raised at 14:02:13 was closed on schedule
+grounds — _"dobbiamo chiudere sto progetto indipendentemente da tutto ora"_ — rather than
+answered. 🔑 The finding under the finding is Elena Spini's own line at 08:53:41: **the client
+had already been using the channel and could not see the replies.**
+
+**🔴🔑 A rule the client's own administration wrote is broken in production, and a tutor found
+it.** Barbara Giordani, a Pienissimo tutor, to the administration mailbox at 14:29 CET:
+_"come mai i biglietti mastery del cliente in oggetto sono **disponibili anche se la rata non
+e stata saldata totalmente ma solo parzialmente pagata**"_. Administration forwarded it with
+the case — the invoice is open because one instalment came back **insoluto** — and that is the
+exact inverse of **#75**, _"paid in full; partial payment releases nothing"_, settled with
+Elisa Migliano on 6 August and **never once verified against the build in the four and a half
+months since**. **New #463.** Elena Spini answered at 17:18:44Z that the **scadenziario**
+deploy will correct it and that ROMI is working in UAT to the 30/11 specifications. 🔴 No date
+was given, the cause is not established, and **no source states that the scadenziario scope
+contains this rule.**
+
+**🔴🔑 The Academy form has been losing leads silently since 18 December.** Marketing submitted
+it in production with a VAT number already on file; a Lead was created and nothing else.
+Aurel Mrruku diagnosed it in a DM at 16:28:17: _"il form non ha inviato il campo nascosto
+**Nome Form Origine** … la conversione automatica non e mai partita. **Non e andata in
+errore**"_ — the gate opens only on `Nome_Form_Origine__c` or `LeadSource` in `Web`/`Website`,
+both were empty, and `Web` arrived only in `UTM_Source__c`, **which the code does not read**.
+🟢 Verified against this repository: `LeadConversionTriggerHandler.cls` lines 12-14 are
+exactly that gate. **New #464.** 🔴 It raises no error of any kind, so the project's alerting
+cannot see it; the funnel has been live four days; **nothing counts how many leads were lost**;
+and nobody chose between fixing the form and widening the gate before both people left for
+another project's call.
+
+**🔴 The consent flow failed a second consecutive day** — 14:23:02Z and 14:23:11Z, **#423**,
+eleven days open, nobody has looked at it. 🔑 Two failures of the public-form chain in one
+afternoon, one loud and one silent.
+
+**🟢 One more client request, and a correction.** Fabrizio Paganelli asked at 14:42:02Z why
+`Chiusa/Persa` does not appear in the kanban view — **new #466**, probably one sentence of an
+answer, unanswered on the day, and the second request this week to arrive **outside** the
+triage sheet that was priced on 21 December. 🔴 **And the 21 December record was wrong about
+the repository:** PR **#139** _"Modifications for the Credit Note"_ (`anitaaga`,
+`DevMain21/12` → `DevMain`) was **opened 21/12 13:26:45Z**, about eight hours before that
+sweep ran, which reported _"0 new pull requests and none open"_. It is now a full day open
+with **0 reviews and 0 comments**, carrying the `Stornata` → `Annullata` tranche-state rename
+the register still does not reflect — see **#425**.
+
+**Repository:** one commit since the watermark — Anita Aga's `33875f1` on `DevMain21/12`,
+22/12 10:17:56+01:00, narrowing `PaymentReversalService` so that only **available** tickets
+roll back on a payment reversal. ⚠ Recorded as **adjacent** to #463, not as its remedy: that
+rule governs reversal, #463 is about availability before settlement. **The requirement
+register stays v1.6, a fifteenth consecutive run.**
+
+**🔴 Silence:** `#tproj-pienissimo` silent again the day after its weekly status; **no human
+has ever replied to a nightly report**, twelve consecutive reports; Fathom empty for a
+**sixty-fifth** run; the Slack canvas unchanged for **124 days**.

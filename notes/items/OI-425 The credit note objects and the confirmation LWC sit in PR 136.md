@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-17
+updated: 2026-12-22
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -156,3 +156,42 @@ Three commits, all Anita Aga, 14:43-14:45 CET:
 offer deck Elena Spini edited the same morning — and they are being built now, as the
 week's explicit priority
 ([OI-434](OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)).
+
+---
+
+## 🟢 2026-12-22 - the work continues in PR #139, and the 21/12 record was wrong about it
+
+**PR [#139](https://github.com/Calm-Coders/pienissimo/pull/139) _"Modifications for the
+Credit Note"_ is open**: `anitaaga`, head `DevMain21/12`, base `DevMain`, **opened
+2026-12-21T13:26:45Z**, 4 commits, 13 files, **+198 / -59**, `mergeable_state` clean, not a
+draft.
+
+🔴 **Correction to the 21 December record.** [That night's
+trace](../traces/Source%20trace%202026-12-21%20nightly.md) and the recap both state
+_"0 new pull requests and none open … `DevMain21/12` has no PR"_. **PR #139 already existed
+when that sweep ran**, by about eight hours. Later evidence wins: the PR is dated
+**21/12 13:26:45Z**, the sweep ran at about **21:35Z** the same day, and its GitHub query
+missed it. ⚠ **Cause unknown** — the query was `pulls?state=all&sort=updated` and #139
+should have sorted first.
+
+### The fourth commit
+
+`33875f1`, **22/12 10:17:56+01:00**, _"Modification for payment reverse"_, one file,
+`PaymentReversalService.cls`, **+2 / -4**. It narrows which tickets roll back on a payment
+reversal to **available ones only**, dropping the arm that also pulled back tickets that
+were `Ordered` with `Fattura_Pagata__c = TRUE`, and rewrites the comment from
+_"Preserve all other lifecycle states, including used/cancelled tickets"_ to _"Only
+available tickets roll back; all other statuses remain untouched"_.
+
+⚠ **No acceptance criterion exists for that rule**, and nothing says who asked for the
+narrowing. 🔑 It is the only source-side change this sweep found that touches
+`Fattura_Pagata__c`, on the same morning that
+[OI-463](OI-463%20Tickets%20are%20available%20on%20a%20partially%20paid%20invoice%20in%20production.md)
+was reported from the other direction — **recorded as adjacent, not as its remedy.**
+
+### State
+
+- 🔴 **Unreviewed.** 0 reviews and 0 comments after a full day open, and it carries the
+  `Stornata` → `Annullata` tranche-state rename the register still does not reflect.
+- 🔑 It is the week's stated priority and the thing Elena Spini told the client, on 22
+  December, would fix the ticket-availability fault.

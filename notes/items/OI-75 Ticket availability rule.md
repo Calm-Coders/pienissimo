@@ -6,7 +6,7 @@ owner: ROMI
 with: Elisa Migliano
 org: both
 raised: 2026-08-06
-updated: 2026-10-06
+updated: 2026-12-22
 depends_on: [OI-50]
 source: meetings/results/2026-08-06-chiusura-punti-aperti.md
 ---
@@ -233,3 +233,21 @@ still has no tranche field on the asset to evaluate it with.
 🟢 The two client-facing documents no longer disagree with each other on this
 point: the Blueprint's header-level `Rinuncia` is superseded by the 06/10
 ruling, which is the later evidence.
+
+---
+
+## 🔴 2026-12-22 - the rule is breached in production, reported by a tutor
+
+**A Pienissimo tutor found Mastery tickets usable on an invoice that is only partially
+paid**, with one instalment returned unpaid. That is the precise inverse of the rule above,
+on a real customer, in production — see
+[OI-463](OI-463%20Tickets%20are%20available%20on%20a%20partially%20paid%20invoice%20in%20production.md).
+
+🔑 **The rule and the breach come from the same place.** Administration settled
+_"paid in full, partial payment releases nothing"_ in the 06/08 session; administration
+reported the breach on 22 December. 🔴 **This record has carried the rule as agreed for four
+and a half months and nothing ever verified it against the build.**
+
+⚠ The cause is not established and no org inspection was made. Elena Spini told the client
+the scadenziario deploy will correct it; **no source states that the scadenziario scope
+contains this rule.**

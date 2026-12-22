@@ -5,7 +5,7 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-21
+updated: 2026-12-22
 depends_on: [OI-340, OI-414]
 blocks: [OI-417]
 severity: high
@@ -309,3 +309,28 @@ The run of days now reads: **253** notifications on 16/12, 13 across 14-15/12, *
   not copied here, and the attachments were not opened.
 - ⚠ Whether the 21/12 occurrence is the same invalid-address cause as 11/12 is **not
   established** — the body was read, the attached report was not.
+
+## 🔴 2026-12-22 - a second consecutive day
+
+It failed again on **22/12**, in the same pair it has arrived in since 11 December:
+`noreply@salesforce.com` _"ATTENTION: Salesforce flow finished with errors"_ at
+**14:23:02Z** (Gmail `1a29e2263c9ed81b`) and the Italian `FlowApplication` twin at
+**14:23:11Z** (`1a29e2284705c900`).
+
+The run of days now reads: 13 across 14-15/12, **253** on 16/12, none 17-20/12, **21/12**,
+**22/12**.
+
+- 🔴 **Two days running turns the 21/12 return into a trend.** The three clear days of
+  18-20 December were a weekend plus one day, not a remedy, and the fault is now present on
+  both working days since.
+- 🔴 **Eleven days open, and still nobody has looked at it.** No commit, deploy or flow
+  version touches `Update_Lead_Consent`; the repository holds no Flow metadata at all, so
+  v6 remains inspectable only in the org.
+- ⚠ **Whether the cause is the same invalid contact point is still not established** — the
+  notification bodies were read, the attached `consent_import_errors.csv` was not opened.
+  🔒 It carries personal data.
+- 🔑 **The same inbox took a silent lead-conversion failure the same afternoon** —
+  [OI-464](OI-464%20The%20Academy%20marketing%20form%20does%20not%20send%20Nome%20Form%20Origine%20so%20the%20lead%20never%20converts.md),
+  which sent no notification at all. The two together are the public-form chain failing at
+  both ends on one day, one loudly and one silently.
+- 🔴 **The second recipient is now owed eleven days.**

@@ -10,6 +10,54 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-22 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-21T22:00Z** (one day, Tuesday 22 December). No meeting to drill — no Pienissimo
+  recording, transcript or folder was created. 🔑 **Read `#team-romi-tech` (`C0A43NQLZ24`) for
+  the first time in this project's history**, found via Slack search; it is where the WhatsApp
+  fix originated and it should be on the standing sweep list from now on.
+- **State:** **four new items, OI-463 to OI-466** (next free is **467**), **two new person
+  notes** (Davide Bocchieri, Barbara Giordani), and **four existing notes updated** — OI-75,
+  OI-423, OI-425, OI-462. `MAP.md` header and body, `INDEX.md` (7 rows added, 1 replaced),
+  both trackers and both recaps amended, trace note written.
+  `npm run vault:check` **passed** — 768 notes, all links resolve. **Committed and pushed to
+  `DevMain`.**
+  - 🟢🔑 **OI-462 resolved in one afternoon by Davide Bocchieri**, ROMI but not on this
+    project: he named **Digital Engagement** at 08:46:27 and by 13:05 had the whole inbound
+    WhatsApp channel configured. **The licence dispute is settled in Elena Spini's favour**,
+    and it was configuration, not the _"sviluppo a parte"_ it had been called.
+  - 🔴 **New OI-465**: all of that lives **only in production**, is untested, and its only
+    protection is Elena Spini's chat message asking Aurel Mrruku not to overwrite it.
+  - 🔴 **New OI-463**: a tutor found tickets available on a partially paid invoice — the exact
+    inverse of **OI-75**, settled 06/08 and never once verified against the build.
+  - 🔴 **New OI-464**: the Academy form does not send `Nome_Form_Origine__c`, so lead
+    conversion silently never fires. **Verified in source** at
+    `force-app/main/default/classes/LeadConversionTriggerHandler.cls` lines 12-14.
+  - 🔴 **Correction to the 21/12 record**: PR **#139** was created **21/12 13:26:45Z**, about
+    eight hours before that sweep reported _"0 new pull requests and none open"_. Recorded in
+    OI-425 with both dates. ⚠ Cause of the miss unknown.
+  - ⚠ **MAP.md had no body entry for 21/12** — the 21/12 run updated the header only. Backfilled
+    from that run's trace, and marked as backfilled.
+- **Next:** 🔴 **Count the lost leads.** One SOQL over production Leads created since 18/12
+  with `Nome_Form_Origine__c` null and `LeadSource` not in (`Web`,`Website`) sizes OI-464, and
+  nobody has run it. Then decide between fixing the form and widening the gate — that decision
+  was never made.
+- **Watch:**
+  - **Do not write or propose Apex tests.** Standing instruction. OI-64, OI-66 and the deploy
+    risk stay current as the brief and were not acted on.
+  - ⚠ **A requirement citation of this run's own was caught and removed before commit**: OI-463
+    was first written with `requirement: BIG-13`, which is _"Signature collection method"_ and
+    unrelated. Check any `requirement:` you add against the register text, not its id.
+  - 🔴 **OI-463, OI-464 and OI-465 all terminate in the org**, which `requirements-check` may
+    not open. They are the next `org-status-check`'s first four questions, with OI-459's
+    edition mapping.
+  - ⚠ The `requirements-check` skill still cites **"step 6a-bis" of `org-status-check`**, which
+    does not exist — **eleventh** run reporting it, still not fixed.
+  - ⚠ `JOURNAL.md` now holds **118** entries against the protocol's _"twenty most recent"_.
+
+---
+
 ## 2026-12-21 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

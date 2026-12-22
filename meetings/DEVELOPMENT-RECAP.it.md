@@ -12369,3 +12369,83 @@ registro non contengono, ed e stato rinominato di nuovo senza che il registro si
 
 **🔴 Calendario:** ROMI e chiusa il **24, 30 e 31 dicembre**; tutte le righe High non sono
 iniziate; l'edizione Academy e il **19 gennaio**.
+
+---
+
+## Aggiornamento 22/12/2026 - un canale sistemato da un estraneo, una regola scritta dal cliente violata in produzione, e un form che perde lead da quattro giorni
+
+**Perimetro:** scansione notturna `requirements-check` dal watermark **21/12/2026 22:00Z**,
+un giorno (martedi 22 dicembre). Gmail, Slack, Drive, Fathom, git e GitHub.
+Fonti complete nella [trace](../notes/traces/Source%20trace%202026-12-22%20nightly.md).
+
+**🟢🔑 La questione WhatsApp a cui nessuno voleva rispondere ha richiesto un pomeriggio.** Il
+#462 era stato aperto il 21 dicembre con due persone ROMI in disaccordo sull'esistenza stessa
+della licenza, e con il responsabile marketing di ROMI che definiva una vista chat _"uno
+sviluppo a parte che non era previsto all'inizio"_ e che non sarebbe riuscito a fare prima
+delle feste. Elena Spini ha portato la domanda in `#team-romi-tech` quella sera alle 18:45:59.
+**Davide Bocchieri** — ROMI, non assegnato a questo progetto, che ha chiesto _"che progetto?"_
+dopo aver accettato di dare una mano — ha risposto alle 08:46:27 che Digital Engagement fa
+esattamente questo, e alle **13:05** lo aveva configurato: Omni-Channel e Messaging attivi, due
+stati di presenza, il permission set `Operatori WhatsApp` sulla licenza **Messaging Unlimited**,
+le code `WhatsApp Assistenza` e `WhatsApp Fallback`, il flow `WhatsApp - Instradamento`
+collegato al numero e la Service Console predisposta, con tanto di procedura operativa scritta.
+🔑 **La disputa sulla licenza e chiusa e la capability c'era da sempre.** Era configurazione,
+non sviluppo. **Il #462 e risolto.**
+
+**🔴 Ma tutto questo esiste solo in produzione, e la mitigazione e un messaggio in chat.** Elena
+Spini ad Aurel Mrruku, 14:17:20: _"ricordiamoci di **non sovrascrivere con i prossimi deploy**
+questi setting che ha fatto Davide **direttamente in PROD** ok?"_ — **nuovo #465**. Nulla e nel
+repository, il canale e **non testato** (_"Manca ancora il test con un messaggio reale"_), al
+cliente non e stato detto ne che era fuori perimetro ne che ora funziona, e la domanda sulla
+capacity posta da Aurel Mrruku alle 14:02:13 e stata chiusa per ragioni di tempi — _"dobbiamo
+chiudere sto progetto indipendentemente da tutto ora"_ — anziche ricevere risposta. 🔑 Il dato
+sotto il dato e la frase di Elena Spini delle 08:53:41: **il cliente stava gia usando il canale
+e non riusciva a vedere le risposte.**
+
+**🔴🔑 Una regola scritta dall'amministrazione del cliente e violata in produzione, e l'ha
+trovata una tutor.** Barbara Giordani, tutor Pienissimo, alla casella amministrazione alle
+14:29 CET: _"come mai i biglietti mastery del cliente in oggetto sono **disponibili anche se la
+rata non e stata saldata totalmente ma solo parzialmente pagata**"_. L'amministrazione l'ha
+inoltrata con il caso — la fattura e aperta perche una rata e tornata **insoluta** — ed e
+l'esatto inverso del **#75**, _"saldata per intero; il pagamento parziale non libera nulla"_,
+fissato con Elisa Migliano il 6 agosto e **mai verificato contro il build nei quattro mesi e
+mezzo successivi**. **Nuovo #463.** Elena Spini ha risposto alle 17:18:44Z che sara il deploy
+dello **scadenziario** a correggerlo e che ROMI sta lavorando in UAT secondo le specifiche del
+30/11. 🔴 Nessuna data e stata data, la causa non e accertata, e **nessuna fonte afferma che il
+perimetro dello scadenziario contenga questa regola.**
+
+**🔴🔑 Il form Academy perde lead in silenzio dal 18 dicembre.** Il marketing lo ha compilato in
+produzione con una partita IVA gia presente; e stato creato un Lead e nient'altro. Aurel Mrruku
+lo ha diagnosticato in DM alle 16:28:17: _"il form non ha inviato il campo nascosto **Nome Form
+Origine** … la conversione automatica non e mai partita. **Non e andata in errore**"_ — il gate
+si apre solo con `Nome_Form_Origine__c` valorizzato oppure con `LeadSource` uguale a
+`Web`/`Website`, entrambi erano vuoti, e `Web` e arrivato solo in `UTM_Source__c`, **che il
+codice non guarda**. 🟢 Verificato su questo repository: `LeadConversionTriggerHandler.cls`
+righe 12-14 sono esattamente quel gate. **Nuovo #464.** 🔴 Non genera alcun errore, quindi
+l'alerting del progetto non puo vederlo; il funnel e attivo da quattro giorni; **nessuno conta
+quanti lead siano andati persi**; e nessuno ha scelto tra correggere il form e allargare il
+gate prima che entrambi passassero alla call di un altro progetto.
+
+**🔴 Il flusso consensi e fallito per il secondo giorno consecutivo** — 14:23:02Z e 14:23:11Z,
+**#423**, undici giorni aperto, nessuno ci ha guardato. 🔑 Due cedimenti della catena del form
+pubblico nello stesso pomeriggio, uno rumoroso e uno silenzioso.
+
+**🟢 Un'altra richiesta del cliente, e una correzione.** Fabrizio Paganelli ha chiesto alle
+14:42:02Z perche `Chiusa/Persa` non compaia nella vista kanban — **nuovo #466**, probabilmente
+una riga di risposta, non risposta in giornata, e seconda richiesta della settimana ad arrivare
+**fuori** dal foglio di smistamento prioritizzato il 21 dicembre. 🔴 **E il record del 21
+dicembre era sbagliato sul repository:** la PR **#139** _"Modifications for the Credit Note"_
+(`anitaaga`, `DevMain21/12` → `DevMain`) e stata **aperta il 21/12 alle 13:26:45Z**, circa otto
+ore prima di quella scansione, che riportava _"0 nuove pull request e nessuna aperta"_. Ora e
+aperta da una giornata intera con **0 review e 0 commenti**, e porta la rinomina dello stato
+tranche da `Stornata` a `Annullata` che il register ancora non recepisce — vedi **#425**.
+
+**Repository:** un commit dal watermark — il `33875f1` di Anita Aga su `DevMain21/12`, 22/12
+alle 10:17:56+01:00, che restringe `PaymentReversalService` ai soli biglietti **disponibili**
+in caso di storno di pagamento. ⚠ Registrato come **adiacente** al #463, non come suo rimedio:
+quella regola governa lo storno, il #463 riguarda la disponibilita prima del saldo. **Il
+requirement register resta alla v1.6, quindicesima esecuzione consecutiva.**
+
+**🔴 Silenzi:** `#tproj-pienissimo` di nuovo silenzioso il giorno dopo il suo status settimanale;
+**nessun essere umano ha mai risposto a un report notturno**, dodici report consecutivi; Fathom
+vuoto per la **sessantacinquesima** esecuzione; il canvas Slack fermo da **124 giorni**.
