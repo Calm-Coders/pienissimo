@@ -44,14 +44,38 @@
                   <div>
                     <p class="context-label">Edizione</p>
                     <h2>{group.campaignName}</h2>
-                    <template if:true={group.eventStartDate}>
-                      <lightning-formatted-date-time
-                        value={group.eventStartDate}
-                        day="2-digit"
-                        month="long"
-                        year="numeric"
-                      ></lightning-formatted-date-time>
-                    </template>
+                    <dl class="event-dates">
+                      <div class="event-date">
+                        <dt>Data inizio evento:</dt>
+                        <dd>
+                          <template lwc:if={group.eventStartDate}>
+                            <lightning-formatted-date-time
+                              value={group.eventStartDate}
+                              day="2-digit"
+                              month="long"
+                              year="numeric"
+                              time-zone="UTC"
+                            ></lightning-formatted-date-time>
+                          </template>
+                          <template lwc:else>Non disponibile</template>
+                        </dd>
+                      </div>
+                      <div class="event-date">
+                        <dt>Data fine evento:</dt>
+                        <dd>
+                          <template lwc:if={group.eventEndDate}>
+                            <lightning-formatted-date-time
+                              value={group.eventEndDate}
+                              day="2-digit"
+                              month="long"
+                              year="numeric"
+                              time-zone="UTC"
+                            ></lightning-formatted-date-time>
+                          </template>
+                          <template lwc:else>Non disponibile</template>
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
                   <template if:true={group.showRinunciaAction}>
                     <lightning-button
