@@ -22,21 +22,14 @@
       </section>
 
       <section class="record-type-section">
-        <template if:true={showRecordTypeSelector}>
-          <lightning-combobox
-            label="Tipo record"
-            value={selectedRecordTypeId}
-            options={recordTypeOptions}
-            onchange={handleRecordTypeChange}
-            required
-          ></lightning-combobox>
-        </template>
-        <template if:false={showRecordTypeSelector}>
-          <div class="readonly-record-type">
-            <span class="label">Tipo record</span>
-            <span class="value">{selectedRecordTypeName}</span>
-          </div>
-        </template>
+        <lightning-combobox
+          label="Tipo record"
+          placeholder="Seleziona un tipo record"
+          value={selectedRecordTypeId}
+          options={recordTypeOptions}
+          onchange={handleRecordTypeChange}
+          required
+        ></lightning-combobox>
       </section>
 
       <lightning-record-edit-form
@@ -78,6 +71,7 @@
             type="submit"
             variant="brand"
             label="Salva"
+            onclick={handleSave}
             disabled={isSaveDisabled}
           ></lightning-button>
         </div>
