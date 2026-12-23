@@ -11976,3 +11976,94 @@ register stays v1.6, a fifteenth consecutive run.**
 **🔴 Silence:** `#tproj-pienissimo` silent again the day after its weekly status; **no human
 has ever replied to a nightly report**, twelve consecutive reports; Fathom empty for a
 **sixty-fifth** run; the Slack canvas unchanged for **124 days**.
+
+---
+
+## Update 2026-12-23 - the triage call produced delivered work, and a fourth failure proved it is the code and not the user
+
+**Scope:** `requirements-check` nightly sweep from watermark **2026-12-22T22:00Z**, one day
+(Wednesday 23 December). Gmail, Slack, Drive, Fathom, git and GitHub.
+Full sources in [the trace](../notes/traces/Source%20trace%202026-12-23%20nightly.md).
+
+**🟢🔑 The 21 December triage call turned into delivered work, and the repository proves it.**
+Against the 21/12 reading — _"four `Deployed` out of twenty, and they are the same four as on
+16 December"_ — **four rows of the requests sheet moved to `In UAT` in a single day**, and
+every one of them has a commit behind it:
+
+| Row | Request | What landed | #  |
+| --- | --- | --- | --- |
+| 6 | Community page event start and end dates | `participantRegistrationPage` LWC + `ParticipantRegistrationController` (+21/-1), commit `25d39f1` | **#430** |
+| 7.1 | Bundle component net price (p×q) | `BundleComponent__c.Spread_Price__c` + **`BundleComponentTriggerHandler` +75/-0** | **#444** |
+| 7.2 | Tranche row net total | new `Bundle_Tranch__c.Totale_Netto__c` | **#444** |
+| 11 | `Iniziativa Cliente` checkbox on Vendita Standard | new `Opportunity.Iniziativa_Cliente__c`, flexipage, `accountNewOpportunity` LWC, `Agente` + `Full_Permission` | **#441** |
+
+all merged to `DevMain` in **PR #140** at **16:57:14Z**, nineteen minutes after Anita Aga
+updated the sheet. 🟢 **Three of the four are High**, so the priorities were actually used.
+🔴 **The three Highs that did not move are the three with an unanswered question in front of
+them** — #440 (_"qui forse bug"_, never diagnosed), #436 (a knowingly-opened duplicate hole)
+and #458 (never discussed). 🔑 **What moved is what was already understood.** 🔴 And still no
+Fase 1 / maintenance / chargeable column, a third read without one.
+
+**🔴🔑 Academy 2027 referenti with two orders are getting duplicate ticket messages, and the
+client has not been told.** The administration mailbox reported doubled email and WhatsApp
+through Elena Spini at **11:14:36 CET**; **Fabrizio Mastracci** answered in **fifty minutes**
+with the cleanest analysis in this record for weeks: the flow `Invio Richiesta conferma
+biglietto` works on **event invitations, not contacts**, one invitation per order per
+edition, so a company with two Academy 2027 orders has two live invitations, both satisfying
+the entry conditions. _"Non sono due copie dello stesso messaggio"_ — each `Genera i
+biglietti` button points at its own order — and each invitation leaves the sequence on its
+own when its tickets are assigned. **70 WhatsApp to 64 numbers on 23/12, six doubled;
+fifteen referenti hold more than one invitation.** 🟢 **No defect.** **New #467.** 🔑 The cause
+is a product-data decision — Elena Spini: _"non hanno voluto creare un prodotto dedicato per
+sti … omaggio"_ — ⚠ which **no source in this record minutes**, and nothing says the client
+was warned of the consequence. 🔴 **No remedy was chosen** and **no mail was written**:
+_"dopo preparo una mail e capisco come dirgli sta roba….."_, and the thread ends on _"non so
+che dire"_. The edition is **19 January** and the campaign is sending now.
+
+**🔴🔑 LeadConversionTrigger failed a fourth time, under a second user.** 23/12 **14:25:29Z**,
+user **`005SW00000R9XWh`** — not the `005SW00000R9lJV` of the first three — Opportunity
+`006SW00000f46aHYAQ`, the same `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` at
+`copyConvertedFields` **line 108**. 🔑 **This overturns what #447 has said for a week.** Three
+failures as one user could be one person's missing access; a fourth under a second user
+cannot be. It is the code path: the handler does not run `without sharing`, and at least two
+production users cannot update the Opportunity their own conversion creates. 🔴 **Five days
+passed between the third failure and the fourth with nothing done**, and the one query that
+would name either user is **seven days owed**. ⚠ It is not **#464**, which is a conversion
+that never starts and throws nothing; this is one that starts and dies.
+
+**🟢 Two items closed, one of them for free.** Elena Spini answered the kanban question at
+**11:03:57Z**, the next working morning — _"e il comportamento standard di Salesforce: la
+vista Kanban non mostra le opportunita in Chiusa/Persa"_, with three workarounds — so
+**#466 is resolved**, the object is confirmed as Opportunity, and the screenshot never needed
+opening. 🟢 And **#456 is resolved as a side effect of #467's investigation**: _"nel flow e
+attiva solo la versione 58"_. The version left in draft on 17 December for the client to
+activate is live and is the only live version. ⚠ Who activated it and when is still recorded
+nowhere.
+
+**🟢 The client closed the Blu srl thread and still has no date.** The administration mailbox,
+**14:46:16Z**: _"Sisi avevo capito, era solo per farvi vedere concretamente a cosa portava
+questa situazione"_. 🟢 They are not pressing — and 🔴 that is exactly why the date matters
+more, not less, with ROMI off on 24, 30 and 31 December. 🟢 One thing was added: Elena Spini's
+22/12 reply states ROMI is _"gia lavorando **in UAT** su questi temi seguendo le specifiche
+condivise nel meeting del 30/11"_ — **the first statement in this record that the scadenziario
+work is in UAT**. ⚠ Still no source saying that scope contains #75's availability rule.
+🔒 The invoice number and open amount are in the thread and are not recorded. See **#463**.
+
+**Repository:** five commits and **two merged pull requests**. **PR #139** _"Modifications for
+the Credit Note"_ merged **14:10:59Z** after two days open — 6 commits, 27 files, **+879/-82**
+— and **PR #140** _"Requestsa after prod go live"_ opened 16:55:48Z and merged **16:57:14Z**,
+**86 seconds later**, 17 files, +453/-26. 🔴 **0 reviews and 0 comments between them**: 44
+files and +1,332 lines into `DevMain` in one day, unread. 🔴🔑 **And #139 carries the
+`Stornata` → `Annullata` tranche-state rename onto `DevMain`** — the register divergence this
+record has carried since 17 December has stopped being a branch artefact and is now the
+integration branch's truth. **The requirement register stays v1.6, a sixteenth consecutive
+run.** ⚠ Merged is not deployed, and the scadenziario deploy the client is waiting for still
+has no date.
+
+**🟢 Quiet where it matters:** no `Update_Lead_Consent` failure (**#423**, first clear day
+after two), no `OrderItemTrigger` failure (**#459**, third clear day).
+
+**🔴 Silence:** `#tproj-pienissimo` silent a second day; **not one outbound Pienissimo mail
+from this account all day**, a second consecutive day, the day's two client mails being Elena
+Spini's; **no human has ever replied to a nightly report**, thirteen consecutive reports;
+Fathom empty for a **sixty-sixth** run; the Slack canvas unchanged for **125 days**.

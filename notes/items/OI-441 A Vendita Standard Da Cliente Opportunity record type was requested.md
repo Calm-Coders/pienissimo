@@ -1,12 +1,12 @@
 ---
 id: OI-441
 type: open-item
-status: open
+status: in-progress
 owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-23
 depends_on: [OI-434]
 severity: medium
 uncertain: the client states the need only as "le stesse logiche di Vendita Standard" and explicitly has not yet explained the underlying requirement - "cerchiamo di spiegare l'esigenza". Why a record type rather than a field or a picklist value is not argued. The screenshot was not opened
@@ -88,3 +88,22 @@ qua un campo"_.
   means "marketing" and "the tutor forgot" identically.
 - ⚠ **No reporting requirement was attached.** Nobody said what the flag is for downstream —
   no report, dashboard or commission rule was named.
+
+## 🟢 2026-12-23 - the checkbox exists in source
+
+`force-app/main/default/objects/Opportunity/fields/**Iniziativa_Cliente__c**.field-meta.xml`
+was **added** in **PR #140** (Anita Aga, merged 23/12 16:57:14Z), with the
+`Opportunity_Record_Page_Three_Column` flexipage and the `accountNewOpportunity` LWC changed
+alongside it (+33/-16 and +5/+3 respectively, plus a jest test), and read access granted on
+the **`Agente`** and **`Full_Permission`** permission sets. Commit `758322a`, 17:39:59+01:00:
+_"Opportunity new field added it on the new costum component for opportunity"_. The requests
+sheet row **11** moved to **`In UAT`**.
+
+- 🟢 **The decision of 21 December was implemented as decided** — a checkbox on the existing
+  record type, not the new `Vendita Standard Da Cliente` record type the client asked for.
+- 🔴 **Everything this note warned about survives the build.** The field is **not mandatory**,
+  its default is false, and false therefore means _"marketing"_ and _"the tutor forgot"_
+  identically. Nothing in the diff adds a validation rule, a required flag or a default.
+- ⚠ **Still no reporting requirement**, so nothing downstream reads it yet.
+- ⚠ **Built, not verified**: source and a merge were read, no org.
+

@@ -1,17 +1,18 @@
 ---
 id: OI-466
 type: open-item
-status: open
+status: resolved
 owner: Elena Spini
 with: Aurel Mrruku
 org: both
 raised: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 depends_on: []
 blocks: []
 severity: low
-uncertain: which object and which list view the kanban belongs to is not stated in the mail - the screenshot would say and was not opened. "Chiusa/Persa" is the Opportunity closed-lost wording, so Opportunity is the obvious reading and is not confirmed. Whether this is standard kanban behaviour or a configuration gap was not checked in the org
+uncertain: which list view the kanban belongs to is still not stated. The object was confirmed as Opportunity by the answer of 23/12, not by the mail or the screenshot. That kanban cannot be made to show closed stages is Elena Spini's statement of standard behaviour and was not checked in the org by this sweep. Whether the client accepted the answer is not established - no reply had arrived by the end of 23 December
 source: Gmail 1a29e33cb720bb92 2026-12-22 14:42:02Z
+also_source: Gmail 1a2a292a62f57bfa 2026-12-23 11:03:57Z (Elena Spini's answer)
 ---
 
 # OI-466 - The kanban view does not show the Chiusa and Persa stages
@@ -58,3 +59,28 @@ from it is.
 
 - [OI-434 The twelve tutor requests were deferred to a 21 December call](OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
 - [The New Requests tracker of 16 December](../The%20New%20Requests%20tracker%20of%2016%20December.md)
+
+## 🟢 2026-12-23 - answered in one working day, and the object is now known
+
+Elena Spini to Fabrizio Paganelli, cc Aurel Mrruku and the administration mailbox,
+**23 December 11:03:57Z**:
+
+> _"e il comportamento standard di Salesforce: **la vista Kanban non mostra le opportunita
+> in Chiusa/Persa** e non c'e un'impostazione per attivarle. Le opportunita perse restano
+> comunque registrate nel sistema."_
+
+with three workarounds: switch to the table view and filter on `Fase = Chiusa/Persa`, build
+a dedicated list view (_"Opportunita perse"_), or run a report across all stages.
+
+- 🟢 **The object is Opportunity**, confirmed by the answer's own wording. The screenshot was
+  never opened and did not need to be.
+- 🟢 **It was nothing**, exactly as this note read it on 22/12, and it cost one sentence.
+- 🟢 **Answered the next working morning** — against the five working days the twelve
+  requests of 16 December waited. 🔑 **On the day the triage sheet also produced its first
+  delivered work**, which makes the _"Richieste che continuano ad arrivare"_ red flag look
+  less like a backlog and more like ordinary adoption traffic.
+- ⚠ **Resolved on ROMI's answer, not on the client's acceptance** — no reply had arrived by
+  the end of 23 December.
+- 🔴 **The second half of this item is untouched.** Nothing yet says where a request like
+  this is recorded now that the sheet has been priced; this one is still not on it.
+

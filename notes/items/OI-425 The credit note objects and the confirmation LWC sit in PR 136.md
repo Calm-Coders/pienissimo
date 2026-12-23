@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-22
+updated: 2026-12-23
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -195,3 +195,39 @@ was reported from the other direction — **recorded as adjacent, not as its rem
   `Stornata` → `Annullata` tranche-state rename the register still does not reflect.
 - 🔑 It is the week's stated priority and the thing Elena Spini told the client, on 22
   December, would fix the ticket-availability fault.
+
+## 🔴🔑 2026-12-23 - PR #139 was merged unreviewed, and the register divergence is now on DevMain
+
+**PR #139** _"Modifications for the Credit Note"_ (`anitaaga`, `DevMain21/12` → `DevMain`)
+was **merged at 14:10:59Z by `aureliii`** after **two days** open, with **0 reviews and 0
+comments**. Final shape: **6 commits, 27 files, +879 / -82.**
+
+What came in with it:
+
+- **New:** `AccountCreditNotesController.cls` (+97) and the `accountCreditNotes` LWC (html,
+  js, css, meta, +167 of jest test), wired onto `Account_Azienda_Two_Column`; a new
+  `Asset.Status` field; `Full_Permission` extended.
+- **Changed:** `CreditNoteConfirmationController` (+24/-15), `OrderCreditNoteController`
+  (+52/-21), `OrderItemTriggerHandler` (+1/-1), `PaymentReversalService` (+2/-4), the
+  `accountNewOpportunity`, `creditNoteConfirm` and `orderCreateCreditNote` LWCs, and the
+  `Asset Layout`.
+- 🔴🔑 **`Tranche__c/fields/Stato__c` and `Stato_Scadenza__c`, +1/-1 each** — the
+  **`Stornata` → `Annullata`** rename.
+
+🔑 **That last line is the finding.** The tranche state the requirement register's
+`state_machines` block does not contain has, until today, lived on a developer branch. It is
+now on **`DevMain`**, the integration branch, and the register is still **v1.6** — a
+**sixteenth** consecutive run without it moving. ⚠ The divergence has stopped being a branch
+artefact and is now the project's integrated truth, renamed twice without the register
+being touched once.
+
+⚠ **Nothing was reviewed.** Two pull requests merged into `DevMain` on 23 December — **#139**
+after two days and **#140** after **86 seconds** — carry **0 reviews and 0 comments between
+them**, 44 changed files and +1,332 lines. 🔑 Merging one's own colleague's work unread is
+the project's normal practice in this record; it is stated here because this PR is the one
+Elena Spini told the client, on 22 December, would fix the ticket-availability fault of
+[OI-463](OI-463%20Tickets%20are%20available%20on%20a%20partially%20paid%20invoice%20in%20production.md).
+
+⚠ **Merged is not deployed.** No source read by this sweep says `DevMain` has been deployed
+to UAT or Prod, and the scadenziario deploy the client is waiting for still has **no date**.
+

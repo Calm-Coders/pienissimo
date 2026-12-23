@@ -1,12 +1,12 @@
 ---
 id: OI-444
 type: open-item
-status: open
+status: in-progress
 owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-23
 depends_on: [OI-434]
 severity: medium
 uncertain: which related list is meant by "il Correlato dei Bundle" was not established and the screenshot was not opened - the bundle has both a Bundle Components surface and the quote-line relationship. Whether the net component price exists as a field or would have to be calculated is not known. "Da palco" is read as the stage-sale channel on the strength of the stage sale analysis, not stated in the mail
@@ -83,3 +83,29 @@ surface is recorded: the **tranche list view**, via a new aggregate field.
 - ⚠ **Both are still unstarted.** No commit touches either as of this sweep.
 - ⚠ The field name _"prezzo netto della tranche o prezzo tranche"_ is Aurel Mrruku
   thinking aloud, not a decision.
+
+## 🟢 2026-12-23 - both halves were built and merged to DevMain
+
+Anita Aga, commit **`0cd5015`**, 23/12 **17:06:00+01:00**: _"Bundle Component and Bundle
+Tranche related list on Product"_, merged inside **PR #140** at **16:57:14Z**. The diff
+answers both asks and names the fields this note could not:
+
+| Ask | What landed |
+| --- | --- |
+| Component net price (p×q) on the bundle component list | `BundleComponent__c/fields/**Spread_Price__c**` modified (+1/-1) and `BundleComponentTriggerHandler.cls` **+75/-0** |
+| Tranche row net total on the tranche list view | `Bundle_Tranch__c/fields/**Totale_Netto__c**` **added** (+12) |
+
+with `Product_Record_Page1.flexipage`, the `Bundle Tranch Layout` and the
+`Product2-Bundle Product Layout` changed so both appear on the product, and read access on
+`Agente` and `Full_Permission`. Sheet rows **7.1** (High) and **7.2** (Low) both moved to
+**`In UAT`**.
+
+- 🟢 **The Low row shipped with the High one**, which is not what the 21/12 priorities
+  implied would happen.
+- 🔑 **The net component price is a computed value, not a stored one** — 75 lines of
+  trigger handler, not a formula field. ⚠ **The calculation was not read** by this sweep,
+  so whether p×q is net of discount, and of which discount, is still unestablished — the
+  open question of this note from the start.
+- ⚠ **Built, not verified.** No org inspection; `In UAT` is the sheet's claim.
+- ⚠ **No review.** PR #140: **0 reviews, 0 comments, 86 seconds open.**
+

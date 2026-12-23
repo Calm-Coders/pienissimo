@@ -10,6 +10,60 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-23 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-22T22:00Z** (one day, Wednesday 23 December). No meeting to drill — no Pienissimo
+  recording, transcript or folder was created, Fathom empty for a **sixty-sixth** run. Re-read
+  the `New Requests 16.12` sheet (modified 16:38:54Z by Anita Aga) and read both merged pull
+  requests file by file.
+- **State:** **one new item, OI-467** (next free is **468**); **two resolved, OI-456 and
+  OI-466**; **OI-425, OI-430, OI-441, OI-444, OI-447 and OI-463 updated**, plus
+  [the requests tracker](notes/The%20New%20Requests%20tracker%20of%2016%20December.md).
+  `MAP.md`, `INDEX.md`, both `open-items` and both `DEVELOPMENT-RECAP` files carry the day.
+  Trace at `notes/traces/Source trace 2026-12-23 nightly.md`;
+  **next watermark 2026-12-23T22:00Z**.
+- **The day in three lines:**
+  1. 🟢🔑 **The 21/12 triage call produced delivered work.** Four sheet rows moved to `In UAT`
+     — 6 (OI-430), 7.1/7.2 (OI-444), 11 (OI-441) — and the repository matches them row for
+     row: five Anita Aga commits merged in **PR #140** at 16:57:14Z, nineteen minutes after the
+     sheet was updated. First delivery against that list in seven days.
+  2. 🔴🔑 **New OI-467**: Academy 2027 referenti with two orders on one edition get two ticket
+     emails and two WhatsApps. Fabrizio Mastracci analysed it in fifty minutes and found **no
+     flow defect** — the flow sends per event invitation. 70 WhatsApp to 64 numbers, six
+     doubled, fifteen referenti exposed. The cause is the client's refusal of a dedicated
+     omaggio product; **the client has not been told and no remedy was chosen**.
+  3. 🔴🔑 **OI-447 failed a fourth time under a SECOND user** (`005SW00000R9XWh`), which
+     overturns the one-person reading this note has carried for a week. It is the code path,
+     not an individual's access.
+- **Next:**
+  1. **Run the two user queries** — `005SW00000R9XWh` and `005SW00000R9lJV` (OI-447). Seven
+     days owed, now two ids, and it is the only production fault with class, line and users
+     all known.
+  2. **Chase the OI-467 mail and a remedy** before the 19 January Academy edition; the
+     campaign is sending duplicates now.
+  3. **Read `BundleComponentTriggerHandler` (+75/-0)** and settle whether `Spread_Price__c` is
+     net of discount (OI-444) — the open question since the request was raised.
+  4. **A date for the scadenziario deploy** (OI-463). The client has stopped pressing, which
+     makes it likelier to slip, and ROMI is off 24, 30 and 31 December.
+- **Watch:**
+  - 🔴🔑 **The register divergence is now on `DevMain`.** PR #139 merged the `Stornata` →
+    `Annullata` tranche-state rename into the integration branch; the register is still
+    **v1.6**, a **sixteenth** consecutive run. Do **not** patch `state_machines` from a commit
+    subject — it needs whoever renamed it.
+  - 🔴 **Two pull requests merged into `DevMain` in one day with 0 reviews and 0 comments
+    between them** — 44 files, +1,332 lines. #140 was open **86 seconds**.
+  - ⚠ **`In UAT` is the sheet's word.** This run read source and merges; no org was opened, and
+    nothing says `DevMain` has been deployed anywhere.
+  - 🟢 Absence of a consent-flow failure (OI-423, first clear day) and of an `OrderItemTrigger`
+    failure (OI-459, third) is **absence, not a fix** — nothing was changed in either.
+  - ⚠ Both of today's PRs add **LWC jest** tests. Those are not Apex tests and do not move the
+    coverage gate; the standing instruction on OI-64/OI-66 is untouched.
+  - 🔒 A plaintext password appeared in a DM for a **second consecutive day** (another client's
+    integration user). Recorded, never copied.
+
+---
+
 ## 2026-12-22 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

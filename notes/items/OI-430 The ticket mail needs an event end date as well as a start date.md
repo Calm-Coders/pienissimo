@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Rebecca Marmo, Elena Spini
 org: both
 raised: 2026-12-14
-updated: 2026-12-21
+updated: 2026-12-23
 depends_on: [OI-411]
 blocks: []
 severity: medium
@@ -128,3 +128,26 @@ Taken in [the 21 December triage call](../meetings/2026-12-21%20Richieste%20Tuto
 note carried: the work is **Aurel Mrruku's**, not Fabrizio Mastracci's. The *mail* merge
 field, which is what this note was originally about, was **not** discussed on 21/12 and
 remains unaddressed.
+
+## 🟢 2026-12-23 - the community page half was built and merged to DevMain
+
+Anita Aga, commit **`25d39f1`**, 23/12 **15:37:10+01:00**: _"Added Data Fine evento and Data
+Inizio Evento in Community Page"_, merged to `DevMain` the same evening inside
+**PR #140** (`RequestsaAfterProdGoLive` → `DevMain`, 16:55:48Z → **16:57:14Z**).
+
+The changed files are `lwc/participantRegistrationPage` — the `.html`, the `.css` and a new
+jest test — plus `classes/ParticipantRegistrationController.cls` (+21/-1). The requests
+sheet row **6** moved from blank to **`In UAT`** on the same day.
+
+- 🟢 **This is the first delivered row of the 16 December request list in seven days**, and
+  it came two days after the triage call. 🔑 Four rows moved together; see
+  [the tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md).
+- ⚠ **Built against the repository, not verified in any org.** `In UAT` is the sheet's
+  claim; this sweep read source and a merge, not a deployment.
+- 🔴 **The other half of this item is still untouched.** The original question — the **mail**
+  merge field for the end date — has no commit and was not discussed on 21/12. The
+  participant page now shows both dates; the mail still carries one. ⚠ Whether anyone intends
+  the mail change at all is unestablished.
+- ⚠ **No review.** PR #140 carried **0 reviews and 0 comments** and was open for **86
+  seconds**.
+

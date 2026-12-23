@@ -12449,3 +12449,99 @@ requirement register resta alla v1.6, quindicesima esecuzione consecutiva.**
 **🔴 Silenzi:** `#tproj-pienissimo` di nuovo silenzioso il giorno dopo il suo status settimanale;
 **nessun essere umano ha mai risposto a un report notturno**, dodici report consecutivi; Fathom
 vuoto per la **sessantacinquesima** esecuzione; il canvas Slack fermo da **124 giorni**.
+
+---
+
+## Aggiornamento 23/12/2026 - la call di smistamento ha prodotto lavoro consegnato, e un quarto fallimento ha dimostrato che e il codice e non l'utente
+
+**Perimetro:** sweep notturno `requirements-check` dal watermark **2026-12-22T22:00Z**, un
+giorno (mercoledi 23 dicembre). Gmail, Slack, Drive, Fathom, git e GitHub.
+Fonti complete nella [traccia](../notes/traces/Source%20trace%202026-12-23%20nightly.md).
+
+**🟢🔑 La call di smistamento del 21 dicembre si e tradotta in lavoro consegnato, e il
+repository lo dimostra.** Contro la lettura del 21/12 — _"quattro `Deployed` su venti, e sono
+gli stessi quattro del 16 dicembre"_ — **quattro righe del foglio richieste sono passate a
+`In UAT` in una sola giornata**, e ciascuna ha un commit dietro di se:
+
+| Riga | Richiesta | Cosa e arrivato | #  |
+| --- | --- | --- | --- |
+| 6 | Pagina community, data inizio e data fine evento | LWC `participantRegistrationPage` + `ParticipantRegistrationController` (+21/-1), commit `25d39f1` | **#430** |
+| 7.1 | Prezzo netto componente bundle (p×q) | `BundleComponent__c.Spread_Price__c` + **`BundleComponentTriggerHandler` +75/-0** | **#444** |
+| 7.2 | Totale netto riga tranche | nuovo `Bundle_Tranch__c.Totale_Netto__c` | **#444** |
+| 11 | Checkbox `Iniziativa Cliente` su Vendita Standard | nuovo `Opportunity.Iniziativa_Cliente__c`, flexipage, LWC `accountNewOpportunity`, `Agente` + `Full_Permission` | **#441** |
+
+tutte mergiate su `DevMain` nella **PR #140** alle **16:57:14Z**, diciannove minuti dopo
+l'aggiornamento del foglio da parte di Anita Aga. 🟢 **Tre delle quattro sono High**, quindi
+le priorita sono state davvero usate. 🔴 **Le tre High che non si sono mosse sono le tre con
+una domanda senza risposta davanti** — #440 (_"qui forse bug"_, mai diagnosticato), #436 (un
+buco sui duplicati aperto consapevolmente) e #458 (mai discussa). 🔑 **Si e mosso cio che era
+gia compreso.** 🔴 E continua a non esserci una colonna Fase 1 / manutenzione / a pagamento,
+terza lettura senza.
+
+**🔴🔑 I referenti Academy 2027 con due ordini ricevono messaggi biglietto doppi, e il cliente
+non e stato informato.** La casella amministrazione ha segnalato mail e WhatsApp doppi
+tramite Elena Spini alle **11:14:36 CET**; **Fabrizio Mastracci** ha risposto in **cinquanta
+minuti** con l'analisi piu pulita di questo record da settimane: il flow `Invio Richiesta
+conferma biglietto` lavora sugli **inviti evento, non sui contatti**, un invito per ordine per
+edizione, quindi un'azienda con due ordini Academy 2027 ha due inviti attivi, entrambi
+rispondenti alle condizioni di ingresso. _"Non sono due copie dello stesso messaggio"_ — ogni
+pulsante `Genera i biglietti` punta al proprio ordine — e ogni invito esce dalla sequenza da
+solo quando i suoi biglietti vengono assegnati. **70 WhatsApp verso 64 numeri il 23/12, sei
+doppi; quindici referenti hanno piu di un invito.** 🟢 **Nessun difetto.** **Nuovo #467.** 🔑 La
+causa e una scelta sui dati prodotto — Elena Spini: _"non hanno voluto creare un prodotto
+dedicato per sti … omaggio"_ — ⚠ che **nessuna fonte in questo record mette a verbale**, e
+nulla dice che il cliente sia stato avvertito della conseguenza. 🔴 **Nessun rimedio e stato
+scelto** e **nessuna mail e stata scritta**: _"dopo preparo una mail e capisco come dirgli sta
+roba….."_, e il thread finisce su _"non so che dire"_. L'edizione e il **19 gennaio** e la
+campagna sta inviando adesso.
+
+**🔴🔑 LeadConversionTrigger e fallito una quarta volta, con un secondo utente.** 23/12
+**14:25:29Z**, utente **`005SW00000R9XWh`** — non il `005SW00000R9lJV` dei primi tre —
+Opportunity `006SW00000f46aHYAQ`, lo stesso `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` a
+`copyConvertedFields` **riga 108**. 🔑 **Questo ribalta cio che il #447 sostiene da una
+settimana.** Tre fallimenti con un solo utente potevano essere l'accesso mancante di una
+persona; un quarto con un secondo utente no. E il percorso di codice: l'handler non gira
+`without sharing` e almeno due utenti di produzione non possono aggiornare l'Opportunity che
+la loro stessa conversione crea. 🔴 **Tra il terzo e il quarto fallimento sono passati cinque
+giorni senza che si facesse nulla**, e la query che nominerebbe uno dei due utenti e **dovuta
+da sette giorni**. ⚠ Non e il **#464**, che e una conversione che non parte e non solleva
+nulla; questa parte e muore.
+
+**🟢 Due punti chiusi, uno dei quali gratis.** Elena Spini ha risposto alla domanda sul kanban
+alle **11:03:57Z**, la mattina lavorativa successiva — _"e il comportamento standard di
+Salesforce: la vista Kanban non mostra le opportunita in Chiusa/Persa"_, con tre alternative —
+quindi il **#466 e risolto**, l'oggetto e confermato Opportunity, e lo screenshot non e mai
+servito. 🟢 E il **#456 e risolto come effetto collaterale dell'indagine del #467**: _"nel flow
+e attiva solo la versione 58"_. La versione lasciata in bozza il 17 dicembre perche la
+attivasse il cliente e viva ed e l'unica viva. ⚠ Chi l'abbia attivata e quando non e
+registrato da nessuna parte.
+
+**🟢 Il cliente ha chiuso il thread Blu srl e continua a non avere una data.** La casella
+amministrazione, **14:46:16Z**: _"Sisi avevo capito, era solo per farvi vedere concretamente a
+cosa portava questa situazione"_. 🟢 Non stanno incalzando — e 🔴 proprio per questo la data
+conta di piu, non di meno, con ROMI chiusa il 24, 30 e 31 dicembre. 🟢 Una cosa si e aggiunta:
+la risposta del 22/12 di Elena Spini dichiara che ROMI sta _"gia lavorando **in UAT** su
+questi temi seguendo le specifiche condivise nel meeting del 30/11"_ — **la prima affermazione
+in questo record che il lavoro scadenziario sia in UAT**. ⚠ Continua a non esserci una fonte
+che dica che quel perimetro contenga la regola di disponibilita del #75. 🔒 Il numero di
+fattura e l'importo aperto sono nel thread e non sono registrati. Vedi **#463**.
+
+**Repository:** cinque commit e **due pull request mergiate**. La **PR #139** _"Modifications
+for the Credit Note"_ mergiata alle **14:10:59Z** dopo due giorni di apertura — 6 commit, 27
+file, **+879/-82** — e la **PR #140** _"Requestsa after prod go live"_ aperta alle 16:55:48Z e
+mergiata alle **16:57:14Z**, **86 secondi dopo**, 17 file, +453/-26. 🔴 **0 review e 0 commenti
+complessivi**: 44 file e +1.332 righe su `DevMain` in un giorno, non letti. 🔴🔑 **E la #139
+porta su `DevMain` la rinomina dello stato tranche `Stornata` → `Annullata`** — la divergenza
+di registro che questo record porta dal 17 dicembre ha smesso di essere un artefatto di branch
+ed e ora la verita del branch di integrazione. **Il requirement register resta alla v1.6,
+sedicesima esecuzione consecutiva.** ⚠ Mergiato non e deployato, e il deploy dello
+scadenziario che il cliente attende continua a non avere una data.
+
+**🟢 Silenzio dove conta:** nessun fallimento di `Update_Lead_Consent` (**#423**, primo giorno
+pulito dopo due), nessun fallimento di `OrderItemTrigger` (**#459**, terzo giorno pulito).
+
+**🔴 Silenzi:** `#tproj-pienissimo` silenzioso per il secondo giorno; **nessuna mail Pienissimo
+in uscita da questo account in tutta la giornata**, secondo giorno consecutivo, con le due
+mail al cliente della giornata che sono di Elena Spini; **nessun essere umano ha mai risposto
+a un report notturno**, tredici report consecutivi; Fathom vuoto per la
+**sessantaseiesima** esecuzione; il canvas Slack fermo da **125 giorni**.

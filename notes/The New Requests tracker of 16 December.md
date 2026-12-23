@@ -2,7 +2,7 @@
 id: ref-new-requests-16-12
 type: reference
 status: active
-updated: 2026-12-21
+updated: 2026-12-23
 owner: Elena Spini
 org: ROMI
 source: Drive 1nYEaMYsj9gdGomzQ5MtUCjJD8m8RyRMrY1_HsSKevw8
@@ -153,3 +153,53 @@ read carries none. The project's only triage surface now names nobody.
    exists for and which the call did not close.
 7. ⚠ Row 4's Note now records the outcome of the contract-autonomy argument: _"Chiarito con
    Fabrizio/Elisa che verra gestito tramite formazione gruppo IT Pienissimo"_.
+
+## 🟢🔑 2026-12-23 - four rows moved, and the sheet finally produced work
+
+Re-read from Drive after Anita Aga's edit at **16:38:54Z** (owner still Elena Spini).
+**Columns unchanged — `Id, Richiesta, Stato, Priorita, Note` — and `Owner` is still gone**,
+a third consecutive read with nobody named on any row.
+
+### What changed in two days
+
+| Id | Request | Stato 21/12 | **Stato 23/12** | Priorita | OI |
+| --- | --- | --- | --- | --- | --- |
+| 6 | Community page `Data inizio` / `Data fine evento` | — | **In UAT** | High | [OI-430](items/OI-430%20The%20ticket%20mail%20needs%20an%20event%20end%20date%20as%20well%20as%20a%20start%20date.md) |
+| 7.1 | Bundle component net price (p×q), list view | — | **In UAT** | High | [OI-444](items/OI-444%20The%20bundle%20related%20list%20needs%20component%20net%20price%20and%20tranche%20total.md) |
+| 7.2 | Tranche row net total, list view | — | **In UAT** | Low | same |
+| 11 | `Iniziativa Cliente` checkbox on Vendita Standard | — | **In UAT** | High | [OI-441](items/OI-441%20A%20Vendita%20Standard%20Da%20Cliente%20Opportunity%20record%20type%20was%20requested.md) |
+
+Every other row is **byte-for-byte as it was on 21 December**: four `Deployed` (1, 2, 3, 5),
+two `TBD` (13, 16), the rest blank; seven High, three Low.
+
+### What it tells you
+
+1. 🟢🔑 **The triage call worked.** Against _"four Deployed out of twenty and they are the
+   same four as on 16 December"_, the sheet now carries **four Deployed plus four In UAT**,
+   and all four moved on **one day**, two days after the call. 🔑 The repository agrees:
+   commits `25d39f1`, `0cd5015` and `758322a` map onto rows 6, 7.1/7.2 and 11 exactly, all
+   merged to `DevMain` in **PR #140** at **16:57:14Z** — 19 minutes after the sheet was
+   updated.
+2. 🟢 **Three of the four are High**, so the priorities were actually used to choose the
+   work. ⚠ Row 7.2, a **Low**, came along with 7.1 because they are the same screen.
+3. 🔴 **The three Highs that did not move are the ones with a question in front of them** —
+   row 12 ([OI-440](items/OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md),
+   _"qui forse bug"_, never diagnosed), row 19
+   ([OI-436](items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md), a
+   knowingly-opened duplicate hole) and row 20
+   ([OI-458](items/OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md),
+   never discussed). 🔑 **What moved is what was already understood.** Row 14, delivered on
+   21/12, is still blank.
+4. 🔴 **No classification column appeared.** Nothing on this sheet says Fase 1, maintenance
+   or chargeable change — the gap
+   [OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
+   exists for, now a **third** read without it.
+5. 🔴 **Requests still arrive outside the sheet.** The kanban question
+   ([OI-466](items/OI-466%20The%20kanban%20view%20does%20not%20show%20the%20Chiusa%20and%20Persa%20stages.md))
+   was raised on 22/12, answered on 23/12, and **never added**; so was the duplicate-message
+   report ([OI-467](items/OI-467%20Academy%202027%20referenti%20with%20two%20orders%20receive%20duplicate%20ticket%20messages.md)).
+   The sheet records what the client asked for on 16 December, not what the client is asking
+   for now.
+6. ⚠ **`In UAT` is the sheet's word, not a verified state.** This sweep read source and a
+   merge; no org was opened, and nothing says `DevMain` has been deployed anywhere.
+

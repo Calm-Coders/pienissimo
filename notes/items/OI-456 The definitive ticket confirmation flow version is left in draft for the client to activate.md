@@ -1,15 +1,15 @@
 ---
 id: OI-456
 type: open-item
-status: open
+status: resolved
 owner: Fabrizio Mastracci
 with: Elena Spini, Rebecca Marmo
 org: both
 raised: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-23
 depends_on: [OI-449]
 severity: medium
-uncertain: the activation instruction was given on 17/12 at 14:34:46 CET once the V57 test passed, but no source says it was carried out, by whom, or when. What differs between version 57 and version 58 is not stated anywhere - only that 57 is "quella di test" and 58 "quella definitiva per i clienti finali". Whether anyone at Pienissimo has the permission to activate a Flow, or has been told to, is not established. Whether 58 was ever activated is unknown; nothing in this window says so
+uncertain: the activation instruction was given on 17/12 at 14:34:46 CET once the V57 test passed, but no source says it was carried out, by whom, or when. What differs between version 57 and version 58 is not stated anywhere - only that 57 is "quella di test" and 58 "quella definitiva per i clienti finali". Whether anyone at Pienissimo has the permission to activate a Flow, or has been told to, is not established. Whether 58 was ever activated was unknown until 23/12, when Fabrizio Mastracci stated in passing that it is the only active version - who activated it, and when, is still not recorded anywhere
 source: Slack C0C38JJ9D1T 2026-12-17 14:16:14 CET, Slack C0C38JJ9D1T 2026-12-17 14:34:46 CET
 ---
 
@@ -75,3 +75,21 @@ and no acknowledgement.
 
 🔑 **This is now a one-question item**, and the question is answerable in the org in
 seconds.
+
+## 🟢 2026-12-23 - version 58 is active, and it was reported in passing
+
+**Answered, six days later, by a sentence inside an unrelated investigation.** Fabrizio
+Mastracci, **23 December 12:04:26 CET**, listing the checks he had made on the duplicate
+ticket messages of [OI-467](OI-467%20Academy%202027%20referenti%20with%20two%20orders%20receive%20duplicate%20ticket%20messages.md):
+
+> _"Nel flow e attiva **solo la versione 58** e non risultano altri flow che inviano gli
+> stessi messaggi."_
+
+🟢 **The version labelled _"definitiva per i clienti finali"_ is the one serving production,
+and it is the only active version** — which also rules out a second flow as a cause of the
+duplicates. **Resolved.**
+
+⚠ **What is still not recorded is the act.** Nobody says who activated V58 or when, the
+channel never acknowledged the 17/12 instruction, and the flow is still not in source — the
+standing gap underneath this item, which closing it does not fix.
+

@@ -6,12 +6,13 @@ owner: Anita Aga
 with: Elena Spini, Elisa Migliano
 org: both
 raised: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 depends_on: [OI-75, OI-388]
 blocks: []
 severity: high
-uncertain: whether the tickets were released by the ticket availability automation at all, or were migrated already Disponibile, is not established - no org inspection was made and the order is not named in the thread. Which tranche the unpaid instalment belongs to, and whether its order line carries the tickets in question, is not stated by any source. Elena Spini's attribution of the remedy to the scadenziario deploy is her own reading; nothing in the repository ties a scadenziario work item to this symptom
+uncertain: whether the tickets were released by the ticket availability automation at all, or were migrated already Disponibile, is not established - no org inspection was made and the order is still not named in the thread, although the invoice now is. Which tranche the unpaid instalment belongs to, and whether its order line carries the tickets in question, is not stated by any source. Elena Spini's attribution of the remedy to the scadenziario deploy is her own reading; nothing in the repository ties a scadenziario work item to this symptom
 source: Gmail 1a29ec36b3de8b6d 2026-12-22 17:18:44Z
+also_source_2: Gmail 1a2a35e06b884819 2026-12-23 14:46:16Z (the administration reply that closes the thread)
 also_source: the same thread quotes Barbara Giordani 2026-12-22 14:29 CET and the Pienissimo administration reply 2026-12-22 16:20Z
 ---
 
@@ -113,6 +114,35 @@ piece of work.
 - 🔴 **A date for the scadenziario deploy**, which is now a client-facing commitment.
 - ⚠ **Confirmation that the scadenziario scope actually contains this rule**, rather than
   the client being told it does.
+
+## 2026-12-23 - the client closed the thread, and still has no date
+
+The administration mailbox replied at **14:46:16Z**, in two lines:
+
+> _"Sisi avevo capito, era solo per farvi vedere **concretamente a cosa portava questa
+> situazione**"_ … _"Rimaniamo a disposizione per ulteriori informazioni"_
+
+- 🟢 **The client is not pressing.** They accepted that the fix rides on the scadenziario
+  deploy and said so plainly; the report was made to show the consequence, not to demand a
+  date.
+- 🔴 **Which is why the date matters more, not less.** A commitment the client has stopped
+  chasing is the kind that slips. **No date exists**, and ROMI goes on leave on 24, 30 and
+  31 December with the Academy edition on 19 January.
+- 🟢 **One thing was added on the ROMI side.** Elena Spini's 22/12 reply, now visible in
+  full inside the quote, states that ROMI is _"gia lavorando **in UAT** su questi temi
+  seguendo le specifiche condivise nel meeting del 30/11"_ and points the client at the
+  minute `[ROMI-PIENISSIMO] - Recap call 30/11: scenari Scadenziario e Note di credito`.
+  🔑 **That is the first statement in this record that the scadenziario work is in UAT.**
+  ⚠ It is still not evidence that the availability rule of
+  [OI-75](OI-75%20Ticket%20availability%20rule.md) is inside that scope — the gap this item
+  has carried since it was raised.
+- 🔒 **The thread names the customer, the invoice number, the open amount and the date of
+  the unpaid instalment.** Recorded as present and **not copied**. The record needs only
+  the shape of the case: one instalment returned unpaid, the invoice stayed open, the
+  tickets stayed available.
+- ⚠ **Nothing in the build changed.** No commit, deploy or configuration between the report
+  and this entry touches ticket availability; Anita Aga's work on 23/12 is the requests
+  sheet, not this.
 
 ## Related
 

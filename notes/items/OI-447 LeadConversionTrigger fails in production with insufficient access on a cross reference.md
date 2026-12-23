@@ -6,12 +6,13 @@ owner: Aurel Mrruku
 with: Anita Aga, Elena Spini
 org: ROMI
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-23
 depends_on: [OI-414, OI-412]
 blocks: [OI-417]
 severity: high
-uncertain: the failing user 005SW00000R9lJV is not resolved to a person, and it is now the same user on all three occurrences - it is not Tech Romi (005SW00000PV5Ja), the user the consent flow runs as, and whether it is a tutor was not established. The two record ids are Opportunity ids by prefix (006) and the failure is on their update, but which Account or Opportunity they belong to and who owns them is unknown. Nothing was verified in the org; the diagnosis below is read from the stack trace and the handler is in source but was not opened by this sweep
+uncertain: neither failing user is resolved to a person. 005SW00000R9lJV accounts for the first three occurrences and 005SW00000R9XWh for the fourth; neither is Tech Romi (005SW00000PV5Ja), the user the consent flow runs as, and whether either is a tutor was not established. The two ids share the 005SW00000R9 prefix, which is sequence, not evidence of anything. The two record ids are Opportunity ids by prefix (006) and the failure is on their update, but which Account or Opportunity they belong to and who owns them is unknown. Nothing was verified in the org; the diagnosis below is read from the stack trace and the handler is in source but was not opened by this sweep
 source: Gmail 1a27e7feb818f153 2026-12-16 10:57:21Z, Gmail 1a27f8af3147bc84 2026-12-16 15:49:02Z, Gmail 1a288cddac3c3f36 2026-12-18 10:58:41Z
+also_source: Gmail 1a2a34afc1d658d5 2026-12-23 14:25:29Z (fourth failure, second user)
 ---
 
 # OI-447 - LeadConversionTrigger fails in production with insufficient access on a cross reference
@@ -109,3 +110,35 @@ Three days on from the third failure (18/12 10:58:41Z), Gmail carries **no furth
   prefix — `OrderItemTrigger`, user `005bl000000yFRi`,
   [OI-459](OI-459%20OrderItemTrigger%20fails%20in%20production%20with%20no%20edition%20mapping%20for%20Pienissimo%20Lab.md).
   The two are unrelated faults and should not be read together.
+
+## 🔴🔑 2026-12-23 - a fourth failure, and it is a different user
+
+`ApexApplication`, **23 December 14:25:29Z**, organisation **Pienissimo srl**
+(`00Dbl000005BSMH`), user **`005SW00000R9XWh`**, Opportunity **`006SW00000f46aHYAQ`**,
+`INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` at `copyConvertedFields` **line 108** —
+character for character the same stack as the first three.
+
+| | Time | User | Record |
+| --- | --- | --- | --- |
+| 1 | 16/12 10:57:21Z | `005SW00000R9lJV` | `006SW00000emGrTYAU` |
+| 2 | 16/12 15:49:02Z | `005SW00000R9lJV` | `006SW00000emtw3YAA` |
+| 3 | 18/12 10:58:41Z | `005SW00000R9lJV` | `006SW00000esYLpYAM` |
+| **4** | **23/12 14:25:29Z** | **`005SW00000R9XWh`** | **`006SW00000f46aHYAQ`** |
+
+🔑 **This is the finding, and it overturns the previous reading.** Three failures as one
+user could be one person's missing access. **A fourth under a second user cannot be** — it
+is the code path, not the person. Whatever `copyConvertedFields` needs on the converted
+Opportunity, at least two production users do not have it, and the handler does not run
+`without sharing`.
+
+🔴 **Five days passed between the third failure and the fourth with nothing done**, and the
+query that would name either user is now **seven days owed**. The class, the line and both
+users are known; nobody has opened any of it.
+
+⚠ **It still raises nothing a human sees** beyond one unread inbox, and no client mail in
+this window mentions a conversion failure. ⚠ It is also **not**
+[OI-464](OI-464%20The%20Academy%20marketing%20form%20does%20not%20send%20Nome%20Form%20Origine%20so%20the%20lead%20never%20converts.md):
+that one is a conversion that never starts and throws nothing, this one is a conversion
+that starts and dies. **They are two different failures on the same handler and should not
+be read as one.**
+
