@@ -39,6 +39,11 @@
     </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Bundle_Tranch__c.Totale_Netto__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Account.Agente__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -925,6 +930,11 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Opportunity.Amount</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Iniziativa_Cliente__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

@@ -151,6 +151,9 @@ export default class AccountNewOpportunity extends NavigationMixin(
     fields.Tipo_Opportunita__c = this.hiddenOpportunityTypeValue(
       fields.Tipo_Opportunita__c
     );
+    if (!this.isStandardRecordType) {
+      delete fields.Iniziativa_Cliente__c;
+    }
 
     this.template.querySelector("lightning-record-edit-form").submit(fields);
   }

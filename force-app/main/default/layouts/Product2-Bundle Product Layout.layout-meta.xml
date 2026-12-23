@@ -102,6 +102,7 @@
     </platformActionList>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Totale_Netto__c</fields>
         <relatedList>Bundle_Tranch__c.Bundle__c</relatedList>
     </relatedLists>
     <relatedLists>

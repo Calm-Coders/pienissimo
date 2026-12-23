@@ -2,6 +2,7 @@ public without sharing class BundleComponentTriggerHandler {
   public static void handleAfterInsert(List<BundleComponent__c> newComponents) {
     rejectDuplicateProducts(newComponents);
     recalculateSpreadTotals(collectBundleIds(newComponents, null));
+    recalculateTrancheTotals(collectTrancheIds(newComponents, null));
   }
 
   public static void handleAfterUpdate(
@@ -10,10 +11,12 @@ public without sharing class BundleComponentTriggerHandler {
   ) {
     rejectDuplicateProducts(newComponents);
     recalculateSpreadTotals(collectBundleIds(newComponents, oldMap.values()));
+    recalculateTrancheTotals(collectTrancheIds(newComponents, oldMap));
   }
 
   public static void handleAfterDelete(List<BundleComponent__c> oldComponents) {
     recalculateSpreadTotals(collectBundleIds(oldComponents, null));
+    recalculateTrancheTotals(collectTrancheIds(oldComponents, null));
   }
 
   public static void handleAfterUndelete(
@@ -21,6 +24,78 @@ public without sharing class BundleComponentTriggerHandler {
   ) {
     rejectDuplicateProducts(newComponents);
     recalculateSpreadTotals(collectBundleIds(newComponents, null));
+    recalculateTrancheTotals(collectTrancheIds(newComponents, null));
+  }
+
+  private static Set<Id> collectTrancheIds(
+    List<BundleComponent__c> components,
+    Map<Id, BundleComponent__c> oldMap
+  ) {
+    Set<Id> trancheIds = new Set<Id>();
+    for (BundleComponent__c component : components) {
+      BundleComponent__c oldComponent = oldMap == null
+        ? null
+        : oldMap.get(component.Id);
+      if (oldComponent != null) {
+        if (
+          component.Bundle_Tranch__c == oldComponent.Bundle_Tranch__c &&
+          component.Spread_Price__c == oldComponent.Spread_Price__c
+        ) {
+          continue;
+        }
+        trancheIds.add(oldComponent.Bundle_Tranch__c);
+      }
+      trancheIds.add(component.Bundle_Tranch__c);
+    }
+    trancheIds.remove(null);
+    return trancheIds;
+  }
+
+  // Also callable from the one-time initialization script after deployment.
+  public static void recalculateTrancheTotals(Set<Id> trancheIds) {
+    if (trancheIds == null || trancheIds.isEmpty()) {
+      return;
+    }
+    // Lock before aggregating so concurrent edits of sibling components cannot
+    // overwrite the total with an older view of those components.
+    List<Bundle_Tranch__c> tranches = [
+      SELECT Id, Totale_Netto__c
+      FROM Bundle_Tranch__c
+      WHERE Id IN :trancheIds
+      FOR UPDATE
+    ];
+    if (tranches.isEmpty()) {
+      return;
+    }
+    Set<Id> existingTrancheIds = new Map<Id, Bundle_Tranch__c>(tranches)
+      .keySet();
+    Map<Id, Decimal> totalsByTrancheId = new Map<Id, Decimal>();
+    for (AggregateResult result : [
+      SELECT Bundle_Tranch__c trancheId, SUM(Spread_Price__c) netTotal
+      FROM BundleComponent__c
+      WHERE Bundle_Tranch__c IN :existingTrancheIds
+      GROUP BY Bundle_Tranch__c
+    ]) {
+      totalsByTrancheId.put(
+        (Id) result.get('trancheId'),
+        (Decimal) result.get('netTotal')
+      );
+    }
+    List<Bundle_Tranch__c> updates = new List<Bundle_Tranch__c>();
+    for (Bundle_Tranch__c tranche : tranches) {
+      Decimal total = totalsByTrancheId.get(tranche.Id);
+      if (total == null) {
+        total = 0;
+      }
+      if (tranche.Totale_Netto__c != total) {
+        updates.add(
+          new Bundle_Tranch__c(Id = tranche.Id, Totale_Netto__c = total)
+        );
+      }
+    }
+    if (!updates.isEmpty()) {
+      update updates;
+    }
   }
 
   // A product may sit in many bundles, but only once within the same bundle —

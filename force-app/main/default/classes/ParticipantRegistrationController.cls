@@ -78,6 +78,8 @@ public without sharing class ParticipantRegistrationController {
     @AuraEnabled
     public Date eventStartDate { get; set; }
     @AuraEnabled
+    public Date eventEndDate { get; set; }
+    @AuraEnabled
     public Boolean canRinuncia { get; set; }
     @AuraEnabled
     public List<TicketRow> tickets { get; set; }
@@ -301,6 +303,8 @@ public without sharing class ParticipantRegistrationController {
         Campaign__c,
         Campaign__r.Name,
         Campaign__r.Data_Evento__c,
+        Campaign__r.Data_Inizio_Evento__c,
+        Campaign__r.Data_Fine_Evento__c,
         Campaign__r.StartDate,
         Campaign__r.EndDate,
         Order__c,
@@ -353,7 +357,7 @@ public without sharing class ParticipantRegistrationController {
       : displayEventDate(access.invitation.Campaign__r);
     response.eventEndDate = access.invitation.Campaign__r == null
       ? null
-      : access.invitation.Campaign__r.EndDate;
+      : displayEventEndDate(access.invitation.Campaign__r);
 
     List<Asset> orderTickets = queryOrderAssets(
       access.orderRecord.Id,
@@ -433,6 +437,9 @@ public without sharing class ParticipantRegistrationController {
           ? 'Partecipazione'
           : row.campaignName;
         participationGroup.eventStartDate = row.eventStartDate;
+        participationGroup.eventEndDate = displayEventEndDate(
+          ticket.Campaign__r
+        );
         groupsByCampaignId.put(ticket.Campaign__c, participationGroup);
         response.groups.add(participationGroup);
       }
@@ -754,6 +761,7 @@ public without sharing class ParticipantRegistrationController {
     String queryText =
       'SELECT Id, Name, Status, ContactId, Campaign__c, Campaign__r.Name, ' +
       'Campaign__r.Data_Evento__c, Campaign__r.StartDate, Campaign__r.EndDate, Contact.FirstName, ' +
+      'Campaign__r.Data_Inizio_Evento__c, Campaign__r.Data_Fine_Evento__c, ' +
       'Contact.LastName, Contact.Email, Contact.Phone, Product2.Name, Order_Product__c ' +
       'FROM Asset WHERE Order_Product__r.OrderId = :orderId ' +
       'AND Campaign__c = :campaignId ';
@@ -890,9 +898,21 @@ public without sharing class ParticipantRegistrationController {
     if (campaign == null) {
       return null;
     }
+    if (campaign.Data_Inizio_Evento__c != null) {
+      return campaign.Data_Inizio_Evento__c;
+    }
     return campaign.Data_Evento__c == null
       ? campaign.StartDate
       : campaign.Data_Evento__c;
+  }
+
+  private static Date displayEventEndDate(Campaign campaign) {
+    if (campaign == null) {
+      return null;
+    }
+    return campaign.Data_Fine_Evento__c == null
+      ? campaign.EndDate
+      : campaign.Data_Fine_Evento__c;
   }
 
   private static String normalizeToken(String token) {

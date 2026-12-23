@@ -659,6 +659,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Bundle_Tranch__c.Totale_Netto__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Campaign.A_Data_Competenza__c</field>
         <readable>true</readable>
@@ -1396,6 +1401,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Opportunity.Amount</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Iniziativa_Cliente__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

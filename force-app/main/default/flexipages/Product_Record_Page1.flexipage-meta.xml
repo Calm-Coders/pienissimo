@@ -97,6 +97,12 @@
                         <valueListItems>
                             <value>List_Price__c</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Discount_Pct__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Spread_Price__c</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -151,6 +157,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Sequenza__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Totale_Netto__c</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>

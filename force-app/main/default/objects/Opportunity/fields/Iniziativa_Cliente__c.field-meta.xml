@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Iniziativa_Cliente__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >For Vendita Standard, identifies a sale initiated directly by the customer. Unchecked indicates a marketing-originated sale.</description>
+    <label>Iniziativa cliente</label>
+    <type>Checkbox</type>
+</CustomField>
