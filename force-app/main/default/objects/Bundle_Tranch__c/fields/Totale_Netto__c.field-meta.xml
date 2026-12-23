@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Totale_Netto__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description
+  >Sum of Spread_Price__c for components assigned to this bundle tranche, including quantity and discount. Maintained by BundleComponentTriggerHandler.</description>
+    <label>Totale netto tranche</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>
