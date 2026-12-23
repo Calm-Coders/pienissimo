@@ -91,11 +91,13 @@ describe("c-credit-note-confirm", () => {
     expect(button(element, "Conferma nota di credito").disabled).toBe(false);
   });
 
-  it("prevents confirmation when the server reports used or cancelled tickets", async () => {
+  it("prevents confirmation when the server reports tickets outside Ordinato or Disponibile", async () => {
     getSummary.mockResolvedValue({
       ...summary,
       canConfirm: false,
-      problems: ["Biglietto Utilizzato o Annullato. Conferma bloccata."]
+      problems: [
+        "1 biglietti non in stato Ordinato o Disponibile. Conferma bloccata."
+      ]
     });
     const element = await mount();
     expect(element.shadowRoot.querySelector("lightning-input").disabled).toBe(
@@ -108,6 +110,23 @@ describe("c-credit-note-confirm", () => {
     button(element, "Conferma nota di credito").click();
     await flush();
     expect(confirmNote).not.toHaveBeenCalled();
+  });
+
+  it("confirms a credit note containing only a product without tickets", async () => {
+    getSummary.mockResolvedValue({
+      ...summary,
+      ticketCount: 0,
+      lines: [{ ...summary.lines[0], ticketCount: 0 }]
+    });
+    const element = await mount();
+    expect(button(element, "Conferma nota di credito").disabled).toBe(true);
+    expect(element.shadowRoot.textContent).toContain("anche");
+    expect(element.shadowRoot.textContent).toContain("quelle senza biglietti");
+    await acknowledge(element);
+    expect(button(element, "Conferma nota di credito").disabled).toBe(false);
+    button(element, "Conferma nota di credito").click();
+    await flush();
+    expect(confirmNote).toHaveBeenCalledWith({ noteId: element.recordId });
   });
 
   it("confirms once, refreshes the note and closes on success", async () => {

@@ -164,11 +164,9 @@ public without sharing class PaymentReversalService {
         (Order_Product__c IN :reversedLineIds
         OR Order_Product__r.Tranche__c IN :trancheIds)
         AND RecordType.DeveloperName = :TICKET_RECORD_TYPE
-        AND (Status = :TICKET_STATUS_AVAILABLE
-        OR (Status = :TICKET_STATUS_ORDERED
-        AND Fattura_Pagata__c = TRUE))
+        AND Status = :TICKET_STATUS_AVAILABLE
     ]) {
-      // Preserve all other lifecycle states, including used/cancelled tickets.
+      // Only available tickets roll back; all other statuses remain untouched.
       ticketUpdates.add(
         new Asset(
           Id = ticket.Id,

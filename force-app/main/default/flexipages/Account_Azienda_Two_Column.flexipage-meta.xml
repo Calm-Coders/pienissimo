@@ -1137,6 +1137,12 @@
                 <identifier>force_relatedListSingleContainer</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:accountCreditNotes</componentName>
+                <identifier>c_accountCreditNotes</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-azienda-related</name>
         <type>Facet</type>
     </flexiPageRegions>

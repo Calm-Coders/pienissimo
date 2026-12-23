@@ -96,12 +96,8 @@ export default class AccountNewOpportunity extends NavigationMixin(
     return !this.isWooCommerceRecordType && !this.isStandardRecordType;
   }
 
-  get showRecordTypeSelector() {
-    return this.recordTypeOptions.length > 1;
-  }
-
   get isSaveDisabled() {
-    return this.isSaving || !this.recordId || !this.selectedRecordTypeId;
+    return this.isSaving || !this.recordId;
   }
 
   @wire(getObjectInfo, { objectApiName: OPPORTUNITY_OBJECT })
@@ -111,18 +107,40 @@ export default class AccountNewOpportunity extends NavigationMixin(
     }
 
     this.opportunityInfo = data;
-    if (!this.selectedRecordTypeId) {
-      this.selectedRecordTypeId =
-        data.defaultRecordTypeId || this.recordTypeOptions[0]?.value;
+    if (!this.selectedRecordType) {
+      this.selectedRecordTypeId = undefined;
     }
   }
 
   handleRecordTypeChange(event) {
     this.selectedRecordTypeId = event.detail.value;
+    this.validateRecordType();
+  }
+
+  validateRecordType() {
+    const isValid = Boolean(this.selectedRecordType);
+    const selector = this.template.querySelector("lightning-combobox");
+    selector.setCustomValidity(
+      isValid ? "" : "Seleziona un tipo record prima di salvare."
+    );
+    selector.reportValidity();
+    if (!isValid) {
+      selector.focus();
+    }
+    return isValid;
+  }
+
+  handleSave(event) {
+    if (!this.validateRecordType()) {
+      event.preventDefault();
+    }
   }
 
   handleSubmit(event) {
     event.preventDefault();
+    if (!this.validateRecordType()) {
+      return;
+    }
     this.isSaving = true;
 
     const fields = { ...event.detail.fields };

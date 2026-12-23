@@ -26,16 +26,21 @@
         <div class="warning">
           <strong>La conferma è definitiva.</strong>
           <p>
-            Tutti i biglietti collegati alle righe ordine elencate passeranno ad
-            Annullato.
+            Le righe ordine elencate saranno stornate. Gli eventuali biglietti
+            collegati passeranno ad Annullato.
+          </p>
+          <p>
+            Puoi confermare solo se tutti i biglietti collegati sono in stato
+            Ordinato o Disponibile.
           </p>
         </div>
         <p class="scope-note">
           Le righe stornate avranno valore zero. Il totale ordine, gli importi e
           gli stati di pagamento delle tranche e i valori del contratto saranno
           ricalcolati. Gli importi originali restano nella nota di credito.
-          L'ordine passerà ad Annullato solo se tutti i suoi biglietti risultano
-          annullati tramite note di credito confermate.
+          L'ordine passerà ad Annullato solo quando tutte le sue righe, anche
+          quelle senza biglietti, saranno stornate tramite note di credito
+          confermate e tutti i biglietti collegati saranno annullati.
         </p>
         <template lwc:if={hasProblems}>
           <div role="alert" class="error-banner">

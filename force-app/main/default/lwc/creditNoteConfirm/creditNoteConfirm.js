@@ -83,7 +83,7 @@ export default class CreditNoteConfirm extends LightningElement {
       new ShowToastEvent({
         title: "Nota di credito confermata",
         message:
-          "I biglietti collegati alle righe ordine selezionate sono stati annullati.",
+          "Le righe ordine selezionate sono state stornate e gli eventuali biglietti collegati sono stati annullati.",
         variant: "success"
       })
     );

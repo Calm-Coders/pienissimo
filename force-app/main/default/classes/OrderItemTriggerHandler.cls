@@ -3,7 +3,7 @@ public without sharing class OrderItemTriggerHandler {
   private static final String TRANCHE_STATUS_OPEN = 'Aperta';
   private static final String TRANCHE_STATUS_PARTIAL = 'Parzialmente Pagata';
   private static final String TRANCHE_STATUS_PAID = 'Pagata';
-  private static final String TRANCHE_STATUS_CREDITED = 'Stornata';
+  private static final String TRANCHE_STATUS_CREDITED = 'Annullata';
   private static final String TICKET_RECORD_TYPE_DEVELOPER_NAME = 'Ticket';
   private static final String TICKET_STATUS_ORDERED = 'Ordinato';
   private static final String TICKET_STATUS_AVAILABLE = 'Disponibile';
