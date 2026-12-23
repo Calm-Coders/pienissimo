@@ -46,6 +46,11 @@
           <div class="grid">
             <lightning-input-field field-name="Name"></lightning-input-field>
             <lightning-input-field field-name="OwnerId"></lightning-input-field>
+            <template if:true={isStandardRecordType}>
+              <lightning-input-field
+                field-name="Iniziativa_Cliente__c"
+              ></lightning-input-field>
+            </template>
             <template if:true={showOpportunityType}>
               <lightning-input-field
                 field-name="Tipo_Opportunita__c"
