@@ -3,6 +3,9 @@
   width: calc(100vw - 4rem);
   max-width: 100rem;
   min-width: 0;
+  height: 100dvh;
+  max-height: none;
+  padding-block: 3rem 0.75rem;
 }
 
 /* Hide modal and panel scrollbars while retaining scroll access and list bars. */
@@ -21,6 +24,12 @@
 
 .slds-modal__content:has(c-quote-manage-products) {
   padding: 0;
+  max-height: calc(100dvh - 7rem);
+}
+
+c-quote-manage-products {
+  --slds-c-modal-content-max-height: calc(100dvh - 11rem);
+  --slds-c-button-line-height: 1.75rem;
 }
 
 @media (max-width: 600px) {

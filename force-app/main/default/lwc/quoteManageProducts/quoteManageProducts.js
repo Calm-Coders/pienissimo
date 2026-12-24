@@ -55,6 +55,7 @@ export default class QuoteManageProducts extends NavigationMixin(
   existingTranches = [];
   productOptions = [];
   selectedProducts = [];
+  selectedRowSequence = 0;
   selectedTrancheDates = {};
   selectedTrancheDiscounts = {};
   selectedTranchePrices = {};
@@ -316,6 +317,16 @@ export default class QuoteManageProducts extends NavigationMixin(
     return this.selectedProducts.length === 1
       ? "1 prodotto selezionato"
       : `${this.selectedProducts.length} prodotti selezionati`;
+  }
+
+  get hasSelectedItemPricing() {
+    return this.selectedProducts.some((product) => product.hasItemPricing);
+  }
+
+  get selectedTableClass() {
+    return this.hasSelectedItemPricing
+      ? "selected-table item-selection-table"
+      : "selected-table";
   }
 
   get hasExistingProducts() {
@@ -686,11 +697,14 @@ export default class QuoteManageProducts extends NavigationMixin(
     } else {
       const requiresTranche =
         this.isStandardOpportunity && this.hasExistingTranches;
+      const rowKey = this.canRepeatProduct(option)
+        ? `${option.pricebookEntryId}-${++this.selectedRowSequence}`
+        : option.pricebookEntryId;
       this.selectedProducts = [
         ...this.selectedProducts,
         {
           ...option,
-          rowKey: option.pricebookEntryId,
+          rowKey,
           isExisting: false,
           rowStatus: "Da aggiungere",
           quantity: 1,
@@ -704,7 +718,7 @@ export default class QuoteManageProducts extends NavigationMixin(
             ? "selected-row selected-row-with-tranche"
             : "selected-row",
           trancheChoices: requiresTranche
-            ? this.buildTrancheChoices(option.pricebookEntryId)
+            ? this.buildTrancheChoices(rowKey)
             : []
         }
       ];
@@ -714,10 +728,10 @@ export default class QuoteManageProducts extends NavigationMixin(
   }
 
   handleQuantityChange(event) {
-    const pricebookEntryId = event.target.dataset.id;
+    const rowKey = event.target.dataset.rowKey || event.target.dataset.id;
     const quantity = event.target.value;
     this.selectedProducts = this.selectedProducts.map((product) => {
-      if (product.pricebookEntryId === pricebookEntryId) {
+      if (product.rowKey === rowKey) {
         return { ...product, quantity };
       }
       return product;
@@ -733,10 +747,10 @@ export default class QuoteManageProducts extends NavigationMixin(
   }
 
   updateItemPricing(event, isDiscountChange) {
-    const entryId = event.target.dataset.id;
+    const rowKey = event.target.dataset.rowKey || event.target.dataset.id;
     const value = this.parseNumber(event.target.value);
     this.selectedProducts = this.selectedProducts.map((product) => {
-      if (product.pricebookEntryId !== entryId || !product.hasItemPricing) {
+      if (product.rowKey !== rowKey || !product.hasItemPricing) {
         return product;
       }
       const listPrice = Number(product.unitPrice) || 0;
@@ -757,10 +771,12 @@ export default class QuoteManageProducts extends NavigationMixin(
   }
 
   handleTrancheChoice(event) {
-    const pricebookEntryId = event.currentTarget.dataset.productId;
+    const rowKey =
+      event.currentTarget.dataset.rowKey ||
+      event.currentTarget.dataset.productId;
     const trancheId = event.currentTarget.dataset.trancheId;
     this.selectedProducts = this.selectedProducts.map((product) => {
-      if (product.pricebookEntryId !== pricebookEntryId) {
+      if (product.rowKey !== rowKey) {
         return product;
       }
       return {
@@ -844,8 +860,9 @@ export default class QuoteManageProducts extends NavigationMixin(
   }
 
   handleRemoveProduct(event) {
-    const pricebookEntryId = event.currentTarget.dataset.id;
-    this.removeSelectedProduct(pricebookEntryId);
+    const rowKey =
+      event.currentTarget.dataset.rowKey || event.currentTarget.dataset.id;
+    this.removeSelectedProduct(rowKey);
     this.productOptions = this.decorateOptions(this.productOptions);
   }
 
@@ -920,9 +937,9 @@ export default class QuoteManageProducts extends NavigationMixin(
     this.isSearching = false;
   }
 
-  removeSelectedProduct(pricebookEntryId) {
+  removeSelectedProduct(rowKey) {
     this.selectedProducts = this.selectedProducts.filter(
-      (product) => product.pricebookEntryId !== pricebookEntryId
+      (product) => product.rowKey !== rowKey
     );
     this.resetSelectedTrancheValues();
   }
@@ -941,12 +958,18 @@ export default class QuoteManageProducts extends NavigationMixin(
     return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
   }
 
+  canRepeatProduct(product) {
+    return this.isStandardOpportunity && product.productType === ITEM_TYPE;
+  }
+
   excludeExistingProducts(options) {
     const selectedIds = new Set(
       this.existingProducts.map((product) => product.pricebookEntryId)
     );
     return options.filter(
-      (option) => !selectedIds.has(option.pricebookEntryId)
+      (option) =>
+        this.canRepeatProduct(option) ||
+        !selectedIds.has(option.pricebookEntryId)
     );
   }
 
@@ -1035,7 +1058,9 @@ export default class QuoteManageProducts extends NavigationMixin(
     const selectedPricebook2Id = this.selectedProducts[0]?.pricebook2Id;
 
     return options.map((option) => {
-      const isSelected = selectedIds.has(option.pricebookEntryId);
+      const isSelected =
+        !this.canRepeatProduct(option) &&
+        selectedIds.has(option.pricebookEntryId);
       const typeConflict =
         (hasSelectedBundle && option.productType === ITEM_TYPE) ||
         (hasSelectedItems && option.productType === BUNDLE_TYPE);

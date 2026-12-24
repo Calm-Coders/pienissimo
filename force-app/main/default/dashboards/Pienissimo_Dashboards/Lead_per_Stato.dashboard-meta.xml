@@ -5,6 +5,53 @@
     <backgroundStartColor>#FFFFFF</backgroundStartColor>
     <chartTheme>light</chartTheme>
     <colorPalette>Default</colorPalette>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Amministratore Pienissimo</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Aurel Mrruku</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Barbara Giordani</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Carmen Troiano</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Davide Stefani</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Marco Montesi</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Martina Pizzoni</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ROMI COMPANY</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Sabatino Rinaldi</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Sara Del Sordo</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Valentina Veronesi</values>
+        </dashboardFilterOptions>
+        <name>Proprietario Lead</name>
+    </dashboardFilters>
     <dashboardGridLayout>
         <dashboardGridComponents>
             <colSpan>12</colSpan>
@@ -17,6 +64,9 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>OWNER</column>
+                </dashboardFilterColumns>
                 <displayUnits>Integer</displayUnits>
                 <drillEnabled>true</drillEnabled>
                 <enableHover>true</enableHover>
@@ -40,7 +90,7 @@
     <description
   >Numero di lead per stato dal report Informazioni generali sul Lead, con i dati visibili all utente di esecuzione configurato.</description>
     <isGridLayout>true</isGridLayout>
-    <runningUser>amministrazione@pienissimo.com</runningUser>
+    <runningUser>amministrazione@pienissimo.com.uat</runningUser>
     <textColor>#16325C</textColor>
     <title>Lead per Stato</title>
     <titleColor>#16325C</titleColor>

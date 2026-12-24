@@ -19,6 +19,12 @@
                 <label>Video corso</label>
             </value>
             <value>
+                <fullName>Pienissimo Lab</fullName>
+                <default>false</default>
+                <isActive>true</isActive>
+                <label>Pienissimo Lab</label>
+            </value>
+            <value>
                 <fullName>Pienissimo Live</fullName>
                 <default>false</default>
                 <isActive>true</isActive>
@@ -215,6 +221,11 @@
             <controllingFieldValue>Cassa Zucchetti</controllingFieldValue>
             <controllingFieldValue>Corso</controllingFieldValue>
             <valueName>Video corso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cassa Zucchetti</controllingFieldValue>
+            <controllingFieldValue>Corso</controllingFieldValue>
+            <valueName>Pienissimo Lab</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Cassa Zucchetti</controllingFieldValue>

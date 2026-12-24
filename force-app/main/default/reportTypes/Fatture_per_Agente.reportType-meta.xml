@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Fattura__c</baseObject>
+    <category>activities</category>
+    <deployed>true</deployed>
+    <description
+  >Invoices including the current agent of the customer Account. Includes invoices without payment-schedule entries.</description>
+    <label>Fatture per agente del cliente</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Account__c</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Account__c.Agente__c.Name</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Data_Documento__c</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Tipo_Documento__c</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Stato_Pagamento__c</field>
+            <table>Fattura__c</table>
+        </columns>
+        <masterLabel>Fatture</masterLabel>
+    </sections>
+</ReportType>
