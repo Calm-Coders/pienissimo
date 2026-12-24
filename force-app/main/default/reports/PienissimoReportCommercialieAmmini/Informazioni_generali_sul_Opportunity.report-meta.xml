@@ -7,6 +7,9 @@
         <field>Opportunity$Id</field>
     </columns>
     <columns>
+        <field>Opportunity$Owner</field>
+    </columns>
+    <columns>
         <field>Opportunity$RecordType</field>
     </columns>
     <columns>
