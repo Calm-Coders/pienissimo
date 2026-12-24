@@ -142,6 +142,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Pienissimo Lab</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Pienissimo Live</fullName>
             <default>false</default>
         </values>
