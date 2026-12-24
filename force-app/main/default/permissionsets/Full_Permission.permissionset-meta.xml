@@ -244,6 +244,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.Nome_Contatto_Principale__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Account.Email__c</field>
         <readable>true</readable>
@@ -2101,6 +2106,11 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Quote.Email_Contatto_Principale__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.Nome_Contatto_Principale__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
