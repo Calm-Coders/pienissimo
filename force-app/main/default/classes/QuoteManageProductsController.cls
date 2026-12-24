@@ -477,10 +477,21 @@ public without sharing class QuoteManageProductsController {
       );
     }
 
-    Map<Id, ProductSelection> selectionByEntryId = new Map<Id, ProductSelection>();
+    Set<Id> selectedEntryIds = new Set<Id>();
     for (ProductSelection selection : products) {
+      if (selection == null) {
+        throw new AuraHandledException('Seleziona un prodotto valido.');
+      }
       validatePricebookEntryId(selection.pricebookEntryId);
-      selectionByEntryId.put(selection.pricebookEntryId, selection);
+      if (
+        selectedEntryIds.contains(selection.pricebookEntryId) &&
+        !context.isStandardOpportunity
+      ) {
+        throw new AuraHandledException(
+          'Puoi ripetere lo stesso prodotto solo in una Vendita Standard.'
+        );
+      }
+      selectedEntryIds.add(selection.pricebookEntryId);
     }
 
     Map<Id, PricebookEntry> entriesById = new Map<Id, PricebookEntry>(
@@ -500,13 +511,13 @@ public without sharing class QuoteManageProductsController {
           Product2.RecordType.DeveloperName
         FROM PricebookEntry
         WHERE
-          Id IN :selectionByEntryId.keySet()
+          Id IN :selectedEntryIds
           AND IsActive = TRUE
           AND Product2.IsActive = TRUE
       ]
     );
 
-    if (entriesById.size() != selectionByEntryId.size()) {
+    if (entriesById.size() != selectedEntryIds.size()) {
       throw new AuraHandledException('Seleziona prodotti attivi.');
     }
 
@@ -514,7 +525,10 @@ public without sharing class QuoteManageProductsController {
     Id selectedPricebook2Id;
     Integer bundleCount = 0;
     Integer itemCount = 0;
-    for (PricebookEntry entry : entriesById.values()) {
+    // Validate each requested row, including repeated products. The entry map
+    // is only a catalogue lookup; it must not collapse separate payment lines.
+    for (ProductSelection selection : products) {
+      PricebookEntry entry = entriesById.get(selection.pricebookEntryId);
       if (entry.Product2.Solo_Bundle__c) {
         throw new AuraHandledException(
           'I prodotti utilizzabili solo nei bundle non possono essere aggiunti direttamente al preventivo.'
@@ -584,11 +598,11 @@ public without sharing class QuoteManageProductsController {
         ]
       );
       if (!existingTranchesById.isEmpty()) {
-        for (PricebookEntry entry : entriesById.values()) {
+        for (ProductSelection selection : products) {
+          PricebookEntry entry = entriesById.get(selection.pricebookEntryId);
           if (isBundleEntry(entry)) {
             continue;
           }
-          ProductSelection selection = selectionByEntryId.get(entry.Id);
           if (
             selection.trancheId == null ||
             !existingTranchesById.containsKey(selection.trancheId)
@@ -648,9 +662,8 @@ public without sharing class QuoteManageProductsController {
     }
 
     List<QuoteLineItem> linesToInsert = new List<QuoteLineItem>();
-    for (Id entryId : selectionByEntryId.keySet()) {
-      PricebookEntry entry = entriesById.get(entryId);
-      ProductSelection selection = selectionByEntryId.get(entryId);
+    for (ProductSelection selection : products) {
+      PricebookEntry entry = entriesById.get(selection.pricebookEntryId);
       Boolean isBundle = isBundleEntry(entry);
       Decimal quantity = isBundle ? 1 : selection.quantity;
       Decimal unitPrice = requireSalesUnitPrice(entry);

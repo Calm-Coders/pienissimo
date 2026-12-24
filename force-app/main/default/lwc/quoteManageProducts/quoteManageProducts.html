@@ -313,11 +313,19 @@
                     </div>
                   </div>
                 </div>
-                <div class="selected-table">
+                <div class={selectedTableClass}>
                   <div class="selected-header">
                     <span>Prodotto</span>
                     <span>Qta</span>
-                    <span>Stato</span>
+                    <template if:true={hasSelectedItemPricing}>
+                      <span>Listino</span>
+                      <span>Sconto %</span>
+                      <span>Prezzo netto</span>
+                      <span>Totale netto</span>
+                    </template>
+                    <template if:false={hasSelectedItemPricing}>
+                      <span>Stato</span>
+                    </template>
                     <span></span>
                   </div>
                   <div class="selected-body">
@@ -345,6 +353,7 @@
                           min="0.01"
                           step="0.01"
                           data-id={product.pricebookEntryId}
+                          data-row-key={product.rowKey}
                           variant="label-hidden"
                           disabled={product.quantityDisabled}
                           required
@@ -357,6 +366,7 @@
                           title="Rimuovi"
                           variant="bare"
                           data-id={product.pricebookEntryId}
+                          data-row-key={product.rowKey}
                           onclick={handleRemoveProduct}
                         ></lightning-button-icon>
                         <template if:true={product.hasItemPricing}>
@@ -370,21 +380,27 @@
                               label="Sconto %"
                               value={product.discountPercent}
                               data-id={product.pricebookEntryId}
+                              data-row-key={product.rowKey}
                               max="100"
                               step="0.01"
                               required
                               onchange={handleItemDiscountChange}
+                              class="item-discount-input"
+                              variant="label-hidden"
                             ></lightning-input>
                             <lightning-input
                               type="number"
                               label="Prezzo netto"
                               value={product.newPrice}
                               data-id={product.pricebookEntryId}
+                              data-row-key={product.rowKey}
                               min="0"
                               step="0.01"
                               formatter="currency"
                               required
                               onchange={handleItemPriceChange}
+                              class="item-net-price-input"
+                              variant="label-hidden"
                             ></lightning-input>
                             <template if:false={isPlusOpportunity}>
                               <label class="slds-form-element net-amount">
@@ -418,6 +434,7 @@
                                   key={choice.key}
                                   class={choice.buttonClass}
                                   data-product-id={product.pricebookEntryId}
+                                  data-row-key={product.rowKey}
                                   data-tranche-id={choice.id}
                                   type="button"
                                   onclick={handleTrancheChoice}
@@ -558,7 +575,7 @@
               <div class="selector-heading">
                 <div>
                   <div class="section-label">Selezione prodotti</div>
-                  <div class="selector-title">Prodotti disponibili</div>
+                  <div class="selector-title">Aggiungi prodotti</div>
                 </div>
                 <lightning-button
                   label="Torna indietro"
@@ -567,19 +584,19 @@
                 ></lightning-button>
               </div>
 
-              <lightning-input
-                type="search"
-                label="Filtra per codice o nome"
-                value={searchTerm}
-                disabled={isSearchDisabled}
-                onchange={handleSearchChange}
-              ></lightning-input>
-
               <div class="picker-columns">
                 <section
                   class="picker-available-column"
                   aria-label="Prodotti disponibili"
                 >
+                  <div class="selector-title">Prodotti disponibili</div>
+                  <lightning-input
+                    type="search"
+                    label="Filtra per codice o nome"
+                    value={searchTerm}
+                    disabled={isSearchDisabled}
+                    onchange={handleSearchChange}
+                  ></lightning-input>
                   <template if:true={hasProductOptions}>
                     <div class="available-table">
                       <div class="available-header">
@@ -653,11 +670,19 @@
                             </div>
                           </div>
                         </div>
-                        <div class="selected-table">
+                        <div class={selectedTableClass}>
                           <div class="selected-header">
                             <span>Prodotto</span>
                             <span>Qta</span>
-                            <span>Stato</span>
+                            <template if:true={hasSelectedItemPricing}>
+                              <span>Listino</span>
+                              <span>Sconto %</span>
+                              <span>Prezzo netto</span>
+                              <span>Totale netto</span>
+                            </template>
+                            <template if:false={hasSelectedItemPricing}>
+                              <span>Stato</span>
+                            </template>
                             <span></span>
                           </div>
                           <div
@@ -698,6 +723,7 @@
                                   min="0.01"
                                   step="0.01"
                                   data-id={product.pricebookEntryId}
+                                  data-row-key={product.rowKey}
                                   variant="label-hidden"
                                   disabled={product.quantityDisabled}
                                   required
@@ -712,6 +738,7 @@
                                   title="Rimuovi"
                                   variant="bare"
                                   data-id={product.pricebookEntryId}
+                                  data-row-key={product.rowKey}
                                   onclick={handleRemoveProduct}
                                 ></lightning-button-icon>
                                 <template if:true={product.hasItemPricing}>
@@ -727,21 +754,27 @@
                                       label="Sconto %"
                                       value={product.discountPercent}
                                       data-id={product.pricebookEntryId}
+                                      data-row-key={product.rowKey}
                                       max="100"
                                       step="0.01"
                                       required
                                       onchange={handleItemDiscountChange}
+                                      class="item-discount-input"
+                                      variant="label-hidden"
                                     ></lightning-input>
                                     <lightning-input
                                       type="number"
                                       label="Prezzo netto"
                                       value={product.newPrice}
                                       data-id={product.pricebookEntryId}
+                                      data-row-key={product.rowKey}
                                       min="0"
                                       step="0.01"
                                       formatter="currency"
                                       required
                                       onchange={handleItemPriceChange}
+                                      class="item-net-price-input"
+                                      variant="label-hidden"
                                     ></lightning-input>
                                     <template if:false={isPlusOpportunity}>
                                       <label
@@ -779,6 +812,7 @@
                                           key={choice.key}
                                           class={choice.buttonClass}
                                           data-product-id={product.pricebookEntryId}
+                                          data-row-key={product.rowKey}
                                           data-tranche-id={choice.id}
                                           type="button"
                                           onclick={handleTrancheChoice}
