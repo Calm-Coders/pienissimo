@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-23
+updated: 2026-12-25
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -231,3 +231,36 @@ Elena Spini told the client, on 22 December, would fix the ticket-availability f
 ⚠ **Merged is not deployed.** No source read by this sweep says `DevMain` has been deployed
 to UAT or Prod, and the scadenziario deploy the client is waiting for still has **no date**.
 
+
+## 🔴 2026-12-24 - a third unreviewed pull request opened, and this one is still open
+
+**PR #141** _"Modifications required by client2"_ (`anitaaga`,
+`ModificationsRequiredByClient2` → `DevMain`) was opened **24/12 16:59:32Z** and is
+**open**, mergeable, with **0 reviews, 0 comments and no description**. **5 commits, 32
+files, +885 / -79.** It carries five of the requests-sheet rows —
+[OI-440](OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md) (12),
+[OI-458](OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md) (20),
+[OI-437](OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md) (15),
+[OI-443](OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md) (10) and
+[OI-436](OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md) (19),
+plus the Notes related list of
+[OI-435](OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md).
+
+🔑 **Three consecutive pull requests, 76 changed files, +2,217 lines, zero reviews and zero
+comments between them** — #139 (merged after two days), #140 (merged after **86 seconds**)
+and now #141. Two of the three are already on the integration branch.
+
+- 🟢 **The difference with #141 is that it has not been merged.** As of this sweep nothing
+  of the 24 December work has reached `DevMain`, which still stands at the 23/12 nightly
+  commit. The five sheet rows marked `In UAT` describe code on a developer branch.
+- 🔴 **The whole of it was written on 24 December**, 10:17 to 17:09 CET, a day this record
+  carries as one ROMI is off (24, 30 and 31 December), by one person, and opened for review
+  fifty minutes after the last commit at **17:59 CET on Christmas Eve**. Nobody was going to
+  read it that evening, and nobody has.
+- ⚠ **`Stornata` → `Annullata` is unaffected by this one** — the register divergence from
+  #139 stands on `DevMain`, the register stays **v1.6**, now a **seventeenth** consecutive
+  run. Correcting `state_machines` from a commit subject would be inventing a decision.
+- ⚠ **It adds +95 lines of Apex** (`ContactTriggerHandler` +72, `QuoteManageProductsController`
+  +23/-10) **and no Apex test.** The only test in it is `quoteManageProducts.test.js`, an
+  LWC jest file. Recorded for
+  [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md)'s brief; not acted on.

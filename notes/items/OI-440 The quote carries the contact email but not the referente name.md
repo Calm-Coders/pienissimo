@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434, OI-431]
 severity: medium
 uncertain: whether the client means the quote record, the quote PDF or the acceptance mail was not stated - the mail says only "nel preventivo", and the screenshot was not opened. Which of the several contact fields is meant by "contatto principale" was not established
@@ -75,3 +75,48 @@ straight to the next row.
   never finished and nobody asked. Whether the consequence is a blank PDF field, a failed
   send, or something else is unknown.
 - ⚠ No org inspection was made by this sweep; `requirements-check` is read-only on the org.
+
+## 🟡🔑 2026-12-24 - built as a formula, where the call said lookup
+
+Commit **`4311e40`** (Anita Aga, 24/12 10:17:33+01:00, _"Show the contact Name in quote"_),
+the first work of the day, in **PR #141** — opened 16:59:32Z against `DevMain`, **still
+open**, 0 reviews, 0 comments. The sheet's **row 12** moved to `In UAT` the same afternoon.
+
+**What was built**, in six files:
+
+| Change | File |
+| --- | --- |
+| New `Account.Nome_Contatto_Principale__c`, Text(255) | `objects/Account/fields/` |
+| New `Quote.Nome_Contatto_Principale__c`, **formula** `Opportunity.Account.Nome_Contatto_Principale__c` | `objects/Quote/fields/` |
+| `syncAccountPrincipalNames` on after-insert, after-update, after-delete and after-undelete | `ContactTriggerHandler.cls` (+72) |
+| Field read access | `Agente` and `Full_Permission` permission sets |
+| **`Record.ContactId` replaced by the new field** on the quote record page | `Quote_Record_Page.flexipage` |
+
+The Apex mirrors the existing `Email_Contatto_Principale__c` pattern exactly: it reads the
+`Contatto_Principale__c = TRUE` Contact of each affected Account, ordered
+`LastModifiedDate DESC, CreatedDate DESC`, and writes its `Name` onto the Account. Both
+field descriptions say so in as many words.
+
+🟢 **It answers the client's sentence.** The quote now shows the primary contact's name.
+
+### 🔴 Four things it does not answer
+
+1. 🔑 **Elena Spini said _"mancava la lookup"_ and this is a formula.** A formula is not
+   overridable on an individual quote, and it resolves to blank wherever the Quote has no
+   Opportunity or the Opportunity's Account has no primary Contact. Whether a read-only
+   derived value is what she meant is **unasked**.
+2. 🔴 **The quote PDF was not touched.** The `uncertain:` clause above — record, PDF or
+   mail — is still open, and [the PDF field mapping](../Quote%20PDF%20field%20mappings.md)
+   carries no new field. If the client meant the document, this does not reach it.
+3. 🔴 **`Record.ContactId` was removed from the quote record page**, not supplemented. A
+   field the page carried since it was built is gone, and nobody asked for its removal.
+4. 🔴 **A backfill is required and nothing says it has been run.** The method is
+   deliberately `public` — the comment reads _"Public so existing Accounts can be
+   initialized explicitly after deployment"_ — so every Account that existed before the
+   deploy shows blank until someone invokes it. **No source names an owner or a date for
+   that run.**
+
+⚠ **`In UAT` is the sheet's word.** The code is on `ModificationsRequiredByClient2`;
+`DevMain` does not carry it and no org was opened. ⚠ No Apex test accompanies the 72 new
+lines — recorded for [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md)'s
+brief, not acted on.

@@ -12067,3 +12067,108 @@ after two), no `OrderItemTrigger` failure (**#459**, third clear day).
 from this account all day**, a second consecutive day, the day's two client mails being Elena
 Spini's; **no human has ever replied to a nightly report**, thirteen consecutive reports;
 Fathom empty for a **sixty-sixth** run; the Slack canvas unchanged for **125 days**.
+
+## Update 2026-12-25 - the night's work was lost, the sheet ran ahead of the branch, and production said nothing for two days
+
+**Scope:** `requirements-check` nightly sweep from watermark **2026-12-23T22:00Z**, **two
+days** (Thursday 24 and Friday 25 December). Gmail, Slack, Drive, Fathom, git and GitHub.
+Full sources in [the trace](../notes/traces/Source%20trace%202026-12-25%20nightly.md).
+
+**🔴🔑 The 24 December run executed and never reached the repository.** It swept correctly
+and posted its report, which states the outcome in its own words: commit **`fd141d7` was
+made on `DevMain` and the push was refused**, after which the container was reclaimed.
+`fd141d7` is not a valid object in this clone, `origin/DevMain` stands at the **23/12**
+nightly commit, and the newest trace note was 23/12. **It allocated no item ids, so nothing
+is renumbered.** This run therefore **re-swept 24 December from the sources and re-did the
+write-back**, and swept 25 December as well. 🔑 **Second occurrence of this failure mode** —
+the 3 December run was lost the same way.
+
+**🟢🔑 Five more requests-sheet rows moved to `In UAT`, and all three blocked Highs are among
+them.** Sheet modified **24/12 16:33:39Z** by Anita Aga, against five commits written the
+same day:
+
+| Row | Request | What landed | #  |
+| --- | --- | --- | --- |
+| 12 | `Preventivi - Nome Referente` | `Account.Nome_Contatto_Principale__c` + `ContactTriggerHandler` (+72) + a Quote **formula**, commit `4311e40` | **#440** |
+| 20 | `Pienissimo Lab` in the Corsi subcategory | `Sottocategoria__c` on **Lead and Opportunity** + five record types, `917efb5` | **#458** |
+| 15 | Tutor home page filtered by user | owner `dashboardFilters` on **five** dashboards + `Fatture_per_Agente` report type, `a94b9f9` | **#437** |
+| 10 | `Finestre Gestione Prodotti` | `quoteManageProducts` LWC rebuilt, CSS **+137/-27**, `5cca29a` | **#443** |
+| 19 | Two lines with the same product code (Mastery) | `QuoteManageProductsController` rewritten to iterate the request, `5cca29a` | **#436** |
+
+The sheet now reads **4 `Deployed` + 9 `In UAT`** of nineteen request rows. 🔑 **Rows 12, 19
+and 20 are exactly the three Highs the 23/12 recap called stuck behind unanswered
+questions** — so that was a **one-day lag, not a triage rule**.
+
+**🔴🔑 But `In UAT` is further from true than it was yesterday.** The four rows of 23
+December at least sat on `DevMain`, merged in PR #140. These five sit on a developer branch:
+**PR #141** _"Modifications required by client2"_ was opened at **16:59:32Z** and is **still
+open** — 32 files, **+885/-79**, **0 reviews, 0 comments, no description**. **Nothing of 24
+December reached `DevMain`.** The order of the day was code (last commit 16:09:58Z), then
+sheet (16:33:39Z), then pull request (16:59:32Z): the rows were declared `In UAT` **before
+the work had even been offered for review**, by the person who wrote it. 🔑 With #139 and
+#140 that is **76 changed files and +2,217 lines across three pull requests with zero reviews
+and zero comments between them** — see **#425**.
+
+**🔑 #436 is diagnosed, and the cause was none of the three things anyone guessed.** The
+one-line-per-product-code rule was not a validation rule, not a flow and not standard
+`QuoteLineItem` behaviour. `QuoteManageProductsController.addProducts` collected the
+submitted rows into `Map<Id, ProductSelection> selectionByEntryId` keyed on
+`PricebookEntryId`, so **a second row carrying the same product overwrote the first and was
+gone before any line was inserted**; three later loops then iterated the catalogue map rather
+than the request. The fix replaces it with a `Set<Id>` used only for the catalogue query and
+iterates the submitted list, with the comment _"it must not collapse separate payment
+lines"_. 🟢 **The scope is exactly row 19's** — repeats only when
+`context.isStandardOpportunity`. 🔴 **The duplicate-bundle hole Aurel Mrruku predicted on 21
+December is open, as predicted**, since a Vendita Standard includes bundles and the guard
+turns on that flag alone; Fabrizio Paganelli's decision on blocking them is still owed, with
+no date. 🔴 **Whether this breaks the bundle component logic or the tranche rollups is still
+unassessed by anyone.**
+
+**🟡 #440 was built as a formula, where the call said lookup.** Elena Spini's words on 21/12
+were _"mancava la lookup sul preventivo del nome referente"_. What shipped is a derived
+field: `Account.Nome_Contatto_Principale__c` maintained by Apex on the
+`Contatto_Principale__c = TRUE` Contact — mirroring the existing primary-contact **email**
+pattern exactly — and a **formula** on the Quote. Four gaps: a formula is not overridable per
+quote and resolves blank wherever there is no Opportunity; **the quote PDF was not touched**,
+so the record/PDF/mail question stands; **`Record.ContactId` was removed from the quote record
+page** rather than supplemented, which nobody asked for; and **a backfill of existing Accounts
+is required with no owner and no date** — the method is deliberately `public` so it can be run
+after deployment.
+
+**🟢 #458 is located, and it is not the production failure.** `Pienissimo Lab` went onto
+`Sottocategoria__c` of **Lead and Opportunity**, under the controlling values `Cassa
+Zucchetti` and `Corso`, with five record types — **not** onto a product picklist, as the item
+had inferred. ⚠ The commit subject claims a `Categoria` change the diff does not contain.
+🔴 **It is not #459's missing edition mapping**, which is untouched; `OrderItemTrigger` has
+simply not failed again since 21 December.
+
+**🟡 #437 was answered with a dashboard filter, which is a view control and not a sharing
+control.** Five home-page dashboards gained an owner filter. The tutor still lands on
+company-wide figures and must select themselves from a dropdown; nothing is restricted.
+Elena Spini's 21/12 mechanism was duplicated, pre-filtered dashboards. 🔴 The filter options
+are **eleven individuals hard-coded into the metadata**, so the list goes stale on every
+staffing change — and **Sabatino Rinaldi is on it**, whom **#455** records as having
+resigned. 🔒 The names are not reproduced in these records.
+
+**🔴 A Notes related list landed on a page nobody asked for.** Commit `54833ea` is titled
+_"added note related list on account"_ and the **only** file it changes is
+`Contact_Record_Page_Three_Column.flexipage`, with `parentFieldApiName = Contact.Id`.
+⚠ Which object was intended is **not established**. 🔑 ROMI told the client on 17 December
+that Lead, Account and Opportunity all had the list and the client confirmed it on 21
+December — so either this is redundant on Account and unrequested on Contact, or that
+statement was not true. Sheet row 17 is still blank — see **#435**.
+
+**🟢🔑 Production said nothing for two days.** **Zero** Salesforce exception notifications of
+any kind across 24 and 25 December: no `LeadConversionTrigger` failure (**#447**, the first
+clear day since its fourth), no `Update_Lead_Consent` failure (**#423**, second), no
+`OrderItemTrigger` failure (**#459**, fourth). **Recorded as absence, not as a fix** —
+nothing was changed in any of the three.
+
+**🔴 Silence, and then nothing at all.** 25 December produced **no mail, no message, no Drive
+change, no commit, no pull-request activity and no meeting**. `#tproj-pienissimo` silent a
+**fourth** day with no weekly status; the marketing group silent since 23/12 13:16 CET, so
+**#467**'s Academy mail still does not exist with **25 days to the 19 January edition**; **no
+outbound mail of any kind from this account in two days**; Fathom empty for a **sixty-eighth**
+run; the Slack canvas unchanged for **127 days**; **no human has ever replied to a nightly
+report**, now fourteen of them. The requirement register stays **v1.6**, a **seventeenth**
+consecutive run.

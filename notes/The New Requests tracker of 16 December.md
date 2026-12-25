@@ -2,7 +2,7 @@
 id: ref-new-requests-16-12
 type: reference
 status: active
-updated: 2026-12-23
+updated: 2026-12-25
 owner: Elena Spini
 org: ROMI
 source: Drive 1nYEaMYsj9gdGomzQ5MtUCjJD8m8RyRMrY1_HsSKevw8
@@ -203,3 +203,59 @@ two `TBD` (13, 16), the rest blank; seven High, three Low.
 6. ⚠ **`In UAT` is the sheet's word, not a verified state.** This sweep read source and a
    merge; no org was opened, and nothing says `DevMain` has been deployed anywhere.
 
+
+## 🟢🔑 2026-12-24 - five more rows moved, including all three blocked Highs
+
+Re-read from Drive after Anita Aga's edit at **24/12 16:33:39Z** (owner still Elena Spini).
+**Columns unchanged — `Id, Richiesta, Stato, Priorita, Note` — and `Owner` is still gone**,
+a **fourth** consecutive read with nobody named on any row.
+
+### What changed in one day
+
+| Id | Request | Stato 23/12 | **Stato 24/12** | Priorita | OI |
+| --- | --- | --- | --- | --- | --- |
+| 10 | Finestre Gestione Prodotti | — | **In UAT** | Low | [OI-443](items/OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md) |
+| 12 | Preventivi - Nome Referente, _"qui forse bug"_ | — | **In UAT** | **High** | [OI-440](items/OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md) |
+| 15 | Pagina Iniziale - tema tutor | — | **In UAT** | Low | [OI-437](items/OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md) |
+| 19 | More products with the same code in vendite standard **(Mastery)** | — | **In UAT** | **High** | [OI-436](items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md) |
+| 20 | Add `Pienissimo Lab` to the sottocategoria picklist under Corsi | — | **In UAT** | **High** | [OI-458](items/OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md) |
+
+**The sheet now stands at 4 `Deployed` (1, 2, 3, 5), 9 `In UAT` (6, 7.1, 7.2, 10, 11, 12,
+15, 19, 20), 2 `TBD` (13, 16) and 4 blank (4, 8, 14, 17)** across nineteen request rows.
+Priorities are unchanged from the 21/12 read.
+
+### What it tells you
+
+1. 🟢🔑 **The three Highs that were stuck all moved.** On 23 December this note recorded
+   that _"the three Highs that did not move are the ones with a question in front of
+   them"_ — rows **12**, **19** and **20**. All three moved on 24 December. 🔑 **What
+   looked like a triage pattern was a one-day lag**, not a rule about understood work.
+2. 🟢 **The repository agrees, row for row.** Five Anita Aga commits on
+   `ModificationsRequiredByClient2`, 10:17:33 → 17:09:58 CET: `4311e40` → row 12,
+   `917efb5` → row 20, `a94b9f9` → row 15, `5cca29a` → rows 10 **and** 19, `54833ea` → a
+   Notes related list on a page nobody has a row for.
+3. 🔴🔑 **`In UAT` is further from true than it was yesterday.** On 23/12 the four rows at
+   least sat on `DevMain`, merged in PR #140. These five sit on a developer branch:
+   **PR #141 was opened 16:59:32Z and is still open**, 0 reviews, 0 comments, and
+   **nothing of 24 December has reached `DevMain`**. Five rows now say `In UAT` for code
+   that is not on the integration branch, let alone in an org.
+4. 🔴 **Row 14 is still blank** — the RID mandate, delivered on 21 December, `High`, with
+   the note _"Aurel creazione script x aggiornamento massivo in Sfdc"_. Four reads since it
+   was done and the sheet has never said so.
+5. 🔴 **Row 17 `Note e Tag` is still blank**, and `54833ea` added a Notes related list on
+   24/12 without being recorded against it —
+   [OI-435](items/OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md).
+   🔑 **The sheet is now behind the work in both directions**: it claims rows that are not
+   integrated and omits work that was done.
+6. 🔴 **No classification column appeared** — nothing says Fase 1, maintenance or
+   chargeable change, the gap
+   [OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
+   exists for, now a **fourth** read without it.
+7. 🔴 **Requests arriving after the triage are still recorded nowhere.**
+   [OI-466](items/OI-466%20The%20kanban%20view%20does%20not%20show%20the%20Chiusa%20and%20Persa%20stages.md)
+   and [OI-467](items/OI-467%20Academy%202027%20referenti%20with%20two%20orders%20receive%20duplicate%20ticket%20messages.md)
+   are still not on it.
+8. ⚠ **The order of the day was: code, then sheet, then pull request.** Last commit
+   16:09:58Z, sheet marked `In UAT` at **16:33:39Z** (24 minutes later), PR #141 opened at
+   **16:59:32Z** (26 minutes after that). So the five rows were declared `In UAT` **before
+   the work had even been offered for review**, by the same person who wrote it.

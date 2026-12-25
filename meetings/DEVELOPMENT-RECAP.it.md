@@ -12545,3 +12545,113 @@ in uscita da questo account in tutta la giornata**, secondo giorno consecutivo, 
 mail al cliente della giornata che sono di Elena Spini; **nessun essere umano ha mai risposto
 a un report notturno**, tredici report consecutivi; Fathom vuoto per la
 **sessantaseiesima** esecuzione; il canvas Slack fermo da **125 giorni**.
+
+## Aggiornamento 25/12/2026 - il lavoro della notte e andato perso, il foglio e corso avanti rispetto al branch, e la produzione non ha detto nulla per due giorni
+
+**Perimetro:** sweep notturno `requirements-check` dal watermark **2026-12-23T22:00Z**, **due
+giorni** (giovedi 24 e venerdi 25 dicembre). Gmail, Slack, Drive, Fathom, git e GitHub.
+Fonti complete nella [traccia](../notes/traces/Source%20trace%202026-12-25%20nightly.md).
+
+**🔴🔑 La run del 24 dicembre e stata eseguita e non e mai arrivata al repository.** Lo sweep
+era corretto e il report e stato pubblicato; l'esito lo dichiara il report stesso: il commit
+**`fd141d7` e stato creato su `DevMain` e il push e stato rifiutato**, dopodiche il container
+e stato recuperato. `fd141d7` non e un oggetto valido in questo clone, `origin/DevMain` e
+fermo al commit notturno del **23/12** e la nota di traccia piu recente era quella del 23/12.
+**Non ha allocato alcun id**, quindi nulla e stato rinumerato. Questa run ha percio
+**rifatto lo sweep del 24 dicembre dalle fonti e rieseguito la scrittura**, e ha coperto anche
+il 25 dicembre. 🔑 **Seconda occorrenza di questo guasto**: la run del 3 dicembre si e persa
+allo stesso modo.
+
+**🟢🔑 Altre cinque righe del foglio richieste sono passate a `In UAT`, e ci sono dentro tutte
+e tre le High bloccate.** Foglio modificato il **24/12 alle 16:33:39Z** da Anita Aga, a fronte
+di cinque commit scritti lo stesso giorno:
+
+| Riga | Richiesta | Cosa e arrivato | #  |
+| --- | --- | --- | --- |
+| 12 | `Preventivi - Nome Referente` | `Account.Nome_Contatto_Principale__c` + `ContactTriggerHandler` (+72) + una **formula** su Quote, commit `4311e40` | **#440** |
+| 20 | `Pienissimo Lab` nella sottocategoria Corsi | `Sottocategoria__c` su **Lead e Opportunity** + cinque tipi di record, `917efb5` | **#458** |
+| 15 | Pagina iniziale tutor filtrata per utente | `dashboardFilters` sul proprietario su **cinque** dashboard + report type `Fatture_per_Agente`, `a94b9f9` | **#437** |
+| 10 | `Finestre Gestione Prodotti` | LWC `quoteManageProducts` rifatta, CSS **+137/-27**, `5cca29a` | **#443** |
+| 19 | Due righe con lo stesso codice prodotto (Mastery) | `QuoteManageProductsController` riscritto per iterare la richiesta, `5cca29a` | **#436** |
+
+Il foglio ora riporta **4 `Deployed` + 9 `In UAT`** su diciannove righe di richiesta.
+🔑 **Le righe 12, 19 e 20 sono esattamente le tre High che il recap del 23/12 dava come ferme
+dietro una domanda senza risposta**: era quindi un **ritardo di un giorno, non una regola di
+smistamento**.
+
+**🔴🔑 Ma `In UAT` e piu lontano dal vero di ieri.** Le quattro righe del 23 dicembre stavano
+almeno su `DevMain`, mergiate nella PR #140. Queste cinque stanno su un branch di sviluppo: la
+**PR #141** _"Modifications required by client2"_ e stata aperta alle **16:59:32Z** ed e
+**ancora aperta** — 32 file, **+885/-79**, **0 review, 0 commenti, nessuna descrizione**.
+**Nulla del 24 dicembre e arrivato su `DevMain`.** L'ordine della giornata e stato: codice
+(ultimo commit 16:09:58Z), poi foglio (16:33:39Z), poi pull request (16:59:32Z): le righe sono
+state dichiarate `In UAT` **prima ancora che il lavoro fosse messo in review**, da chi lo ha
+scritto. 🔑 Con la #139 e la #140 fanno **76 file modificati e +2.217 righe su tre pull request
+con zero review e zero commenti fra tutte** — vedi **#425**.
+
+**🔑 La #436 e diagnosticata, e la causa non era nessuna delle tre ipotesi.** La regola di una
+riga per codice prodotto non era una regola di validazione, ne un flow, ne il comportamento
+standard di `QuoteLineItem`. `QuoteManageProductsController.addProducts` raccoglieva le righe
+inviate in una `Map<Id, ProductSelection> selectionByEntryId` con chiave `PricebookEntryId`,
+quindi **una seconda riga con lo stesso prodotto sovrascriveva la prima e spariva prima che
+venisse inserita qualunque riga**; tre cicli successivi iteravano poi la mappa di catalogo
+invece della richiesta. La correzione la sostituisce con un `Set<Id>` usato solo per la query
+di catalogo e itera la lista inviata, con il commento _"it must not collapse separate payment
+lines"_. 🟢 **Il perimetro e esattamente quello della riga 19**: ripetizioni solo quando
+`context.isStandardOpportunity`. 🔴 **Il buco sui bundle duplicati previsto da Aurel Mrruku il
+21 dicembre e aperto, come previsto**, perche la vendita standard include i bundle e il
+controllo si basa su quel solo flag; la decisione di Fabrizio Paganelli sul bloccarli e ancora
+dovuta, senza data. 🔴 **Se questo rompa la logica dei componenti bundle o i rollup delle
+tranche resta non valutato da nessuno.**
+
+**🟡 La #440 e stata realizzata come formula, mentre in call si era detto lookup.** Le parole
+di Elena Spini il 21/12 erano _"mancava la lookup sul preventivo del nome referente"_. Quello
+che e stato consegnato e un campo derivato: `Account.Nome_Contatto_Principale__c` mantenuto da
+Apex sul Contatto con `Contatto_Principale__c = TRUE` — identico al pattern gia esistente per
+la **mail** del contatto principale — e una **formula** sul preventivo. Quattro lacune: una
+formula non e sovrascrivibile sul singolo preventivo e resta vuota dove non c'e Opportunita;
+**il PDF del preventivo non e stato toccato**, quindi la domanda record/PDF/mail resta;
+**`Record.ContactId` e stato rimosso dalla pagina record del preventivo** invece che
+affiancato, cosa che nessuno aveva chiesto; e **serve un ricalcolo sugli Account esistenti,
+senza owner e senza data** — il metodo e `public` apposta per poter essere lanciato dopo il
+deploy.
+
+**🟢 La #458 e localizzata, e non e il guasto in produzione.** `Pienissimo Lab` e andato su
+`Sottocategoria__c` di **Lead e Opportunity**, sotto i valori di controllo `Cassa Zucchetti` e
+`Corso`, con cinque tipi di record — **non** su una picklist di prodotto, come il punto aveva
+ipotizzato. ⚠ Il titolo del commit dichiara una modifica a `Categoria` che la diff non
+contiene. 🔴 **Non e la mappatura edizione mancante della #459**, che resta intatta:
+`OrderItemTrigger` semplicemente non e piu andato in errore dal 21 dicembre.
+
+**🟡 La #437 e stata risolta con un filtro di dashboard, che e un controllo di visualizzazione
+e non di visibilita.** Cinque dashboard della pagina iniziale hanno ricevuto un filtro sul
+proprietario. Il tutor atterra ancora sui dati aziendali complessivi e deve selezionarsi da
+una tendina; non viene limitato nulla. Il meccanismo indicato da Elena Spini il 21/12 erano
+dashboard duplicate e pre-filtrate. 🔴 Le opzioni del filtro sono **undici persone scritte a
+mano nei metadati**, quindi la lista invecchia a ogni cambio di organico — e **c'e Sabatino
+Rinaldi**, che la **#455** registra come dimesso. 🔒 I nomi non sono riportati in questi
+documenti.
+
+**🔴 Una related list Note e finita su una pagina che nessuno aveva chiesto.** Il commit
+`54833ea` si intitola _"added note related list on account"_ e l'**unico** file che modifica e
+`Contact_Record_Page_Three_Column.flexipage`, con `parentFieldApiName = Contact.Id`. ⚠ Quale
+oggetto fosse inteso **non e stabilito**. 🔑 ROMI ha comunicato al cliente il 17 dicembre che
+Lead, Account e Opportunita avevano tutte la related list e il cliente lo ha confermato il 21
+dicembre: quindi o questo intervento e ridondante su Account e non richiesto su Contact,
+oppure quella dichiarazione non era vera. La riga 17 del foglio resta vuota — vedi **#435**.
+
+**🟢🔑 La produzione non ha detto nulla per due giorni.** **Zero** notifiche di eccezione
+Salesforce di qualunque tipo fra il 24 e il 25 dicembre: nessun errore `LeadConversionTrigger`
+(**#447**, primo giorno pulito dopo il quarto), nessun errore `Update_Lead_Consent`
+(**#423**, secondo), nessun errore `OrderItemTrigger` (**#459**, quarto). **Registrato come
+assenza, non come correzione**: nulla e stato modificato in nessuno dei tre.
+
+**🔴 Silenzio, e poi proprio nulla.** Il 25 dicembre non ha prodotto **nessuna mail, nessun
+messaggio, nessuna modifica in Drive, nessun commit, nessuna attivita sulle pull request e
+nessun meeting**. `#tproj-pienissimo` silenzioso da **quattro** giorni e senza status
+settimanale; il gruppo marketing fermo dalle 13:16 CET del 23/12, quindi la mail Academy della
+**#467** non esiste ancora a **25 giorni dall'edizione del 19 gennaio**; **nessuna mail in
+uscita di alcun tipo da questo account in due giorni**; Fathom vuoto per la
+**sessantottesima** run; il canvas Slack invariato da **127 giorni**; **nessun essere umano ha
+mai risposto a un report notturno**, ora quattordici. Il registro dei requisiti resta
+**v1.6**, **diciassettesima** run consecutiva.

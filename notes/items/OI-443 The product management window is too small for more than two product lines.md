@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434]
 severity: medium
 uncertain: which component is meant was not established - the two screenshots were not opened, and "schermata di gestione prodotti" could be the quote line editor, a custom LWC modal or the standard add-products flow. Whether the size is set in a quick action, a modal class or the component's own markup is unknown
@@ -91,3 +91,31 @@ it as _"in generale migliorare lo UI"_.
   the reason it matters (_"spesso i tutor … inseriscono gli ordini, si rendono conto che
   hanno sbagliato, vanno in modifica"_). Elena Spini answered only _"capiamo anche su
   questo cosa riusciamo a fare"_. It carries **no row, no priority and no owner**.
+
+## 🟢 2026-12-24 - the modal was rebuilt, at Low priority, on Christmas Eve
+
+Commit **`5cca29a`** (Anita Aga, 24/12 17:05:52+01:00), in **PR #141** — opened 16:59:32Z
+against `DevMain`, **still open**, 0 reviews, 0 comments. The sheet's **row 10** moved to
+`In UAT` the same afternoon. It shares its commit with
+[OI-436](OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md),
+which is why a `Low` travelled with a `High`.
+
+🔑 **The `uncertain:` above is answered: the component is ROMI's.** It is the
+`quoteManageProducts` LWC, so this was markup and CSS, not a refusal.
+
+What changed: `quoteManageProducts.css` **+137/-27**, `.html` +47/-13, `.js` +39/-14 and
+`staticresources/QuoteManageProductsModal.css` +9 — the modal's own sizing, the layout of
+the product rows and the surrounding chrome. 🟢 That matches what was actually agreed at
+Low on 21/12: make the window taller and shrink the buttons, _"in generale migliorare lo
+UI"_.
+
+- ⚠ **The second complaint still has no row.** The **edit** screen of an existing quote or
+  order — _"ho fatto un preventivo, devo fare la modifica … se ci sono piu di un o due
+  codici sembra tutto che sia tutto nascosto"_ — remains without a row, a priority or an
+  owner, a fourth read of the sheet with nothing against it. Whether this commit happens to
+  improve it is not stated anywhere.
+- ⚠ **Nobody has measured the result against Aurel Mrruku's objection** that a single-line
+  layout _"al massimo guadagni una riga, non quattro"_. No screenshot, no before-and-after,
+  no client confirmation.
+- ⚠ **`In UAT` is the sheet's word.** The component is on an unmerged branch and no org was
+  opened.

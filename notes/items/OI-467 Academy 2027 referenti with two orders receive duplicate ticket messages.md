@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Mastracci, Elisa Migliano
 org: both
 raised: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 depends_on: [OI-456]
 blocks: []
 severity: medium
@@ -84,6 +84,19 @@ activate, is active in production and is the only active version.
 - ⚠ **Whether any referente generated tickets twice** — the analysis says the buttons point
   at different orders, so two sets of real tickets on two real orders is the intended
   outcome, not a duplicate. **Not verified against the org by this sweep.**
+
+## 🔴 2026-12-25 - two days silent, and nothing has been sent
+
+Swept 24 and 25 December. **No mail**, in or out, on either day: this account sent nothing
+at all on 24/12 and nothing on 25/12, and the marketing group has been silent since
+13:16:27 CET on 23 December. **No remedy was chosen, no owner was named and the client has
+still not been told.**
+
+- 🔴 **The mail Elena Spini said she would write does not exist** two days on. ⚠ Her own
+  mailbox is not readable from here, so this is absence of evidence in this account, not
+  proof she wrote nothing.
+- 🔴 **25 days to the 19 January Academy edition** and the campaign keeps sending.
+- 🟢 Nothing new was reported — no second complaint from the administration mailbox.
 
 ## Related
 

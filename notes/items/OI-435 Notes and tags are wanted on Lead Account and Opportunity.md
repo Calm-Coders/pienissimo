@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Fabrizio Paganelli, Elena Spini
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434]
 severity: medium
 uncertain: the client asks both for a free-text note and for a tag, and the mail treats "Note/Tag" as one need; which of the two the Notes related list answers is not stated. Whether the note transfer from Lead to the Account referente is possible at conversion was not assessed. Whether the Kanban requirement can be met at all with ContentNote, which is not a field, was not assessed
@@ -94,3 +94,34 @@ deployed rows of twenty.
 ⚠ **The Tags half of this item was never mentioned**, in the call or in the sheet. Sheet
 **row 17** still reads only `Note e Tag` with no status and no priority, and nobody raised
 it. Whether tags were delivered, dropped or forgotten is **not established**.
+
+## 🔴 2026-12-24 - a Notes related list was added to a fourth object, and the commit names a fifth
+
+Commit **`54833ea`** (Anita Aga, 24/12 17:09:58+01:00), the last of the day, in **PR #141**
+— opened 16:59:32Z against `DevMain`, **still open**, 0 reviews, 0 comments.
+
+**The commit subject is _"added note related list on account"_. The only file it changes is
+`Contact_Record_Page_Three_Column.flexipage-meta.xml`**, and the component it adds carries
+`parentFieldApiName` = **`Contact.Id`**, `relatedListApiName` = `AttachedContentNotes`, ten
+rows, action bar on — the same `force:relatedListSingleContainer` shape as `940143d` put on
+Lead and Opportunity on 16 December, in the right sidebar.
+
+🔴 **So the subject says Account and the diff says Contact, and the two cannot both be
+right.** ⚠ Which was intended is **not established** — no message, mail or sheet row states
+it, and no org was opened. Either an Account page was meant and the wrong file was edited,
+or Contact was meant and the subject is wrong.
+
+🔑 **Nobody asked for Notes on Contact.** Fabrizio Paganelli's request of 16/12 names
+**Lead, Account and Opportunity**, and Elena Spini's 17/12 release mail told the client all
+three were done — _"Lead, Account e Opportunity: aggiunta la related list Note nel
+layout"_ — which the client confirmed in the 21/12 call. If that statement was true, this
+commit is redundant on Account and unrequested on Contact; if it was not true, the client
+was told in writing about work that had not landed. **Nothing in this record settles
+which.**
+
+- ⚠ **Sheet row 17, `Note e Tag`, is still blank** — no Stato, no Priorita — a fourth
+  consecutive read. This commit was not recorded against it.
+- 🔴 **The three unanswered halves are untouched**: the note carried from Lead to the
+  Account referente at conversion, tags/`Etichette` for the tutor population, and the
+  explanation of the Account note logic owed to the client.
+- ⚠ **`DevMain` does not carry it** and no org was opened.

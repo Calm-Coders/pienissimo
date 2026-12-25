@@ -10,6 +10,74 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-25 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-23T22:00Z** (**two days** — Thursday 24 and Friday 25 December). No meeting to
+  drill — no Pienissimo recording, transcript or folder was created; Fathom empty for a
+  **sixty-eighth** run. Re-read the `New Requests 16.12` sheet (modified 24/12 16:33:39Z by
+  Anita Aga) and read **all five** of the day's commits diff by diff.
+- 🔴🔑 **READ THIS FIRST: the 24 December run was lost.** It executed, swept correctly and
+  posted its report to `C0BQD34LLF4` at 22:47 CET, but its commit **`fd141d7` was never
+  pushed** — the push was refused and the container reclaimed. `fd141d7` is not a valid
+  object here. **It allocated no item ids**, so nothing is renumbered, and **this run
+  re-swept 24 December from the sources and re-did its write-back**. Second occurrence; the
+  3 December run went the same way (see MAP under 2026-12-04).
+- **State:** **no new items** (next free is still **468**); **OI-425, OI-435, OI-436,
+  OI-437, OI-440, OI-443, OI-458 and OI-467 updated**, plus
+  [the requests tracker](notes/The%20New%20Requests%20tracker%20of%2016%20December.md).
+  `MAP.md`, `INDEX.md`, both `open-items` and both `DEVELOPMENT-RECAP` files carry the two
+  days. Trace at `notes/traces/Source trace 2026-12-25 nightly.md`;
+  **next watermark 2026-12-25T22:00Z**.
+- **The two days in four lines:**
+  1. 🟢🔑 **Five more requests-sheet rows moved to `In UAT`** — 10 (OI-443), 12 (OI-440),
+     15 (OI-437), 19 (OI-436), 20 (OI-458) — against five Anita Aga commits written
+     10:17→17:09 CET on **Christmas Eve**. 🔑 Rows 12, 19 and 20 are **exactly** the three
+     Highs the 23/12 run called stuck behind unanswered questions, so that was a one-day
+     lag, not a triage rule.
+  2. 🔴🔑 **All of it sits in open PR #141** — 32 files, +885/-79, **0 reviews, 0 comments,
+     no description**. **Nothing of 24 December reached `DevMain`.** The sheet was marked
+     `In UAT` at 16:33:39Z, **26 minutes before the pull request existed**.
+  3. 🔑 **OI-436 is diagnosed and it was a `Map` key collision**, not a validation rule, a
+     flow or standard behaviour. See the note; this closes a `uncertain:` that stood since
+     16 December.
+  4. 🟢🔑 **Zero production exceptions in two days**, and **25 December produced nothing at
+     all** — no mail, message, file, commit, PR activity or meeting.
+- **Next:**
+  1. **Get PR #141 reviewed by anyone but its author** before it merges. Three consecutive
+     PRs, 76 files, +2,217 lines, zero reviews between them.
+  2. **Ask Anita Aga: Contact or Account?** `54833ea` names one and changes the other
+     (OI-435). One sentence settles it.
+  3. **Name an owner for the `Nome_Contatto_Principale__c` backfill** (OI-440) — the method
+     is `public` for exactly that and every pre-existing Account reads blank until it runs.
+  4. **Run the two user queries** — `005SW00000R9XWh` and `005SW00000R9lJV` (OI-447), now
+     **nine days** owed.
+  5. **OI-467's Academy mail** still does not exist; 25 days to the 19 January edition.
+- **Watch:**
+  - ⚠ **`In UAT` is the sheet's word and it is now further from true than it was.** The
+    23/12 rows were on `DevMain`; these five are on `ModificationsRequiredByClient2`. No
+    org was opened by this run — `requirements-check` is read-only on the org.
+  - 🔴 **The duplicate-bundle hole in OI-436 is open, as Aurel Mrruku predicted on 21/12.**
+    The new guard turns on `isStandardOpportunity` alone and a Vendita Standard includes
+    bundles. Do not read the fix as complete.
+  - 🟡 **OI-440 shipped as a formula where the call said lookup**, the quote **PDF** was not
+    touched, and **`Record.ContactId` was removed** from the quote record page — none of
+    which anyone asked for or has confirmed.
+  - 🔴 **The register divergence stands.** `Stornata` → `Annullata` is still on `DevMain`
+    and the register is still **v1.6**, a **seventeenth** run. Do **not** patch
+    `state_machines` from a commit subject.
+  - 🟢 Absence of a production exception on either day is **absence, not a fix** — nothing
+    was changed in OI-447, OI-423 or OI-459.
+  - ⚠ **OI-437's dashboard filter hard-codes eleven individuals**, Sabatino Rinaldi (OI-455,
+    resigned) among them. 🔒 The names stay out of the records.
+  - ⚠ PR #141 adds **+95 lines of Apex and no Apex test**; its only test is an LWC jest
+    suite. Recorded for OI-64/OI-66's brief under the standing instruction — **not acted
+    on.**
+  - ⚠ The `requirements-check` skill still cites **step 6a-bis of `org-status-check`**,
+    which does not exist — a **thirteenth** run reporting it.
+
+---
+
 ## 2026-12-23 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

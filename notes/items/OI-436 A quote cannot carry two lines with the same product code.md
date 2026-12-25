@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434]
 severity: high
 uncertain: where the one-line-per-code rule lives was not established by this sweep - it may be a Quote line Apex guard, a flow, or standard QuoteLineItem behaviour under a price book entry constraint. Whether removing it breaks the bundle component logic or the tranche rollups was not assessed. No product is named beyond the example "mastery"
@@ -99,3 +99,47 @@ accepted with _"si complica un po' la logica dietro, pero ok"_ and estimated **h
   meglio"_, `TBD` — which this record flagged as a misstatement of the client's request —
   is gone: row 19 now reads the request correctly, with _"(Mastery)"_ added at Fabrizio
   Paganelli's request so the reason stays attached.
+
+## 🟢🔑 2026-12-24 - built, and the rule turns out to have been a Map key collision
+
+Commit **`5cca29a`** (Anita Aga, 24/12 17:05:52+01:00, _"Gestici prodotti UI fix and
+allowing adding one product more than in one order line"_), in **[PR #141](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)**
+— opened 16:59:32Z against `DevMain`, **still open**, 0 reviews, 0 comments. The sheet's
+**row 19** moved to `In UAT` the same afternoon.
+
+🔑 **The `uncertain:` above is answered, and it was none of the three guesses.** The
+one-line-per-code rule was not a validation rule, not a flow and not standard
+`QuoteLineItem` behaviour. `QuoteManageProductsController.addProducts` collected the
+submitted rows into
+
+> `Map<Id, ProductSelection> selectionByEntryId`
+
+keyed on `PricebookEntryId` — so a second row carrying the same product **silently
+overwrote the first and was gone before any line was inserted**. Three later loops then
+iterated `entriesById.values()`, the catalogue map, rather than the request.
+
+The diff replaces the map with a `Set<Id>` used only for the catalogue query and iterates
+the submitted `products` list in all three places, with the comment _"The entry map is only
+a catalogue lookup; it must not collapse separate payment lines."_
+
+🟢 **The scope is exactly row 19's.** A repeat is permitted only when
+`context.isStandardOpportunity`; anywhere else it now throws
+`'Puoi ripetere lo stesso prodotto solo in una Vendita Standard.'` That is Aurel Mrruku's
+_"tutte le offerte di vendita standard"_ of 21/12, no wider.
+
+### What it does not settle
+
+- 🔴 **The duplicate-bundle hole predicted in the call is open, as predicted.** The new
+  guard turns on `isStandardOpportunity` alone, and a Vendita Standard includes bundles,
+  so the same bundle can now be selected twice. Aurel Mrruku named this on 21/12
+  (_"se io lo abilito, poi in qualche modo devo escludere i bundle"_) and Fabrizio
+  Paganelli's decision on whether to block bundles there is still owed, with no date.
+- 🔴 **Whether this breaks the bundle component logic or the tranche rollups is still not
+  assessed by anyone** — the `uncertain:` clause that survives. Nothing in the diff or the
+  pull request says it was tested against a real multi-tranche quote.
+- ⚠ **No Apex test accompanies it.** The commit adds `quoteManageProducts.test.js` (+118),
+  an **LWC jest** test of the component, not of the controller. The standing
+  no-unprompted-Apex-tests instruction holds; this is recorded for
+  [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md)'s brief, not acted on.
+- ⚠ **`In UAT` is the sheet's word.** The code is on an unmerged branch; `DevMain` does not
+  carry it and no org was opened.

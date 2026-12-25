@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434, OI-432, OI-186]
 severity: medium
 uncertain: which components the home page carries was not established; the screenshot was not opened. Whether the reports behind them can be scoped with "My" filters without new report types or a sharing change was not assessed. Whether the client wants the tutor to see only their own data or merely to be able to switch view was not stated
@@ -76,3 +76,49 @@ priority: _"questa qui magari segnatelo come priorita bassa"_.
 - 🔴 A shared departmental login would defeat it —
   [OI-461](OI-461%20The%20Performance%20Plus%20user%20exists%20in%20production%20and%20was%20never%20used.md).
   Not raised in the room.
+
+## 🟡🔑 2026-12-24 - built as a dashboard filter, which is a view control and not a sharing control
+
+Commit **`a94b9f9`** (Anita Aga, 24/12 11:59:09+01:00, _"Added filters (per user) for the
+Dashboards in Home Page"_), in **PR #141** — opened 16:59:32Z against `DevMain`, **still
+open**, 0 reviews, 0 comments. The sheet's **row 15** moved to `In UAT` the same afternoon.
+
+**Five dashboards** gained a `dashboardFilters` block on the record owner, each component
+wired to it through `dashboardFilterColumns` → `OWNER`:
+
+- `Pienissimo_Dashboards/Lead_per_Stato`, `Pipeline_Opportunita`, `Valori_Ordini_per_Mese`
+- `Pienissimo_Admin_Dashboards/Fatture_Incassi_e_Insoluti`, `Tranche_in_Scadenza`
+
+with a new `Fatture_per_Agente` report type (+47) and seven reports adjusted to expose the
+owner column.
+
+🔑 **The `uncertain:` above is answered on one point and not the other.** Which components
+the page carries is now known from source; **which of the two things the client wanted is
+still unestablished**, and what was built answers the weaker reading. A dashboard filter is
+**selected by the viewer**: the tutor still lands on company-wide figures and must pick
+themselves from a dropdown. It does not restrict what they can see. Elena Spini's 21/12
+mechanism was _"replicare le dashboard con un filtro utente"_ so that _"Elena vede il
+cruscotto aggiornato per Elena"_ — that is a duplicated, pre-filtered dashboard, and this
+is one shared dashboard with a filter on it. ⚠ **Whether the client accepts the weaker form
+is unasked.**
+
+### 🔴 The filter options are a hand-maintained list of names
+
+Each block carries one `dashboardFilterOptions` entry per user, **eleven named individuals
+hard-coded into the metadata**, `operator equals`. Consequences, none of them recorded
+anywhere else:
+
+- 🔴 **It goes stale on every staffing change.** A new tutor does not appear in the
+  dropdown until someone edits five dashboards and redeploys.
+- 🔴 **[Sabatino Rinaldi](../people/Sabatino%20Rinaldi%20-%20Pienissimo%20project%20lead.md)
+  is on the list**, who [OI-455](OI-455%20Sabatino%20Rinaldi%20has%20resigned%20and%20the%20client%20marketing%20side%20has%20no%20owner.md)
+  records as having resigned. The list was built from the org as it is, not as it will be.
+- ⚠ The names are client and ROMI staff. 🔒 They are **not** reproduced here; they are in
+  the metadata of the five files above.
+
+⚠ **It remains conditional on the dashboards being wanted at all** — the gap
+[OI-377](OI-377%20Reports%20and%20dashboards%20were%20never%20built%20and%20have%20no%20requirements.md)
+records. The client has still never said these are the right dashboards, and ROMI has now
+filtered them twice over without being asked whether to keep them.
+⚠ **`In UAT` is the sheet's word**; the metadata is on an unmerged branch and no org was
+opened.

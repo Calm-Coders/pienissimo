@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku
 org: both
 raised: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-25
 depends_on: [OI-434]
 blocks: []
 severity: high
@@ -53,3 +53,42 @@ transcript.
 
 - [OI-46 Bundle classification picklists](OI-46%20Bundle%20classification%20picklists.md)
 - [OI-188 Performance Plus products are identified by the Mexal article category](OI-188%20Performance%20Plus%20products%20are%20identified%20by%20the%20Mexal%20article%20category.md)
+
+## 🟢🔑 2026-12-24 - added, and on different objects than this note inferred
+
+Commit **`917efb5`** (Anita Aga, 24/12 10:46:57+01:00), in **PR #141** — opened 16:59:32Z
+against `DevMain`, **still open**, 0 reviews, 0 comments. The sheet's **row 20** moved to
+`In UAT` the same afternoon. 🔑 It is one of the three Highs that had an unanswered
+question in front of it and it moved anyway, three days after being added to the sheet
+without ever being discussed.
+
+🔑 **The `uncertain:` above is corrected: the value went onto `Sottocategoria__c` of
+`Lead` and `Opportunity`, not onto a product picklist.** This note inferred
+`Categoria_Prodotto__c` and a dependent product subcategory; the diff touches neither.
+
+Seven files:
+
+- `Lead.Sottocategoria__c` and `Opportunity.Sottocategoria__c` — a new `Pienissimo Lab`
+  value, `isActive true`, with a `valueSettings` block making it available under the
+  controlling values **`Cassa Zucchetti`** and **`Corso`**, the same pair every other
+  course value already carries.
+- The value added to five record types that expose the field — Lead `Diretta` and
+  `Standard`, Opportunity `Plus_Attivazione_Rinnovo`, `Vendita_Standard` and `WooCommerce`.
+
+⚠ **The commit subject overstates it**: it says _"a new picklist valu on Categoria and
+Sottocategoria fields"_, and no `Categoria` field is in the diff. Only the dependent
+subcategory changed.
+
+### 🔴 It is not the production failure
+
+[OI-459](OI-459%20OrderItemTrigger%20fails%20in%20production%20with%20no%20edition%20mapping%20for%20Pienissimo%20Lab.md)
+throws _"Nessuna mappatura edizione trovata per il prodotto PIENISSIMO LAB (2GG-2PAX)"_ —
+a missing row in the edition-mapping table, on an **Order** line. **Nothing in this diff
+goes near it.** The two remain what this note already said they were: possibly two symptoms
+of one incomplete product setup, possibly unrelated. 🟢 `OrderItemTrigger` has not failed
+again since 21/12 — four clear days — which is absence, not a fix.
+
+⚠ **`In UAT` is the sheet's word.** The metadata is on an unmerged branch; `DevMain` does
+not carry it and no org was opened, so whether the value is usable by existing records —
+[the procedure](../How%20to%20add%20a%20picklist%20value%20that%20records%20can%20actually%20use.md)
+— is unverified.
