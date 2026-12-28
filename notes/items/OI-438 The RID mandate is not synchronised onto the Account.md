@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-21
+updated: 2026-12-28
 depends_on: [OI-434]
 severity: high
 uncertain: no field name is given on either side - neither the Mexal field holding the mandate nor any Salesforce Account field intended to receive it. Whether a field exists and is empty, or no field exists at all, was not established; the screenshot was not opened and the org was not inspected. Whether the payment-method picklist actually gates on it is the client's statement, not a verified behaviour
@@ -238,3 +238,14 @@ della sincronizzazione con il gestionale, categoria statistica maxal"_ — the f
 left unsynced deliberately, and the call is what changed that.
 
 ⚠ Still unverified, unchanged by this: that a mandate edit in Mexal bumps `data_ult_mod`.
+
+
+## 🟢 2026-12-28 - the triage sheet finally records it as delivered
+
+Row 14 of [the New Requests tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md)
+moved from blank to **`Deployed`** in Anita Aga's edit of **28/12 14:30:09Z**. The work was
+done on **21 December**; the sheet took **seven days and five reads** to say so, and the
+22/12, 23/12 and 25/12 records each noted the omission. ⚠ Fifty minutes earlier, at
+13:40:20Z, Anita Aga had named row 14 to Aurel Mrruku as one of the five she had _"not had
+enough information on how they should be done"_ — the state of this item was known to its
+author and to nobody else. Nothing about the delivered work changed; only the record of it.

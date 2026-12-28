@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-25
+updated: 2026-12-28
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -264,3 +264,28 @@ and now #141. Two of the three are already on the integration branch.
   +23/-10) **and no Apex test.** The only test in it is `quoteManageProducts.test.js`, an
   LWC jest file. Recorded for
   [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md)'s brief; not acted on.
+
+
+## 🔴 2026-12-28 - PR #141 is four days old and nothing has moved at all
+
+Re-read from GitHub this run. **PR #141 is still open and still untouched**: created
+24/12 16:59:32Z, `updated_at` **24/12 16:59:33Z** — one second after creation and
+**unchanged since** — 5 commits, 32 files, +885/-79, **0 reviews, 0 comments, no
+description**, `merged: false`.
+
+- 🔴 **No commit was pushed to any branch of this repository on 26, 27 or 28 December.**
+  `git log --all --since 2026-12-25T22:00Z` returns nothing; `origin/DevMain` still stands
+  at `f28ece0`, the 25/12 nightly knowledge commit. **Three consecutive days with no code
+  of any kind.**
+- 🔴 **Four days open with not one event on it** — no review, no comment, no push, no
+  label, no assignee. The 25/12 record called it _"opened at 17:59 CET on Christmas Eve;
+  nobody was going to read it that evening"_. Three days later nobody has read it on a
+  working Monday either.
+- 🔴🔑 **Meanwhile the requests sheet moved without it.** Row 16 went to `In UAT` and row 14
+  to `Deployed` on **28/12 14:30:09Z**
+  ([the tracker](../The%20New%20Requests%20tracker%20of%2016%20December.md)), so the sheet now
+  claims **ten** `In UAT` rows while the integration branch has had nothing added to it for
+  four days. **The gap between what the sheet says and what is integrated is widening, not
+  closing.**
+- ⚠ Unchanged: the +95 lines of Apex with no Apex test, and the `Stornata` → `Annullata`
+  register divergence — now an **eighteenth** consecutive run with the register at v1.6.

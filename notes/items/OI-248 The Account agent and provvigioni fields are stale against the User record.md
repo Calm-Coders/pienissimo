@@ -5,8 +5,9 @@ status: open
 owner: Aurel Mrruku
 org: ROMI
 raised: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-28
 depends_on: [OI-169]
+blocks: [OI-468]
 source: notes/meetings/2026-10-15 Migrazione e Go-Live.md
 ---
 
@@ -90,3 +91,42 @@ cleaned them up.
 Closing it means the three fields either refreshed when the agent changes or
 removed from the layout, plus `Agente ID` made visible — and a check that no
 report, flow or formula reads the stale copies.
+
+
+## 🟡🔑 2026-12-28 - the remedy was built on 19 October and nobody recorded it, and half of it is being reported again
+
+Established this run from `DevMain` at `f28ece0` and from
+[the 28 December client mail](OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md).
+
+1. 🟢 **The remedy exists in source.** `AccountTriggerHandler.copySelectedAgentFields()`
+   (`AccountTriggerHandler.cls:14-58`) copies `Codice_Agente_Esterno__c` and
+   `Categoria_Provvigioni_Cliente__c` from the agent's `User` record on every
+   `before insert`/`before update` where `Agente__c` changed. It arrived in
+   **`10fa31e`, 19 October 2026, Anita Aga**, _"Logic to populate the agent related
+   fields on account"_ - **four days after this item was raised**. 🔴 **This note was
+   never updated to say so**, and stood at `updated: 2026-10-15` for seventy-four days.
+2. 🔴 **Only two of the three fields are covered, and the third cannot be.** The 15/10
+   complaint named `codice agente`, `categoria provvigioni` **and `zona`**.
+   `Account.Zona__c` exists; **there is no `User.Zona__c` field in source at all**, so
+   there is nothing on the User record for the handler to copy a zona from. Whatever
+   `Zona__c` holds, it is not refreshed when the agent changes and the chosen remedy
+   does not reach it. ⚠ Whether zona is still wanted on that layout was never
+   revisited.
+3. 🟢 **`Agente__c` is on both the Account layout and the `Account_Azienda_Two_Column`
+   flexipage**, so the second, smaller ask of 15/10 - make the agent visible on the
+   screen - is satisfied in source. ⚠ Whether _"Agente ID"_ meant this lookup or a
+   separate id field was never pinned down.
+4. 🔴🔑 **Fabrizio Paganelli is reporting half of the original complaint again.** On
+   **28/12 10:33:53Z** he writes that the `Categoria provvigioni cliente` now updates
+   immediately on an agent change and the `codice agente` does not. On 15/10 his own
+   words were _"se io cambio l'agente mi deve cambiare anche la categoria provvigioni
+   cliente"_ - **the half that now works is the half he asked for by name**. The new
+   report is [OI-468](OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md);
+   Aurel Mrruku could not reproduce it in UAT or production with Fabrizio Paganelli's
+   own user. 🔑 **The source cannot produce that asymmetry** - both fields are assigned
+   in one loop from one query - which is why the new row carries the question rather
+   than this one.
+5. ⚠ **The closing condition of this item is still not met**, so it stays `open`: zona
+   is unsynced, and **nobody has checked whether any report, flow or formula reads the
+   stale copies**. The repository holds no Flow metadata, so that check can only be
+   done in the org and `requirements-check` does not open it.

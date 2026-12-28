@@ -10,6 +10,89 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-28 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-25T22:00Z** (**three days** — Saturday 26, Sunday 27, Monday 28 December). No
+  meeting to drill — no Pienissimo recording, transcript or folder was created; Fathom empty
+  for a **sixty-ninth** run. Read the new client thread in full, re-read the
+  `New Requests 16.12` sheet (modified 28/12 14:30:09Z by Anita Aga), and read
+  `AccountTriggerHandler`, `AccountTrigger`, `QuoteTriggerHandler:248` and the Account/User
+  agent field metadata to diagnose the report.
+- 🟢 **The 25/12 commit `f28ece0` was pushed** and is the tip of `origin/DevMain`; the loss
+  that cost the 24/12 run its write-back did not recur.
+- **State:** **one new item — [OI-468](notes/items/OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md)**
+  (**next free is 469**); **OI-248, OI-169, OI-425 and OI-438 updated**, plus
+  [the requests tracker](notes/The%20New%20Requests%20tracker%20of%2016%20December.md).
+  `MAP.md`, `INDEX.md`, both `open-items` and both `DEVELOPMENT-RECAP` files carry the three
+  days. Trace at `notes/traces/Source trace 2026-12-28 nightly.md`;
+  **next watermark 2026-12-28T22:00Z**.
+- **The three days in five lines:**
+  1. 🟡🔑 **A new client defect report, answered in four hours.** Fabrizio Paganelli,
+     **28/12 10:33:53Z**: on an agent change the `Categoria provvigioni cliente` updates at
+     once and the `codice agente` does not — _"devo andare nuovamente in modifica
+     dell'agente"_. Aurel Mrruku forwarded it to Anita Aga at 13:55:08Z and answered the
+     client at **14:35:21Z** having tried **UAT and production with the client's own user**:
+     cannot reproduce, please clear the browser cache. **The fastest client response in this
+     record for December**, and the first outbound Pienissimo mail since 21/12.
+  2. 🔑 **The source cannot produce that asymmetry.**
+     `AccountTriggerHandler.copySelectedAgentFields()` (`AccountTriggerHandler.cls:14-58`)
+     writes **both** fields in one loop from one `User` query; both are plain `Text` and
+     their labels match the mail exactly. ⚠ But the repository holds **no Flow metadata at
+     all**, so an org-only write path is the one explanation source cannot close.
+  3. 🔑 **It is the second life of OI-248, whose remedy shipped on 19 October** (`10fa31e`,
+     Anita Aga) and was **never recorded** — the note stood at `updated: 2026-10-15` for
+     seventy-four days. 🔴 `zona` is **uncoverable**: `Account.Zona__c` exists, **no
+     `User.Zona__c` does**.
+  4. 🟡 **Two sheet rows moved** — row 14 (OI-438, RID mandate) to `Deployed` seven days
+     after delivery, row 16 `TBD` → `In UAT` with **no item mapping and nothing anywhere
+     naming it**. 🔑 Anita Aga summarised the sheet to Aurel Mrruku at **13:40:20Z** —
+     _"most are in UAT except 4, 8, 13, 14 and 17"_ — naming row 14 as unclear **fifty
+     minutes before marking it `Deployed`**.
+  5. 🔴 **Nothing was built.** PR #141 **four days** open with `updated_at` one second after
+     creation, 0 reviews, 0 comments; **no commit on any branch on 26, 27 or 28 December**.
+     🟢🔑 And **production was silent for five consecutive days** — zero exception
+     notifications of any kind.
+- **Next:**
+  1. **Chase Fabrizio Paganelli for one reply on OI-468** — does it still happen after the
+     cache clear? Everything else about that item waits on it.
+  2. **If it reproduces, the answer is in the org, not in source** — look for a Flow writing
+     `Categoria_Provvigioni_Cliente__c` or `Codice_Agente_Esterno__c`, and capture the record
+     page he is actually using.
+  3. **Get PR #141 reviewed by anyone but its author.** Four days, three consecutive PRs,
+     +2,217 lines, zero reviews between them.
+  4. **Ask Anita Aga what moved row 16 to `In UAT`** — one sentence settles whether it is
+     row 19's work counted twice.
+  5. **San Marino: four days to the 1 January obligation** (OI-448) and nobody has answered
+     Fabrizio Paganelli since 17/12 — while his 28/12 mail got four hours.
+  6. **Run the two user queries** — `005SW00000R9XWh` and `005SW00000R9lJV` (OI-447), now
+     **twelve days** owed.
+- **Watch:**
+  - ⚠ **OI-468 is unexplained, not closed.** Three readings stand — browser/page cache, an
+    org-only Flow, or a different screen than this record infers. The note names no cause
+    and neither should the next session.
+  - ⚠ **Fabrizio Paganelli names no object.** `Codice Agente` and `Categoria Provvigioni
+    Cliente` are the Account field labels, which is why this record reads it as the Account;
+    **he did not say so.**
+  - 🔑 **Found and deliberately left: the register's `not_built` entry for `INT-01`** —
+    _"no agent, zona or provvigione field on User, Account, Lead or Order in the org or in
+    force-app"_ — is **false in `force-app`** (ten such fields exist). It also asserts _"in
+    the org"_, which only `org-status-check` can settle, so it is flagged on **OI-169** and
+    **the register was not edited**. Register stays **v1.6**, an **eighteenth** run.
+  - 🟢 Five clear production days are **absence, not a fix** — nothing changed in OI-447,
+    OI-423 or OI-459.
+  - ⚠ **Ten rows now say `In UAT`** against an integration branch untouched since 24/12. The
+    org was not opened; `requirements-check` is read-only on it.
+  - ⚠ **No Apex test was written or proposed.** Standing instruction. No code was written at
+    all in the window, so PR #141's +95 Apex lines still carry no Apex test — recorded for
+    OI-64/OI-66's brief, **not acted on**.
+  - 🔒 The `image001.png` on all three messages of the client thread was **not opened**; no
+    credential, price or personal value entered these records.
+  - ⚠ The `requirements-check` skill still cites **step 6a-bis of `org-status-check`**,
+    which does not exist — a **fourteenth** run reporting it.
+
+---
+
 ## 2026-12-25 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

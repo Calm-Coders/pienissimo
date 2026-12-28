@@ -12172,3 +12172,90 @@ outbound mail of any kind from this account in two days**; Fathom empty for a **
 run; the Slack canvas unchanged for **127 days**; **no human has ever replied to a nightly
 report**, now fourteen of them. The requirement register stays **v1.6**, a **seventeenth**
 consecutive run.
+
+## Update 2026-12-28 - a dead weekend, one working Monday, and the fastest client answer of the month
+
+Three days swept — Saturday 26, Sunday 27 and Monday 28 December — from the 25/12
+watermark. **26 and 27 December produced nothing at all**: no mail, no message, no Drive
+change, no commit, no pull-request activity, no meeting. Everything below happened on the
+Monday.
+
+**🟡🔑 A new client defect report, and it was answered in four hours — see #468.** Fabrizio
+Paganelli, **28/12 10:33:53Z** (11:33 CET), to Aurel Mrruku and Elena Spini, cc
+`amministrazione@pienissimo.com`, subject _"Anomalia Aggiornamento Codice Agente"_:
+
+> _"ho notato una anomalia aggiornando l'agente. Mentre la **Categoria provvigioni cliente
+> si aggiorna subito** al cambiamento dell'agente, il **codice agente invece non si
+> aggiorna subito**, ma devo andare nuovamente in modifica dell'agente"_
+
+🟢 **ROMI's answer is the fastest this record carries in December.** Aurel Mrruku forwarded
+the mail to Anita Aga at 13:55:08Z and replied to the client at **14:35:21Z** — four hours
+and two minutes — having checked **both orgs with the client's own user**: _"ho effettuato
+delle verifiche sia in ambiente di test che in produzione utilizzando la tua utenza, ma non
+riscontro l'anomalia che hai segnalato. Ti chiedo la cortesia di provare a pulire la cache
+del browser e riprovare."_ It is also **the first outbound Pienissimo mail from this account
+since 21 December**.
+
+**🔑 The source agrees with him, and cannot explain the report.** The two field labels in the
+mail are exactly `Account.Codice_Agente_Esterno__c` (`Codice Agente`) and
+`Account.Categoria_Provvigioni_Cliente__c` (`Categoria Provvigioni Cliente`); both are plain
+`Text`, and **both are assigned in one loop, in one before-save pass, from one `User`
+query** in `AccountTriggerHandler.copySelectedAgentFields()`. There is no branch and no
+ordering between them: if one refreshes on an agent change, the other must. ⚠ **But the
+repository holds no Flow metadata at all**, so an org-only write path touching one field and
+not the other is the one explanation source cannot rule out — and `requirements-check` does
+not open the org.
+
+**🔑 It is the second life of #248, whose remedy shipped on 19 October and was never
+recorded.** Same person, same two fields, raised **15 October**. The agreed remedy —
+_"Te li metto aggiornati di la"_ — was built four days later in **`10fa31e`** (Anita Aga,
+_"Logic to populate the agent related fields on account"_), and **#248 stood at 15/10 for
+seventy-four days without saying so**. 🔴 **Two of its three fields are covered and the third
+cannot be**: the 15/10 complaint named `zona` as well, `Account.Zona__c` exists, and **there
+is no `User.Zona__c` in source** to refresh it from. 🔑 Fabrizio Paganelli's 15/10 words were
+_"se io cambio l'agente mi deve cambiare anche la categoria provvigioni cliente"_ — **the
+half that now works is the half he named**, and he is reporting the other half.
+
+**🟡 Two requests-sheet rows moved, and the sheet was read back to the technical lead.**
+Anita Aga's edit of **28/12 14:30:09Z** moved row **14** (the RID mandate, **#438**) from
+blank to **`Deployed`** and row **16** from `TBD` to **`In UAT`**; the sheet now reads **5
+`Deployed` + 10 `In UAT`** of nineteen rows, with `Owner` still absent on a **fifth**
+consecutive read. 🟢 Row 14's work was delivered on **21 December** — seven days and five
+reads for the record to catch up. 🔴 **Row 16 has no item mapping and no commit, pull
+request or message anywhere in this sweep names it**; if it moved because `5cca29a` removed
+the duplicate-code guard, that is the same work as row 19 counted twice and nobody has said
+so. 🔑 Fifty minutes before the edit, at **13:40:20Z**, Anita Aga summarised the sheet to
+Aurel Mrruku — _"most are in UAT except 4, 8, 13, 14 and 17"_ — **naming row 14 as one she
+had no information on**. The state of a delivered item was known to its author and to nobody
+else.
+
+**🔴 PR #141 is four days open with not one event on it, and nothing was built at all.**
+Created 24/12 16:59:32Z, `updated_at` still **one second after creation**: no review, no
+comment, no push, no label, 0 reviews and 0 comments on 32 files and +885/-79. 🔴 **No
+commit reached any branch of this repository on 26, 27 or 28 December** — `origin/DevMain`
+still stands at the 25/12 nightly knowledge commit. 🔴🔑 **So the gap is widening**: the
+sheet now claims **ten** `In UAT` rows against an integration branch to which nothing has
+been added since Christmas Eve. See **#425**.
+
+**🟢🔑 Production has been completely silent for five consecutive days.** **Zero** Salesforce
+exception notifications of any kind across 24–28 December, confirmed by two differently
+shaped queries: no `LeadConversionTrigger` failure (**#447**), no `Update_Lead_Consent`
+failure (**#423**), no `OrderItemTrigger` failure (**#459**). **Recorded as absence, not as
+a fix** — nothing was changed in any of the three, and the two user ids **#447** needs are
+now **twelve days** owed.
+
+**🔑 One register divergence was found and deliberately left.** Under `not_built` against
+`INT-01` the register still reads _"no agent, zona or provvigione field on User, Account,
+Lead or Order in the org or in force-app"_. **Source now carries ten such fields** plus the
+handler maintaining two of them, so the `force-app` half is false. ⚠ The entry also asserts
+_"in the org"_, which only `org-status-check` can settle, and rewriting half a claim would
+leave the other half standing — so it is flagged against **#169** for that procedure instead.
+The register stays **v1.6**, an **eighteenth** consecutive run.
+
+**🔴 What else the three days did not produce.** `#tproj-pienissimo` silent a **seventh**
+consecutive day with no Monday weekly status; the marketing group silent since 23/12 13:16
+CET, so **#467**'s Academy mail still does not exist with **22 days to the 19 January
+edition**; nothing on the San Marino exemption with **four days to the 1 January
+obligation** (**#448**) — while a different mail from the same person was answered in four
+hours; Fathom empty for a **sixty-ninth** run; the Slack canvas unchanged for **130 days**;
+no reply to any nightly report, now fifteen of them.

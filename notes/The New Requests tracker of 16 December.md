@@ -2,7 +2,7 @@
 id: ref-new-requests-16-12
 type: reference
 status: active
-updated: 2026-12-25
+updated: 2026-12-28
 owner: Elena Spini
 org: ROMI
 source: Drive 1nYEaMYsj9gdGomzQ5MtUCjJD8m8RyRMrY1_HsSKevw8
@@ -259,3 +259,70 @@ Priorities are unchanged from the 21/12 read.
    16:09:58Z, sheet marked `In UAT` at **16:33:39Z** (24 minutes later), PR #141 opened at
    **16:59:32Z** (26 minutes after that). So the five rows were declared `In UAT` **before
    the work had even been offered for review**, by the same person who wrote it.
+
+
+## 🟡 2026-12-28 - two rows moved, and Anita Aga read the sheet back to Aurel Mrruku in Albanian
+
+Re-read from Drive after Anita Aga's edit at **28/12 14:30:09Z** (owner still Elena Spini).
+**Columns unchanged — `Id, Richiesta, Stato, Priorita, Note` — and `Owner` is still gone**,
+a **fifth** consecutive read with nobody named on any row. Three days passed between the
+24/12 edit and this one.
+
+### What changed in four days
+
+| Id | Request | Stato 24/12 | **Stato 28/12** | Priorita | OI |
+| --- | --- | --- | --- | --- | --- |
+| 14 | Account - Mandato Rid | _(blank)_ | **Deployed** | **High** | [OI-438](items/OI-438%20The%20RID%20mandate%20is%20not%20synchronised%20onto%20the%20Account.md) |
+| 16 | Gestione Preventivi - remove the filter if needed | **TBD** | **In UAT** | | *(none in this record)* |
+
+**The sheet now stands at 5 `Deployed` (1, 2, 3, 5, 14), 10 `In UAT` (6, 7.1, 7.2, 10, 11,
+12, 15, 16, 19, 20), 1 `TBD` (13) and 3 blank (4, 8, 17)** across nineteen request rows.
+Priorities are unchanged from the 21/12 read.
+
+### 🔑 The sheet was summarised to the technical lead for the first time
+
+Anita Aga, Slack DM to Aurel Mrruku, **28/12 13:40:20Z** (14:40:20 CET), in Albanian:
+
+> _"tek file qe ka krijuar elena me requirements te pienissimo pjesa me e madhe jane ne uat
+> pervec pikes 4, 8, 13, 14 edhe 17 qe nuk kam shume informacion se si duhen bere"_
+
+— in the file Elena created with the Pienissimo requirements, most are in UAT except points
+**4, 8, 13, 14 and 17**, for which she has not had enough information on how they should be
+done. She posted the sheet link fourteen seconds later.
+
+### What it tells you
+
+1. 🟢 **Row 14 is finally marked `Deployed`** — the RID mandate, `High`, delivered on
+   **21 December**. It took **five reads and seven days** for the sheet to say so, and the
+   22/12, 23/12 and 25/12 records each noted the omission.
+2. 🔴🔑 **Anita Aga named row 14 as one she has no information on — fifty minutes before
+   marking it `Deployed`.** The message is 13:40:20Z, the edit 14:30:09Z. 🔑 Row 14 was
+   **not** unclear; it was done a week earlier by Aurel Mrruku's own mass-update script,
+   and the note in the sheet says so: _"Aurel creazione script x aggiornamento massivo in
+   Sfdc"_. The gap this closes is a **coordination** gap inside ROMI, not a requirements
+   gap — and the sheet was the only place the state was recorded.
+3. 🔴 **Row 16 moved to `In UAT` and this record cannot say what was built for it.** It has
+   never carried an `OI` mapping; the 17/12 reading was that it **rewrites** the client's
+   two-lines-one-product-code rule change as _"possibilita togliere filtro se serve, ma e da
+   capire meglio"_, which is not the same request as
+   [OI-436](items/OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md).
+   ⚠ **No commit, pull request or message anywhere in this sweep mentions row 16**, and the
+   last commit on this project is 24 December. If it moved because `5cca29a` removed the
+   duplicate-code guard, nobody has said so — and that would make it the same work as row
+   19, counted twice.
+4. 🔴🔑 **Ten rows say `In UAT` and none of them is on `DevMain`'s tip beyond the 23/12
+   four.** PR **#141** has been open **four days** — created 24/12 16:59:32Z, `updated_at`
+   unchanged, **0 reviews, 0 comments, no description** — and **no commit has been pushed
+   to this repository on 26, 27 or 28 December**. Five of the ten `In UAT` rows (10, 12, 15,
+   19, 20) and probably row 16 sit behind it.
+5. 🔴 **No classification column appeared** — nothing says Fase 1, maintenance or chargeable
+   change, the gap
+   [OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
+   exists for, now a **fifth** read without it.
+6. 🔴 **Requests arriving after the triage are still recorded nowhere.**
+   [OI-466](items/OI-466%20The%20kanban%20view%20does%20not%20show%20the%20Chiusa%20and%20Persa%20stages.md),
+   [OI-467](items/OI-467%20Academy%202027%20referenti%20with%20two%20orders%20receive%20duplicate%20ticket%20messages.md)
+   and now
+   [OI-468](items/OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md),
+   a client mail of **28 December**, are none of them on it. Three post-triage requests, no
+   surface.

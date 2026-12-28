@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli
 org: both
 raised: 2026-09-22
-updated: 2026-10-15
+updated: 2026-12-28
 depends_on: [OI-159]
 blocks: [go-live]
 source: notes/meetings/2026-09-22 Test Mexal.md
@@ -241,3 +241,39 @@ stale when the agent changes —
 
 **No owner, no date, no row of its own** — recorded here because this row holds
 the rule it threatens.
+
+
+## 🔑 2026-12-28 - the register's `not_built` entry for this is now false in source
+
+Found while checking the fields behind
+[OI-468](OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md).
+
+[The requirement register](../../requirements/pienissimo-requirements.yaml) carries, under
+`not_built` against `INT-01`:
+
+> _"Agent from the customer record - no agent, zona or provvigione field on User, Account,
+> Lead or Order in the org or in force-app, and no conversion-blocking Lead validation
+> (OI-169)."_
+
+🔴 **The `force-app` half of that is no longer true.** On `DevMain` at `f28ece0` this run,
+source carries `Account.Agente__c`, `Account.Codice_Agente_Esterno__c`,
+`Account.Categoria_Provvigioni_Cliente__c`, `Account.Zona__c`, `User.Agente__c`,
+`User.Categoria_Provvigioni_Cliente__c`, `Lead.Agente__c`, `Order.Codice_Agente__c` and
+`Quote.Agente__c`/`Quote.Codice_Agente_Esterno__c`, with
+`AccountTriggerHandler.copySelectedAgentFields()` maintaining two of them from the User.
+The entry is an audit snapshot from the September/October org inspection and the build has
+since moved past it.
+
+⚠ **The register was not edited this run, deliberately.** The entry makes two claims — _"in
+the org"_ and _"in force-app"_ — and only the second can be settled from here;
+`requirements-check` is read-only on the org, which was not opened. Rewriting half a claim
+and leaving the other half asserted would be worse than leaving it flagged. 🔑 **It belongs
+to the next `org-status-check`**, which can confirm the org side and correct the whole entry
+in one pass.
+
+⚠ Note also that **no requirement anywhere specifies the refresh behaviour** at issue in
+OI-468: `grep` for `codice agente` and `categoria provvigioni` finds nothing in
+`REQUIREMENTS.md` or `REQUISITI.it.md` and only this `not_built` line in the register. The
+15/10 agreement lives in
+[OI-248](OI-248%20The%20Account%20agent%20and%20provvigioni%20fields%20are%20stale%20against%20the%20User%20record.md)
+and nowhere contract-bound.

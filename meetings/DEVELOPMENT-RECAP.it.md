@@ -12655,3 +12655,96 @@ uscita di alcun tipo da questo account in due giorni**; Fathom vuoto per la
 **sessantottesima** run; il canvas Slack invariato da **127 giorni**; **nessun essere umano ha
 mai risposto a un report notturno**, ora quattordici. Il registro dei requisiti resta
 **v1.6**, **diciassettesima** run consecutiva.
+
+## Aggiornamento 28/12/2026 - un fine settimana morto, un solo lunedi lavorativo, e la risposta al cliente piu rapida del mese
+
+Tre giorni di sweep — sabato 26, domenica 27 e lunedi 28 dicembre — dal watermark del 25/12.
+**Il 26 e il 27 dicembre non hanno prodotto nulla**: nessuna mail, nessun messaggio, nessuna
+modifica su Drive, nessun commit, nessuna attivita sulle pull request, nessun meeting. Tutto
+cio che segue e accaduto il lunedi.
+
+**🟡🔑 Una nuova segnalazione del cliente, risposta in quattro ore — vedi #468.** Fabrizio
+Paganelli, **28/12 10:33:53Z** (11:33 CET), ad Aurel Mrruku ed Elena Spini, cc
+`amministrazione@pienissimo.com`, oggetto _«Anomalia Aggiornamento Codice Agente»_:
+
+> _«ho notato una anomalia aggiornando l'agente. Mentre la **Categoria provvigioni cliente
+> si aggiorna subito** al cambiamento dell'agente, il **codice agente invece non si aggiorna
+> subito**, ma devo andare nuovamente in modifica dell'agente»_
+
+🟢 **La risposta di ROMI e la piu rapida che questo record registri a dicembre.** Aurel
+Mrruku ha inoltrato la mail ad Anita Aga alle 13:55:08Z e ha risposto al cliente alle
+**14:35:21Z** — quattro ore e due minuti — dopo aver verificato **entrambi gli ambienti con
+l'utenza del cliente**: _«ho effettuato delle verifiche sia in ambiente di test che in
+produzione utilizzando la tua utenza, ma non riscontro l'anomalia che hai segnalato. Ti
+chiedo la cortesia di provare a pulire la cache del browser e riprovare.»_ E anche **la prima
+mail Pienissimo in uscita da questo account dal 21 dicembre**.
+
+**🔑 Il sorgente gli da ragione, e non riesce a spiegare la segnalazione.** Le due etichette
+citate nella mail sono esattamente quelle di `Account.Codice_Agente_Esterno__c` (`Codice
+Agente`) e `Account.Categoria_Provvigioni_Cliente__c` (`Categoria Provvigioni Cliente`);
+entrambi sono `Text` semplici ed **entrambi vengono valorizzati nello stesso ciclo, nello
+stesso before-save, da un'unica query sull'`Utente`** in
+`AccountTriggerHandler.copySelectedAgentFields()`. Non c'e alcuna diramazione ne alcun
+ordinamento tra i due: se uno si aggiorna al cambio agente, deve aggiornarsi anche l'altro.
+⚠ **Ma il repository non contiene alcun metadato di Flow**, quindi un percorso di scrittura
+presente solo nell'org che tocchi un campo e non l'altro e l'unica spiegazione che il
+sorgente non puo escludere — e `requirements-check` non apre l'org.
+
+**🔑 E la seconda vita del #248, il cui rimedio e stato rilasciato il 19 ottobre senza mai
+essere registrato.** Stessa persona, stessi due campi, aperto il **15 ottobre**. Il rimedio
+concordato — _«Te li metto aggiornati di la»_ — e stato realizzato quattro giorni dopo con
+**`10fa31e`** (Anita Aga, _"Logic to populate the agent related fields on account"_), e **il
+#248 e rimasto fermo al 15/10 per settantaquattro giorni senza dirlo**. 🔴 **Due dei suoi tre
+campi sono coperti e il terzo non puo esserlo**: la segnalazione del 15/10 citava anche la
+`zona`, `Account.Zona__c` esiste, e **in sorgente non esiste alcun `User.Zona__c`** da cui
+aggiornarla. 🔑 Le parole di Fabrizio Paganelli il 15/10 erano _«se io cambio l'agente mi
+deve cambiare anche la categoria provvigioni cliente»_ — **la meta che ora funziona e proprio
+quella che aveva nominato**, e lui sta segnalando l'altra.
+
+**🟡 Due righe del foglio richieste si sono mosse, e il foglio e stato riletto al referente
+tecnico.** La modifica di Anita Aga del **28/12 14:30:09Z** ha portato la riga **14** (il
+mandato RID, **#438**) da vuota a **`Deployed`** e la riga **16** da `TBD` a **`In UAT`**; il
+foglio ora riporta **5 `Deployed` + 10 `In UAT`** su diciannove righe, con `Owner` ancora
+assente alla **quinta** lettura consecutiva. 🟢 Il lavoro della riga 14 era stato consegnato
+il **21 dicembre** — sette giorni e cinque letture perche il record se ne accorgesse.
+🔴 **La riga 16 non ha alcuna corrispondenza con un punto aperto e nessun commit, pull request
+o messaggio di questo sweep la nomina**; se si e mossa perche `5cca29a` ha rimosso il
+controllo sul codice duplicato, allora e lo stesso lavoro della riga 19 contato due volte, e
+nessuno lo ha detto. 🔑 Cinquanta minuti prima della modifica, alle **13:40:20Z**, Anita Aga
+ha riassunto il foglio ad Aurel Mrruku — _«la maggior parte sono in UAT tranne i punti 4, 8,
+13, 14 e 17»_ — **indicando la riga 14 tra quelle su cui non aveva informazioni**. Lo stato
+di un punto gia consegnato era noto solo a chi lo aveva fatto.
+
+**🔴 La PR #141 e aperta da quattro giorni senza un solo evento, e non e stato costruito
+nulla.** Creata il 24/12 16:59:32Z, `updated_at` ancora **un secondo dopo la creazione**:
+nessuna review, nessun commento, nessun push, nessuna label, 0 review e 0 commenti su 32 file
+e +885/-79. 🔴 **Nessun commit e arrivato su alcun branch del repository il 26, 27 o 28
+dicembre** — `origin/DevMain` e ancora fermo al commit di conoscenza della nightly del 25/12.
+🔴🔑 **Il divario quindi si allarga**: il foglio dichiara ora **dieci** righe `In UAT` a fronte
+di un branch di integrazione a cui non viene aggiunto nulla dalla vigilia di Natale. Vedi
+**#425**.
+
+**🟢🔑 La produzione tace da cinque giorni consecutivi.** **Zero** notifiche di eccezione
+Salesforce di qualunque tipo tra il 24 e il 28 dicembre, confermato da due query di forma
+diversa: nessun errore di `LeadConversionTrigger` (**#447**), nessuno di
+`Update_Lead_Consent` (**#423**), nessuno di `OrderItemTrigger` (**#459**). **Registrato come
+assenza, non come risoluzione** — nulla e stato modificato in nessuno dei tre, e le due utenze
+che il **#447** richiede sono dovute da **dodici giorni**.
+
+**🔑 Una divergenza di registro e stata trovata e lasciata deliberatamente.** Sotto
+`not_built` per `INT-01` il registro riporta ancora _"no agent, zona or provvigione field on
+User, Account, Lead or Order in the org or in force-app"_. **Il sorgente contiene ora dieci
+campi di quel tipo** piu l'handler che ne mantiene due, quindi la parte su `force-app` e
+falsa. ⚠ La voce afferma anche _"in the org"_, cosa che solo `org-status-check` puo
+verificare, e riscrivere meta affermazione lascerebbe in piedi l'altra — e stata quindi
+segnalata sul **#169** per quella procedura. Il registro resta **v1.6**, **diciottesima** run
+consecutiva.
+
+**🔴 Cosa altro non hanno prodotto i tre giorni.** `#tproj-pienissimo` in silenzio da un
+**settimo** giorno consecutivo, senza lo status settimanale del lunedi; il gruppo marketing in
+silenzio dalle 13:16 CET del 23/12, quindi la mail Academy del **#467** continua a non
+esistere a **22 giorni dall'edizione del 19 gennaio**; nulla sull'esenzione San Marino a
+**quattro giorni dall'obbligo del 1 gennaio** (**#448**) — mentre un'altra mail della stessa
+persona ha avuto risposta in quattro ore; Fathom vuoto alla **sessantanovesima** run; la
+canvas Slack invariata da **130 giorni**; nessuna risposta ad alcun report notturno, ormai
+quindici.
