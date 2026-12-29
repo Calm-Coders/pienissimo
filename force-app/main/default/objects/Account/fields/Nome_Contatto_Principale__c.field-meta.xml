@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nome_Contatto_Principale__c</fullName>
+    <description
+  >Current primary contact name, maintained by ContactTriggerHandler using the same contact selection as the primary contact email.</description>
+    <label>Nome contatto principale</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

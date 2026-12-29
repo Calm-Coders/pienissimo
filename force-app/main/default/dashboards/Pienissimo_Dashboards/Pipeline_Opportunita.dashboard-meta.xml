@@ -5,6 +5,53 @@
     <backgroundStartColor>#FFFFFF</backgroundStartColor>
     <chartTheme>light</chartTheme>
     <colorPalette>Default</colorPalette>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Amministratore Pienissimo</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Aurel Mrruku</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Barbara Giordani</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Carmen Troiano</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Davide Stefani</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Marco Montesi</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Martina Pizzoni</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ROMI COMPANY</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Sabatino Rinaldi</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Sara Del Sordo</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Valentina Veronesi</values>
+        </dashboardFilterOptions>
+        <name>Proprietario Opportunita</name>
+    </dashboardFilters>
     <dashboardGridLayout>
         <dashboardGridComponents>
             <colSpan>12</colSpan>
@@ -18,6 +65,9 @@
                     <column>Opportunity$Amount</column>
                 </chartSummary>
                 <componentType>Donut</componentType>
+                <dashboardFilterColumns>
+                    <column>Opportunity$Owner</column>
+                </dashboardFilterColumns>
                 <displayUnits>Auto</displayUnits>
                 <drillEnabled>true</drillEnabled>
                 <enableHover>true</enableHover>
@@ -44,7 +94,7 @@
     <description
   >Somma degli importi delle opportunita aperte per fase, con i dati visibili all utente di esecuzione configurato.</description>
     <isGridLayout>true</isGridLayout>
-    <runningUser>amministrazione@pienissimo.com</runningUser>
+    <runningUser>amministrazione@pienissimo.com.uat</runningUser>
     <textColor>#16325C</textColor>
     <title>Pipeline Opportunita</title>
     <titleColor>#16325C</titleColor>

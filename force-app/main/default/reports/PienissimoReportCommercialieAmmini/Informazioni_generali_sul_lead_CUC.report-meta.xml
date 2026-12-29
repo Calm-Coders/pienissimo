@@ -10,6 +10,9 @@
     <field>LEAD_ID</field>
   </columns>
   <columns>
+    <field>OWNER</field>
+  </columns>
+  <columns>
     <field>RECORDTYPE</field>
   </columns>
   <columns>

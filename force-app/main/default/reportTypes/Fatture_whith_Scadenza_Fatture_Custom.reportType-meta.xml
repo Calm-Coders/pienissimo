@@ -48,6 +48,11 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <field>Account__c.Agente__c.Name</field>
+            <table>Fattura__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Account__c</field>
             <table>Fattura__c</table>
         </columns>

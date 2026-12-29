@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <columns><field>CUST_NAME</field></columns>
+    <columns><field>CUST_OWNER_NAME</field></columns>
     <columns><field>Tranche__c.Data_Scadenza__c</field></columns>
     <columns><field>Tranche__c.Importo_Previsto__c</field></columns>
     <filter>

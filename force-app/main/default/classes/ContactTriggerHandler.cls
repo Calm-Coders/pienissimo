@@ -16,10 +16,14 @@ public without sharing class ContactTriggerHandler {
     syncAccountPrincipalEmails(
       collectAccountsForPrincipalEmailSync(newRecords, oldMap)
     );
+    syncAccountPrincipalNames(
+      collectAccountsForPrincipalNameSync(newRecords, oldMap)
+    );
   }
 
   public static void afterDelete(List<Contact> oldRecords) {
     syncAccountPrincipalEmails(collectAffectedAccountIds(null, oldRecords));
+    syncAccountPrincipalNames(collectAffectedAccountIds(null, oldRecords));
   }
 
   public static void afterUndelete(List<Contact> newRecords) {
@@ -38,6 +42,9 @@ public without sharing class ContactTriggerHandler {
       ? null
       : new List<Contact>(oldMap.values());
     syncAccountPrincipalEmails(
+      collectAffectedAccountIds(newRecords, oldRecords)
+    );
+    syncAccountPrincipalNames(
       collectAffectedAccountIds(newRecords, oldRecords)
     );
   }
@@ -135,6 +142,71 @@ public without sharing class ContactTriggerHandler {
     }
 
     return accountIds;
+  }
+
+  private static Set<Id> collectAccountsForPrincipalNameSync(
+    List<Contact> newRecords,
+    Map<Id, Contact> oldMap
+  ) {
+    Set<Id> accountIds = new Set<Id>();
+    for (Contact contactRecord : newRecords) {
+      Contact oldContactRecord = oldMap.get(contactRecord.Id);
+      if (
+        contactRecord.Name != oldContactRecord.Name ||
+        contactRecord.FirstName != oldContactRecord.FirstName ||
+        contactRecord.LastName != oldContactRecord.LastName ||
+        contactRecord.Salutation != oldContactRecord.Salutation ||
+        contactRecord.AccountId != oldContactRecord.AccountId ||
+        contactRecord.Contatto_Principale__c !=
+        oldContactRecord.Contatto_Principale__c
+      ) {
+        addPrincipalAccountId(accountIds, contactRecord);
+        addPrincipalAccountId(accountIds, oldContactRecord);
+      }
+    }
+    return accountIds;
+  }
+
+  // Public so existing Accounts can be initialized explicitly after deployment.
+  public static void syncAccountPrincipalNames(Set<Id> accountIds) {
+    if (accountIds == null || accountIds.isEmpty()) {
+      return;
+    }
+
+    Map<Id, String> principalNameByAccountId = new Map<Id, String>();
+    for (Contact contactRecord : [
+      SELECT AccountId, Name
+      FROM Contact
+      WHERE AccountId IN :accountIds AND Contatto_Principale__c = TRUE
+      ORDER BY LastModifiedDate DESC, CreatedDate DESC
+    ]) {
+      if (!principalNameByAccountId.containsKey(contactRecord.AccountId)) {
+        principalNameByAccountId.put(
+          contactRecord.AccountId,
+          contactRecord.Name
+        );
+      }
+    }
+
+    List<Account> accountsToUpdate = new List<Account>();
+    for (Account accountRecord : [
+      SELECT Id, Nome_Contatto_Principale__c
+      FROM Account
+      WHERE Id IN :accountIds
+    ]) {
+      String principalName = principalNameByAccountId.get(accountRecord.Id);
+      if (accountRecord.Nome_Contatto_Principale__c != principalName) {
+        accountsToUpdate.add(
+          new Account(
+            Id = accountRecord.Id,
+            Nome_Contatto_Principale__c = principalName
+          )
+        );
+      }
+    }
+    if (!accountsToUpdate.isEmpty()) {
+      update accountsToUpdate;
+    }
   }
 
   private static void addPrincipalAccountIds(

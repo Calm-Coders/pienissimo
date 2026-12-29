@@ -477,8 +477,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ContactId</fieldItem>
-                <identifier>RecordContactIdField</identifier>
+                <fieldItem>Record.Nome_Contatto_Principale__c</fieldItem>
+                <identifier>RecordNome_Contatto_Principale_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

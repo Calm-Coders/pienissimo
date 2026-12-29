@@ -536,6 +536,124 @@ describe("Standard Item pricing", () => {
     });
   });
 
+  it("keeps repeated Standard Items separate with independent pricing and payment tranches", async () => {
+    const element = await mount(
+      "Vendita_Standard",
+      [item("item1")],
+      [
+        {
+          pricebookEntryId: "item1",
+          quoteLineItemId: "existingLine1",
+          productType: "Item",
+          trancheId: "tranche1",
+          trancheSequence: 1,
+          trancheDueDate: "2099-02-28",
+          trancheAmount: 200
+        },
+        {
+          pricebookEntryId: "item2",
+          quoteLineItemId: "existingLine2",
+          productType: "Item",
+          trancheId: "tranche2",
+          trancheSequence: 2,
+          trancheDueDate: "2099-03-31",
+          trancheAmount: 200
+        }
+      ]
+    );
+    element.shadowRoot.querySelector('button[data-id="item1"]').click();
+    await flush();
+    const draftInputs = (label) =>
+      [...element.shadowRoot.querySelectorAll("lightning-input")].filter(
+        (input) => input.label === label && input.dataset.id === "item1"
+      );
+    expect(draftInputs("Quantita")).toHaveLength(2);
+    expect(draftInputs("Quantita")[0].dataset.rowKey).not.toBe(
+      draftInputs("Quantita")[1].dataset.rowKey
+    );
+    await change(draftInputs("Quantita")[1], "2");
+    await change(draftInputs("Prezzo netto")[0], "150");
+    expect(draftInputs("Quantita").map((input) => Number(input.value))).toEqual(
+      [1, 2]
+    );
+    expect(
+      draftInputs("Prezzo netto").map((input) => Number(input.value))
+    ).toEqual([150, 200]);
+    const rowKeys = draftInputs("Quantita").map(
+      (input) => input.dataset.rowKey
+    );
+    element.shadowRoot
+      .querySelector(
+        `button[data-row-key="${rowKeys[0]}"][data-tranche-id="tranche1"]`
+      )
+      .click();
+    await flush();
+    expect(button(element, "Salva").disabled).toBe(true);
+    element.shadowRoot
+      .querySelector(
+        `button[data-row-key="${rowKeys[1]}"][data-tranche-id="tranche2"]`
+      )
+      .click();
+    await flush();
+    expect(button(element, "Salva").disabled).toBe(false);
+    [...element.shadowRoot.querySelectorAll("lightning-input")].forEach(
+      (input) => {
+        input.reportValidity = jest.fn(() => true);
+      }
+    );
+    saveProducts.mockRejectedValue({
+      body: { message: "Keep draft for inspection" }
+    });
+    button(element, "Salva").click();
+    await flush();
+    expect(saveProducts).toHaveBeenCalledWith({
+      quoteId: "quote1",
+      products: [
+        {
+          pricebookEntryId: "item1",
+          quantity: 1,
+          trancheId: "tranche1",
+          discountPercent: 25,
+          newPrice: 150
+        },
+        {
+          pricebookEntryId: "item1",
+          quantity: 2,
+          trancheId: "tranche2",
+          discountPercent: 0,
+          newPrice: 200
+        }
+      ],
+      tranches: null
+    });
+    const removeButton = [
+      ...element.shadowRoot.querySelectorAll("lightning-button-icon")
+    ].find(
+      (icon) => icon.title === "Rimuovi" && icon.dataset.rowKey === rowKeys[0]
+    );
+    removeButton.click();
+    await flush();
+    expect(draftInputs("Quantita")).toHaveLength(1);
+    expect(Number(draftInputs("Quantita")[0].value)).toBe(2);
+    expect(draftInputs("Quantita")[0].dataset.rowKey).toBe(rowKeys[1]);
+  });
+
+  it("preserves the selection toggle outside Standard sales and for bundles", async () => {
+    const standardBundle = await mount("Vendita_Standard", [
+      { ...item("bundle1"), productType: "Bundle" }
+    ]);
+    standardBundle.shadowRoot
+      .querySelector('button[data-id="bundle1"]')
+      .click();
+    await flush();
+    expect(button(standardBundle, "Salva").disabled).toBe(true);
+    document.body.replaceChildren();
+    const otherSale = await mount("WooCommerce", [item("item1")]);
+    otherSale.shadowRoot.querySelector('button[data-id="item1"]').click();
+    await flush();
+    expect(button(otherSale, "Salva").disabled).toBe(true);
+  });
+
   it("blocks blank, excessive and negative pricing", async () => {
     const element = await mount();
     await change(queryInput(element, "Sconto %"), "");
