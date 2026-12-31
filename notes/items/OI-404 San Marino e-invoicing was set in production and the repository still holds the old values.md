@@ -9,7 +9,7 @@ raised: 2026-12-09
 blocks: [go-live]
 depends_on: [OI-97]
 severity: high
-updated: 2026-12-17
+updated: 2026-12-31
 uncertain: the change was made live on a screen share and attested only by the Gemini transcript of the call - no deployment record, no screenshot and no org query confirms the saved values. Which org was open is not stated in words; it is inferred from Elena Spini's "allora la facciamo direttamente in produzione" and from Fabrizio Paganelli, the client's own admin, watching his own data. Whether the accounting side of the obligation needs anything further from Salesforce is not stated
 source: Drive 1_wzLB_fkh0nqL7djFDg23SmllcXZJixRMPn6Brjwmmc, 2026-12-09 meeting transcript 00:55:04-00:59:11
 ---
@@ -169,3 +169,23 @@ at it from production.
 and `5` reported as set in production on 9 December. `customMetadata` is still **not** in
 `.forceignore`, so a deployment from this branch would still carry the old values.
 **Fifteen days to the obligation.**
+
+## 2026-12-31 - the obligation arrives tomorrow, and the same table was found wrong on 27 other rows
+
+🔴 **The 1 January 2027 deadline is now one day away** and nothing in this record says the
+repository was ever reconciled with the production edit of 9 December. `force-app` on
+`DevMain` at `38ff03b` carries `Residenza_Fiscale.SM` with
+`Fatturazione_Elettronica__c = P`; whether that is what production holds is still
+unverified, because no run has opened the org.
+
+🔑 **The same table produced a live order failure today, on different rows.** A production
+order could not be invoiced because Mexal refused the customer anagrafica update, and the
+cause is the same field on the Germany row —
+[OI-470](OI-470%20Salesforce%20sends%20an%20e-invoicing%20value%20Mexal%20rejects%20for%20every%20foreign%20country.md).
+Reading all 29 records of `Residenza_Fiscale__mdt` to check it showed that **27 of them
+carry `N`**, a value Mexal does not accept; only `IT` (`S`) and `SM` (`P`) are valid.
+
+🔑 **So San Marino is the one foreign row that is right**, and it is right because
+somebody edited it by hand in production three weeks ago. The rest of the table has never
+been looked at. ⚠ That makes the reconciliation this note has been asking for since
+9 December larger than it appeared: it is not one row, it is the whole table.

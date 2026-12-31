@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Aurel Mrruku
 org: ROMI
 raised: 2026-12-11
-updated: 2026-12-28
+updated: 2026-12-31
 depends_on: [OI-389, OI-157, OI-380]
 blocks: []
 severity: medium
@@ -289,3 +289,39 @@ description**, `merged: false`.
   closing.**
 - ⚠ Unchanged: the +95 lines of Apex with no Apex test, and the `Stornata` → `Annullata`
   register divergence — now an **eighteenth** consecutive run with the register at v1.6.
+
+## 2026-12-29 - PR 141 was merged on its fifth day, unreviewed, and nothing has followed it
+
+🟢🔑 **It merged.** `38ff03b`, **29 December 14:05:18Z**, by `aureliii`, five days after
+it was opened. 32 files, **+885/-79**. Its `updated_at` had been frozen one second after
+creation for four days and moved only because it was merged.
+
+🔑 **What that discharges.** The 28 December reading — _"the gap between what the sheet
+says and what is integrated is widening"_ — **no longer holds.** The merge puts five of
+[the tracker's](../The%20New%20Requests%20tracker%20of%2016%20December.md) `In UAT` rows
+onto `DevMain` for the first time: row 10 ([OI-443](OI-443%20The%20product%20management%20window%20is%20too%20small%20for%20more%20than%20two%20product%20lines.md)),
+row 12 ([OI-440](OI-440%20The%20quote%20carries%20the%20contact%20email%20but%20not%20the%20referente%20name.md)),
+row 15 ([OI-437](OI-437%20The%20tutor%20home%20page%20shows%20company-wide%20data%20and%20cannot%20be%20filtered%20by%20user.md)),
+row 19 ([OI-436](OI-436%20A%20quote%20cannot%20carry%20two%20lines%20with%20the%20same%20product%20code.md))
+and row 20 ([OI-458](OI-458%20Pienissimo%20Lab%20is%20missing%20from%20the%20Corsi%20subcategory%20picklist.md)),
+plus the Contact change of [OI-435](OI-435%20Notes%20and%20tags%20are%20wanted%20on%20Lead%20Account%20and%20Opportunity.md).
+
+🔴 **But it is the fourth consecutive unreviewed merge.** Measured from GitHub on
+31 December: #138 (merged 17/12, 18 minutes after opening), #139 (23/12), #140 (23/12,
+merged in **86 seconds**), #141 (29/12). All four opened by Anita Aga, all merged by
+Aurel Mrruku, **0 reviews, 0 comments and no description on any of them.** What went in
+unread is specific and already recorded: the Contact-versus-Account contradiction in
+`54833ea` (OI-435), the ownerless backfill (OI-440) and the removal of the duplicate-code
+guard (OI-436).
+
+🔴 **Merged is not deployed.** No run has ever verified that `DevMain` reached a UAT org.
+The sheet's `In UAT` column remains the only evidence, and
+[OI-469](OI-469%20The%20client%20UAT%20walkthrough%20has%20no%20date.md) — raised three hours
+after this merge — is the client walkthrough that would test it, still without a date.
+
+🔴 **Nothing has followed it.** **No commit reached any branch of this repository on 30 or
+31 December**, and no new pull request exists. `origin/DevMain` has stood at `38ff03b`
+for two days.
+
+⚠ Unchanged: the +95 lines of Apex with no Apex test, and the `Stornata` → `Annullata`
+register divergence — now a **twenty-first** consecutive run with the register at v1.6.

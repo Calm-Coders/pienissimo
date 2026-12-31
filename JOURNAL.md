@@ -10,6 +10,55 @@ Keep the twenty most recent entries here; archive older ones to
 
 ---
 
+## 2026-12-31 - claude-opus-5 - nightly requirements-check
+
+- **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark
+  **2026-12-28T22:00Z** (**three days** — Tuesday 29, Wednesday 30, Thursday 31 December).
+  🔴 **Two of those days are re-swept**: the 29 and 30 December runs both committed and
+  both failed to push, and neither `e73addf` nor `fa86ce3` exists on any branch — verified.
+  Their findings survive only as the two reports in `C0BQD34LLF4` and are folded in here.
+  No meeting to drill; Fathom empty for a **seventy-second** run. Read the new client
+  thread in full, re-checked the `New Requests 16.12` sheet metadata (unchanged since
+  28/12 14:30:09Z), opened the three Clockify screenshots in the Anita Aga DM to classify
+  them, and read **all 29** `Residenza_Fiscale__mdt` records plus
+  `MexalCustomerCreateService.cls:174-217`.
+- **State:** **four new items.** 🔴🔑 **OI-470** — order `00009387` could not be invoiced
+  because Mexal refused the customer anagrafica update that precedes the order send:
+  Salesforce sends `Fatturazione elettronica` = `N` and Mexal accepts only `P` or `S`.
+  **Source settles the scope the client mail left open — 27 of the 29 fiscal-residence
+  rows carry `N`**, i.e. every foreign country plus the `Altri_Paesi` catch-all; only `IT`
+  (`S`) and `SM` (`P`) are valid. 🔴 **OI-471** — orders `00009366` (15/12) and `00009423`
+  (22/12) rejected for an uncoded payment code, **failed silently for sixteen and nine
+  days**, found only because an unrelated order was chased. 🔴 **OI-472** — whether the
+  2027 accounting year is open on Mexal, asked at 11:54Z on 31/12 and unanswered; it
+  **gates the re-send of all three**. 🔴 **OI-469 re-created** (the two lost runs had
+  allocated it and told the team so) — the client UAT walkthrough still has no date.
+  Plus a new risk note on the lost write-backs. Updated OI-425 (PR #141 merged 29/12
+  14:05:18Z, `38ff03b`), OI-404, OI-448, OI-468, the Mexal year-boundary note, the
+  requests-tracker note, and OI-435/436/437/440/443/458 for the merge. MAP, INDEX, both
+  open-items trackers, both DEVELOPMENT-RECAPs, trace note. `vault:check` is the gate.
+- **Next:** 🔴 **chase the two answers that unblock three production orders** — which
+  `Fatturazione elettronica` value to send outside Italy, and whether the 2027 year is
+  open on Mexal. Both are owed by Fabrizio Paganelli and both are stale as of 1 January.
+  Then **open the org**: whether production's `Residenza_Fiscale__mdt` matches the 29 rows
+  in `force-app` is unanswerable from source, and OI-404 proves the two have diverged on
+  this table before. Also still unverified: whether `DevMain` has ever reached a UAT org,
+  which ten sheet rows and the whole of OI-469 rest on.
+- **Watch:** 🔑 **the register is the live call.** It is untouched at v1.6 for a
+  twenty-first run, and OI-470 is the closest it has come to needing an edit: `grep` finds
+  **no acceptance criterion anywhere** for which e-invoicing value Salesforce must send
+  per country. Do not write one from the mail — the mail *asks the client which value to
+  use*. Write it once he answers; that is the first register edit this record has had a
+  reason to make in three weeks. ⚠ **Next free id is 473.** OI-469 was allocated by a run
+  whose commit was lost, announced in Slack, and deliberately re-used rather than
+  renumbered — if a fifth loss happens, read `C0BQD34LLF4` before minting anything.
+  ⚠ The Clockify screenshots are recorded with **no OI and no conclusion**: one 9 December
+  entry is booked to the Pienissimo project code for work matching nothing in this project,
+  and only Anita Aga and Aurel Mrruku can say what it is. ⚠ The skill still cites
+  "step 6a-bis" of `org-status-check`, which does not exist — seventeenth run.
+
+---
+
 ## 2026-12-28 - claude-opus-5 - nightly requirements-check
 
 - **Did:** swept Gmail, Slack, Drive, Fathom, git and GitHub from watermark

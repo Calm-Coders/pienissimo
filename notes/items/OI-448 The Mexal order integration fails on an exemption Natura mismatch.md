@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli, Elena Spini
 org: both
 raised: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-31
 depends_on: [OI-404, OI-446, OI-97]
 blocks: [OI-417]
 severity: high
@@ -81,3 +81,27 @@ Fabrizio Paganelli, **17 December 09:44:20Z**, subject `Errore Integrazione Mexa
   read.
 - **Whether any non-test order has failed the same way** since 9 December.
 - **An answer to the client**, who has now reported the same error twice.
+
+## 2026-12-31 - still unanswered, and now one of three open Mexal rejection families
+
+🔴 **Fourteen days and nobody has answered Fabrizio Paganelli's _"forse"_.** His
+17 December hypothesis — that the fault follows the San Marino fiscal residence — has
+never been confirmed or refuted by anyone at ROMI, and the **1 January obligation it
+points at arrives tomorrow** ([OI-404](OI-404%20San%20Marino%20e-invoicing%20was%20set%20in%20production%20and%20the%20repository%20still%20holds%20the%20old%20values.md)).
+Nothing in the 29–31 December window touched it.
+
+🔑 **Two further rejection families opened on 31 December**, both found when the client
+chased an unrelated order:
+
+| Item | Error | Where ROMI believes the fault is |
+| ---- | ----- | -------------------------------- |
+| this note | `6001 … Codice di esenzione con Natura differente da quella prevista N4` | not established |
+| [OI-470](OI-470%20Salesforce%20sends%20an%20e-invoicing%20value%20Mexal%20rejects%20for%20every%20foreign%20country.md) | anagrafica refused — `Fatturazione elettronica` = `N` | Salesforce, `Residenza_Fiscale__mdt`, 27 rows |
+| [OI-471](OI-471%20Two%20orders%20are%20rejected%20by%20Mexal%20for%20an%20uncoded%20payment%20code.md) | `Codice di pagamento errato o non codificato` | the customer's Mexal card |
+
+⚠ **Nothing connects their root causes.** They share the integration and, in two cases,
+the same custom metadata table, but no one has looked for a common factor. 🔴 **Five
+production orders are now known to have failed to reach Mexal** — the two here and the
+three of 31 December — and **every one of them surfaced through the client**, not through
+monitoring. [OI-446](OI-446%20An%20order%20went%20into%20error%20during%20a%20client%20test%20and%20there%20is%20no%20anomaly%20report.md),
+the anomaly report that would catch them, is **fifteen days** owed.

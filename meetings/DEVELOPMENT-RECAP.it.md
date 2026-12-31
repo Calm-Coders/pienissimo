@@ -12748,3 +12748,114 @@ esistere a **22 giorni dall'edizione del 19 gennaio**; nulla sull'esenzione San 
 persona ha avuto risposta in quattro ore; Fathom vuoto alla **sessantanovesima** run; la
 canvas Slack invariata da **130 giorni**; nessuna risposta ad alcun report notturno, ormai
 quindici.
+
+## Aggiornamento 31/12/2026 - tre ordini non arrivano a Mexal, e l'impostazione che blocca il primo e errata per ogni Paese estero
+
+Tre giorni analizzati — martedi 29, mercoledi 30 e giovedi 31 dicembre — a partire dal
+watermark del 28/12. 🔴 **Due di questi giorni sono stati rianalizzati**: i run del 29 e
+del 30 dicembre hanno entrambi prodotto il loro aggiornamento, entrambi non sono riusciti
+a fare push, ed entrambi sono andati persi su ogni ramo. I loro risultati sopravvivono
+solo nei report inviati al gruppo di sviluppo, e sono riportati qui sotto. ROMI non ha
+lavorato il 30 e il 31 dicembre; l'attivita della finestra e **una merge il martedi e uno
+scambio di mail il giovedi**.
+
+**🔴🔑 Un ordine di produzione non si e potuto fatturare, e la causa e un valore che Mexal
+non accetta — vedi #470.** La casella amministrazione, **31/12 09:56:10Z**, a Elena Spini
+e Aurel Mrruku, cc Fabrizio Paganelli, oggetto _"Errore su Ordini"_:
+
+> _"dovremmo fatturare questo ordine, ma non è passato su mexal / potreste verificare il
+> motivo ?"_
+
+Aurel Mrruku ha risposto alle **11:54:03Z — un'ora e cinquantotto minuti dopo**:
+
+> _"l'ordine 00009387 (COSENZA GASTRO GMBH) non è passato perché **Mexal ha rifiutato
+> l'aggiornamento dell'anagrafica del cliente, che avviene subito prima dell'invio
+> dell'ordine**. Per i clienti tedeschi Salesforce invia il campo "Fatturazione
+> elettronica" con valore N, mentre **Mexal accetta solo P (PDF) o S (B2B)**. La stessa
+> impostazione vale per tutti i Paesi esteri tranne San Marino, quindi da capire se va
+> corretta anche per i prossimi ordini."_
+
+🔑 **L'aggiornamento dell'anagrafica e una precondizione dell'invio dell'ordine**, quindi
+se viene rifiutato l'ordine non esce mai da Salesforce. E un blocco sugli ordini, non un
+problema di qualita del dato.
+
+🔑 **Il sorgente chiarisce cio che la mail lasciava aperto.** La tabella e
+`Residenza_Fiscale__mdt`, letta da `FiscalResidenceResolver` e inviata da
+`MexalCustomerCreateService` (`MexalCustomerCreateService.cls:174-217`). Tutti i **29**
+record sono stati letti su `DevMain` a `38ff03b`:
+
+| `Fatturazione_Elettronica__c` | Righe |
+| --- | --- |
+| `S` | solo `IT` |
+| `P` | solo `SM` |
+| **`N`** | **le altre 27** — ogni Paese UE ed extra UE, piu il default `Altri_Paesi` |
+
+🔴 **Quindi non e un problema tedesco.** Ogni cliente estero ha un valore che Mexal
+rifiuta; la Germania e semplicemente il primo ad essere stato fatturato. ⚠ L'org non e
+stata aperta, e **il punto #404 registra che questa stessa tabella e stata modificata
+direttamente in produzione il 9 dicembre e mai riportata nel repository**, quindi sorgente
+e produzione sono gia noti per divergere sulla riga di San Marino. Quale valore usare e la
+domanda posta al cliente, e **non ha avuto risposta**.
+
+**🔴 Sono stati trovati altri due ordini fermi, per un motivo diverso — vedi #471.** Nella
+stessa mail: `00009366` del **15/12** e `00009423` del **22/12**, entrambi rifiutati con
+_"Codice di pagamento errato o non codificato"_. Salesforce non invia quel campo con
+l'anagrafica, quindi ROMI ritiene — _"pensiamo"_, dichiaratamente non verificato — che il
+codice da correggere sia nella scheda del cliente su Mexal, e ha chiesto al cliente di
+controllarlo. 🔴 **Entrambi hanno fallito in silenzio e sono rimasti cosi per sedici e
+nove giorni**, trovati solo perche e stato sollecitato un terzo ordine non collegato.
+**Nulla rileva la condizione**, quindi tre e il numero che qualcuno ha cercato, non quello
+che esiste. Il report anomalie che li intercetterebbe (#446) e atteso da **quindici
+giorni**.
+
+**🔴 Nessuno ha detto se l'anno contabile 2027 sia aperto su Mexal — vedi #472.** La
+seconda delle due conferme chieste da Aurel Mrruku:
+
+> _"**L'anno contabile 2027 è già aperto su Mexal?** Da domani gli invii da Salesforce
+> useranno il 2027: se non è ancora aperto, l'ordine potrebbe essere rifiutato di nuovo."_
+
+🔑 Mexal tiene i documenti in **una tabella separata per anno solare** — fatto stabilito
+dal cliente stesso il 16 novembre — e la **lettura** delle fatture e stata progettata
+attorno al passaggio d'anno interrogando entrambi gli anni. **Nulla in questo record copre
+il lato invio ordini.** Chiesto con meno di dodici ore di anticipo, senza risposta, e
+**blocca il rinvio di tutti e tre gli ordini fermi**.
+
+**🟢🔑 La PR #141 e stata mergiata al quinto giorno — vedi #425.** `38ff03b`,
+**29/12 14:05:18Z**, da `aureliii`, 32 file, **+885/-79**. Porta le righe del foglio
+richieste **10** (#443), **12** (#440), **15** (#437), **19** (#436) e **20** (#458) su
+`DevMain`, piu la modifica sul Contatto di #435. **La lettura del 28 dicembre — il foglio
+che corre avanti rispetto al branch — e superata.** 🔴 Ma e la **quarta merge consecutiva
+senza revisione**: #138, #139, #140 (mergiata in 86 secondi) e #141, tutte aperte da Anita
+Aga, tutte mergiate da Aurel Mrruku, **0 revisioni, 0 commenti e nessuna descrizione su
+nessuna di esse**. 🔴 E **merge non significa deploy** — nessun run ha mai verificato che
+`DevMain` sia arrivato a un'org UAT. **Nessun commit e arrivato su alcun ramo il 30 o il
+31 dicembre** e non esiste alcuna nuova pull request.
+
+**🔴 Al cliente l'UAT non e ancora stato mostrato, e nessuno ha fissato una data — vedi
+#469.** Elena Spini ad Aurel Mrruku, DM Slack, **29/12 17:05:20 CET**, tre ore dopo la
+merge: _"mi dici solo quando vogliamo far vedere a Fabrizio il tutto in UAT?"_ Tutte e sei
+le repliche dei quattro minuti successivi riguardano il meeting e non la data, e lo
+scambio si chiude con _"appena torniamo dalle vacanze abbiamo detto"_. Lo slot
+`[PIENISSIMO] - Follow-up Interno` previsto quel pomeriggio **non si e tenuto** e non ha
+prodotto ne invito, ne appunti, ne cartella, ne registrazione — mentre le call LIFE365 e
+VISION dello stesso giorno hanno prodotto tutti e tre. ⚠ L'attribuzione a Fabrizio
+Paganelli e **dedotta, non dichiarata**.
+
+**🟢🔑 La produzione e silenziosa da otto giorni consecutivi.** Zero notifiche di
+eccezione Salesforce di qualsiasi tipo dal 24 al 31 dicembre, verificato ogni notte con
+due interrogazioni di forma diversa. **Registrato come assenza, non come risoluzione**:
+#447, #423 e #459 sono invariati, e i due id utente che servono a #447 sono attesi da
+quindici giorni.
+
+**⚠ Sono arrivati tre screenshot di rendicontazione senza alcun testo.** Anita Aga ad
+Aurel Mrruku, 31/12 16:18–16:22 CET: viste settimanali Clockify dal 1 al 9 dicembre su tre
+codici progetto, uno dei quali e quello di Pienissimo. Il lavoro descritto nella voce del
+9 dicembre imputata a Pienissimo non corrisponde a nulla del vocabolario di questo
+progetto. **Non e stato aperto alcun punto e non si trae alcuna conclusione** — i messaggi
+non contengono testo, e solo le due persone di quella conversazione possono dire di cosa
+si tratti.
+
+Il foglio delle richieste e **invariato dal 28/12 14:30:09Z**, la riga 16 resta senza
+spiegazione al terzo sollecito, `#tproj-pienissimo` e silenzioso da dieci giorni, il
+canvas e fermo da 133 giorni, e il registro dei requisiti resta a **v1.6** per il
+ventunesimo run consecutivo.

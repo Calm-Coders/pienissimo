@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli, Mirko Merendi
 org: both
 raised: 2026-11-16
-updated: 2026-12-11
+updated: 2026-12-31
 depends_on: []
 blocks: []
 source: notes/meetings/2026-11-16 Ultimi Check PROD.md
@@ -121,3 +121,24 @@ applies to any future spreadsheet load of historical orders
 it and no alert. ⚠ Related and open: 645 Mexal order lines still carry the client's
 `01/01/2021` not-yet-invoiced placeholder
 ([OI-390](items/OI-390%20Migrated%20assets%20for%20past%20editions%20are%20left%20Disponibile%20in%20production.md)).
+
+## 2026-12-31 - nobody established whether the 2027 year is open, on the eve of the boundary
+
+🔑 **The read side was designed for this boundary; the send side was not.** The invoice
+job queries both years from 1 January so late 2026 corrections still arrive. **No
+equivalent statement exists anywhere for the order send**, and on 31 December Aurel
+Mrruku put the question to the client for the first time:
+
+> _"L'anno contabile 2027 è già aperto su Mexal? Da domani gli invii da Salesforce
+> useranno il 2027: se non è ancora aperto, l'ordine potrebbe essere rifiutato di nuovo."_
+
+🔴 **Unanswered.** Tracked as
+[OI-472](items/OI-472%20Whether%20the%202027%20accounting%20year%20is%20open%20on%20Mexal%20is%20unanswered.md),
+and it gates the re-send of **all three** orders currently known to be stuck
+([OI-470](items/OI-470%20Salesforce%20sends%20an%20e-invoicing%20value%20Mexal%20rejects%20for%20every%20foreign%20country.md),
+[OI-471](items/OI-471%20Two%20orders%20are%20rejected%20by%20Mexal%20for%20an%20uncoded%20payment%20code.md)),
+because each will now be sent on the far side of the boundary.
+
+⚠ **Not traced in source by that sweep.** Where the send derives its accounting year, and
+what Mexal does when the target year does not exist, are both unverified here — the
+_"potrebbe essere rifiutato"_ is a stated expectation, not a tested one.

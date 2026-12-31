@@ -2,7 +2,7 @@
 id: ref-new-requests-16-12
 type: reference
 status: active
-updated: 2026-12-28
+updated: 2026-12-31
 owner: Elena Spini
 org: ROMI
 source: Drive 1nYEaMYsj9gdGomzQ5MtUCjJD8m8RyRMrY1_HsSKevw8
@@ -326,3 +326,31 @@ done. She posted the sheet link fourteen seconds later.
    [OI-468](items/OI-468%20The%20codice%20agente%20does%20not%20refresh%20immediately%20when%20the%20agent%20changes.md),
    a client mail of **28 December**, are none of them on it. Three post-triage requests, no
    surface.
+
+## 2026-12-31 - untouched for three days, and five of its rows finally reached DevMain
+
+**Unchanged since 28 December 14:30:09Z** — `modifiedTime` verified on 31 December, a
+sixth consecutive read. Still 19 rows, still `Id, Richiesta, Stato, Priorita, Note`,
+🔴 still **no `Owner` column**, and still **5 `Deployed` + 10 `In UAT`**.
+
+🟢🔑 **The repository caught up with it.** PR #141 merged on **29 December 14:05:18Z**
+(`38ff03b`), putting rows **10, 12, 15, 19 and 20** onto `DevMain`
+([OI-425](items/OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
+The 28 December reading — the sheet claiming ten `In UAT` rows against an integration
+branch that had had nothing added since 24 December — **no longer holds.**
+
+🔴 **But `In UAT` is still only the sheet's word.** Merged is not deployed, and **no run
+has ever verified that `DevMain` reached a UAT org.** The client has seen none of it:
+[OI-469](items/OI-469%20The%20client%20UAT%20walkthrough%20has%20no%20date.md), the first
+walkthrough proposed anywhere in this record, was raised three hours after the merge and
+still has no date.
+
+🔴 **Row 16 is still unexplained.** Moved from `TBD` to `In UAT` on 28 December with no
+OI mapping, and in the three days since, **no commit, pull request or message anywhere
+names it.** Third sweep asking; only Anita Aga can say.
+
+⚠ **And the sheet is still not where new requests land.** OI-466, OI-467, OI-468 and now
+**OI-470, OI-471 and OI-472** — the three Mexal order failures of 31 December — are on
+none of its rows. [OI-434](items/OI-434%20The%20twelve%20tutor%20requests%20were%20deferred%20to%20a%2021%20December%20call.md)
+records the triage these rows came from; nothing records where a request raised after it
+is supposed to go, and six items now sit outside the sheet entirely.

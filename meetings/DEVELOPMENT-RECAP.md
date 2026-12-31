@@ -12259,3 +12259,108 @@ edition**; nothing on the San Marino exemption with **four days to the 1 January
 obligation** (**#448**) — while a different mail from the same person was answered in four
 hours; Fathom empty for a **sixty-ninth** run; the Slack canvas unchanged for **130 days**;
 no reply to any nightly report, now fifteen of them.
+
+## Update 2026-12-31 - three orders cannot reach Mexal, and the setting behind one of them is wrong for every foreign country
+
+Three days swept — Tuesday 29, Wednesday 30 and Thursday 31 December — from the 28/12
+watermark. 🔴 **Two of those days are re-swept**: the 29 and 30 December runs both
+committed their write-back, both failed to push, and both are gone from every branch.
+Their findings survive only as the reports posted to the dev group, and are folded in
+below. ROMI was off on 30 and 31 December; the window's project activity is **one merge
+on the Tuesday and one mail exchange on the Thursday**.
+
+**🔴🔑 A production order could not be invoiced, and the cause is a value Mexal does not
+accept — see #470.** The administration mailbox, **31/12 09:56:10Z**, to Elena Spini and
+Aurel Mrruku, cc Fabrizio Paganelli, subject _"Errore su Ordini"_:
+
+> _"dovremmo fatturare questo ordine, ma non è passato su mexal / potreste verificare il
+> motivo ?"_
+
+Aurel Mrruku answered at **11:54:03Z — one hour and fifty-eight minutes later**:
+
+> _"l'ordine 00009387 (COSENZA GASTRO GMBH) non è passato perché **Mexal ha rifiutato
+> l'aggiornamento dell'anagrafica del cliente, che avviene subito prima dell'invio
+> dell'ordine**. Per i clienti tedeschi Salesforce invia il campo "Fatturazione
+> elettronica" con valore N, mentre **Mexal accetta solo P (PDF) o S (B2B)**. La stessa
+> impostazione vale per tutti i Paesi esteri tranne San Marino, quindi da capire se va
+> corretta anche per i prossimi ordini."_
+
+🔑 **The anagrafica update is a precondition of the order send**, so a refused update
+means the order never leaves Salesforce. This is order-blocking, not a data-quality
+defect.
+
+🔑 **Source settles what the mail left open.** The table is `Residenza_Fiscale__mdt`, read
+by `FiscalResidenceResolver` and sent by `MexalCustomerCreateService`
+(`MexalCustomerCreateService.cls:174-217`). All **29** records were read on `DevMain` at
+`38ff03b`:
+
+| `Fatturazione_Elettronica__c` | Rows |
+| --- | --- |
+| `S` | `IT` only |
+| `P` | `SM` only |
+| **`N`** | **the other 27** — every EU and extra-EU country, plus the `Altri_Paesi` catch-all |
+
+🔴 **So this is not a German problem.** Every foreign customer carries a value Mexal
+rejects; Germany is simply the first one to have been invoiced. ⚠ The org was not opened,
+and **#404 records that this same table was edited live in production on 9 December and
+never brought back into the repository**, so source and production are already known to
+disagree on the San Marino row. Which value to use is the question put to the client, and
+**it has not been answered**.
+
+**🔴 Two more orders were found stuck, for a different reason — see #471.** In the same
+mail: `00009366` of **15/12** and `00009423` of **22/12**, both rejected with _"Codice di
+pagamento errato o non codificato"_. Salesforce does not send that field with the
+anagrafica, so ROMI believes — _"pensiamo"_, explicitly unverified — the code to correct
+is on the customer's Mexal card, and asked the client to check it. 🔴 **Both failed
+silently and stayed failed for sixteen and nine days**, found only because an unrelated
+third order was chased. **Nothing detects the condition**, so three is the number someone
+happened to look for, not the number that exists. The anomaly report that would surface
+them (#446) is **fifteen days** owed.
+
+**🔴 Nobody has said whether the 2027 accounting year is open on Mexal — see #472.** The
+second of the two confirmations Aurel Mrruku asked for:
+
+> _"**L'anno contabile 2027 è già aperto su Mexal?** Da domani gli invii da Salesforce
+> useranno il 2027: se non è ancora aperto, l'ordine potrebbe essere rifiutato di nuovo."_
+
+🔑 Mexal keeps documents in **a separate table per calendar year** — established from the
+client himself on 16 November — and the invoice **read** was designed around the boundary
+by querying both years. **Nothing in this record covers the order send side.** Asked with
+under twelve hours to go, unanswered, and it **gates the re-send of all three stuck
+orders**.
+
+**🟢🔑 PR #141 was merged on its fifth day — see #425.** `38ff03b`, **29/12 14:05:18Z**,
+by `aureliii`, 32 files, **+885/-79**. It puts requests-sheet rows **10** (#443), **12**
+(#440), **15** (#437), **19** (#436) and **20** (#458) onto `DevMain`, plus the Contact
+change of #435. **The 28 December reading — the sheet running ahead of the branch — is
+discharged.** 🔴 But it is the **fourth consecutive unreviewed merge**: #138, #139, #140
+(merged in 86 seconds) and #141, all opened by Anita Aga, all merged by Aurel Mrruku,
+**0 reviews, 0 comments and no description on any of them**. 🔴 And **merged is not
+deployed** — no run has ever verified that `DevMain` reached a UAT org. **No commit
+reached any branch on 30 or 31 December** and no new pull request exists.
+
+**🔴 The client has still not been shown UAT, and nobody set a date — see #469.** Elena
+Spini to Aurel Mrruku, Slack DM, **29/12 17:05:20 CET**, three hours after the merge:
+_"mi dici solo quando vogliamo far vedere a Fabrizio il tutto in UAT?"_ All six replies in
+the next four minutes are about the meeting rather than the date, and it closed with
+_"appena torniamo dalle vacanze abbiamo detto"_. The `[PIENISSIMO] - Follow-up Interno`
+slot booked that afternoon **did not convene** and produced no invitation, notes, folder
+or recording — while the same day's LIFE365 and VISION calls each produced all three.
+⚠ Attribution to Fabrizio Paganelli is **inferred, not stated**.
+
+**🟢🔑 Production has been silent for eight consecutive days.** Zero Salesforce exception
+notifications of any kind across 24–31 December, confirmed each night by two
+differently-shaped queries. **Recorded as absence, not as a fix**: #447, #423 and #459 are
+unchanged, and the two user ids #447 needs are now fifteen days owed.
+
+**⚠ Three timesheet screenshots arrived with no text.** Anita Aga to Aurel Mrruku,
+31/12 16:18–16:22 CET: Clockify week views for 1–9 December across three project codes,
+one of which is Pienissimo's. The work described in the Pienissimo-tagged entry of
+9 December matches nothing in this project's vocabulary. **No item was opened and no
+conclusion is drawn** — the messages carry no text, and only the two people in that
+conversation can say what it is.
+
+The requirements sheet is **unchanged since 28/12 14:30:09Z**, row 16 is still
+unexplained on a third asking, `#tproj-pienissimo` is silent a tenth day, the canvas is
+133 days stale, and the requirement register is untouched at **v1.6** for a twenty-first
+consecutive run.

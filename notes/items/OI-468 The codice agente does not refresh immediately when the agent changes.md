@@ -6,7 +6,7 @@ owner: Aurel Mrruku
 with: Fabrizio Paganelli, Anita Aga
 org: both
 raised: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 depends_on: [OI-248]
 blocks: []
 severity: medium
@@ -106,3 +106,21 @@ different screen and different fields than this record infers.
 2. If it reproduces: inspect the org for any Flow or process writing
    `Categoria_Provvigioni_Cliente__c` or `Codice_Agente_Esterno__c`, and capture
    the record page he is actually using. The answer is not in source.
+
+## 2026-12-31 - three days, no reply, and the one explanation still needs the org
+
+🔴 **Fabrizio Paganelli has not answered.** The cache-clear request went to him on
+28 December at 14:35:21Z and the thread has stood at three messages ever since — verified
+on 31 December. **So the report is neither confirmed nor closed**, and whether the
+anomaly survives a cache clear is still the one cheap test nobody has run.
+
+🔑 **He did write on 31 December — about something else.** The `Errore su Ordini` thread
+(09:56:10Z) reports an order that could not be invoiced, and was answered in under two
+hours ([OI-470](OI-470%20Salesforce%20sends%20an%20e-invoicing%20value%20Mexal%20rejects%20for%20every%20foreign%20country.md)).
+⚠ That tells us the client is reading his mail and chasing what matters to him; it does
+not tell us what happened to this one.
+
+⚠ **Nothing changed in source.** `AccountTriggerHandler.copySelectedAgentFields()` still
+assigns both fields in one loop from one `User` query, no commit touched it on 29, 30 or
+31 December, and the repository still holds **no Flow metadata**, so the org-only write
+path remains the only explanation source cannot rule out.

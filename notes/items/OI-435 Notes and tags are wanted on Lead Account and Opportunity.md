@@ -6,7 +6,7 @@ owner: Anita Aga
 with: Fabrizio Paganelli, Elena Spini
 org: both
 raised: 2026-12-16
-updated: 2026-12-25
+updated: 2026-12-31
 depends_on: [OI-434]
 severity: medium
 uncertain: the client asks both for a free-text note and for a tag, and the mail treats "Note/Tag" as one need; which of the two the Notes related list answers is not stated. Whether the note transfer from Lead to the Account referente is possible at conversion was not assessed. Whether the Kanban requirement can be met at all with ContentNote, which is not a field, was not assessed
@@ -125,3 +125,16 @@ which.**
   Account referente at conversion, tags/`Etichette` for the tutor population, and the
   explanation of the Account note logic owed to the client.
 - ⚠ **`DevMain` does not carry it** and no org was opened.
+
+## 2026-12-29 - merged to DevMain
+
+🟢 **PR #141 merged at 14:05:18Z** (`38ff03b`), so the Contact change of `54833ea` is now on `DevMain` — the
+first time this change has been on the integration branch. The _"`In UAT` is the sheet's word"_ qualification above is **discharged for the
+repository**.
+
+🔴 **It is not discharged for any org.** Merged is not deployed: no run has verified that
+`DevMain` reached a UAT org, and
+[OI-469](OI-469%20The%20client%20UAT%20walkthrough%20has%20no%20date.md) — the client
+walkthrough that would test it — still has no date. ⚠ The merge was the **fourth
+consecutive unreviewed one**: 0 reviews, 0 comments, no description
+([OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).

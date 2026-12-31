@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Fabrizio Paganelli
 org: both
 raised: 2026-12-16
-updated: 2026-12-25
+updated: 2026-12-31
 depends_on: [OI-434]
 severity: high
 uncertain: where the one-line-per-code rule lives was not established by this sweep - it may be a Quote line Apex guard, a flow, or standard QuoteLineItem behaviour under a price book entry constraint. Whether removing it breaks the bundle component logic or the tranche rollups was not assessed. No product is named beyond the example "mastery"
@@ -143,3 +143,16 @@ _"tutte le offerte di vendita standard"_ of 21/12, no wider.
   [OI-64](OI-64%20The%20bundle%20Apex%20test%20suite%20is%20broken.md)'s brief, not acted on.
 - ⚠ **`In UAT` is the sheet's word.** The code is on an unmerged branch; `DevMain` does not
   carry it and no org was opened.
+
+## 2026-12-29 - merged to DevMain
+
+🟢 **PR #141 merged at 14:05:18Z** (`38ff03b`), so sheet row 19 is now on `DevMain` — the
+first time this change has been on the integration branch. The _"`In UAT` is the sheet's word"_ qualification above is **discharged for the
+repository**.
+
+🔴 **It is not discharged for any org.** Merged is not deployed: no run has verified that
+`DevMain` reached a UAT org, and
+[OI-469](OI-469%20The%20client%20UAT%20walkthrough%20has%20no%20date.md) — the client
+walkthrough that would test it — still has no date. ⚠ The merge was the **fourth
+consecutive unreviewed one**: 0 reviews, 0 comments, no description
+([OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).

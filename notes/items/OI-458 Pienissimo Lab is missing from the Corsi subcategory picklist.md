@@ -6,7 +6,7 @@ owner: Elena Spini
 with: Aurel Mrruku
 org: both
 raised: 2026-12-21
-updated: 2026-12-25
+updated: 2026-12-31
 depends_on: [OI-434]
 blocks: []
 severity: high
@@ -92,3 +92,16 @@ again since 21/12 — four clear days — which is absence, not a fix.
 not carry it and no org was opened, so whether the value is usable by existing records —
 [the procedure](../How%20to%20add%20a%20picklist%20value%20that%20records%20can%20actually%20use.md)
 — is unverified.
+
+## 2026-12-29 - merged to DevMain
+
+🟢 **PR #141 merged at 14:05:18Z** (`38ff03b`), so sheet row 20 is now on `DevMain` — the
+first time this change has been on the integration branch. The _"`In UAT` is the sheet's word"_ qualification above is **discharged for the
+repository**.
+
+🔴 **It is not discharged for any org.** Merged is not deployed: no run has verified that
+`DevMain` reached a UAT org, and
+[OI-469](OI-469%20The%20client%20UAT%20walkthrough%20has%20no%20date.md) — the client
+walkthrough that would test it — still has no date. ⚠ The merge was the **fourth
+consecutive unreviewed one**: 0 reviews, 0 comments, no description
+([OI-425](OI-425%20The%20credit%20note%20objects%20and%20the%20confirmation%20LWC%20sit%20in%20PR%20136.md)).
